@@ -12,11 +12,11 @@ import json, os, re, subprocess, sys, urllib.request
 from datetime import datetime, timezone
 
 TITLEID = "DNEN00001"
-# (nom, URL, délai en heures avant de parler de retard) : le principal se reconstruit chaque semaine (dimanche),
-# le test toutes les 6 h. VitaHomebrewDB (archivé le 11/10/2026) n'est plus suivi ; VitaForge a sa propre API, trop lourde à parcourir.
+# (nom, URL, délai en heures avant de parler de retard) : le principal et le test se reconstruisent chacun une fois
+# par semaine (dimanche). VitaHomebrewDB (archivé le 11/10/2026) n'est plus suivi ; VitaForge a sa propre API, trop lourde à parcourir.
 CATALOGS = [
     ("NeoVitaDB (catalogue principal)", "https://robin994.github.io/NeoVitaDB-Catalog/vita.json", 9 * 24),
-    ("NeoVitaDB (catalogue de test)", "https://robin994.github.io/NeoVitaDB-Catalog-Test/vita.json", 24),
+    ("NeoVitaDB (catalogue de test)", "https://robin994.github.io/NeoVitaDB-Catalog-Test/vita.json", 9 * 24),
 ]
 
 

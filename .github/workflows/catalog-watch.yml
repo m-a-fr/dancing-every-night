@@ -1,6 +1,6 @@
 # Contrôle quotidien : NeoVitaDB (test et principal) suit-il la dernière release ?
 # Rien n'est soumis ici : ce catalogue relit lui-même les releases GitHub. Une issue est ouverte
-# (une seule à la fois) si une entrée existante reste sur une ancienne version au-delà du délai de son catalogue (24 h pour le test, 9 jours pour le principal, reconstruit chaque dimanche).
+# (une seule à la fois) si une entrée existante reste sur une ancienne version au-delà du délai de son catalogue (9 jours : les deux catalogues sont reconstruits chaque dimanche).
 name: Catalog watch
 
 on:
