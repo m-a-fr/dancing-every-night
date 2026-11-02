@@ -1,0 +1,37 @@
+# Contrôle quotidien : NeoVitaDB (test et principal) suit-il la dernière release ?
+# Rien n'est soumis ici : ce catalogue relit lui-même les releases GitHub. Une issue est ouverte
+# (une seule à la fois) si une entrée existante reste sur une ancienne version au-delà du délai de son catalogue (24 h pour le test, 9 jours pour le principal, reconstruit chaque dimanche).
+name: Catalog watch
+
+on:
+  schedule:
+    - cron: "37 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparer les versions
+        id: watch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 scripts/catalog-watch.py "$GITHUB_REPOSITORY" | tee report.md
+          echo "late=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Ouvrir une issue si un catalogue est en retard
+        if: steps.watch.outputs.late == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(gh issue list --label catalog-watch --state open --json number --jq '.[].number')" ]; then
+            gh label create catalog-watch --color BFD4F2 --description "Un catalogue Vita n'a pas suivi la release" 2>/dev/null || true
+            gh issue create --label catalog-watch --title "Un catalogue Vita est resté sur une ancienne version" --body-file report.md
+          fi

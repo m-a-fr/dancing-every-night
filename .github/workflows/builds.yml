@@ -129,6 +129,16 @@ jobs:
       - uses: actions/checkout@v4   # pour RELEASE_NOTES.md
       - uses: actions/download-artifact@v4
         with: { path: dist, merge-multiple: true }
+      # NeoVitaDB (et VitaForge qui le reprend) relit la dernière release : elle doit avoir un seul .vpk, au nom stable,
+      # le bon TITLEID et un tag égal à GAME_VERSION. Mieux vaut échouer ici qu'avoir une entrée cassée côté catalogue.
+      - name: Contrôle pour les catalogues Vita
+        run: |
+          ver=$(sed -n 's/^set(GAME_VERSION *"\(.*\)").*/\1/p' CMakeLists.txt)
+          titleid=$(sed -n 's/^set(VITA_TITLEID *"\(.*\)").*/\1/p' CMakeLists.txt)
+          [ "$GITHUB_REF_NAME" = "v$ver" ] || { echo "Le tag $GITHUB_REF_NAME n'est pas v$ver (GAME_VERSION)"; exit 1; }
+          [ "$(ls dist/*.vpk | wc -l)" = 1 ] || { echo "Il faut exactement un .vpk dans dist/"; ls dist; exit 1; }
+          [ "$(basename dist/*.vpk)" = "DancingEveryNight-$ver.vpk" ] || { echo "Nom de VPK inattendu : $(basename dist/*.vpk)"; exit 1; }
+          unzip -p dist/*.vpk sce_sys/param.sfo | grep -aq "$titleid" || { echo "TITLEID $titleid absent de param.sfo"; exit 1; }
       - uses: softprops/action-gh-release@v2
         with:
           draft: true
