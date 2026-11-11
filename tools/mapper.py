@@ -31,7 +31,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.ndimage import maximum_filter1d, median_filter
-from scipy.signal import stft
+from scipy.signal import find_peaks, stft
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -115,15 +115,59 @@ def load_mono(path):
     return y.mean(axis=1), sr
 
 
-def onset_envelope(y, sr):
-    """Attaques (flux spectral) à ~6 ms de résolution : bandes grave / tout."""
+def onset_bands(y, sr):
+    """Attaques (flux spectral) à ~6 ms de résolution : toutes bandes, grave (grosse caisse, basse), médium grave
+    (attaques de notes et d'accords). Renvoie (tout, grave, harmonie, images par seconde)."""
     hop, n = 256, 1024
     f, t, Z = stft(y, sr, nperseg=n, noverlap=n - hop)
     S = np.log1p(np.abs(Z) * 20)
     fl = np.maximum(0, np.diff(S, axis=1, prepend=S[:, :1]))
-    allb = fl.sum(0)
-    low = fl[(f >= 30) & (f < 130)].sum(0)
-    return allb / (np.percentile(allb, 99) + 1e-9), low / (np.percentile(low, 99) + 1e-9), sr / hop
+    norm = lambda v: v / (np.percentile(v, 99) + 1e-9)
+    return (norm(fl.sum(0)), norm(fl[(f >= 30) & (f < 130)].sum(0)),
+            norm(fl[(f >= 100) & (f < 1500)].sum(0)), sr / hop)
+
+
+def onset_envelope(y, sr):
+    """Attaques : bandes tout / grave (voir onset_bands)."""
+    allb, low, _harm, fps = onset_bands(y, sr)
+    return allb, low, fps
+
+
+# Temps ou contretemps ? (2026-11-11) La grille de croches est trouvée sans ambiguïté, mais laquelle de ses deux
+# moitiés porte les temps ? La grosse caisse seule ne suffit pas : elle est absente ou à croches dans beaucoup de
+# morceaux (le lot du 2026-11-05 en a eu 8 sur 30 décalés d'une demi-pulsation, vérifiés contre un suiveur de pulsation
+# indépendant). Trois indices, chacun = énergie d'attaques sur les temps / sur les contretemps :
+#   grosse caisse (décisive si nette) ; toutes bandes (c'est ce qu'un suiveur de pulsation entend, et ce que perçoit
+#   le pied qui bat la mesure) ; attaques d'accords et de basse (l'harmonie change sur les temps).
+PHASE_DECISIVE = 1.5
+
+
+def _peak_at(env, fps, times, half_ms=12):
+    """Valeur maximale de env dans +/- half_ms autour de chaque instant (secondes)."""
+    w = max(1, int(fps * half_ms / 1000))
+    i = np.clip(np.round(np.asarray(times) * fps).astype(int), 0, len(env) - 1)
+    out = np.zeros(len(i))
+    for k in range(-w, w + 1):
+        out = np.maximum(out, env[np.clip(i + k, 0, len(env) - 1)])
+    return out
+
+
+def phase_cues(on, low, harm, fps, bpm, phase):
+    """Rapports (temps / contretemps) si les temps sont aux instants phase + k x 60/bpm."""
+    L = 60.0 / bpm
+    beat = np.arange(phase, len(on) / fps - L, L)
+    alt = beat + L / 2
+    if len(beat) < 8:
+        return dict(kick=1.0, all=1.0, harm=1.0)
+    ratio = lambda env: float(_peak_at(env, fps, beat).mean() / max(_peak_at(env, fps, alt).mean(), 1e-6))
+    return dict(kick=round(ratio(low), 2), all=round(ratio(on), 2), harm=round(ratio(harm), 2))
+
+
+def phase_score(c):
+    """> 0 : la grille porte bien les temps ; < 0 : elle porte les contretemps ; |score| >= PHASE_DECISIVE : net."""
+    k, a, h = c["kick"], c["all"], c["harm"]
+    return ((2.0 if k >= 1.3 else -2.0 if k <= 0.8 else 0.0) + (1.5 if a >= 1.12 else -1.5 if a <= 0.88 else 0.0)
+            + (0.5 if h >= 1.2 else -0.5 if h <= 0.83 else 0.0))
 
 
 def grid_score(on, fps, bpm, phase, t0=0.0, t1=1e9, step=0.5):
@@ -133,6 +177,23 @@ def grid_score(on, fps, bpm, phase, t0=0.0, t1=1e9, step=0.5):
     idx = np.round(b * fps).astype(int)
     idx = idx[idx < len(on)]
     return float(on[idx].mean()) if len(idx) else 0.0
+
+
+def refine_tempo(on, fps, c):
+    """Affine un tempo candidat : balayage fin du BPM (+/- 0,6) et de la phase des croches, puis dernier affinage.
+    Renvoie (score, bpm, phase)."""
+    best = (-1.0, c, 0.0)
+    for bpm in np.arange(c - 0.6, c + 0.6, 0.05):
+        L = 60.0 / bpm
+        for ph in np.arange(0, L / 2, 0.003):
+            sc = grid_score(on, fps, bpm, ph)
+            if sc > best[0]: best = (sc, bpm, ph)
+    _, bpm, ph = best
+    for b in np.arange(bpm - 0.06, bpm + 0.06, 0.01):   # affinage
+        for p in np.arange(max(0, ph - 0.01), ph + 0.01, 0.001):
+            sc = grid_score(on, fps, b, p)
+            if sc > best[0]: best = (sc, b, p)
+    return best
 
 
 def estimate_tempo(on, fps):
@@ -149,20 +210,68 @@ def estimate_tempo(on, fps):
         if len(tops) == 3: break
     best = (-1.0, tops[0], 0.0)
     for c in tops:
-        for bpm in np.arange(c - 0.6, c + 0.6, 0.05):
-            L = 60.0 / bpm
-            for ph in np.arange(0, L / 2, 0.003):
-                s = grid_score(on, fps, bpm, ph)
-                if s > best[0]: best = (s, bpm, ph)
-    _, bpm, ph = best
-    for b in np.arange(bpm - 0.06, bpm + 0.06, 0.01):   # affinage
-        L = 60.0 / b
-        for p in np.arange(max(0, ph - 0.01), ph + 0.01, 0.001):
-            s = grid_score(on, fps, b, p)
-            if s > best[0]: best = (s, b, p)
+        cand = refine_tempo(on, fps, c)
+        if cand[0] > best[0]: best = cand
     _, bpm, ph = best
     if abs(bpm - round(bpm)) < 0.06: bpm = float(round(bpm))
     return bpm, ph
+
+
+def attack_peaks(on, fps):
+    """Attaques fortes de la piste (secondes, force), corrigées de la latence de détection."""
+    pk, _ = find_peaks(on, height=0.5, distance=int(fps * 0.06))
+    return pk / fps - ONSET_BIAS_S, on[pk]
+
+
+def grid_strength(peaks, bpm, phase=None):
+    """Force d'une grille de croches de tempo bpm : part (pondérée) des attaques fortes à moins de 25 ms de la grille, au-delà
+    du hasard. 0 = hasard, 1 = parfait. Contrairement à la moyenne d'énergie sur la grille, elle ne favorise pas une grille
+    plus fine et tombe vite si le tempo est faux de ~1 % (la dérive dépasse 25 ms sur une piste de 90 s).
+    Renvoie (force, phase de la grille de croches en secondes)."""
+    t, w = peaks
+    step = 60.0 / bpm / 2
+    if step < 0.12: step *= 2
+    chance = 0.05 / step
+    phases = np.arange(0, step, 0.004) if phase is None else [phase]
+    best = (-1.0, 0.0)
+    for ph in phases:
+        res = ((t - ph + step / 2) % step) - step / 2
+        sc = float(np.sum(w * (np.abs(res) < 0.025)) / max(w.sum(), 1e-9))
+        if sc > best[0]: best = (sc, ph)
+    return round((best[0] - chance) / (1 - chance), 3), best[1]
+
+
+def fold_tempo(b):
+    while b < 100: b *= 2
+    while b >= 200: b /= 2
+    return b
+
+
+# Un candidat alternatif ne remplace le choix du balayage que s'il est nettement meilleur (1,3 x et +0,08) : les chansons
+# dont le tempo était juste ne bougent pas, une erreur de rapport simple (5/4, 3/2...) est rattrapée (2026-11-11 : First Love 112,5 -> 180).
+ARBITER_RATIO, ARBITER_GAIN = 1.3, 0.08
+WEAK_GRID = 0.08            # en dessous, aucune grille fixe ne tient : tempo libre (rubato), à ne pas générer sans choix d'auteur
+
+
+def arbitrate_tempo(on, fps, bpm, ph, extra=()):
+    """Compare le tempo choisi à ses rapports simples (x2, /2, 3/2, 2/3 repliés dans 100-200) et aux tempos proposés (extra),
+    affinés à 1 % près, sur la force de grille. Renvoie (bpm, phase, force, alternatives examinées)."""
+    peaks = attack_peaks(on, fps)
+    cur, cur_ph = grid_strength(peaks, bpm)
+    best = (cur, bpm, cur_ph)
+    seen = {round(bpm, 1)}
+    tried = []
+    for c in list(extra) + [bpm * f for f in (2, 0.5, 1.5, 2 / 3, 4 / 3, 0.75, 1.25, 0.8)]:
+        c = fold_tempo(c)
+        if round(c, 1) in seen or abs(c / bpm - 1) < 0.02: continue
+        seen.add(round(c, 1))
+        # affinage fin : une erreur de 1 % suffit à perdre la grille
+        fine = max((grid_strength(peaks, c * (1 + k / 1000.0)) + (c * (1 + k / 1000.0),) for k in range(-10, 11, 2)), key=lambda r: r[0])
+        tried.append((round(fine[2], 2), fine[0]))
+        if fine[0] > best[0]: best = (fine[0], fine[2], fine[1])
+    if best[1] != bpm and best[0] >= cur * ARBITER_RATIO and best[0] - cur >= ARBITER_GAIN:
+        return best[1], best[2], best[0], tried, cur
+    return bpm, cur_ph, cur, tried, cur
 
 
 def tempo_drift(on, fps, bpm, ph):
@@ -323,6 +432,19 @@ def downbeat_phase(song):
 
 # --------------------------------------------------------------------------- structure
 
+def section_letters():
+    """A..Z puis AA, AB... : un morceau long et varié a plus de 26 parties (Merry-Go-Round of Life, 5 min en 3/4)."""
+    n = 0
+    while True:
+        k, label = n, ""
+        while True:
+            label = chr(65 + k % 26) + label
+            k = k // 26 - 1
+            if k < 0: break
+        yield label
+        n += 1
+
+
 def find_sections(song):
     """[(début, fin, nom, focus, intensité[, décalage de reprise])] en temps."""
     nb = song.nb
@@ -392,7 +514,7 @@ def find_sections(song):
     for s0, e0, focus, inten, db in secs:
         pieces += split_repeats(song, s0, e0, first, focus, inten)
     out, labels = [], []            # labels : (début, fin, nom court) des parties déjà nommées
-    next_letter = iter("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    next_letter = section_letters()
     for j, (s0, e0, focus, inten, shift) in enumerate(pieces):
         if shift:
             src = s0 - shift
@@ -486,6 +608,8 @@ FEELS = {
     "pedal_return": "ancre, détour voisin, retour à l'ancre puis relais",
     "relay_pair": "appel d'une main, réponse répétée de l'autre",
     "turnaround": "détour croisé puis retour au point de départ",
+    "oompah":    "basse sur le temps fort, accord de l'autre main entre les temps",
+    "push_land": "une note à contretemps pousse, l'autre main retombe sur le temps",
 }
 FEEL_SETS = {
     "EASY":   {"jack": 1.4, "jack3": 0.8, "jackpair": 1.0, "callresp": 1.0, "anchor": 0.8, "alternate": 0.8, "roll": 0.6},
@@ -502,16 +626,32 @@ for _level in FEEL_SETS:
         FEEL_SETS[_level]["pedal_return"] = 0.65
     if _level in ("HARD", "EXPERT"):
         FEEL_SETS[_level]["turnaround"] = 0.55
+    FEEL_SETS[_level]["oompah"] = 0.5 if _level == "EASY" else 0.7      # accompagnement : basse sur le temps, accord entre
+    if _level != "EASY":
+        FEEL_SETS[_level]["push_land"] = 0.6                              # syncope : jamais en EASY (pas de contretemps)
 # note répétée (même bouton) : écart minimal propre, jamais sous la limite visuelle (18 % du trajet)
 JACK_MS = {"EASY": 400, "NORMAL": 300, "HARD": 270, "EXPERT": 270}
 ALT_CAP = {"EASY": 0.22, "NORMAL": 0.22, "HARD": 0.25, "EXPERT": 0.28}   # part max de mesures « gauche-droite »
 # part max de mesures bâties sur des notes répétées (sinon c'est l'excès inverse : monotone)
 JACK_CAP = {"EASY": 0.30, "NORMAL": 0.28, "HARD": 0.24, "EXPERT": 0.20}
-JACK_FEELS = ("jack", "jack3", "jackpair", "anchor", "relay_pair")
+JACK_FEELS = ("jack", "jack3", "jackpair", "anchor", "relay_pair", "oompah")
 
 
-def feel_template(feel, n, h, s, rng):
-    """Suite de (main, position) pour n notes selon la sensation ; h = main menante, s = position de départ."""
+def is_strong(off, meter):
+    """Temps fort d'une mesure (décalage en temps depuis son début) : temps 1 ; en 4 temps aussi le temps 3."""
+    return abs(off - round(off)) < 1e-6 and (round(off) == 0 or (meter == 4 and round(off) == 2))
+
+
+def push_pairs(offs, meter):
+    """Paires (i, i+1) : note à contretemps suivie de près (au plus 0,75 temps) d'une note sur un temps."""
+    return [i for i in range(len(offs) - 1)
+            if abs(offs[i] - round(offs[i])) > 1e-6 and abs(offs[i + 1] - round(offs[i + 1])) < 1e-6
+            and 0 < offs[i + 1] - offs[i] <= 0.75 + 1e-6]
+
+
+def feel_template(feel, n, h, s, rng, offs=None, meter=4):
+    """Suite de (main, position) pour n notes selon la sensation ; h = main menante, s = position de départ.
+    offs / meter : place rythmique des notes dans la mesure (décalages en temps), pour les gestes qui en dépendent."""
     o = "L" if h == "R" else "R"
     t = 2 - s                                        # position miroir (haut <-> bas)
     adj = 1 if s != 1 else rng.choice([0, 2])        # position voisine
@@ -542,6 +682,18 @@ def feel_template(feel, n, h, s, rng):
         elif feel == "turnaround":
             cell = [(h, s), (o, adj), (o, t), (h, adj), (h, s), (o, t)]
             seq.append(cell[i % len(cell)])
+        elif feel == "oompah" and offs:
+            pah = [adj, 2 - adj] if s == 1 else [1, 2 - s]
+            k = sum(1 for j in range(i) if not is_strong(offs[j], meter))     # n-ième accord entre les temps
+            seq.append((h, s) if is_strong(offs[i], meter) else (o, pah[k % 2]))
+        elif feel == "push_land" and offs:
+            if i > 0 and (i - 1) in push_pairs(offs, meter):                  # retombée : l'autre main, même hauteur
+                seq.append((o, seq[i - 1][1]))
+            elif i in push_pairs(offs, meter):                               # la poussée
+                k = sum(1 for j in push_pairs(offs, meter) if j < i)
+                seq.append((h, [s, adj, t][k % 3]))
+            else:                                                            # le reste : on garde la pulsation
+                seq.append((h if i % 2 == 0 else o, s))
         else:                    seq.append((h if i % 2 == 0 else o, s))
     return seq
 
@@ -576,7 +728,10 @@ class Arranger:
                  "anchor": 1.6 if character["steady"] else 1.0, "alternate": 1.3 if character["steady"] else 0.9,
                  "handtrill": 1.3 if character["slow"] else 0.9, "callresp": 1 + character["dialog"],
                  "pedal_return": 1 + character["repeat"] + character["steady"],
-                 "relay_pair": 1 + character["dialog"], "turnaround": 1 + character["motion"]}
+                 "relay_pair": 1 + character["dialog"], "turnaround": 1 + character["motion"],
+                 # accompagnement : kick régulier ou valse (3 temps) -> basse sur le temps ; syncope -> poussée
+                 "oompah": (1.8 if character["steady"] else 1.0) * (2.5 if song.meter == 3 else 1.0),
+                 "push_land": 1 + character["dialog"]}
         for k in base:
             base[k] *= boost.get(k, 1.0)
         keys = list(base)
@@ -601,7 +756,7 @@ class Arranger:
         tot = sum(steps)
         return "up" if tot >= 3 else "down" if tot <= -3 else "flat"
 
-    def choose_feel(self, b0, b1, n, next_rises):
+    def choose_feel(self, b0, b1, n, next_rises, offs=None):
         w = dict(self.palette)
         shape = self.pitch_shape(b0, b1)
         if shape == "repeat":                         # la voix répète une note : note répétée
@@ -625,9 +780,16 @@ class Arranger:
             for k in ("roll", "sweep", "handtrill", "jump"):
                 w.pop(k, None)
         # Ne pas tronquer le geste avant ce qui lui donne sa sensation propre.
-        for feel, minimum in (("relay_pair", 3), ("pedal_return", 4), ("turnaround", 5)):
+        for feel, minimum in (("relay_pair", 3), ("pedal_return", 4), ("turnaround", 5), ("oompah", 3), ("push_land", 3)):
             if n < minimum:
                 w.pop(feel, None)
+        # Les gestes rythmiques ne s'appliquent que si la mesure en a la matière : un temps fort ET une note entre les
+        # temps pour l'accompagnement ; une note à contretemps suivie d'une note sur le temps pour la poussée.
+        M = self.song.meter
+        if not offs or not any(is_strong(o, M) for o in offs) or all(is_strong(o, M) for o in offs):
+            w.pop("oompah", None)
+        if not offs or not push_pairs(offs, M):
+            w.pop("push_land", None)
         return weighted(self.rng, w), shape
 
     # -- réalisation sous contraintes
@@ -700,11 +862,12 @@ class Arranger:
                 self.forms["réponse en miroir"] += 1
             else:
                 last_bar = k == len(bar_starts) - 1
-                feel, shape = self.choose_feel(bs, be, n, next_rises and last_bar)
+                offs = [x[0] - bs for x in playable]
+                feel, shape = self.choose_feel(bs, be, n, next_rises and last_bar, offs)
                 self.forms["pont" if next_rises and last_bar else "nouveau motif"] += 1
                 h = self.rng.choice("LR")
                 s0 = self.rng.choice([0, 1, 2])
-                seq = feel_template(feel, n, h, s0, self.rng)
+                seq = feel_template(feel, n, h, s0, self.rng, offs, M)
                 if phrase_i % 4 == 3 and n >= 2:            # cadence en fin de phrase : on se pose (note répétée)
                     seq[-1] = (seq[-2][0], seq[-2][1])
                     self.forms["cadence"] += 1
@@ -900,10 +1063,11 @@ class Composer:
             lim = VALIDATED[name]
             excess = max(0.0, change - lim["change"]) + max(0.0, same - lim["same_hand"])
             if best is None or excess < best[0]:
-                best = (excess, notes, comments)
+                best = (excess, notes, comments, self.physical_fixes.get(name))
             if excess == 0.0:
                 break
         self.attempt, self.tighten = 0, 0.0
+        if best[3] is not None: self.physical_fixes[name] = best[3]      # corrections de la version gardée
         return best[1], best[2]
 
     def add_scratches(self, notes, name, start, end, inten):
@@ -1037,6 +1201,11 @@ class Composer:
                 self.limit_holds(notes, cfg, start, end)
             self.add_scratches(notes, name, start, end, inten)
         notes = self.compose_ending(notes, name, cfg, pl)
+        notes = fix(notes, self.song.bpm, cfg["approach_ms"])
+        self.physical_fixes = getattr(self, "physical_fixes", {})
+        self.physical_fixes[name] = collections.Counter()
+        notes = drop_silent(notes, self.song.db, self.physical_fixes[name])
+        notes = physical_pass(notes, name, self.song.bpm, self.physical_fixes[name])
         return fix(notes, self.song.bpm, cfg["approach_ms"]), comments
 
     def ending_kind(self):
@@ -1402,6 +1571,129 @@ def fix(notes, bpm, approach_ms=None):
     return out
 
 
+# Dernière passe sur les difficultés composées : conflits PHYSIQUES entre les deux mains (2026-11-11). Les étapes
+# précédentes décident section par section ; ces conflits naissent aux jointures (tenue qui franchit un changement de
+# section, reprise en miroir, scratch en début de section) et n'étaient pas vus : une note de la même main pendant une
+# tenue, une double pendant une tenue, un scratch sans zone dégagée, EASY / NORMAL au-dessus de leur plafond.
+HOLD_TAIL_BEATS = 0.25      # la fin d'une tenue est tolérante : une note de la même main dans ce dernier quart de temps est permise
+PEAK_SLACK = 1.35           # EASY / NORMAL : un pic de notes sur 10 s ne dépasse pas 1,35 x max_nps
+
+
+SILENT_DB = -32.0           # sous ce niveau (dB sous le 95e centile, ~2,5 % d'amplitude) un temps est un silence, pas une nuance douce
+
+
+def drop_silent(notes, db, stats=None):
+    """Retire les notes posées dans un silence réel (début de piste, interlude, queue) : une section « reprise » copiait ses
+    notes sans regarder le niveau sonore. Les scratchs restent (ils suivent l'accent, jamais le silence)."""
+    kept = [n for n in notes if n[2] == "SCRATCH" or not (0 <= int(n[0]) < len(db) and db[int(n[0])] < SILENT_DB)]
+    if stats is not None and len(kept) != len(notes):
+        stats["note dans le silence retirée"] += len(notes) - len(kept)
+    return kept
+
+
+class _Ev:
+    __slots__ = ("b", "lane", "typ", "extra", "dead")
+
+    def __init__(self, n):
+        self.b, self.lane, self.typ, self.extra, self.dead = n[0], n[1], n[2], n[3], False
+
+    def end(self):
+        return self.b + (self.extra if self.typ == "HOLD" else 0.0)
+
+    def hands(self):
+        return {("L" if x in LEFT else "R") for x in ([self.lane] + ([self.extra] if self.typ == "DOUBLE" else []))
+                if self.typ != "SCRATCH"}
+
+    def tuple(self):
+        return (self.b, self.lane, self.typ, self.extra)
+
+
+def physical_pass(notes, name, bpm, stats=None):
+    """Retire ou raccourcit ce qu'un joueur ne peut pas faire ; stats (Counter) compte les corrections."""
+    sp = SIMPLE.get(name)
+    if not sp or not notes:
+        return notes
+    st = stats if stats is not None else collections.Counter()
+    beat_ms = 60000.0 / bpm
+    min_hold = DIFF[name]["hold"]
+    evs = [_Ev(n) for n in sorted(notes, key=lambda n: (n[0], n[1]))]
+    live = lambda: [e for e in evs if not e.dead]
+    # 1. tenue : la main qui tient ne joue rien d'autre ; une double devient l'appui de l'autre main
+    for h in [e for e in evs if e.typ == "HOLD"]:
+        if h.dead: continue
+        hand = next(iter(h.hands()))
+        for e in live():
+            if e is h or e.typ == "SCRATCH" or not (h.b < e.b < h.end() - HOLD_TAIL_BEATS + 1e-6): continue
+            if e.typ == "DOUBLE":
+                keep = [x for x in (e.lane, e.extra) if ("L" if x in LEFT else "R") != hand]
+                e.typ, e.lane, e.extra = "TAP", keep[0], None; st["double -> appui pendant une tenue"] += 1
+            elif hand in e.hands():
+                e.dead = True; st["note de la main qui tient retirée"] += 1
+    # 2. tenue + l'autre main : au plus hold_others notes espacées de hold_spacing, sinon tenue raccourcie
+    if "hold_others" in sp:
+        for h in [e for e in live() if e.typ == "HOLD"]:
+            hand = next(iter(h.hands()))
+            oth = sorted(e.b for e in live() if e is not h and e.typ in ("TAP", "HOLD") and h.b < e.b < h.end()
+                         and hand not in e.hands())
+            cut, prev = None, None
+            for k, o in enumerate(oth):
+                if k >= sp["hold_others"] or (prev is not None and o - prev < sp.get("hold_spacing", 1.0) - 1e-6):
+                    cut = o; break
+                prev = o
+            if cut is not None:
+                nd = math.floor((cut - h.b - 0.25) * 4) / 4
+                if nd >= min_hold: h.extra = nd; st["tenue raccourcie (autre main)"] += 1
+                else: h.typ, h.extra = "TAP", None; st["tenue -> appui (autre main)"] += 1
+    # 3. scratch : zone dégagée avant et après ; on retire les appuis voisins comme le fait déjà le générateur, et le
+    # scratch seulement si une double, une tenue qui commence dans la zone ou un autre scratch le gêne
+    clr = SCRATCH_CLEAR_MS[name] / beat_ms
+    for sc in [e for e in live() if e.typ == "SCRATCH"]:
+        if sc.dead: continue
+        zone = [e for e in live() if e is not sc and not (e.end() < sc.b - clr + 1e-6 or e.b > sc.b + clr - 1e-6)]
+        if not zone: continue
+        if all(e.typ == "TAP" or (e.typ == "HOLD" and e.b < sc.b - clr) for e in zone):
+            for e in zone:
+                if e.typ == "TAP": e.dead = True; st["appui retiré près d'un scratch"] += 1
+                else:
+                    nd = math.floor((sc.b - clr - e.b) * 4) / 4
+                    if nd >= min_hold: e.extra = nd; st["tenue raccourcie (scratch)"] += 1
+                    else: e.typ, e.extra = "TAP", None; st["tenue -> appui (scratch)"] += 1
+        else:
+            sc.dead = True; st["scratch retiré"] += 1
+    # 4. double : temps libre autour (EXPERT)
+    if "dbl_clear_ms" in sp:
+        c = sp["dbl_clear_ms"] / beat_ms
+        for d in [e for e in live() if e.typ == "DOUBLE"]:
+            near = [e for e in live() if e is not d and abs(e.b - d.b) < c - 1e-6]
+            if not near: continue
+            if all(e.typ == "TAP" for e in near):
+                for e in near: e.dead = True; st["appui retiré près d'une double"] += 1
+            else:
+                d.typ, d.extra = "TAP", None; st["double -> appui (trop serrée)"] += 1
+    # 5. EASY : écart minimal entre deux événements (jamais une double ni une tenue retirée)
+    if name == "EASY":
+        g, prev = sp["gap_ms"] / beat_ms, None
+        for e in sorted(live(), key=lambda e: e.b):
+            if prev is not None and e.b - prev.b < g - 1e-6:
+                if e.typ == "TAP": e.dead = True; st["EASY : écart trop court"] += 1; continue
+                if prev.typ == "TAP": prev.dead = True; st["EASY : écart trop court"] += 1
+            prev = e
+    # 6. EASY / NORMAL : pic de notes sur 10 s au-delà de PEAK_SLACK x le plafond, on éclaircit les appuis les plus serrés
+    if name in ("EASY", "NORMAL"):
+        cap, win = sp["max_nps"] * PEAK_SLACK * 10, 10000.0 / beat_ms
+        for _ in range(40):
+            ev = sorted(live(), key=lambda e: e.b)
+            worst = max((c for c in ([x for x in ev if e.b <= x.b < e.b + win] for e in ev)), key=len, default=[])
+            if len(worst) <= cap: break
+            taps = [e for e in worst if e.typ == "TAP"]
+            if not taps: break
+            def tight(e):
+                i = ev.index(e)
+                return min([abs(ev[j].b - e.b) for j in (i - 1, i + 1) if 0 <= j < len(ev)] or [99])
+            min(taps, key=tight).dead = True; st["EASY/NORMAL : pic éclairci"] += 1
+    return [e.tuple() for e in live()]
+
+
 # --------------------------------------------------------------------------- sortie
 
 def fmt(x):
@@ -1460,11 +1752,23 @@ def stats(notes):
 def analyze(audio, bpm=None, offset_ms=None, log=print, meter=None):
     """audio : chemin du fichier, ou (échantillons mono float32, fréquence) déjà décodés."""
     y, sr = audio if isinstance(audio, tuple) else load_mono(audio)
-    on, low, fps = onset_envelope(y, sr)
+    on, low, harm_band, fps = onset_bands(y, sr)
     warnings = []
     ph = None
     if bpm is None:
         bpm, ph = estimate_tempo(on, fps)
+        # arbitrage : le balayage peut se tromper de rapport simple (3/2, 5/4...) ; on compare à ses alternatives
+        alt, alt_ph, strength, _tried, cur = arbitrate_tempo(on, fps, bpm, ph)
+        if alt != bpm:
+            log(f"tempo : {bpm:g} BPM (force de grille {cur:.2f}) remplacé par {alt:.2f} (force {strength:.2f})")
+            _, bpm, ph = refine_tempo(on, fps, alt)
+            if abs(bpm - round(bpm)) < 0.06: bpm = float(round(bpm))
+            strength, _ = grid_strength(attack_peaks(on, fps), bpm)
+        else:
+            strength = cur
+        if strength < WEAK_GRID:
+            warnings.append(f"aucune grille fixe ne tient (force {strength:.2f}) : tempo libre ou rubato, les notes ne suivront pas "
+                            f"un pouls ; à ne générer qu'avec un choix d'auteur")
         drift = tempo_drift(on, fps, bpm, ph)
         if drift > 0.03:
             warnings.append(f"tempo peut-être variable (dérive de phase jusqu'à {drift * 1000:.0f} ms) : "
@@ -1473,12 +1777,21 @@ def analyze(audio, bpm=None, offset_ms=None, log=print, meter=None):
     f, t, harm, perc, hfps = hpss(y, sr)
     if offset_ms is None:
         if ph is None:
+            # BPM imposé : même précision que estimate_tempo (le vote temps / contretemps y est sensible à ~10 ms près)
             ph = max((grid_score(on, fps, bpm, p), p) for p in np.arange(0, L / 2, 0.002))[1]
-        # croche ou temps ? la grosse caisse tombe sur les temps
-        a = grid_score(low, fps, bpm, ph, step=1.0)
-        b = grid_score(low, fps, bpm, ph + L / 2, step=1.0)
-        beat_ph = ph if a >= b else ph + L / 2
-        if min(a, b) > 0.85 * max(a, b):
+            ph = max((grid_score(on, fps, bpm, p), p) for p in np.arange(max(0, ph - 0.012), ph + 0.012, 0.001))[1]
+        # croche ou temps ? plusieurs indices votent (voir phase_cues) ; sans verdict net, la grosse caisse décide
+        cues = phase_cues(on, low, harm_band, fps, bpm, ph)
+        score = phase_score(cues)
+        log(f"phase : indices temps/contretemps {cues}, score {score:+.1f}")
+        if score >= PHASE_DECISIVE:
+            beat_ph = ph
+        elif score <= -PHASE_DECISIVE:
+            beat_ph = ph + L / 2
+        else:
+            a = grid_score(low, fps, bpm, ph, step=1.0)
+            b = grid_score(low, fps, bpm, ph + L / 2, step=1.0)
+            beat_ph = ph if a >= b else ph + L / 2
             warnings.append("temps / contretemps difficile à distinguer : l'offset peut être décalé d'une croche")
         offset_ms = int(round(((beat_ph - ONSET_BIAS_S) % L) * 1000))
     song = Song(f, t, harm, perc, hfps, bpm, offset_ms / 1000.0)
@@ -1618,11 +1931,14 @@ def run(args, log=print):
         if arr:
             report.append("         personnalité : " + ", ".join(FEELS[k] for k in arr.favorites[:3]))
             report.append("         forme : " + ", ".join(f"{v} {k}" for k, v in arr.forms.most_common()))
-            for feel in ("pedal_return", "relay_pair", "turnaround"):
+            for feel in ("pedal_return", "relay_pair", "turnaround", "oompah", "push_land"):
                 detail = arr.realization.get(feel)
                 if detail:
                     report.append(f"         {FEELS[feel]} : {detail['preserved']}/{detail['requested']} gestes préservés, "
                                   f"{detail['requested'] - detail['placed']} notes retirées par les contraintes")
+        fixes = getattr(comp, "physical_fixes", {}).get(d)
+        if fixes:
+            report.append("         passe physique : " + ", ".join(f"{v} {k}" for k, v in fixes.most_common()))
         report.append(f"         fin : {getattr(comp, 'ending_desc', '?')}")
     if warnings:
         report += ["", "À vérifier :"] + [f"  - {w}" for w in warnings]

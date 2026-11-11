@@ -36,6 +36,7 @@ l'utilisateur l'ait demandé (la console doit être allumée et connectée).
 ## Génération des chansons
 
 Avant de générer des difficultés ou de modifier le mapper, lire `tools/MAPPING_GUIDE.md`.
+Après génération, contrôler chaque chanson avec `tools/audit_song.py` (tempo, temps / contretemps, placement des notes, deux mains) avant toute livraison ; il ne remplace pas l'écoute.
 Les gestes suivent la musique ; les limites validées restent prioritaires. Le trajet se choisit pour
 la sensation, sans vitesse imposée par niveau ou BPM (défaut : 1500 ms).
 

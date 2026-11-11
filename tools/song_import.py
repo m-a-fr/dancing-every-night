@@ -216,6 +216,9 @@ def main():
     print(f"   assets/songs/{name}/audio.ogg ({dur:.0f} s, {ogg.stat().st_size / 1048576:.1f} Mo)")
 
     video_rel, video_off, bg_rel = "", 0, ""
+    if args.no_video:                      # une vidéo d'un import précédent ne doit pas rester dans le dossier (fichier inutilisé)
+        for stale in ("video.h264", "video.mpg"):
+            if (folder / stale).exists(): (folder / stale).unlink()
     if is_video:
         VIDEO_SRC.mkdir(parents=True, exist_ok=True)
         kept = VIDEO_SRC / f"{name}{src.suffix.lower()}"

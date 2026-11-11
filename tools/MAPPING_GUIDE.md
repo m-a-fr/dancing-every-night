@@ -10,7 +10,28 @@ Read this guide before generating a batch or changing `mapper.py`. The shared ge
 4. Describe one playable signature for the song: what repeats, what answers it, where it breathes and how it ends. Do not invent section timestamps before analysis.
 5. Generate four difficulty drafts, inspect their reports, repair conflicts, validate the packages, then play them.
 
+### Read the music before trusting the numbers
+
+The generator measures; it does not hear. Check every song with `tools/.venv/bin/python tools/audit_song.py assets/songs/<ID> [--ref-bpm N]` after generation and before any delivery. It answers four questions in order:
+
+1. **Tempo.** A regression of every strong attack on the written BPM/OFFSET_MS gives the real BPM (within 0.03), the drift over the song and a constant offset error. Above the thresholds in the tool, regenerate with `--bpm` / `--offset-ms` as it prints. Compare with a published tempo when one exists (`--ref-bpm`; two agreeing sources, never one blog). The relation is classified: identical, ×2 or ÷2 (pulse choice: the grid beat is an eighth or a half note), or **×3/2 / ×2/3 (ternary feel)**. Shuffle, 6/8 and 12/8 songs put the grid's eighths on the triplets, so the detected BPM is 3/2 of the published one (Comedy: 132 for 88). That is a valid representation but its whole beats are not the real beats: say so in the report and do not "correct" it. A relation that is none of these is a wrong period: stop and investigate.
+2. **Phase.** Which half of the eighth grid carries the beats? The generator decides with three cues (kick, all-band energy, chord/bass attacks; `mapper.phase_cues`). A score of ±1.5 is decisive; below it the kick decides and the song is reported as ambiguous. A song reported ambiguous, or that the audit reads as "off-beat probable", needs a listen. On the 2026-11-05 batch, up to 10 of 30 songs were half a beat off because the kick alone was ambiguous; an independent beat tracker confirmed 8 of them and agreed with the new rule on every song where it was confident. A strong, clear kick on the grid beats outweighs a louder off-beat guitar (people tap to the kick), so that disagreement stays a review note, not an automatic flip.
+3. **Placement.** The audit reports the share of notes on a real attack, notes placed in silence (blocking above 4 %), strong attacks left without a note in HARD/EXPERT, and holds that do not sit on a sustained sound. These are readings of the audio, not a fun score: a clean audit proves the notes are on sound, not that the phrasing is good.
+4. **Physical.** Both hands, holds, doubles, scratches, runs and peaks, with the constants of `mapper.py`. `mapper.physical_pass` already removes these at generation; the audit exists to prove it.
+
+An independent beat tracker (librosa in a scratch environment, not a dependency) is a useful second opinion on tempo and phase: remove its ~49 ms onset latency before comparing, and give it no starting tempo. Nothing replaces playing the song.
+
 For a batch, vary musical character, not only lane names. Two button sequences with identical hand changes and repetition relationships may feel interchangeable. More catalogue entries alone are not evidence of more variety.
+
+### Anime opening and ending sources
+
+Prefer **AnimeThemes** over YouTube for anime OP/ED sequences. Match the song, anime, OP/ED number and entry version; a title match alone can select an unrelated theme. Prefer a clean creditless source without episode overlap when available. Download the selected reference before passing its local file to the import workflow, and retain its page and direct media URLs in the credits.
+
+Inspect both the beginning and the end, including audio. YouTube uploads can add a channel ident, recommendation screen, spoken outro or unrelated music. Exclude those additions before rhythm analysis. Do not trim everything to 90 seconds: genuine opening lengths vary, and full songs are intentional versions rather than automatically defective TV edits. Use YouTube only when an appropriate AnimeThemes version is unavailable, with the same boundary review.
+
+If standalone audio and video are used, measure their relative delay rather than assuming that files from the same repository start together. Apply the measured video offset and check the encoded stream's actual duration; a source can contain video-only trailing frames after its audio ends.
+
+For a published correction, audit the exact published version. Preserve its publication ID and travel choices; increment VERSION. Keep existing placement when the musical body is unchanged, correcting the time origin and final events as needed. If the recording, timing or arrangement changes, verify alignment across the whole song before deciding whether a remap is necessary. Prepare validated updates for the existing approval workflow rather than silently replacing production files.
 
 ## Musical gestures
 
@@ -25,6 +46,8 @@ For a batch, vary musical character, not only lane names. Two button sequences w
 | `pedal_return` | A–B–A on one hand, then the other hand | Riff that leaves and returns to an anchor; not a fast same-hand stream | NORMAL/HARD/EXPERT, at least four attacks in the bar |
 | `relay_pair` | One call, two identical replies from the other hand, then release | Pickup followed by repeated response; keep its repeated-button identity | All levels, at least three attacks; counts toward the repeated-gesture cap |
 | `turnaround` | Cross to the other hand, take a short detour, return to the initial hand/button | A melodic turn or developed phrase; avoid applying it to every bar | HARD/EXPERT, at least five attacks |
+| `oompah` | Bass: one hand on the strong beat (beat 1, and beat 3 in 4/4), always the same button; chord: the other hand between the beats, alternating two buttons | Accompaniment feel: waltz in 3/4, a regular kick in 4/4, bass-and-chord arrangements | All levels, at least three attacks, with both a strong-beat attack and an attack between beats in the bar; counts toward the repeated-gesture cap; favoured in 3/4 and with a steady kick |
+| `push_land` | An off-beat note (leader hand) leans into the next beat, which the other hand lands on at the same height; other notes keep the pulse | Syncopation: anticipation of a downbeat, vocal pickups | NORMAL/HARD/EXPERT, at least three attacks and at least one off-beat attack followed within 0.75 beat by an on-beat attack; never in EASY |
 
 These are possibilities, not quotas. Retain ordinary alternation or repeated notes when they fit. Do not force a new gesture into a sparse bar, or add attacks to make it fit. Inspect the report's intended-versus-preserved gesture counts: a template that is always changed by the safety rules is not a successful new feel.
 
@@ -38,6 +61,8 @@ The report compares exact requested hands and positions at the arrangement stage
 - Choose holds from sustained lines, doubles from meaningful impacts and scratches from clear accents with free space around them.
 - End according to the audio: stop, resonance or fade. Avoid a fixed final button pair.
 - EASY teaches pulse and the simplest identity; NORMAL states the hook; HARD develops selected syncopations; EXPERT adds meaningful details. Do not increase difficulty by changing every button or filling every subdivision.
+
+Rhythm-aware gestures (`oompah`, `push_land`) read the bar's attack offsets through `feel_template(..., offs, meter)`; without offsets they are not offered. Their eligibility is a property of the music in that bar, never a quota.
 
 Keep `SIMPLE`, `VALIDATED`, hold restrictions, scratch clearance, burst limits and visual spacing in force. Add no exception merely to preserve a template. Packaging validation alone does not check every ergonomic conflict: audit both hands during holds, actual inter-onset gaps and scratch clearances too.
 
@@ -60,7 +85,7 @@ Only those two difficulties change; the others keep 1500 ms. `mapper.py` and `so
 - If a video budget was requested, test the completed compressed ZIP, including audio, artwork and credits. A candidate video's size alone is insufficient. Do not include a redundant movie when the source is only a still cover.
 - Follow the current shared media defaults: raw H.264 Baseline (`video.h264`), 480×272, 24 fps, 720 kb/s. Existing MPEG-1 songs remain compatible, but do not inherit an old batch's video settings accidentally.
 - Retain the original-quality artwork separately and fit the game background without stretching it.
-- Run the physical audit and `make check MAP=...`; review tempo warnings and actual difficulty progression.
+- Run `tools/audit_song.py` (tempo, phase, placement, physical; see above) and `make check MAP=...`; review tempo warnings and actual difficulty progression. Regenerate with the printed `--bpm` / `--offset-ms` when it asks, then audit again. Write what the audit could not settle (ambiguous phase, ternary feel, published tempo disagreeing) into the batch report as "to play".
 - Generate individual ZIPs and the requested aggregate archive. Verify hashes and download links. Record what was tested automatically and what remains a human playtest.
 - Bound parallel analysis and encoding to avoid memory pressure and thread oversubscription. Write conversions to temporary files and rename only on success; a partial media file is not a cache hit or a completed song.
 - Do not publish song media or deploy to the console merely because a local batch is ready.
