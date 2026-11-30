@@ -35,6 +35,8 @@ For a published correction, audit the exact published version. Preserve its publ
 
 ## Musical gestures
 
+Every pattern with an example, its levels and the placement rules: [`MAPPING_PATTERNS.md`](MAPPING_PATTERNS.md). Update it when a pattern or a limit changes.
+
 `feel_template` proposes hand/position sequences for attacks already selected from the audio. It does not add timing events. `Arranger.realize` may change or remove a gesture to respect the physical constraints.
 
 | Internal name | Gesture | Musical use | Eligibility |
@@ -48,6 +50,8 @@ For a published correction, audit the exact published version. Preserve its publ
 | `turnaround` | Cross to the other hand, take a short detour, return to the initial hand/button | A melodic turn or developed phrase; avoid applying it to every bar | HARD/EXPERT, at least five attacks |
 | `oompah` | Bass: one hand on the strong beat (beat 1, and beat 3 in 4/4), always the same button; chord: the other hand between the beats, alternating two buttons | Accompaniment feel: waltz in 3/4, a regular kick in 4/4, bass-and-chord arrangements | All levels, at least three attacks, with both a strong-beat attack and an attack between beats in the bar; counts toward the repeated-gesture cap; favoured in 3/4 and with a steady kick |
 | `push_land` | An off-beat note (leader hand) leans into the next beat, which the other hand lands on at the same height; other notes keep the pulse | Syncopation: anticipation of a downbeat, vocal pickups | NORMAL/HARD/EXPERT, at least three attacks and at least one off-beat attack followed within 0.75 beat by an on-beat attack; never in EASY |
+| `contour` | One hand follows the melody: higher pitch, higher button | Singing line with a real range | All levels, at least three pitched attacks spanning 4 semitones or more |
+| `orbit` | Walk around the six buttons, neighbour by neighbour | A fill or flourish | NORMAL/HARD/EXPERT, at least four attacks spaced by the same-hand gap or more |
 
 These are possibilities, not quotas. Retain ordinary alternation or repeated notes when they fit. Do not force a new gesture into a sparse bar, or add attacks to make it fit. Inspect the report's intended-versus-preserved gesture counts: a template that is always changed by the safety rules is not a successful new feel.
 

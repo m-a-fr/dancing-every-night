@@ -82,6 +82,39 @@ class ArrangerTests(unittest.TestCase):
             self.assertNotIn('oompah',got)
         self.assertNotIn('push_land',{a.choose_feel(0,4,3,False,[0,1,2])[0] for _ in range(60)})
 
+    def test_contour_places_buttons_by_pitch(self):
+        pos=mapper.contour_positions([60,64,67,72,60])
+        self.assertEqual(pos[3],0);self.assertEqual(pos[0],2);self.assertEqual(pos[4],2)          # le plus aigu en haut, le plus grave en bas
+        for a,b in zip(range(5),range(1,5)):
+            pa,pb=[60,64,67,72,60][a],[60,64,67,72,60][b]
+            if pb>pa:self.assertLessEqual(pos[b],pos[a])                                        # monte : le bouton monte (ou reste)
+            if pb<pa:self.assertGreaterEqual(pos[b],pos[a])
+        self.assertEqual(mapper.contour_positions([60,60,60]),[1,1,1])                         # pas de ligne : milieu
+        self.assertEqual(mapper.contour_positions([0,60,0,72]),[1,2,2,0])                      # sans hauteur : on garde la précédente
+        seq=mapper.feel_template('contour',4,'L',1,random.Random(1),None,4,[60,64,67,72])
+        self.assertEqual({h for h,_ in seq},{'L'});self.assertEqual([q for _,q in seq],mapper.contour_positions([60,64,67,72]))
+
+    def test_orbit_walks_the_ring_of_buttons(self):
+        for seed in range(6):
+            seq=mapper.feel_template('orbit',6,'L',0,random.Random(seed))
+            self.assertEqual(len(set(seq)),6)                                                   # les six boutons, une fois chacun
+            idx=[mapper.RING.index(x) for x in seq]
+            steps={(b-a)%6 for a,b in zip(idx,idx[1:])}
+            self.assertIn(steps,({1},{5}))                                                      # toujours le voisin, dans un seul sens
+
+    def test_new_gestures_are_offered_only_with_their_material(self):
+        a=self.arranger();a.palette={'contour':5.0,'orbit':5.0,'alternate':1e-6}
+        up=[60,64,67,72]
+        got={a.choose_feel(0,4,4,False,[0,1,2,3],up)[0] for _ in range(60)}
+        self.assertIn('contour',got)
+        flat={a.choose_feel(0,4,4,False,[0,1,2,3],[60,60,61,60])[0] for _ in range(60)}
+        self.assertNotIn('contour',flat);self.assertNotIn('contour',{a.choose_feel(0,4,4,False,[0,1,2,3],None)[0] for _ in range(40)})
+        self.assertNotIn('contour',{a.choose_feel(0,4,3,False,[0,1,2],[60,0,72])[0] for _ in range(40)})   # deux hauteurs connues seulement
+        packed={a.choose_feel(0,4,4,False,[0,.25,.5,.75],up)[0] for _ in range(60)}
+        self.assertNotIn('orbit',packed)                                                         # trop serrées pour enchaîner une même main
+        a.name='EASY'
+        self.assertNotIn('orbit',{a.choose_feel(0,4,4,False,[0,1,2,3],up)[0] for _ in range(40)})
+
     def test_physical_pass_never_leaves_two_hands_in_conflict(self):
         P=mapper.physical_pass
         # la main qui tient ne joue rien d'autre ; une double pendant la tenue devient l'appui de l'autre main

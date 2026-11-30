@@ -610,6 +610,8 @@ FEELS = {
     "turnaround": "détour croisé puis retour au point de départ",
     "oompah":    "basse sur le temps fort, accord de l'autre main entre les temps",
     "push_land": "une note à contretemps pousse, l'autre main retombe sur le temps",
+    "contour":   "les boutons suivent la mélodie : plus haut quand elle monte, plus bas quand elle descend",
+    "orbit":     "les boutons font le tour de l'écran, d'un arc à l'autre",
 }
 FEEL_SETS = {
     "EASY":   {"jack": 1.4, "jack3": 0.8, "jackpair": 1.0, "callresp": 1.0, "anchor": 0.8, "alternate": 0.8, "roll": 0.6},
@@ -629,12 +631,34 @@ for _level in FEEL_SETS:
     FEEL_SETS[_level]["oompah"] = 0.5 if _level == "EASY" else 0.7      # accompagnement : basse sur le temps, accord entre
     if _level != "EASY":
         FEEL_SETS[_level]["push_land"] = 0.6                              # syncope : jamais en EASY (pas de contretemps)
+    FEEL_SETS[_level]["contour"] = {"EASY": 0.5, "NORMAL": 0.8, "HARD": 0.9, "EXPERT": 0.9}[_level]   # suit la hauteur de la mélodie
+    if _level != "EASY":
+        FEEL_SETS[_level]["orbit"] = {"NORMAL": 0.4, "HARD": 0.6, "EXPERT": 0.7}[_level]            # tour de l'écran : jamais en EASY
 # note répétée (même bouton) : écart minimal propre, jamais sous la limite visuelle (18 % du trajet)
 JACK_MS = {"EASY": 400, "NORMAL": 300, "HARD": 270, "EXPERT": 270}
 ALT_CAP = {"EASY": 0.22, "NORMAL": 0.22, "HARD": 0.25, "EXPERT": 0.28}   # part max de mesures « gauche-droite »
 # part max de mesures bâties sur des notes répétées (sinon c'est l'excès inverse : monotone)
 JACK_CAP = {"EASY": 0.30, "NORMAL": 0.28, "HARD": 0.24, "EXPERT": 0.20}
 JACK_FEELS = ("jack", "jack3", "jackpair", "anchor", "relay_pair", "oompah")
+
+
+# Les six boutons forment un anneau à l'écran : arc gauche (haut, milieu, bas) et arc droit. Ordre horaire depuis le haut gauche.
+RING = [("L", 0), ("R", 0), ("R", 1), ("R", 2), ("L", 2), ("L", 1)]
+
+
+def contour_positions(pitches):
+    """Position (0 haut, 1 milieu, 2 bas) de chaque note d'après sa hauteur dans la mesure ; une note sans hauteur garde la précédente."""
+    known = [p for p in pitches if p]
+    if len(known) < 2 or max(known) == min(known):
+        return [1] * len(pitches)
+    lo, hi = min(known), max(known)
+    out, last = [], 1
+    for p in pitches:
+        if p:
+            r = (p - lo) / (hi - lo)
+            last = 2 if r < 1 / 3 else 1 if r < 2 / 3 else 0          # grave = bas, aigu = haut
+        out.append(last)
+    return out
 
 
 def is_strong(off, meter):
@@ -649,13 +673,14 @@ def push_pairs(offs, meter):
             and 0 < offs[i + 1] - offs[i] <= 0.75 + 1e-6]
 
 
-def feel_template(feel, n, h, s, rng, offs=None, meter=4):
+def feel_template(feel, n, h, s, rng, offs=None, meter=4, pitches=None):
     """Suite de (main, position) pour n notes selon la sensation ; h = main menante, s = position de départ.
     offs / meter : place rythmique des notes dans la mesure (décalages en temps), pour les gestes qui en dépendent."""
     o = "L" if h == "R" else "R"
     t = 2 - s                                        # position miroir (haut <-> bas)
     adj = 1 if s != 1 else rng.choice([0, 2])        # position voisine
     seq = []
+    orbit_start, orbit_dir = 0, 1
     for i in range(n):
         if feel == "jack":       seq.append((h, s) if i % 3 < 2 else (o, t))
         elif feel == "jack3":    seq.append((h, s) if i % 4 < 3 else (o, adj))
@@ -686,6 +711,11 @@ def feel_template(feel, n, h, s, rng, offs=None, meter=4):
             pah = [adj, 2 - adj] if s == 1 else [1, 2 - s]
             k = sum(1 for j in range(i) if not is_strong(offs[j], meter))     # n-ième accord entre les temps
             seq.append((h, s) if is_strong(offs[i], meter) else (o, pah[k % 2]))
+        elif feel == "contour" and pitches:
+            seq.append((h, contour_positions(pitches)[i]))                  # main menante ; le repli de realize garde la hauteur
+        elif feel == "orbit":
+            if i == 0: orbit_start, orbit_dir = rng.randrange(6), rng.choice([1, -1])
+            seq.append(RING[(orbit_start + orbit_dir * i) % 6])
         elif feel == "push_land" and offs:
             if i > 0 and (i - 1) in push_pairs(offs, meter):                  # retombée : l'autre main, même hauteur
                 seq.append((o, seq[i - 1][1]))
@@ -731,7 +761,9 @@ class Arranger:
                  "relay_pair": 1 + character["dialog"], "turnaround": 1 + character["motion"],
                  # accompagnement : kick régulier ou valse (3 temps) -> basse sur le temps ; syncope -> poussée
                  "oompah": (1.8 if character["steady"] else 1.0) * (2.5 if song.meter == 3 else 1.0),
-                 "push_land": 1 + character["dialog"]}
+                 "push_land": 1 + character["dialog"],
+                 # mélodie mobile -> les boutons la suivent ; tour de l'écran : fioriture, un peu plus avec une mélodie mobile
+                 "contour": 1 + 2 * character["motion"], "orbit": 1 + character["motion"]}
         for k in base:
             base[k] *= boost.get(k, 1.0)
         keys = list(base)
@@ -756,7 +788,7 @@ class Arranger:
         tot = sum(steps)
         return "up" if tot >= 3 else "down" if tot <= -3 else "flat"
 
-    def choose_feel(self, b0, b1, n, next_rises, offs=None):
+    def choose_feel(self, b0, b1, n, next_rises, offs=None, pitches=None):
         w = dict(self.palette)
         shape = self.pitch_shape(b0, b1)
         if shape == "repeat":                         # la voix répète une note : note répétée
@@ -790,6 +822,13 @@ class Arranger:
             w.pop("oompah", None)
         if not offs or not push_pairs(offs, M):
             w.pop("push_land", None)
+        # contour : au moins trois notes avec une hauteur et une vraie étendue (4 demi-tons) ; sinon il n'y a pas de ligne à suivre
+        known = [p for p in (pitches or []) if p]
+        if n < 3 or len(known) < 3 or max(known) - min(known) < 4:
+            w.pop("contour", None)
+        # orbit : au moins 4 notes, assez espacées pour que la même main enchaîne ses boutons (écart d'une même main de la difficulté)
+        if n < 4 or not offs or min(b - a for a, b in zip(offs, offs[1:])) < self.cfg["same"] - 1e-6 or self.name == "EASY":
+            w.pop("orbit", None)
         return weighted(self.rng, w), shape
 
     # -- réalisation sous contraintes
@@ -863,11 +902,12 @@ class Arranger:
             else:
                 last_bar = k == len(bar_starts) - 1
                 offs = [x[0] - bs for x in playable]
-                feel, shape = self.choose_feel(bs, be, n, next_rises and last_bar, offs)
+                pitches = [int((self.song.slot(x[0]) or {}).get("P", 0) or 0) for x in playable]
+                feel, shape = self.choose_feel(bs, be, n, next_rises and last_bar, offs, pitches)
                 self.forms["pont" if next_rises and last_bar else "nouveau motif"] += 1
                 h = self.rng.choice("LR")
                 s0 = self.rng.choice([0, 1, 2])
-                seq = feel_template(feel, n, h, s0, self.rng, offs, M)
+                seq = feel_template(feel, n, h, s0, self.rng, offs, M, pitches)
                 if phrase_i % 4 == 3 and n >= 2:            # cadence en fin de phrase : on se pose (note répétée)
                     seq[-1] = (seq[-2][0], seq[-2][1])
                     self.forms["cadence"] += 1
@@ -1931,7 +1971,7 @@ def run(args, log=print):
         if arr:
             report.append("         personnalité : " + ", ".join(FEELS[k] for k in arr.favorites[:3]))
             report.append("         forme : " + ", ".join(f"{v} {k}" for k, v in arr.forms.most_common()))
-            for feel in ("pedal_return", "relay_pair", "turnaround", "oompah", "push_land"):
+            for feel in ("pedal_return", "relay_pair", "turnaround", "oompah", "push_land", "contour", "orbit"):
                 detail = arr.realization.get(feel)
                 if detail:
                     report.append(f"         {FEELS[feel]} : {detail['preserved']}/{detail['requested']} gestes préservés, "

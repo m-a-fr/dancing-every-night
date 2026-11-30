@@ -8,6 +8,8 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 - The generator decides beat versus off-beat with three cues instead of the kick drum alone, so songs without a clear kick no longer start half a beat off the music. This affects the editor's automatic draft and `make song`.
 - A final physical pass removes what a player cannot do at section joins: a note on the hand that is holding, a double during a hold, a scratch without free time around it, and EASY/NORMAL peaks above their ceiling.
 - Two new gestures when the rhythm supports them: an accompaniment pattern (bass on the strong beat, chord between the beats, natural in waltzes) and a push-and-land pattern for off-beat notes that lead into a beat.
+- Two more gestures: buttons that follow the melody up and down, and a walk around the six buttons (not on EASY).
+- `tools/MAPPING_PATTERNS.md` documents every gesture, placement rule and limit of the generator.
 - `tools/audit_song.py` reads the music back against the written difficulties: tempo, beat phase, where the notes fall, and the two-hand physical checks.
 
 ## [1.1.0] — 2026-11-01
