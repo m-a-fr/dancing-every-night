@@ -8466,6 +8466,52 @@
       "source_sha256": "8495d75af5032a9278638e3646314922a5e0cc4f5f4c96623e2ac6623351a796"
     },
     {
+      "id": "community-303",
+      "version": 1,
+      "title": "Pursuing My True Self",
+      "artist": "Shoji Meguro",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=0F-XzhAMFAM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 163,
+          "bpm": 119.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 256,
+          "bpm": 119.0
+        },
+        {
+          "name": "HARD",
+          "notes": 397,
+          "bpm": 119.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 449,
+          "bpm": 119.0
+        }
+      ],
+      "duration_s": 185.1,
+      "size_bytes": 4132736,
+      "has_video": false,
+      "zip": "songs/community-303-v1.zip",
+      "zip_bytes": 4099641,
+      "sha256": "d59358823f3e2b4d298b8650ad87919497b36e94c048889bf4a10577d8a23692",
+      "thumb": "thumbs/community-303-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 303,
+      "local_id": "shoji_meguro_pursuing_my_true_self",
+      "previous_objects": [],
+      "source_sha256": "1b187c8bf1236cbdf39afe95968a4ab2e1d76427ba991fa5cd1b58489a145fb0"
+    },
+    {
       "id": "community-44",
       "version": 1,
       "title": "quaver",
