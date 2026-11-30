@@ -10260,6 +10260,52 @@
       "source_sha256": "71b56a2343ed9161193d669323998a73f6266393db70d5e5b5915dd0fed08f6d"
     },
     {
+      "id": "community-308",
+      "version": 1,
+      "title": "Take Over",
+      "artist": "Lyn",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=lk8BMgl9vp0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 174,
+          "bpm": 125.5
+        },
+        {
+          "name": "NORMAL",
+          "notes": 264,
+          "bpm": 125.5
+        },
+        {
+          "name": "HARD",
+          "notes": 352,
+          "bpm": 125.5
+        },
+        {
+          "name": "EXPERT",
+          "notes": 403,
+          "bpm": 125.5
+        }
+      ],
+      "duration_s": 189.6,
+      "size_bytes": 4643169,
+      "has_video": false,
+      "zip": "songs/community-308-v1.zip",
+      "zip_bytes": 4620769,
+      "sha256": "18f7e885dbc1ab859b734c0a5a3c143dccd3c0662220b49e331f83393244751a",
+      "thumb": "thumbs/community-308-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 308,
+      "local_id": "lyn_take_over",
+      "previous_objects": [],
+      "source_sha256": "1eb0685097b8410d466b296edf48f12d1803aafa23d876b5f1ec30602ebbe43f"
+    },
+    {
       "id": "community-147",
       "version": 1,
       "title": "Tank! (TV Size)",
