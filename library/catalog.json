@@ -6212,6 +6212,52 @@
       "source_sha256": "43857522dc3c532c477634e2872e6671d666469167196e33a8f1420f32cbb1c8"
     },
     {
+      "id": "community-327",
+      "version": 1,
+      "title": "Kanashimi ga Tomaranai",
+      "artist": "Anri",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=6q6GtPdVHL4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 248,
+          "bpm": 131.93
+        },
+        {
+          "name": "NORMAL",
+          "notes": 364,
+          "bpm": 131.93
+        },
+        {
+          "name": "HARD",
+          "notes": 555,
+          "bpm": 131.93
+        },
+        {
+          "name": "EXPERT",
+          "notes": 635,
+          "bpm": 131.93
+        }
+      ],
+      "duration_s": 267.0,
+      "size_bytes": 6246885,
+      "has_video": false,
+      "zip": "songs/community-327-v1.zip",
+      "zip_bytes": 6208743,
+      "sha256": "61cfe2471f229464eefc606101a6df1fd8010d3e1945cb593707030bbc516dea",
+      "thumb": "thumbs/community-327-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 327,
+      "local_id": "anri_kanashimi_ga_tomaranai",
+      "previous_objects": [],
+      "source_sha256": "19fbb42c7c29bd83bbd81e62b5e907c865324ccde5019e773663b07ea2d0d8a5"
+    },
+    {
       "id": "community-278",
       "version": 1,
       "title": "Karakara (TV Size)",
