@@ -9938,6 +9938,52 @@
       "source_sha256": "15995e9ab107de0a5794a1ec7662a3aa41ff02c55027edb4b480e49871acd0c9"
     },
     {
+      "id": "community-321",
+      "version": 1,
+      "title": "Shin Takarajima",
+      "artist": "Sakanaction",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=LIlZCmETvsY",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 294,
+          "bpm": 158.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 438,
+          "bpm": 158.0
+        },
+        {
+          "name": "HARD",
+          "notes": 665,
+          "bpm": 158.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 762,
+          "bpm": 158.0
+        }
+      ],
+      "duration_s": 312.9,
+      "size_bytes": 7276824,
+      "has_video": false,
+      "zip": "songs/community-321-v1.zip",
+      "zip_bytes": 7223734,
+      "sha256": "40fb1fde30212e11ac27de07b0611f5e3c7a8c3448c41a6e9493fb0dd777321b",
+      "thumb": "thumbs/community-321-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 321,
+      "local_id": "sakanaction_shin_takarajima",
+      "previous_objects": [],
+      "source_sha256": "2fc3406ca391830bac4c65158de6d0bae0a6a8ab092a0f2cd3eb2bf810d95208"
+    },
+    {
       "id": "community-272",
       "version": 1,
       "title": "Shinunoga E-Wa",
