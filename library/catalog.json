@@ -4418,6 +4418,52 @@
       "source_sha256": "b18d8f092ffe5a8580d86bbb1b53f24e98a62008ee3c67984584ba65799a2884"
     },
     {
+      "id": "community-320",
+      "version": 1,
+      "title": "Gunjou",
+      "artist": "YOASOBI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Y4nEEZwckuU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 226,
+          "bpm": 135.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 362,
+          "bpm": 135.0
+        },
+        {
+          "name": "HARD",
+          "notes": 543,
+          "bpm": 135.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 628,
+          "bpm": 135.0
+        }
+      ],
+      "duration_s": 262.2,
+      "size_bytes": 5958460,
+      "has_video": false,
+      "zip": "songs/community-320-v1.zip",
+      "zip_bytes": 5929456,
+      "sha256": "3093e3e4fb595a086aa8bafe1cc3ee5e39cf1a48a52d4fb3b78bc11c1aeabb1e",
+      "thumb": "thumbs/community-320-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 320,
+      "local_id": "yoasobi_gunjou",
+      "previous_objects": [],
+      "source_sha256": "b68cca218d48e83967c4b8c7d692db00d5f0ade810c40bbdf958a1105ecba126"
+    },
+    {
       "id": "community-111",
       "version": 1,
       "title": "Guren no Yumiya (TV Size)",
