@@ -4970,6 +4970,52 @@
       "source_sha256": "248c9c1b02704a151bdd0252071063ff02c914039f0f12493ac67666f154bdfb"
     },
     {
+      "id": "community-325",
+      "version": 1,
+      "title": "Haru Dorobou",
+      "artist": "Yorushika",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Sw1Flgub9s8",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 250,
+          "bpm": 125.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 369,
+          "bpm": 125.0
+        },
+        {
+          "name": "HARD",
+          "notes": 505,
+          "bpm": 125.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 595,
+          "bpm": 125.0
+        }
+      ],
+      "duration_s": 299.2,
+      "size_bytes": 6264777,
+      "has_video": false,
+      "zip": "songs/community-325-v1.zip",
+      "zip_bytes": 6224463,
+      "sha256": "87153558d881974a16fe2c41c8784d8b9e7d6f4630467a5808ad6adeb31b6d2e",
+      "thumb": "thumbs/community-325-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 325,
+      "local_id": "yorushika_haru_dorobou",
+      "previous_objects": [],
+      "source_sha256": "fdb93e3172939a27190dfd63ecd7ef9faf4dea0b289505053511c5ad9e23c5b1"
+    },
+    {
       "id": "community-135",
       "version": 1,
       "title": "Haruka Kanata (TV Size)",
