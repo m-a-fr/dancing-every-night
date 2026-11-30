@@ -876,6 +876,52 @@
       "source_sha256": "2ec340450c33f1bd5dea341e2acb04b0388887da016f074e02de7eea0943030d"
     },
     {
+      "id": "community-323",
+      "version": 1,
+      "title": "Automatic",
+      "artist": "Hikaru Utada",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=-9DxpPiE458",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 282,
+          "bpm": 189.71
+        },
+        {
+          "name": "NORMAL",
+          "notes": 370,
+          "bpm": 189.71
+        },
+        {
+          "name": "HARD",
+          "notes": 522,
+          "bpm": 189.71
+        },
+        {
+          "name": "EXPERT",
+          "notes": 666,
+          "bpm": 189.71
+        }
+      ],
+      "duration_s": 256.8,
+      "size_bytes": 5376806,
+      "has_video": false,
+      "zip": "songs/community-323-v1.zip",
+      "zip_bytes": 5344744,
+      "sha256": "6ff5aab0da376542f63d08e0aa0ee144c0b517f4e081c73196632a915c9a4a25",
+      "thumb": "thumbs/community-323-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 323,
+      "local_id": "hikaru_utada_automatic",
+      "previous_objects": [],
+      "source_sha256": "9eaff3238523d1f732c48464953bd7236f4b23dc78a3f7f75c5bdd85d19f1022"
+    },
+    {
       "id": "community-121",
       "version": 1,
       "title": "AXION",
