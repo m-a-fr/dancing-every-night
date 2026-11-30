@@ -8512,6 +8512,52 @@
       "source_sha256": "5b62b80120d9853061dbac3743c593b31ec3acf84070d5fe434a46cf749d189a"
     },
     {
+      "id": "community-307",
+      "version": 1,
+      "title": "Price",
+      "artist": "Lyn",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=yG-_Zn648fw",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 118,
+          "bpm": 184.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 160,
+          "bpm": 184.0
+        },
+        {
+          "name": "HARD",
+          "notes": 224,
+          "bpm": 184.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 290,
+          "bpm": 184.0
+        }
+      ],
+      "duration_s": 109.6,
+      "size_bytes": 2686372,
+      "has_video": false,
+      "zip": "songs/community-307-v1.zip",
+      "zip_bytes": 2673605,
+      "sha256": "aa26ee093ee5c5d17573c0de80b35d51057139f7a160d4c7e89d46e474a220e0",
+      "thumb": "thumbs/community-307-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 307,
+      "local_id": "lyn_price",
+      "previous_objects": [],
+      "source_sha256": "091fef34b5761bd8578a80f265490c5dbda84397546df076ef50ee5dac19af81"
+    },
+    {
       "id": "community-180",
       "version": 1,
       "title": "PUPA",
