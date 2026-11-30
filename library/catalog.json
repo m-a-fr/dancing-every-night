@@ -600,6 +600,52 @@
       "source_sha256": "c24444d7be98e605aabd611a5d5347cad25f88961ca7a39b2039563a14600c43"
     },
     {
+      "id": "community-314",
+      "version": 1,
+      "title": "Ao to Natsu",
+      "artist": "Mrs. GREEN APPLE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=m34DPnRUfMU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 328,
+          "bpm": 185.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 456,
+          "bpm": 185.0
+        },
+        {
+          "name": "HARD",
+          "notes": 628,
+          "bpm": 185.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 781,
+          "bpm": 185.0
+        }
+      ],
+      "duration_s": 313.2,
+      "size_bytes": 7264330,
+      "has_video": false,
+      "zip": "songs/community-314-v1.zip",
+      "zip_bytes": 7219714,
+      "sha256": "003af7c8a75f6dc4c249124d606a767b330fa4ef5937e3f2282e57afebff5b40",
+      "thumb": "thumbs/community-314-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 314,
+      "local_id": "mrs_green_apple_ao_to_natsu",
+      "previous_objects": [],
+      "source_sha256": "7cac21fb33a53d91e4c484bde5f2372233dc89b597a97825ca482bd3ba31a2dd"
+    },
+    {
       "id": "community-92",
       "version": 1,
       "title": "Aoi Shiori (TV Size)",
