@@ -1106,6 +1106,52 @@
       "source_sha256": "cc9f2e13184adbbe7c8d766c47bd7a4c92966abc145913e404b349b68245f648"
     },
     {
+      "id": "community-305",
+      "version": 1,
+      "title": "Beneath the Mask -rain",
+      "artist": "Lyn",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=U2Qd9TRY1Ro",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 248,
+          "bpm": 148.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 374,
+          "bpm": 148.0
+        },
+        {
+          "name": "HARD",
+          "notes": 547,
+          "bpm": 148.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 641,
+          "bpm": 148.0
+        }
+      ],
+      "duration_s": 278.7,
+      "size_bytes": 5456396,
+      "has_video": false,
+      "zip": "songs/community-305-v1.zip",
+      "zip_bytes": 5407134,
+      "sha256": "178b8e1e6ef03f95c1dee1e8cb6778b916b4d2663fe3bf1feb3f70c6acda8829",
+      "thumb": "thumbs/community-305-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 305,
+      "local_id": "lyn_beneath_the_mask_rain",
+      "previous_objects": [],
+      "source_sha256": "929abf3b2699c3354615951fc8b974897c8c46187d2b9ae51389f0efe5ed381d"
+    },
+    {
       "id": "community-185",
       "version": 1,
       "title": "BIG SHOT",
