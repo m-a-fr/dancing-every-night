@@ -6258,6 +6258,52 @@
       "source_sha256": "8009d9ef7d4a7ba80b0cfbf75ca5778600aa18b4dba9189fcc2066656fd6b1be"
     },
     {
+      "id": "community-319",
+      "version": 1,
+      "title": "Kirari",
+      "artist": "Fujii Kaze",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=TcLLpZBWsck",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 205,
+          "bpm": 117.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 323,
+          "bpm": 117.0
+        },
+        {
+          "name": "HARD",
+          "notes": 489,
+          "bpm": 117.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 563,
+          "bpm": 117.0
+        }
+      ],
+      "duration_s": 240.4,
+      "size_bytes": 5312130,
+      "has_video": false,
+      "zip": "songs/community-319-v1.zip",
+      "zip_bytes": 5283090,
+      "sha256": "9b43cdc941e52320694bd48d5b522abe1ef9765d667c9e49aa7175ea10ecafee",
+      "thumb": "thumbs/community-319-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 319,
+      "local_id": "fujii_kaze_kirari",
+      "previous_objects": [],
+      "source_sha256": "9435df7b8e267fabe647e0bfba441f2ae7e2f980fd9880e4acb36be1e020405e"
+    },
+    {
       "id": "community-202",
       "version": 1,
       "title": "KIZUNA MUSIC (TV Size)",
