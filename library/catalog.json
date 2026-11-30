@@ -11410,6 +11410,52 @@
       "source_sha256": "35d73de0b3816ad1a5a476fde3aee87fa0adb98924cb221d6c52cab29c6700a0"
     },
     {
+      "id": "community-301",
+      "version": 1,
+      "title": "Want To Be Close",
+      "artist": "Yumi Kawamura",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=MymBg-mFaos",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 146,
+          "bpm": 121.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 233,
+          "bpm": 121.0
+        },
+        {
+          "name": "HARD",
+          "notes": 343,
+          "bpm": 121.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 401,
+          "bpm": 121.0
+        }
+      ],
+      "duration_s": 152.9,
+      "size_bytes": 3551830,
+      "has_video": false,
+      "zip": "songs/community-301-v1.zip",
+      "zip_bytes": 3535074,
+      "sha256": "a79b44548352c320dd9a12277f573704d3dfd8b2cb877c9a4725f088cb4baade",
+      "thumb": "thumbs/community-301-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 301,
+      "local_id": "yumi_kawamura_want_to_be_close",
+      "previous_objects": [],
+      "source_sha256": "a8d52e58efeaaed87ea465bc950373bcd1e29ff9c3f463d0e6f9b16a94a1ff5a"
+    },
+    {
       "id": "community-102",
       "version": 1,
       "title": "We Are! (TV Size)",
