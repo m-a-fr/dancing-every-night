@@ -11778,6 +11778,52 @@
       "source_sha256": "f4b02782a4f3f6c68b6681e5cbd555f81fa0f92f809fb39d9a3576da3d69114d"
     },
     {
+      "id": "community-306",
+      "version": 1,
+      "title": "Will Power",
+      "artist": "Lyn",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Msq4a0d9rCk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 153,
+          "bpm": 144.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 247,
+          "bpm": 144.0
+        },
+        {
+          "name": "HARD",
+          "notes": 373,
+          "bpm": 144.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 432,
+          "bpm": 144.0
+        }
+      ],
+      "duration_s": 165.2,
+      "size_bytes": 3851136,
+      "has_video": false,
+      "zip": "songs/community-306-v1.zip",
+      "zip_bytes": 3830891,
+      "sha256": "7b121c2da9e16936394eb277bacca3ff3f36984b91e63d09cef718223a74ab5f",
+      "thumb": "thumbs/community-306-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 306,
+      "local_id": "lyn_will_power",
+      "previous_objects": [],
+      "source_sha256": "70c373d991c6b5e55f51c702aca55c5696fb644e61c4e72f6a23e5d76c50c4cd"
+    },
+    {
       "id": "community-274",
       "version": 1,
       "title": "Work (TV Size)",
