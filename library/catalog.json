@@ -11732,6 +11732,52 @@
       "source_sha256": "35d73de0b3816ad1a5a476fde3aee87fa0adb98924cb221d6c52cab29c6700a0"
     },
     {
+      "id": "community-310",
+      "version": 1,
+      "title": "Wake Up, Get Up, Get Out There",
+      "artist": "Lyn",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=azNG-AU0eGg",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 269,
+          "bpm": 127.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 385,
+          "bpm": 127.0
+        },
+        {
+          "name": "HARD",
+          "notes": 580,
+          "bpm": 127.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 682,
+          "bpm": 127.0
+        }
+      ],
+      "duration_s": 277.8,
+      "size_bytes": 6395894,
+      "has_video": false,
+      "zip": "songs/community-310-v1.zip",
+      "zip_bytes": 6364171,
+      "sha256": "297e481b244a26363ce293411c6e7a11d920d99d4a108575098f96f438b492c2",
+      "thumb": "thumbs/community-310-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 310,
+      "local_id": "lyn_wake_up_get_up_get_out_there",
+      "previous_objects": [],
+      "source_sha256": "d91f3f2c80a798e7893f1eb439719e9a55d3ed5d760fdb7fabed462491c64997"
+    },
+    {
       "id": "community-301",
       "version": 1,
       "title": "Want To Be Close",
