@@ -1934,6 +1934,52 @@
       "source_sha256": "5be336eebb89e16dc9afc2d7d6beea2fc4019c48fa9195d2170f91c53ec421ed"
     },
     {
+      "id": "community-299",
+      "version": 1,
+      "title": "Burn My Dread -Reload",
+      "artist": "Azumi Takahashi",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=6IsGnEWA8AI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 294,
+          "bpm": 195.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 398,
+          "bpm": 195.0
+        },
+        {
+          "name": "HARD",
+          "notes": 567,
+          "bpm": 195.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 680,
+          "bpm": 195.0
+        }
+      ],
+      "duration_s": 280.3,
+      "size_bytes": 6825773,
+      "has_video": false,
+      "zip": "songs/community-299-v1.zip",
+      "zip_bytes": 6789368,
+      "sha256": "46f59ca1d5d4252b732e7ba5cd6c61043ae4c759dc148822593c1cbfbf2d7279",
+      "thumb": "thumbs/community-299-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 299,
+      "local_id": "azumi_takahashi_burn_my_dread_reload",
+      "previous_objects": [],
+      "source_sha256": "ae1ea3d554e194e3fd9e6da205d4881cd49c0c0f471cd4f9362775be04d15dc6"
+    },
+    {
       "id": "community-61",
       "version": 1,
       "title": "BUTCHER VANITY",
