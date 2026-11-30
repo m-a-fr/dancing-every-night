@@ -2440,6 +2440,52 @@
       "source_sha256": "6a85766c025733e206a44fd880729565375f363c07b05589a9422727d995b0b6"
     },
     {
+      "id": "community-322",
+      "version": 1,
+      "title": "Chocolate Disco",
+      "artist": "Perfume",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=1WTy2yqKI4w",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 204,
+          "bpm": 128.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 318,
+          "bpm": 128.0
+        },
+        {
+          "name": "HARD",
+          "notes": 486,
+          "bpm": 128.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 555,
+          "bpm": 128.0
+        }
+      ],
+      "duration_s": 229.6,
+      "size_bytes": 5420419,
+      "has_video": false,
+      "zip": "songs/community-322-v1.zip",
+      "zip_bytes": 5391653,
+      "sha256": "335cf6e87df725e4953553730ac3a172cefe5275745ce48042ccf872ecc3ccd9",
+      "thumb": "thumbs/community-322-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 322,
+      "local_id": "perfume_chocolate_disco",
+      "previous_objects": [],
+      "source_sha256": "a789aabe9c4c8c2d658ff2a62896773ddc64bd530fa38d4c8a7a0b96b2c06c24"
+    },
+    {
       "id": "community-17",
       "version": 1,
       "title": "chop chop",
