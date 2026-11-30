@@ -4740,6 +4740,52 @@
       "source_sha256": "0c0bbd4759163935f8e099ba2e0224f2d31bd772ece622267fadd34c01304a34"
     },
     {
+      "id": "community-302",
+      "version": 1,
+      "title": "Heaven",
+      "artist": "Shihoko Hirata",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=0d9Oqm0Dt60",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 158,
+          "bpm": 122.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 241,
+          "bpm": 122.0
+        },
+        {
+          "name": "HARD",
+          "notes": 342,
+          "bpm": 122.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 426,
+          "bpm": 122.0
+        }
+      ],
+      "duration_s": 179.7,
+      "size_bytes": 4388607,
+      "has_video": false,
+      "zip": "songs/community-302-v1.zip",
+      "zip_bytes": 4356031,
+      "sha256": "882d37c438d7b0dc405eeecd151a42ac7b17be412442c96ff0e59c00991d5274",
+      "thumb": "thumbs/community-302-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 302,
+      "local_id": "shihoko_hirata_heaven",
+      "previous_objects": [],
+      "source_sha256": "d5ee95ba2865fc9932dd04f38091dedbc5106b780e499c4b294241c9dd96cf58"
+    },
+    {
       "id": "community-66",
       "version": 1,
       "title": "Help me, ERINNNNNN!!",
