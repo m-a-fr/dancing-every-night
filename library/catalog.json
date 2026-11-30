@@ -7822,6 +7822,52 @@
       "source_sha256": "6dc2ab4c369160be00fb172fb251ab7a637b58c4eea9e3c31459e8574857bb53"
     },
     {
+      "id": "community-311",
+      "version": 1,
+      "title": "Odo",
+      "artist": "Ado",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=YnSW8ian29w",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 196,
+          "bpm": 128.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 291,
+          "bpm": 128.0
+        },
+        {
+          "name": "HARD",
+          "notes": 433,
+          "bpm": 128.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 512,
+          "bpm": 128.0
+        }
+      ],
+      "duration_s": 208.9,
+      "size_bytes": 5316161,
+      "has_video": false,
+      "zip": "songs/community-311-v1.zip",
+      "zip_bytes": 5287600,
+      "sha256": "c0e734f2f83d30c7c874cfcd64792a945a0a522159a7e9aabe847fd89f882489",
+      "thumb": "thumbs/community-311-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 311,
+      "local_id": "ado_odo",
+      "previous_objects": [],
+      "source_sha256": "e83ea320af76eda91639f2619b175c7d43eb62c95d469c3a4c915aa360f1e9aa"
+    },
+    {
       "id": "community-80",
       "version": 1,
       "title": "Okuu's Nuclear Fusion Dojo",
