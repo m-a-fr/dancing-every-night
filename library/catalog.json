@@ -10352,6 +10352,52 @@
       "source_sha256": "4163e7c15189cb4f626ea4025ad3606f410c466ec78c94136d275f6a0329b12b"
     },
     {
+      "id": "community-315",
+      "version": 1,
+      "title": "Subtitle",
+      "artist": "Official HIGE DANdism",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=TPMQmLakizM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 314,
+          "bpm": 195.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 431,
+          "bpm": 195.0
+        },
+        {
+          "name": "HARD",
+          "notes": 581,
+          "bpm": 195.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 748,
+          "bpm": 195.0
+        }
+      ],
+      "duration_s": 305.5,
+      "size_bytes": 6907585,
+      "has_video": false,
+      "zip": "songs/community-315-v1.zip",
+      "zip_bytes": 6864872,
+      "sha256": "2bca6e3e52c5f4e2f922a55dfdbf77dcfe6791d2fe6f30326da41e8315a6d4f4",
+      "thumb": "thumbs/community-315-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 315,
+      "local_id": "hige_dandism_subtitle",
+      "previous_objects": [],
+      "source_sha256": "17610f38c990f7694b9137f1e7d997f87d65aea6a44cd226735a6c5bab5685ff"
+    },
+    {
       "id": "community-13",
       "version": 1,
       "title": "Sweeteners",
