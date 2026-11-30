@@ -6258,6 +6258,52 @@
       "source_sha256": "19fbb42c7c29bd83bbd81e62b5e907c865324ccde5019e773663b07ea2d0d8a5"
     },
     {
+      "id": "community-328",
+      "version": 1,
+      "title": "Kanden",
+      "artist": "Kenshi Yonezu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=UFQEttrn6CQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 204,
+          "bpm": 103.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 337,
+          "bpm": 103.0
+        },
+        {
+          "name": "HARD",
+          "notes": 506,
+          "bpm": 103.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 658,
+          "bpm": 103.0
+        }
+      ],
+      "duration_s": 292.7,
+      "size_bytes": 6279714,
+      "has_video": false,
+      "zip": "songs/community-328-v1.zip",
+      "zip_bytes": 6248887,
+      "sha256": "eb4f7f877fab60e49cc76caf6b246c8049933c6f69dfd3297a293e37e6177048",
+      "thumb": "thumbs/community-328-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 328,
+      "local_id": "kenshi_yonezu_kanden",
+      "previous_objects": [],
+      "source_sha256": "b0e8fee6f08e3ffe465262b1350ee11529746e65780173149dc0eb1d4b7449c6"
+    },
+    {
       "id": "community-278",
       "version": 1,
       "title": "Karakara (TV Size)",
