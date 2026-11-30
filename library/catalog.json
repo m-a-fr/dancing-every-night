@@ -6350,6 +6350,52 @@
       "source_sha256": "70fced2596ffbb65a10fe0f355f66a4a7992b7e45880aa89dc76b60caf7dbc3c"
     },
     {
+      "id": "community-300",
+      "version": 1,
+      "title": "Light the Fire Up in the Night",
+      "artist": "Shoji Meguro",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=iJ8i7UvsmnM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 171,
+          "bpm": 170.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 236,
+          "bpm": 170.0
+        },
+        {
+          "name": "HARD",
+          "notes": 377,
+          "bpm": 170.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 424,
+          "bpm": 170.0
+        }
+      ],
+      "duration_s": 162.3,
+      "size_bytes": 3851926,
+      "has_video": false,
+      "zip": "songs/community-300-v1.zip",
+      "zip_bytes": 3831804,
+      "sha256": "096aeff2ff17ce127f492ccac6f2db57c75b27862a9ca6e0ca46986c15130ad5",
+      "thumb": "thumbs/community-300-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 300,
+      "local_id": "shoji_meguro_light_the_fire_up",
+      "previous_objects": [],
+      "source_sha256": "a71b661bc81c2c30af8d2897fd74655ffddb76e644a54c5bff50d9c837869d64"
+    },
+    {
       "id": "community-199",
       "version": 1,
       "title": "Limit-Break x Survivor",
