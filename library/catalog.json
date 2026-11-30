@@ -6120,6 +6120,52 @@
       "source_sha256": "107b8647a0acaf9e4f60f0063cb8dda552a2c4856c7eb1e2389b7c1233d3967d"
     },
     {
+      "id": "community-326",
+      "version": 1,
+      "title": "Kaijuu no Hanauta",
+      "artist": "Vaundy",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=UM9XNpgrqVk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 217,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 346,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 478,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 546,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 232.8,
+      "size_bytes": 4975287,
+      "has_video": false,
+      "zip": "songs/community-326-v1.zip",
+      "zip_bytes": 4943760,
+      "sha256": "4b9c149027d8131efe05ff522e53fab9185f5707a27d084a0c1309f90e39d1de",
+      "thumb": "thumbs/community-326-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 326,
+      "local_id": "vaundy_kaijuu_no_hanauta",
+      "previous_objects": [],
+      "source_sha256": "794a4ea8f6ddb03b8634318c50838bb69eeb17368e42f82405611cc05058f781"
+    },
+    {
       "id": "community-70",
       "version": 1,
       "title": "Kaikai Kitan (TV Size)",
