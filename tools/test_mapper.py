@@ -115,6 +115,72 @@ class ArrangerTests(unittest.TestCase):
         a.name='EASY'
         self.assertNotIn('orbit',{a.choose_feel(0,4,4,False,[0,1,2,3],up)[0] for _ in range(40)})
 
+    def test_double_tap_repeats_a_button_then_moves_to_the_neighbour(self):
+        offs=[0,1,2,3,3.5,4.5]
+        self.assertEqual(mapper.tap_pairs(offs),[(0,1),(2,3),(4,5)])
+        self.assertEqual(mapper.tap_pairs([0,2,4]),[])                       # trop éloignées
+        self.assertEqual(mapper.tap_pairs([0,.5,1.5],.75),[(1,2)])           # écart minimal d'un même bouton respecté
+        seq=mapper.feel_template('doubletap',6,'L',0,random.Random(2),offs,4)
+        for a,b in mapper.tap_pairs(offs):self.assertEqual(seq[a],seq[b])
+        self.assertEqual(seq[0][0],seq[2][0]);self.assertNotEqual(seq[0][1],seq[2][1])
+        self.assertNotEqual(seq[2][0],seq[4][0]);self.assertEqual(seq[2][1],seq[4][1])   # l'autre main reprend à la même hauteur
+
+    def test_hand_switches_keep_the_height_when_notes_are_close(self):
+        seq=[('L',0),('R',2),('R',1),('L',2)]
+        out=mapper.level_switches(seq,[0,.5,1,1.5])
+        for (h1,p1),(h2,p2) in zip(out,out[1:]):
+            if h1!=h2:self.assertEqual(p1,p2)
+        self.assertNotEqual(out[1][1],out[2][1])                             # la suite d'une main garde son mouvement
+        self.assertEqual(mapper.level_switches(seq[:2],[0,2]),seq[:2])        # note éloignée : libre
+        self.assertEqual(mapper.level_switches([('R',2)],[0],('L',0,-.5)),[('R',0)])     # jointure avec la mesure d'avant
+
+    def test_sweep_travels_without_crossing(self):
+        seq=mapper.feel_template('sweep',6,'L',0,random.Random(1))
+        self.assertEqual([p for _,p in seq],[0,0,1,1,2,2])
+        self.assertEqual(mapper.level_switches(seq,[i*.5 for i in range(6)]),seq)
+
+    def test_doubles_are_level_except_on_expert_and_ladders_move_one_step(self):
+        for name in ('EASY','NORMAL','HARD'):
+            for seed in range(30):
+                a,b=mapper.double_pair([],4,'DOWN',name,random.Random(seed))
+                self.assertEqual(mapper.POS_OF[a],mapper.POS_OF[b])
+        pairs={mapper.double_pair([],4,'UP','EXPERT',random.Random(s)) for s in range(60)}
+        self.assertIn(('UP','TRIANGLE'),pairs);self.assertIn(('UP','CROSS'),pairs)
+        near=[(3,'TRIANGLE','DOUBLE','UP')]
+        self.assertEqual(mapper.double_pair(near,4,'DOWN','HARD',random.Random(1)),('LEFT','CIRCLE'))   # jamais haut -> bas
+
+    def composer(self):
+        song=SimpleNamespace(bpm=120,meter=4,bar0=0,db=[0.]*80,
+                             slot=lambda b:{'P':0,'V':False,'K':1.,'S':1.,'H':0.,'E':1.})
+        return mapper.Composer(song,[],0,64)
+
+    def test_added_doubles_follow_the_share_and_need_free_time(self):
+        c=self.composer();stats=__import__('collections').Counter()
+        notes=[(float(b),'UP' if b%2 else 'CIRCLE','TAP',None) for b in range(32)]+[(32.25,'UP','TAP',None),(32.5,'CROSS','TAP',None)]
+        c.add_share_doubles(notes,'HARD',c.cfg('HARD'),0,32,3,random.Random(5),stats)
+        dbl=[n for n in notes if n[2]=='DOUBLE']
+        self.assertTrue(3<=len(dbl)<=7,len(dbl));self.assertEqual(len(notes),34)       # des appuis changés, aucune note en plus
+        for b,right,_,left in dbl:
+            self.assertIn(right,mapper.RIGHT);self.assertIn(left,mapper.LEFT);self.assertEqual(mapper.POS_OF[right],mapper.POS_OF[left])
+        crowded=[(b/4,'UP','TAP',None) for b in range(64)]
+        c.add_share_doubles(crowded,'EXPERT',c.cfg('EXPERT'),0,16,3,random.Random(5),stats)
+        self.assertFalse([n for n in crowded if n[2]=='DOUBLE'])                       # 125 ms : pas de place
+
+    def test_added_scratches_keep_their_clearance(self):
+        c=self.composer();stats=__import__('collections').Counter()
+        notes=[(float(b),'UP','TAP',None) for b in range(64)]
+        c.add_share_scratches(notes,'EXPERT',0,64,3,stats)
+        sc=[n for n in notes if n[2]=='SCRATCH']
+        self.assertTrue(4<=len(sc)<=8,len(sc));self.assertEqual(len(notes),64)
+        for s in sc:self.assertTrue(mapper.neighbours_clear(notes,s[0],mapper.SCRATCH_CLEAR_MS['EXPERT']/500))
+        easy=[(float(b),'UP','TAP',None) for b in range(64)]
+        c.add_share_scratches(easy,'EASY',0,64,3,stats)
+        self.assertEqual({n[2] for n in easy},{'TAP'})
+
+    def test_easy_double_too_close_to_its_neighbour_is_not_kept(self):
+        out=mapper.physical_pass([(0,'UP','TAP',None),(.5,'TRIANGLE','DOUBLE','UP')],'EASY',120)
+        self.assertEqual(len(out),1);self.assertNotEqual(out[0][2],'DOUBLE')
+
     def test_physical_pass_never_leaves_two_hands_in_conflict(self):
         P=mapper.physical_pass
         # la main qui tient ne joue rien d'autre ; une double pendant la tenue devient l'appui de l'autre main

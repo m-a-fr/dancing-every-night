@@ -41,6 +41,7 @@ Every pattern with an example, its levels and the placement rules: [`MAPPING_PAT
 
 | Internal name | Gesture | Musical use | Eligibility |
 |---|---|---|---|
+| `doubletap` | The same button twice, then its neighbour; the other hand takes over level | Paired syllables or hits | All levels, two attacks half a beat to a beat apart; counts toward the repeated-gesture cap |
 | `jack`, `jack3`, `jackpair` | Repeated button, then release or relay | Repeated syllable, ostinato, repeated impact | Existing per-difficulty palettes and repeat limits |
 | `anchor` | One hand returns to a fixed button while the other moves | Bass pulse and melodic reply | All levels |
 | `callresp` | Compact call, mirrored reply | Musical dialogue | All levels |
@@ -56,6 +57,8 @@ Every pattern with an example, its levels and the placement rules: [`MAPPING_PAT
 These are possibilities, not quotas. Retain ordinary alternation or repeated notes when they fit. Do not force a new gesture into a sparse bar, or add attacks to make it fit. Inspect the report's intended-versus-preserved gesture counts: a template that is always changed by the safety rules is not a successful new feel.
 
 The report compares exact requested hands and positions at the arrangement stage, before final cleanup. It is a diagnostic, not a fun score: a mirrored fallback can still preserve the musical feeling. Review the relationships between touches and the audio as well as the counts.
+
+Two placement rules apply across gestures (details in `MAPPING_PATTERNS.md`): a hand change within a beat keeps the same height (`anchor`, `oompah`, `push_land` excepted), and after arrangement some accented, isolated taps become level doubles or extra scratches, up to a share per level (`DOUBLE_SHARE`, `SCRATCH_SHARE`).
 
 ## Form and difficulty
 

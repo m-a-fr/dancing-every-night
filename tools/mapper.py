@@ -71,6 +71,15 @@ SCRATCH_CLEAR_MS = {"EASY": 450, "NORMAL": 400, "HARD": 350, "EXPERT": 300}
 # sur un accent (None = seulement à l'attaque de la section).
 SCRATCH_RULES = {"EASY": (3, None), "NORMAL": (2, None), "HARD": (2, 16), "EXPERT": (2, 16)}
 FLIP = {"CW": "CCW", "CCW": "CW"}
+# Doubles et scratchs en plus (étude du 2026-11-30) : après la composition d'une section, des appuis bien accentués et
+# assez isolés deviennent des doubles ou des scratchs, jusqu'à la part visée. Aucune note n'est ajoutée au rythme.
+DOUBLE_SHARE = {"EASY": 0.06, "NORMAL": 0.15, "HARD": 0.20, "EXPERT": 0.25}       # part des attaques en double
+DOUBLE_CLEAR_MS = {"EASY": 450, "NORMAL": 380, "HARD": 250, "EXPERT": 250}       # temps libre : les deux mains sont prises
+DIAGONAL_SHARE = 0.35                                    # EXPERT seulement ; ailleurs les deux boutons sont à la même hauteur
+LADDER_GAP = 1.0                                         # deux doubles à moins d'un temps changent d'au plus un cran
+SCRATCH_SHARE = {"NORMAL": 0.08, "HARD": 0.09, "EXPERT": 0.10}                   # EASY : règle des sections seule
+SCRATCH_SPACING = {"NORMAL": 4.0, "HARD": 2.0, "EXPERT": 1.5}                    # temps entre deux scratchs
+SCRATCH_OFFBEAT = {"HARD": 0.25, "EXPERT": 0.45}                                 # part des scratchs ajoutés à contretemps
 # EASY / NORMAL : limites absolues de jouabilité (autocritique du 2026-10-12 : NORMAL avait 22-56 % de contretemps,
 # 74-90 % de changements de bouton, des rafales d'une même main à 160-190 ms ; EASY des noires en continu à 170 BPM).
 #   max_nps   plafond de notes par seconde (section la plus intense ; moins dans les sections calmes)
@@ -80,14 +89,14 @@ FLIP = {"CW": "CCW", "CCW": "CW"}
 #   repeat    nombre de fois qu'on peut rester sur le même bouton avant de bouger d'un cran
 SIMPLE = {
     "EASY":   dict(max_nps=1.0, gap_ms=450, same_ms=900, offbeat=0.0, repeat=3, max_grid=2.0, hold_rate=0.4),
-    "NORMAL": dict(max_nps=1.6, gap_ms=230, same_ms=380, offbeat=0.15, repeat=2, max_grid=1.0, hold_rate=0.45),
+    "NORMAL": dict(max_nps=1.6, gap_ms=230, same_ms=380, offbeat=0.15, repeat=2, max_grid=1.0, hold_rate=0.45, dbl_cap=4),
     # HARD (autocritique du 2026-10-12 : 28-64 % de contretemps, 53-87 % de changements de bouton, 36-55 % de notes
     # d'une même main à moins de 200 ms et des rafales de 11-12 notes au-delà de 150 BPM, doubles très irrégulières).
     #   max_run / run_ms   au plus max_run notes de suite à moins de run_ms, puis une respiration
     #   hold_others        au plus N notes de l'autre main pendant une tenue, espacées d'au moins un temps
     #   dbl_every / dbl_cap  une double toutes les dbl_every mesures (sections intenses), au plus dbl_cap par 10 s
     "HARD":   dict(max_nps=2.6, gap_ms=140, same_ms=250, offbeat=0.30, repeat=2, max_grid=1.0, hold_rate=0.35,
-                   off_weight=0.75, pitch_step=2, max_run=6, run_ms=220, hold_others=2, dbl_bars=2, dbl_cap=3),
+                   off_weight=0.75, pitch_step=2, max_run=6, run_ms=220, hold_others=2, dbl_bars=2, dbl_cap=6),
     # EXPERT (autocritique du 2026-10-12 : 51-69 % de contretemps, écarts de 81-97 ms et rafales de 15-17 notes au-delà de
     # 150 BPM, 76-92 % de changements de bouton, 13-17 scratchs par minute). Jeu de référence (
     # écrans de résultats) : niveau maximal 612 notes = 3,6 notes/s, seulement +20 % par rapport à HARD (510) -> la difficulté
@@ -96,7 +105,7 @@ SIMPLE = {
     #   l'autre main pendant une tenue
     "EXPERT": dict(max_nps=3.0, gap_ms=100, same_ms=180, offbeat=0.40, repeat=2, max_grid=1.0, hold_rate=0.4,
                    off_weight=0.85, pitch_step=1, max_run=8, run_ms=180, hold_others=3, hold_spacing=0.5,
-                   dbl_bars=1, dbl_cap=4, dbl_clear_ms=250),
+                   dbl_bars=1, dbl_cap=8, dbl_clear_ms=250),
 }
 NPS_BY_INTENSITY = [0.55, 0.75, 0.9, 1.0]
 
@@ -610,6 +619,7 @@ FEELS = {
     "turnaround": "détour croisé puis retour au point de départ",
     "oompah":    "basse sur le temps fort, accord de l'autre main entre les temps",
     "push_land": "une note à contretemps pousse, l'autre main retombe sur le temps",
+    "doubletap": "deux appuis sur le même bouton, puis le voisin ; l'autre main reprend à la même hauteur",
     "contour":   "les boutons suivent la mélodie : plus haut quand elle monte, plus bas quand elle descend",
     "orbit":     "les boutons font le tour de l'écran, d'un arc à l'autre",
 }
@@ -624,6 +634,8 @@ FEEL_SETS = {
 }
 for _level in FEEL_SETS:
     FEEL_SETS[_level]["relay_pair"] = 0.35 if _level == "EASY" else 0.6
+    FEEL_SETS[_level]["doubletap"] = 2.6                              # double appui lié, tous niveaux
+    FEEL_SETS[_level]["anchor"] *= 0.5                               # croise les hauteurs : moins fréquent
     if _level != "EASY":
         FEEL_SETS[_level]["pedal_return"] = 0.65
     if _level in ("HARD", "EXPERT"):
@@ -638,8 +650,10 @@ for _level in FEEL_SETS:
 JACK_MS = {"EASY": 400, "NORMAL": 300, "HARD": 270, "EXPERT": 270}
 ALT_CAP = {"EASY": 0.22, "NORMAL": 0.22, "HARD": 0.25, "EXPERT": 0.28}   # part max de mesures « gauche-droite »
 # part max de mesures bâties sur des notes répétées (sinon c'est l'excès inverse : monotone)
-JACK_CAP = {"EASY": 0.30, "NORMAL": 0.28, "HARD": 0.24, "EXPERT": 0.20}
-JACK_FEELS = ("jack", "jack3", "jackpair", "anchor", "relay_pair", "oompah")
+JACK_CAP = {"EASY": 0.45, "NORMAL": 0.42, "HARD": 0.38, "EXPERT": 0.34}
+JACK_FEELS = ("jack", "jack3", "jackpair", "anchor", "relay_pair", "oompah", "doubletap")
+# Gestes dont l'identité est un croisement de hauteur : ils ne suivent pas la règle « changer de main à hauteur égale »
+LEVEL_EXEMPT = ("anchor", "oompah", "push_land")
 
 
 # Les six boutons forment un anneau à l'écran : arc gauche (haut, milieu, bas) et arc droit. Ordre horaire depuis le haut gauche.
@@ -673,7 +687,36 @@ def push_pairs(offs, meter):
             and 0 < offs[i + 1] - offs[i] <= 0.75 + 1e-6]
 
 
-def feel_template(feel, n, h, s, rng, offs=None, meter=4, pitches=None):
+def tap_pairs(offs, lo=0.5, hi=1.0):
+    """Paires (i, i+1) disjointes d'attaques séparées de lo à hi temps : matière du double appui."""
+    out, i = [], 0
+    while i < len(offs) - 1:
+        if lo - 1e-6 <= offs[i + 1] - offs[i] <= hi + 1e-6:
+            out.append((i, i + 1)); i += 2
+        else:
+            i += 1
+    return out
+
+
+def level_switches(seq, offs, prev=None):
+    """Changer de main à hauteur égale : quand la ligne passe à l'autre main à un temps ou moins, la première note
+    prend la hauteur de la précédente, et la suite de cette main garde ses écarts. prev = (main, position, décalage)
+    de la note qui précède la mesure."""
+    out, last = list(seq), prev
+    for i in range(len(out)):
+        hnd, pos = out[i]
+        if last and hnd != last[0] and offs[i] - last[2] <= 1.0 + 1e-6 and pos != last[1]:
+            new, j = last[1], i
+            while j < len(out) and out[j][0] == hnd:
+                d = out[j][1] - pos
+                q = new + d if 0 <= new + d <= 2 else new - d
+                out[j] = (hnd, max(0, min(2, q)))
+                j += 1
+        last = (out[i][0], out[i][1], offs[i])
+    return out
+
+
+def feel_template(feel, n, h, s, rng, offs=None, meter=4, pitches=None, pair_min=0.5):
     """Suite de (main, position) pour n notes selon la sensation ; h = main menante, s = position de départ.
     offs / meter : place rythmique des notes dans la mesure (décalages en temps), pour les gestes qui en dépendent."""
     o = "L" if h == "R" else "R"
@@ -696,7 +739,7 @@ def feel_template(feel, n, h, s, rng, offs=None, meter=4, pitches=None):
         elif feel == "alternate": seq.append((h if i % 2 == 0 else o, s if i % 4 < 2 else adj))
         elif feel == "sweep":
             path = [0, 1, 2] if s == 0 else [2, 1, 0]
-            seq.append((h if i % 2 == 0 else o, path[(i // 2) % 3]))
+            seq.append((h if i % 4 in (0, 3) else o, path[(i // 2) % 3]))   # on change de main à hauteur égale, une main descend
         elif feel == "jump":     seq.append((h, [0, 2][i % 2]) if i % 3 < 2 else (o, 1))
         elif feel == "pedal_return":
             cell = [(h, s), (h, adj), (h, s), (o, t)]
@@ -711,6 +754,13 @@ def feel_template(feel, n, h, s, rng, offs=None, meter=4, pitches=None):
             pah = [adj, 2 - adj] if s == 1 else [1, 2 - s]
             k = sum(1 for j in range(i) if not is_strong(offs[j], meter))     # n-ième accord entre les temps
             seq.append((h, s) if is_strong(offs[i], meter) else (o, pah[k % 2]))
+        elif feel == "doubletap" and offs:
+            pairs = tap_pairs(offs, pair_min)
+            if (i - 1, i) in pairs:                                          # second appui : le même bouton
+                seq.append(seq[i - 1])
+            else:
+                k = i - sum(1 for a, b in pairs if b < i)                    # n-ième bouton visé dans la mesure
+                seq.append([(h, s), (h, adj), (o, adj), (o, s)][k % 4])
         elif feel == "contour" and pitches:
             seq.append((h, contour_positions(pitches)[i]))                  # main menante ; le repli de realize garde la hauteur
         elif feel == "orbit":
@@ -763,7 +813,8 @@ class Arranger:
                  "oompah": (1.8 if character["steady"] else 1.0) * (2.5 if song.meter == 3 else 1.0),
                  "push_land": 1 + character["dialog"],
                  # mélodie mobile -> les boutons la suivent ; tour de l'écran : fioriture, un peu plus avec une mélodie mobile
-                 "contour": 1 + 2 * character["motion"], "orbit": 1 + character["motion"]}
+                 "contour": 1 + 2 * character["motion"], "orbit": 1 + character["motion"],
+                 "doubletap": 1 + character["repeat"]}
         for k in base:
             base[k] *= boost.get(k, 1.0)
         keys = list(base)
@@ -822,6 +873,8 @@ class Arranger:
             w.pop("oompah", None)
         if not offs or not push_pairs(offs, M):
             w.pop("push_land", None)
+        if not offs or not tap_pairs(offs, self.jack_beats()):
+            w.pop("doubletap", None)
         # contour : au moins trois notes avec une hauteur et une vraie étendue (4 demi-tons) ; sinon il n'y a pas de ligne à suivre
         known = [p for p in (pitches or []) if p]
         if n < 3 or len(known) < 3 or max(known) - min(known) < 4:
@@ -831,13 +884,17 @@ class Arranger:
             w.pop("orbit", None)
         return weighted(self.rng, w), shape
 
+    def jack_beats(self):
+        """Écart minimal (temps) entre deux appuis sur le même bouton."""
+        return max(JACK_MS[self.name] / 1000.0 / self.L,
+                   same_lane_beats(self.song.bpm, self.cfg.get("approach_ms")))
+
     # -- réalisation sous contraintes
-    def realize(self, items, seq, holds_busy):
+    def realize(self, items, seq, holds_busy, level=False):
         """items : notes (b, lane, typ, extra) de la mesure, seq : (main, pos) voulus. Respecte : tenue en cours,
         écart d'une même main (boutons différents), écart d'une note répétée, limite visuelle d'une même lane."""
         same_b = self.cfg["same"]
-        jack_b = max(JACK_MS[self.name] / 1000.0 / self.L,
-                     same_lane_beats(self.song.bpm, self.cfg.get("approach_ms")))
+        jack_b = self.jack_beats()
         out = []
         for (b, lane, typ, extra), (hnd, pos) in zip(items, seq):
             def ok(hh, pp):
@@ -847,9 +904,14 @@ class Arranger:
                 need = jack_b if pp == lp else same_b
                 return b - lt >= need - 1e-6
             other = "L" if hnd == "R" else "R"
-            # repli : d'abord l'autre main (même hauteur, miroir, milieu), puis la même main sur un autre bouton
-            cand = [(hnd, pos), (other, pos), (other, 2 - pos), (other, 1),
-                    (hnd, (pos + 1) % 3 if pos != 1 else 0), (hnd, 2 - pos)]
+            # repli : l'autre main à la même hauteur, puis la même main sur un autre bouton ; croiser en dernier
+            cand = [(hnd, pos), (other, pos), (hnd, (pos + 1) % 3 if pos != 1 else 0), (hnd, 2 - pos),
+                    (other, 1), (other, 2 - pos)]
+            if level and self.prev_note and b - self.prev_note[2] <= 1.0 + 1e-6:
+                ph, pp0 = self.prev_note[:2]                  # les contraintes ont pu changer la main précédente :
+                if hnd != ph and pos != pp0:                  # on vise de nouveau la même hauteur, sinon on croise
+                    cand.insert(0, (hnd, pp0))
+                cand.sort(key=lambda c: c[0] != ph and c[1] != pp0)
             pick = next((c for c in cand if ok(*c)), None)
             if pick is None:
                 continue                                   # aucune place jouable : la note est retirée
@@ -857,6 +919,7 @@ class Arranger:
             nl = (LEFT if hh == "L" else RIGHT)[pp]
             out.append((b, nl, typ, extra))
             self.last[hh] = (b + (extra if typ == "HOLD" else 0.0), pp)
+            self.prev_note = (hh, pp, b)
             if typ == "HOLD":
                 holds_busy[hh] = b + extra
         return out
@@ -872,6 +935,7 @@ class Arranger:
                 h = "L" if lane in LEFT else "R"
                 self.last[h] = (b + (extra if typ == "HOLD" else 0.0), POS_OF[lane])
         holds_busy = {}
+        self.prev_note, prev_feel = None, None
         out, prev_seq, prev_sig, prev_bs = [], None, None, None
         bar_starts = sorted({bar0 + M * math.floor((n[0] - bar0) / M) for n in sec})
         for k, bs in enumerate(bar_starts):
@@ -882,6 +946,7 @@ class Arranger:
             for n in items:                                 # doubles / scratchs : gardés, mettent à jour les mains
                 if n[2] == "DOUBLE":
                     self.last = {"L": (n[0], POS_OF[n[3]]), "R": (n[0], POS_OF[n[1]])}
+                    self.prev_note = None
             if not playable:
                 out += items; continue
             sig = tuple(round((n[0] - bs) * 4) for n in playable) + tuple(n[2] for n in playable)
@@ -907,15 +972,20 @@ class Arranger:
                 self.forms["pont" if next_rises and last_bar else "nouveau motif"] += 1
                 h = self.rng.choice("LR")
                 s0 = self.rng.choice([0, 1, 2])
-                seq = feel_template(feel, n, h, s0, self.rng, offs, M, pitches)
+                seq = feel_template(feel, n, h, s0, self.rng, offs, M, pitches, self.jack_beats())
                 if phrase_i % 4 == 3 and n >= 2:            # cadence en fin de phrase : on se pose (note répétée)
                     seq[-1] = (seq[-2][0], seq[-2][1])
                     self.forms["cadence"] += 1
                 self.last_feels.append(feel); self.used[feel] += 1
+            source = rep[4] if rep else prev_feel if feel == "answer" else feel
+            if source not in LEVEL_EXEMPT:
+                prev = self.prev_note and (self.prev_note[0], self.prev_note[1], self.prev_note[2] - bs)
+                seq = level_switches(seq, [x[0] - bs for x in playable], prev)
+            prev_feel = source
             self.bars += 1
             if all(seq[i][0] != seq[i + 1][0] for i in range(len(seq) - 1)) and n >= 3:
                 self.alt_bars += 1
-            placed = self.realize(playable, seq, holds_busy)
+            placed = self.realize(playable, seq, holds_busy, source not in LEVEL_EXEMPT)
             intended = {note[0]: gesture for note, gesture in zip(playable, seq)}
             detail = self.realization[feel]
             detail["requested"] += n
@@ -926,12 +996,47 @@ class Arranger:
             # Une reprise conserve son noyau initial : ne pas mémoriser sa variation
             # comme un nouveau modèle, et compter réellement ses occurrences.
             if not rep:
-                self.memory.append([sig, bs, list(seq), 1])
+                self.memory.append([sig, bs, list(seq), 1, source])
             prev_seq, prev_sig, prev_bs = seq, sig, bs
         notes[:] = sorted(rest + out, key=lambda x: (x[0], x[1]))
 
 
 POS_OF = {"UP": 0, "LEFT": 1, "DOWN": 2, "TRIANGLE": 0, "CIRCLE": 1, "CROSS": 2}
+
+
+def neighbours_clear(notes, t, clear):
+    """Aucune autre note (tenue comprise) à moins de clear temps de l'instant t."""
+    for b, lane, typ, extra in notes:
+        if abs(b - t) < 1e-6: continue
+        end = b + extra if typ == "HOLD" else b
+        if b - clear + 1e-6 < t < end + clear - 1e-6:
+            return False
+    return True
+
+
+def lane_free(notes, lane, t, gap):
+    """Le bouton lane est libre autour de t (limite visuelle d'une même lane)."""
+    for b, ln, typ, extra in notes:
+        if typ == "SCRATCH" or abs(b - t) < 1e-6 or lane not in ((ln, extra) if typ == "DOUBLE" else (ln,)):
+            continue
+        end = b + extra if typ == "HOLD" else b
+        if b - gap + 1e-6 < t < end + gap - 1e-6:
+            return False
+    return True
+
+
+def double_pair(notes, t, lane, name, rng):
+    """Boutons (gauche, droit) d'une double posée sur un appui : même hauteur, au plus un cran d'écart avec une double
+    toute proche ; EXPERT ose parfois des hauteurs différentes. lane : le bouton de l'appui, ou une hauteur 0-2."""
+    p = POS_OF[lane] if isinstance(lane, str) else lane
+    near = [n for n in notes if n[2] == "DOUBLE" and 1e-6 < abs(n[0] - t) <= LADDER_GAP + 1e-6]
+    if near:
+        q = POS_OF[min(near, key=lambda n: abs(n[0] - t))[3]]
+        if abs(p - q) == 2: p = 1
+    other = p
+    if name == "EXPERT" and rng.random() < DIAGONAL_SHARE:
+        other = 2 - p if p != 1 else rng.choice([0, 2])
+    return LEFT[p], RIGHT[other]
 
 
 class Composer:
@@ -950,6 +1055,7 @@ class Composer:
         self.four_floor = len(kicks) > 0 and np.mean(np.array(kicks) > 0.4) > 0.6
         self.anchors = {first} | {s[0] for s in sections if s[4] >= 2}
         self.arrangers = {}
+        self.carry, self.enrichment = {}, {}
 
     def cfg(self, name):
         c = dict(DIFF[name])
@@ -1146,16 +1252,121 @@ class Composer:
                 kept.append(n)
             notes[:] = [n for n in kept if not (t - clear < n[0] < t + clear) or n[2] == "SCRATCH"]
             # sens : la mélodie monte -> antihoraire, descend -> horaire ; sinon on alterne
-            s1, s0 = self.song.slot(t), self.song.slot(t - 1)
-            p1, p0 = (s1 or {}).get("P", 0), (s0 or {}).get("P", 0)
-            d = ((p1 - p0) % 12 + 6) % 12 - 6 if p1 and p0 else 0
-            if d > 0: direction = "CCW"
-            elif d < 0: direction = "CW"
-            else: direction = FLIP[last_dir] if last_dir else "CW"
+            direction = self.scratch_direction(t, last_dir)
             if last_dir == direction and t - start < 16:
                 direction = FLIP[direction]                        # deux scratchs proches : on alterne
             notes.append((float(t), "SCRATCH", "SCRATCH", direction))
             last_dir = direction
+
+    def scratch_direction(self, t, last_dir):
+        """La mélodie monte -> antihoraire, descend -> horaire ; sinon on alterne."""
+        s1, s0 = self.song.slot(t), self.song.slot(t - 1)
+        p1, p0 = (s1 or {}).get("P", 0), (s0 or {}).get("P", 0)
+        d = ((p1 - p0) % 12 + 6) % 12 - 6 if p1 and p0 else 0
+        if d > 0: return "CCW"
+        if d < 0: return "CW"
+        return FLIP[last_dir] if last_dir else "CW"
+
+    def quota(self, key, name, share, notes, start, end, kind):
+        """Nombre de notes de ce genre à créer dans la section ; la fraction restante passe à la suivante."""
+        sec = [n for n in notes if start <= n[0] < end]
+        events = sum(1 for n in sec if kind == "SCRATCH" or n[2] != "SCRATCH")
+        want = share * events - sum(1 for n in sec if n[2] == kind) + self.carry.get((key, name), 0.0)
+        q = max(0, int(want))
+        self.carry[(key, name)] = max(-1.0, min(1.0, want - q))
+        return q
+
+    def add_share_scratches(self, notes, name, start, end, inten, stats):
+        """Des appuis accentués, entourés de temps libre, deviennent des scratchs (aussi à contretemps en HARD/EXPERT)."""
+        if name not in SCRATCH_SHARE or inten < 1:
+            return
+        want = self.quota("scr", name, SCRATCH_SHARE[name], notes, start, end, "SCRATCH")
+        if not want:
+            return
+        clear = SCRATCH_CLEAR_MS[name] / 60000.0 * self.song.bpm
+        spacing = SCRATCH_SPACING[name]
+
+        def room(t, spare):
+            """Notes à retirer pour faire la place du scratch (au plus spare appuis), ou None si ce n'est pas possible."""
+            if any(abs(n[0] - t) < spacing - 1e-6 for n in notes if n[2] == "SCRATCH"):
+                return None
+            zone = [n for n in notes if abs(n[0] - t) > 1e-6
+                    and not neighbours_clear([n], t, clear)]
+            return zone if len(zone) <= spare and all(n[2] == "TAP" for n in zone) else None
+
+        cands = sorted(((self.salience(n[0], "drums"), n[0]) for n in notes
+                        if n[2] == "TAP" and start <= n[0] < end and abs(n[0] * 2 - round(n[0] * 2)) < 1e-6),
+                       reverse=True)
+        on = [t for sc, t in cands if abs(t - round(t)) < 1e-6 and sc > 0.15]
+        off = [t for sc, t in cands if abs(t - round(t)) >= 1e-6 and sc > 0.08] if name in SCRATCH_OFFBEAT else []
+        n_off = SCRATCH_OFFBEAT.get(name, 0.0) * want + self.carry.get(("off", name), 0.0)
+        quota_off = int(n_off)
+        self.carry[("off", name)] = n_off - quota_off
+        done = 0
+        for pool, limit, spare in ((off, quota_off, 1), (on, want, 0)):
+            for t in pool:
+                if done >= limit: break
+                if not any(n[0] == t and n[2] == "TAP" for n in notes): continue
+                zone = room(t, spare)
+                if zone is None: continue
+                for n in zone:
+                    notes.remove(n)
+                    stats["appui retiré pour un scratch"] += 1
+                i = next(k for k, n in enumerate(notes) if n[0] == t and n[2] == "TAP")
+                before = max((n for n in notes if n[2] == "SCRATCH" and n[0] < t), key=lambda n: n[0], default=None)
+                notes[i] = (t, "SCRATCH", "SCRATCH", self.scratch_direction(t, before and before[3]))
+                stats["scratch ajouté"] += 1
+                done += 1
+
+    def add_share_doubles(self, notes, name, cfg, start, end, inten, rng, stats):
+        """Des appuis accentués deviennent des doubles, à la hauteur de l'appui. HARD / EXPERT : d'abord une échelle de
+        trois doubles quand trois frappes se suivent."""
+        if inten < (2 if name == "EASY" else 1):
+            return
+        want = self.quota("dbl", name, DOUBLE_SHARE[name], notes, start, end, "DOUBLE")
+        if not want:
+            return
+        bpm = self.song.bpm
+        clear = DOUBLE_CLEAR_MS[name] / 60000.0 * bpm
+        lane_gap = same_lane_beats(bpm, cfg.get("approach_ms"))
+        window = 10.0 * bpm / 60.0
+        hard = name in ("HARD", "EXPERT")
+
+        def score(t):
+            if abs(t - round(t)) < 1e-6: weight = 1.0
+            elif hard and abs(t * 2 - round(t * 2)) < 1e-6: weight = 0.6
+            else: return 0.0
+            return weight * self.salience(t, "drums")
+
+        def crowded(t):
+            times = [n[0] for n in notes if n[2] == "DOUBLE"] + [t]
+            return any(sum(1 for x in times if a - window < x <= a) > cfg.get("dbl_cap", 99) for a in times)
+
+        def make(t, height=None):
+            i = next((k for k, n in enumerate(notes) if n[0] == t and n[2] == "TAP"), None)
+            if i is None or score(t) <= 0.2 or not neighbours_clear(notes, t, clear) or crowded(t):
+                return False
+            pair = double_pair(notes, t, notes[i][1] if height is None else height, name, rng)
+            if not all(lane_free(notes, ln, t, lane_gap) for ln in pair):
+                return False
+            notes[i] = (t, pair[1], "DOUBLE", pair[0])
+            stats["double ajoutée"] += 1
+            return True
+
+        if hard and inten >= 2 and want >= 3:
+            taps = sorted(n[0] for n in notes if n[2] == "TAP" and start <= n[0] < end and score(n[0]) > 0.2)
+            runs = [r for r in zip(taps, taps[1:], taps[2:])
+                    if all(clear - 1e-6 <= b - a <= LADDER_GAP + 1e-6 for a, b in zip(r, r[1:]))
+                    and all(neighbours_clear(notes, t, clear) for t in r)]
+            if runs:
+                run = max(runs, key=lambda r: sum(map(score, r)))
+                path = rng.choice([(0, 1, 2), (2, 1, 0), (0, 0, 1), (2, 2, 1)])
+                made = sum(make(t, p) for t, p in zip(run, path))
+                want -= made
+                if made == 3: stats["échelle de doubles"] += 1
+        for _, t in sorted(((score(n[0]), n[0]) for n in notes if n[2] == "TAP" and start <= n[0] < end), reverse=True):
+            if want <= 0: break
+            want -= make(t)
 
     def compose(self, name):
         cfg = self.cfg(name)
@@ -1167,6 +1378,9 @@ class Composer:
         self.arrangers[name] = arr
         sec_list = [x for x in self.sections]
         last_dbl = -99.0
+        for key in [k for k in self.carry if k[1] == name]:
+            del self.carry[key]
+        stats = self.enrichment[name] = collections.Counter()
         M = self.song.meter
         accent_every = 2 * M if self.four_floor else (2 if M == 4 else M)
         for start, end, title, focus, inten, *copy in self.sections:
@@ -1240,6 +1454,9 @@ class Composer:
             if "hold_others" in cfg:
                 self.limit_holds(notes, cfg, start, end)
             self.add_scratches(notes, name, start, end, inten)
+            self.add_share_scratches(notes, name, start, end, inten, stats)
+            self.add_share_doubles(notes, name, cfg, start, end, inten, pl.rng, stats)
+            notes.sort(key=lambda n: (n[0], n[1]))
         notes = self.compose_ending(notes, name, cfg, pl)
         notes = fix(notes, self.song.bpm, cfg["approach_ms"])
         self.physical_fixes = getattr(self, "physical_fixes", {})
@@ -1278,7 +1495,9 @@ class Composer:
             if typ in ("TAP", "HOLD"): lastpos["L" if lane in LEFT else "R"] = POS_OF[lane]
             elif typ == "DOUBLE": lastpos = {"L": POS_OF[extra], "R": POS_OF[lane]}
         def pair():
-            opts = [(lastpos["L"], lastpos["R"]), (0, 0), (2, 2), (0, 2), (2, 0), (1, 1)]
+            l, r = lastpos["L"], lastpos["R"]
+            opts = [(l, l), (r, r), (0, 0), (2, 2), (1, 1)]
+            if name == "EXPERT": opts += [(0, 2), (2, 0)]
             return rng.choice(opts)
         hard = name in ("HARD", "EXPERT")
         if kind == "fade":
@@ -1544,17 +1763,19 @@ class Placer:
         if "repeat" in self.cfg:
             # paire choisie selon le flux : proche de la position actuelle des mains, symétrique ou croisée,
             # jamais la même que l'une des deux précédentes
+            # même hauteur ; EXPERT seul ose des hauteurs différentes
+            diagonal = self.name == "EXPERT" and self.rng.random() < DIAGONAL_SHARE
             w = {}
             for a_ in range(3):
                 for b_ in range(3):
-                    x = 1.5 if a_ == b_ else 1.0 if a_ + b_ == 2 else 0.7
-                    x *= 1.5 if abs(a_ - self.pos["L"]) <= 1 and abs(b_ - self.pos["R"]) <= 1 else 1.0
+                    if (a_ != b_) != diagonal: continue
+                    x = 1.5 if abs(a_ - self.pos["L"]) <= 1 and abs(b_ - self.pos["R"]) <= 1 else 1.0
                     if (a_, b_) in self.last_pairs[-2:]: x *= 0.15
                     w[(a_, b_)] = x
             a, b = weighted(self.rng, w)
             self.last_pairs.append((a, b))
         else:
-            a, b = [(0, 0), (2, 2), (1, 1), (0, 2), (2, 0)][self.dbl_cycle % 5]
+            a, b = [(0, 0), (2, 2), (1, 1)][self.dbl_cycle % 3]
         self.dbl_cycle += 1
         self.pos["L"], self.pos["R"] = a, b
         self.prev_t = t
@@ -1710,11 +1931,13 @@ def physical_pass(notes, name, bpm, stats=None):
                 for e in near: e.dead = True; st["appui retiré près d'une double"] += 1
             else:
                 d.typ, d.extra = "TAP", None; st["double -> appui (trop serrée)"] += 1
-    # 5. EASY : écart minimal entre deux événements (jamais une double ni une tenue retirée)
+    # 5. EASY : écart minimal entre deux événements (une tenue n'est jamais retirée)
     if name == "EASY":
         g, prev = sp["gap_ms"] / beat_ms, None
         for e in sorted(live(), key=lambda e: e.b):
             if prev is not None and e.b - prev.b < g - 1e-6:
+                for x in (e, prev):                   # une double serrée (jointure de sections) redevient un appui
+                    if x.typ == "DOUBLE": x.typ, x.extra = "TAP", None; st["EASY : double -> appui (trop serrée)"] += 1
                 if e.typ == "TAP": e.dead = True; st["EASY : écart trop court"] += 1; continue
                 if prev.typ == "TAP": prev.dead = True; st["EASY : écart trop court"] += 1
             prev = e
@@ -1971,7 +2194,7 @@ def run(args, log=print):
         if arr:
             report.append("         personnalité : " + ", ".join(FEELS[k] for k in arr.favorites[:3]))
             report.append("         forme : " + ", ".join(f"{v} {k}" for k, v in arr.forms.most_common()))
-            for feel in ("pedal_return", "relay_pair", "turnaround", "oompah", "push_land", "contour", "orbit"):
+            for feel in ("pedal_return", "relay_pair", "turnaround", "oompah", "push_land", "doubletap", "contour", "orbit"):
                 detail = arr.realization.get(feel)
                 if detail:
                     report.append(f"         {FEELS[feel]} : {detail['preserved']}/{detail['requested']} gestes préservés, "
@@ -1979,6 +2202,9 @@ def run(args, log=print):
         fixes = getattr(comp, "physical_fixes", {}).get(d)
         if fixes:
             report.append("         passe physique : " + ", ".join(f"{v} {k}" for k, v in fixes.most_common()))
+        added = comp.enrichment.get(d)
+        if added:
+            report.append("         ajouts : " + ", ".join(f"{v} {k}" for k, v in added.most_common()))
         report.append(f"         fin : {getattr(comp, 'ending_desc', '?')}")
     if warnings:
         report += ["", "À vérifier :"] + [f"  - {w}" for w in warnings]
