@@ -9248,6 +9248,52 @@
       "source_sha256": "d822a70c100cc3978f5806bc1bf23b87959f5c6ca7fb83e8632359a2dc787742"
     },
     {
+      "id": "community-317",
+      "version": 1,
+      "title": "Ref:rain",
+      "artist": "Aimer",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=mvkbCZfwWzA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 254,
+          "bpm": 156.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 364,
+          "bpm": 156.0
+        },
+        {
+          "name": "HARD",
+          "notes": 513,
+          "bpm": 156.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 615,
+          "bpm": 156.0
+        }
+      ],
+      "duration_s": 269.8,
+      "size_bytes": 5894233,
+      "has_video": false,
+      "zip": "songs/community-317-v1.zip",
+      "zip_bytes": 5860874,
+      "sha256": "096ed3170c4f932515c5552de9b46e88c4e77eb8fa03150d4a8535b2529edc7f",
+      "thumb": "thumbs/community-317-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 317,
+      "local_id": "aimer_ref_rain",
+      "previous_objects": [],
+      "source_sha256": "ee256d88acd351f702f9586b60dca8848d8563e4c1e3ea8c99fd3d6f53cdc025"
+    },
+    {
       "id": "community-83",
       "version": 1,
       "title": "Renai Circulation (TV Size)",
