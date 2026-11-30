@@ -5292,6 +5292,52 @@
       "source_sha256": "cc51acdc868d57175874d231f67457d6fac0d08cc01b77bd17e4090a22ccc94b"
     },
     {
+      "id": "community-318",
+      "version": 1,
+      "title": "Homura",
+      "artist": "LiSA",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=4DxL6IKmXx4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 280,
+          "bpm": 152.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 393,
+          "bpm": 152.0
+        },
+        {
+          "name": "HARD",
+          "notes": 571,
+          "bpm": 152.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 662,
+          "bpm": 152.0
+        }
+      ],
+      "duration_s": 301.4,
+      "size_bytes": 6629536,
+      "has_video": false,
+      "zip": "songs/community-318-v1.zip",
+      "zip_bytes": 6588387,
+      "sha256": "1aa99795c6ae5b2bb4161e987cc2b24e31164e49c077accd2420c07632fe8cf7",
+      "thumb": "thumbs/community-318-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 318,
+      "local_id": "lisa_homura",
+      "previous_objects": [],
+      "source_sha256": "04fe947d1a36f57452e2ec67a472da3e5b410c425f2f57cf1c21bd8782b45334"
+    },
+    {
       "id": "community-182",
       "version": 1,
       "title": "Hopes and Dreams",
