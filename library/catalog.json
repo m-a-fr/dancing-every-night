@@ -10674,6 +10674,52 @@
       "source_sha256": "ef608859f41106b24a67e29e2d0742799182de4d15a60b6ba83544f4af1cfc49"
     },
     {
+      "id": "community-313",
+      "version": 1,
+      "title": "The Beginning",
+      "artist": "ONE OK ROCK",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Hh9yZWeTmVM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 309,
+          "bpm": 182.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 442,
+          "bpm": 182.0
+        },
+        {
+          "name": "HARD",
+          "notes": 611,
+          "bpm": 182.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 724,
+          "bpm": 182.0
+        }
+      ],
+      "duration_s": 313.8,
+      "size_bytes": 7056311,
+      "has_video": false,
+      "zip": "songs/community-313-v1.zip",
+      "zip_bytes": 6990691,
+      "sha256": "4624d2e29e1b10b67ea5fdae629ba8ee265fd432966ed14dc927dd6d38b4dc7a",
+      "thumb": "thumbs/community-313-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 313,
+      "local_id": "one_ok_rock_the_beginning",
+      "previous_objects": [],
+      "source_sha256": "f6eff5eb66780ad19f482e157b3446986c1f05dd6ae2ec3133fbdbe48451f3ec"
+    },
+    {
       "id": "community-203",
       "version": 1,
       "title": "The Blessing (TV Size)",
