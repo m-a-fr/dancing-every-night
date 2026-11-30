@@ -11318,6 +11318,52 @@
       "source_sha256": "1ae9f19ad708c03ba72d96a56e1a5f3fa0014531b0a87bf1b47274e6ffc690c9"
     },
     {
+      "id": "community-312",
+      "version": 1,
+      "title": "Uchiage Hanabi",
+      "artist": "DAOKO x Kenshi Yonezu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=-tKVN2mAKRI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 298,
+          "bpm": 192.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 393,
+          "bpm": 192.0
+        },
+        {
+          "name": "HARD",
+          "notes": 543,
+          "bpm": 192.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 638,
+          "bpm": 192.0
+        }
+      ],
+      "duration_s": 292.6,
+      "size_bytes": 6434816,
+      "has_video": false,
+      "zip": "songs/community-312-v1.zip",
+      "zip_bytes": 6391876,
+      "sha256": "197efa6807eb9d547b6403260cde7b2ae83e610c059eadb02846290a371ec726",
+      "thumb": "thumbs/community-312-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 312,
+      "local_id": "daoko_yonezu_uchiage_hanabi",
+      "previous_objects": [],
+      "source_sha256": "778f4baf4dc7252a6cd6a7a8b80c164608b1c97fc2d34373d1302ea5903880df"
+    },
+    {
       "id": "community-12",
       "version": 1,
       "title": "Umi's Secret (Chiptune Mix)",
