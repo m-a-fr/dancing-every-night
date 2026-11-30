@@ -9846,6 +9846,52 @@
       "source_sha256": "5a20ccd9f8b3a914e8bd268722456bc66645231b5834f24b4eb396ed905c2844"
     },
     {
+      "id": "community-324",
+      "version": 1,
+      "title": "Rydeen",
+      "artist": "Yellow Magic Orchestra",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Yxep-gS-Btg",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 246,
+          "bpm": 142.66
+        },
+        {
+          "name": "NORMAL",
+          "notes": 372,
+          "bpm": 142.66
+        },
+        {
+          "name": "HARD",
+          "notes": 553,
+          "bpm": 142.66
+        },
+        {
+          "name": "EXPERT",
+          "notes": 635,
+          "bpm": 142.66
+        }
+      ],
+      "duration_s": 258.3,
+      "size_bytes": 7558472,
+      "has_video": false,
+      "zip": "songs/community-324-v1.zip",
+      "zip_bytes": 7498699,
+      "sha256": "4e8e55d99f51b833dea99205a9407443e4cbf5ed7d4e1366ddc2747c818ac628",
+      "thumb": "thumbs/community-324-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 324,
+      "local_id": "ymo_rydeen",
+      "previous_objects": [],
+      "source_sha256": "fc62b71b2f237df74e988d29beb461086df3e8407e5e419e9d78f7c674ed0e0c"
+    },
+    {
       "id": "community-208",
       "version": 1,
       "title": "Sayonara Planet Wars (Full Version)",
