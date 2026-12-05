@@ -1244,6 +1244,52 @@
       "source_sha256": "929abf3b2699c3354615951fc8b974897c8c46187d2b9ae51389f0efe5ed381d"
     },
     {
+      "id": "community-354",
+      "version": 1,
+      "title": "Betelgeuse",
+      "artist": "Yuuri",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=cbqvxDTLMps",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 278,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 382,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 495,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 632,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 291.4,
+      "size_bytes": 6346947,
+      "has_video": false,
+      "zip": "songs/community-354-v1.zip",
+      "zip_bytes": 6290524,
+      "sha256": "21e301d4967be4e9c5038b07b1f28d8e235ca49e33265e526ed43ec280a845af",
+      "thumb": "thumbs/community-354-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 354,
+      "local_id": "yuuri_betelgeuse",
+      "previous_objects": [],
+      "source_sha256": "bc74170f5f952c3bb3dcdf68ac310ede5b275b075aefb9c9b2c2cc08e9be3d37"
+    },
+    {
       "id": "community-185",
       "version": 1,
       "title": "BIG SHOT",
