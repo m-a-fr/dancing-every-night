@@ -2762,6 +2762,52 @@
       "source_sha256": "369d1c60d24e4af3321897d3ed6f19640f50787d70519431b2410316d993a26f"
     },
     {
+      "id": "community-349",
+      "version": 1,
+      "title": "Chronos",
+      "artist": "Stereo Dive Foundation",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 71,
+          "bpm": 100.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 123,
+          "bpm": 100.0
+        },
+        {
+          "name": "HARD",
+          "notes": 186,
+          "bpm": 100.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 226,
+          "bpm": 100.0
+        }
+      ],
+      "duration_s": 89.3,
+      "size_bytes": 9649632,
+      "has_video": true,
+      "zip": "songs/community-349-v1.zip",
+      "zip_bytes": 9615504,
+      "sha256": "567f438d1c9b172996ad1c7be7bf228fbea8f5ec6e17eb4b41bd7c4a3c35bbcf",
+      "thumb": "thumbs/community-349-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 349,
+      "local_id": "shokugeki_no_s_ma_opening_6_tv_60fps",
+      "previous_objects": [],
+      "source_sha256": "8a14f186698074d376b3f5dab898c486c77e8c413ad044d5c81e884f2bfea61d"
+    },
+    {
       "id": "community-62",
       "version": 1,
       "title": "Cirno's Perfect Math Class (PV Edit)",
