@@ -4142,6 +4142,52 @@
       "source_sha256": "6ec6a6e4da0efe86dbdef7f799c14fb39c19fac7874c1083849f636de03041a3"
     },
     {
+      "id": "community-379",
+      "version": 1,
+      "title": "FLY AGAIN",
+      "artist": "MAN WITH A MISSION",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=1QEKNvw4DPU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 242,
+          "bpm": 141.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 379,
+          "bpm": 141.0
+        },
+        {
+          "name": "HARD",
+          "notes": 532,
+          "bpm": 141.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 596,
+          "bpm": 141.0
+        }
+      ],
+      "duration_s": 267.0,
+      "size_bytes": 5793424,
+      "has_video": false,
+      "zip": "songs/community-379-v1.zip",
+      "zip_bytes": 5762578,
+      "sha256": "c70febe85eb773194ae2254e3d55e2c2ef06eca6f002eaf027baed9f9597dffa",
+      "thumb": "thumbs/community-379-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 379,
+      "local_id": "mwam_fly_again",
+      "previous_objects": [],
+      "source_sha256": "e0541244f19a006f0a7d807cd9f629c44aa665209c9320f6f69bac0c338385ea"
+    },
+    {
       "id": "community-132",
       "version": 1,
       "title": "FLY HIGH!! (TV Size)",
