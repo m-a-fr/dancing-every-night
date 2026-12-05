@@ -4740,6 +4740,52 @@
       "source_sha256": "3d299722882d6a99772a6564d7621f1271d2d7458aa101418502748d2ab6011e"
     },
     {
+      "id": "community-352",
+      "version": 1,
+      "title": "Hadaka no Kokoro",
+      "artist": "Aimyon",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=yOAwvRmVIyo",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 255,
+          "bpm": 148.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 379,
+          "bpm": 148.0
+        },
+        {
+          "name": "HARD",
+          "notes": 531,
+          "bpm": 148.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 641,
+          "bpm": 148.0
+        }
+      ],
+      "duration_s": 317.3,
+      "size_bytes": 6698552,
+      "has_video": false,
+      "zip": "songs/community-352-v1.zip",
+      "zip_bytes": 6641554,
+      "sha256": "f5173d5752eb44126274c2299e78a93997457e94a818ca08874b160476742b40",
+      "thumb": "thumbs/community-352-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 352,
+      "local_id": "aimyon_hadaka_no_kokoro",
+      "previous_objects": [],
+      "source_sha256": "9613aa3a7e688cbe6b9408965c3fff8eb653e5cbc82b979514ff386c00ece9f4"
+    },
+    {
       "id": "community-316",
       "version": 1,
       "title": "Hakujitsu",
