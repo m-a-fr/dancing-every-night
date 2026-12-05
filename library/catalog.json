@@ -4142,6 +4142,52 @@
       "source_sha256": "0cc85ecad7d14ebc2acac5833fe98668206f7c55490b6aacbf5600e5ed920fe9"
     },
     {
+      "id": "community-369",
+      "version": 1,
+      "title": "Flyday Chinatown",
+      "artist": "Yasuha",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=g0p_jI6T2WQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 184,
+          "bpm": 123.16
+        },
+        {
+          "name": "NORMAL",
+          "notes": 283,
+          "bpm": 123.16
+        },
+        {
+          "name": "HARD",
+          "notes": 413,
+          "bpm": 123.16
+        },
+        {
+          "name": "EXPERT",
+          "notes": 498,
+          "bpm": 123.16
+        }
+      ],
+      "duration_s": 209.9,
+      "size_bytes": 5185318,
+      "has_video": false,
+      "zip": "songs/community-369-v1.zip",
+      "zip_bytes": 5157562,
+      "sha256": "a4a711aed4612de7e4b221f47528b8cc983ded29cdc1ca946983edbc63a4e990",
+      "thumb": "thumbs/community-369-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 369,
+      "local_id": "yasuha_flyday_chinatown",
+      "previous_objects": [],
+      "source_sha256": "dbae61fc84963e766c96907f9978b5ea3281befa3d2a0bd6727af2fa50ac4397"
+    },
+    {
       "id": "community-42",
       "version": 1,
       "title": "FREEDOM DiVE",
