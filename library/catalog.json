@@ -3176,6 +3176,52 @@
       "source_sha256": "354ebdc9fc082428feb4f56ee0998c8614c19b7cad02cd92426e2b012a99f9ab"
     },
     {
+      "id": "community-287",
+      "version": 1,
+      "title": "Crimson Sky",
+      "artist": "Harvey Guillén, Bryce Pinkham",
+      "pack": "Helluva Boss",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 175,
+          "bpm": 140.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 263,
+          "bpm": 140.0
+        },
+        {
+          "name": "HARD",
+          "notes": 392,
+          "bpm": 140.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 452,
+          "bpm": 140.0
+        }
+      ],
+      "duration_s": 183.0,
+      "size_bytes": 18002403,
+      "has_video": true,
+      "zip": "songs/community-287-v1.zip",
+      "zip_bytes": 17875883,
+      "sha256": "b707a90366fba2d2fb710377f166cb0ebde92b407d27cdc321c65e5707be8725",
+      "thumb": "thumbs/community-287-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "Foxx",
+      "issue": 287,
+      "local_id": "crimson_sky",
+      "previous_objects": [],
+      "source_sha256": "b509559435240d1da0a406994c64bce0beb6925aa367f87e199a1e93d2c905f8"
+    },
+    {
       "id": "community-64",
       "version": 1,
       "title": "crossing field (TV Size)",
