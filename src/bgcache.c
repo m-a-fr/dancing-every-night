@@ -10,17 +10,6 @@ static BgCacheSlot *find_slot(BgCache *c, const char *path) {
     return NULL;
 }
 
-/* Niveaux de gris un peu contrastés (+30 %, +8 % de luminosité, comme la maquette) : fait dans le fil de décodage,
-   donc sans coût à l'écran, et valable pour n'importe quelle image (cartes de la communauté comprises). */
-static void to_grayscale(unsigned char *px, int count) {
-    for (int i = 0; i < count; i++, px += 4) {
-        float l = (px[0] * 0.299f + px[1] * 0.587f + px[2] * 0.114f) / 255.0f;
-        float v = ((l - 0.5f) * 1.3f + 0.5f) * 1.08f;
-        unsigned char g = (unsigned char)(v < 0.0f ? 0.0f : v > 1.0f ? 255.0f : v * 255.0f);
-        px[0] = px[1] = px[2] = g;
-    }
-}
-
 /* Vignette : recadrage centré au format tw x th (comme un « cover » CSS) puis réduction par moyenne des pixels
    couverts. Retourne un nouveau tampon RGBA (malloc, libérable par stbi_image_free), NULL si mémoire insuffisante. */
 static unsigned char *shrink_cover(const unsigned char *px, int w, int h, int tw, int th) {
@@ -66,7 +55,6 @@ static int decode_thread(void *arg) {
         int w = 0, h = 0, n;
         unsigned char *px = stbi_load(path, &w, &h, &n, 4);   /* hors verrou : c'est la partie lente */
         if (!px) fprintf(stderr, "bgcache: impossible de charger '%s'\n", path);
-        else if (c->grayscale) to_grayscale(px, w * h);   /* bichromie du menu : la teinte vient d'un dégradé en multiply */
         if (px && c->thumb_w > 0 && c->thumb_h > 0) {
             unsigned char *small = shrink_cover(px, w, h, c->thumb_w, c->thumb_h);
             stbi_image_free(px);

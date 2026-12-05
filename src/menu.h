@@ -101,13 +101,9 @@ typedef struct {
     Preview    preview;     /* extrait musical de la sélection, joué en boucle */
     /* Animations (état d'affichage, avancé par menu_update) */
     float      time;        /* secondes depuis l'ouverture : pulsation de la sélection */
-    float      cursor;      /* position affichée de la cascade, en rangs (rejoint la sélection ; peut sortir de
-                               0..count-1 pour boucler par le chemin le plus court) */
+    float      cursor;      /* position affichée de la liste, en rangs (rejoint la sélection) */
     float      info_t;      /* apparition de la fiche : 1 = affichée (changement instantané, sans fondu) */
     int        info_song;   /* élément (chanson ou pack) affiché dans la fiche, -1 = à renouveler */
-    float      change_t;    /* secondes depuis le dernier changement de sélection (éclaboussure, gerbe, décor) */
-    int        deco_prev;   /* élément précédent : le décor glisse de ses positions vers les nouvelles (-1 = aucun) */
-    float      beat_ms;     /* horloge du tempo, en ms dans la piste ; recalée sur l'extrait musical quand il joue */
 } Menu;
 
 /* Scanne assets/charts/ et charge les meilleurs scores */

@@ -598,6 +598,7 @@ void game_update(Game *g, const Input *in, float dt) {
     in = &all;
     update_downloads(g);
     g->rhythm.hide_title = g->paused;
+    g->rhythm.hide_popups = g->paused || g->countdown_ms > 0.0f;
 
     if (g->screen == SCREEN_TITLE) {
         title_update(&g->title, dt);

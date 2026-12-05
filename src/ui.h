@@ -46,12 +46,6 @@ SDL_Color ui_alpha(SDL_Color c, Uint8 a);
 
 /* Fond bleu nuit, quadrillé si grid ; alpha < 255 pour le poser en voile sur une image */
 void ui_backdrop(SDL_Renderer *r, Uint8 alpha, bool grid);
-/* Bichromie « Cascade pop » : dégradé violet -> rose posé en multiply sur tout l'écran (sur une image déjà en
-   niveaux de gris, il la teinte ; voir bgcache.grayscale). */
-void ui_duotone(SDL_Renderer *r);
-/* Voile d'encre dégressif depuis la gauche (lisibilité de la liste) : opaque à 90 % jusqu'à 36 % de la largeur,
-   55 % à mi-écran, nul aux trois quarts. */
-void ui_veil_left(SDL_Renderer *r);
 /* Voile d'encre en dégradé horizontal : n arrêts (n <= 8), abscisses 0..1 de l'écran et opacités 0..1 */
 void ui_veil_gradient(SDL_Renderer *r, const float *stop_x, const float *stop_a, int n);
 /* Lissage des bords des formes pleines en polygones (cartes, étiquettes, éclaboussures, tampon, étoiles) : le

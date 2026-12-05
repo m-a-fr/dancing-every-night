@@ -78,21 +78,6 @@ void ui_approach(float *v, float target, float speed, float dt) {
     if (fabsf(target - *v) < 0.001f) *v = target;
 }
 
-void ui_duotone(SDL_Renderer *r) {
-    /* dégradé à 115° (CSS) : violet en haut à gauche, rose en bas à droite */
-    const SDL_Color a = CH_VIOLET, b = CH_DUO_PINK;
-    SDL_Color mid1 = { (Uint8)(a.r + (b.r - a.r) * 0.3f), (Uint8)(a.g + (b.g - a.g) * 0.3f), (Uint8)(a.b + (b.b - a.b) * 0.3f), 255 };
-    SDL_Color mid2 = { (Uint8)(a.r + (b.r - a.r) * 0.75f), (Uint8)(a.g + (b.g - a.g) * 0.75f), (Uint8)(a.b + (b.b - a.b) * 0.75f), 255 };
-    SDL_Vertex v[4] = {
-        { {0, 0}, a, {0, 0} }, { {SCREEN_W, 0}, mid2, {0, 0} },
-        { {SCREEN_W, SCREEN_H}, b, {0, 0} }, { {0, SCREEN_H}, mid1, {0, 0} },
-    };
-    const int idx[6] = { 0, 1, 2, 0, 2, 3 };
-    SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_MOD);
-    SDL_RenderGeometry(r, NULL, v, 4, idx, 6);
-    SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
-}
-
 void ui_veil_gradient(SDL_Renderer *r, const float *stop_x, const float *stop_a, int n) {
     enum { MAX_STOPS = 8 };
     SDL_Vertex v[MAX_STOPS * 2];
@@ -110,12 +95,6 @@ void ui_veil_gradient(SDL_Renderer *r, const float *stop_x, const float *stop_a,
     }
     SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
     SDL_RenderGeometry(r, NULL, v, n * 2, idx, k);
-}
-
-void ui_veil_left(SDL_Renderer *r) {
-    static const float STOP_X[5] = { 0.0f, 0.36f, 0.55f, 0.78f, 1.0f };
-    static const float STOP_A[5] = { 0.9f, 0.9f, 0.55f, 0.0f, 0.0f };
-    ui_veil_gradient(r, STOP_X, STOP_A, 5);
 }
 
 bool ui_poly_append(SDL_Vertex *v, int *nv, int vmax, int *idx, int *ni, int imax, const SDL_FPoint *p, int n,

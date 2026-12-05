@@ -804,6 +804,7 @@ static void draw_combo(const RhythmState *rh, SDL_Renderer *r, const Font *font)
 
 static void draw_hud(const RhythmState *rh, SDL_Renderer *r, const Font *font) {
     draw_score(rh, r, font);
+    if (rh->hide_popups) return;
     draw_judgment(rh, r, font);
     draw_combo(rh, r, font);
 }

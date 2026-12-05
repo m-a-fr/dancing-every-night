@@ -4,6 +4,13 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Visual fixes
+- The delete confirmation matches the rest of the game and marks the delete button as destructive.
+- Resuming from pause no longer draws the countdown over the combo.
+- Packs read "1 song" and "difficulties".
+- The empty song list explains how to get songs.
+- The pink flash on the beat is gone from the song list.
+
 ### Back where you were
 - The song list opens on the song and difficulty you last chose, even after restarting the game.
 - When songs are sorted by title or artist, L and R jump from letter to letter.

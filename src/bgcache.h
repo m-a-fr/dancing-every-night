@@ -25,7 +25,6 @@ typedef struct {
     SDL_mutex    *lock;
     SDL_cond     *cond;
     bool          quit;
-    bool          grayscale;    /* fixé avant le premier bgcache_want : images converties en niveaux de gris au décodage */
     int           thumb_w, thumb_h;   /* idem : > 0 = vignettes, images recadrées et réduites à cette taille au décodage */
     int           slot_count;   /* textures gardées (BGCACHE_SLOTS par défaut, au plus BGCACHE_SLOTS_MAX) */
     /* partagé avec le fil de décodage (sous lock) */

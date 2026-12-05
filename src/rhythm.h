@@ -58,6 +58,7 @@ typedef struct {
     bool         finished;            /* toutes les notes résolues : écran de résultats */
     bool         has_next;            /* une chanson suit dans la liste : Triangle proposé aux résultats */
     bool         hide_title;          /* pause : le bandeau du titre ne transparaît pas derrière l'en-tête */
+    bool         hide_popups;         /* pause et reprise : ni jugement ni combo sous le compte à rebours */
     Judgment     popup_judgment;      /* dernier jugement affiché au centre */
     const char  *popup_text;
     float        popup_timer;         /* ms restantes */
