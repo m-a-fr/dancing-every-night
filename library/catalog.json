@@ -6994,6 +6994,52 @@
       "source_sha256": "f14b26c25975062e074fe6ee8f53336cece45f4267d4be674c5f7b9202d574f3"
     },
     {
+      "id": "community-372",
+      "version": 1,
+      "title": "Kimi no Shiranai Monogatari",
+      "artist": "supercell",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=jpV5jeFlt_E",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 341,
+          "bpm": 165.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 481,
+          "bpm": 165.0
+        },
+        {
+          "name": "HARD",
+          "notes": 737,
+          "bpm": 165.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 863,
+          "bpm": 165.0
+        }
+      ],
+      "duration_s": 355.9,
+      "size_bytes": 7783316,
+      "has_video": false,
+      "zip": "songs/community-372-v1.zip",
+      "zip_bytes": 7739089,
+      "sha256": "75eac097dc4ee6a1c83e679e19e32009e67a9f7e3517521bc3ff017224a623ea",
+      "thumb": "thumbs/community-372-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 372,
+      "local_id": "supercell_kimi_no_shiranai",
+      "previous_objects": [],
+      "source_sha256": "11a06bf17e084bd0ffc195c0111b1111d4788f95042a878fc6e7f72a88cf3614"
+    },
+    {
       "id": "community-71",
       "version": 1,
       "title": "KING",
