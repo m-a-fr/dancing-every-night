@@ -11180,6 +11180,52 @@
       "source_sha256": "dc4129a4670fdc723c32bb94de3090f261d526b73295a4f6a2b75643162c7871"
     },
     {
+      "id": "community-337",
+      "version": 1,
+      "title": "Run It",
+      "artist": "Jelly Roll",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 140,
+          "bpm": 127.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 214,
+          "bpm": 127.0
+        },
+        {
+          "name": "HARD",
+          "notes": 306,
+          "bpm": 127.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 373,
+          "bpm": 127.0
+        }
+      ],
+      "duration_s": 159.4,
+      "size_bytes": 18958450,
+      "has_video": true,
+      "zip": "songs/community-337-v1.zip",
+      "zip_bytes": 18806473,
+      "sha256": "18e7e488049e3c636565064dc6225e42e741b1439d8b9964f2d754eb2ac2b39f",
+      "thumb": "thumbs/community-337-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 337,
+      "local_id": "run_it_jelly_roll_sonic_the_hedgehog_3_l",
+      "previous_objects": [],
+      "source_sha256": "35bdbd90de5f5873dddf7997eb532d3d37e109737df4d8b6b33e4c85fd847f56"
+    },
+    {
       "id": "community-324",
       "version": 1,
       "title": "Rydeen",
