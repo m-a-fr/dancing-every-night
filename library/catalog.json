@@ -11134,6 +11134,52 @@
       "source_sha256": "7a79f417b2a140835212eb43c350f86a602c5bb615962dc6b8754be9bfe71010"
     },
     {
+      "id": "community-345",
+      "version": 1,
+      "title": "Rising Rainbow",
+      "artist": "Misokkasu",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 103,
+          "bpm": 195.09
+        },
+        {
+          "name": "NORMAL",
+          "notes": 130,
+          "bpm": 195.09
+        },
+        {
+          "name": "HARD",
+          "notes": 183,
+          "bpm": 195.09
+        },
+        {
+          "name": "EXPERT",
+          "notes": 228,
+          "bpm": 195.09
+        }
+      ],
+      "duration_s": 89.9,
+      "size_bytes": 9845911,
+      "has_video": true,
+      "zip": "songs/community-345-v1.zip",
+      "zip_bytes": 9803975,
+      "sha256": "5f326f18540d05db0c9aa8ed545f5f6392eb1c5b570285ea3154689069b38a4d",
+      "thumb": "thumbs/community-345-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 345,
+      "local_id": "shokugeki_no_soma_op_2_opening_2",
+      "previous_objects": [],
+      "source_sha256": "7b3d8ff2438df05a628f6a1bc2457e782ccb5fadb0daaf51aa41515d8f774de0"
+    },
+    {
       "id": "community-280",
       "version": 1,
       "title": "River (TV Size)",
