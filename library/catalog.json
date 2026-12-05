@@ -6672,6 +6672,52 @@
       "source_sha256": "e4172964548e116c6fa706bc8cf626d7b7240e10311da84b36434c28ea62ff62"
     },
     {
+      "id": "community-363",
+      "version": 1,
+      "title": "Kawaii Dake ja Dame desu ka?",
+      "artist": "CUTIE STREET",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=jZqTz1G8G04",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 254,
+          "bpm": 172.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 357,
+          "bpm": 172.0
+        },
+        {
+          "name": "HARD",
+          "notes": 515,
+          "bpm": 172.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 634,
+          "bpm": 172.0
+        }
+      ],
+      "duration_s": 254.4,
+      "size_bytes": 6229362,
+      "has_video": false,
+      "zip": "songs/community-363-v1.zip",
+      "zip_bytes": 6195114,
+      "sha256": "e1800def9b53b5c78f4751a9ec89798c45b350329808e23f1f619b7cbdf61111",
+      "thumb": "thumbs/community-363-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 363,
+      "local_id": "cutie_street_kawaii",
+      "previous_objects": [],
+      "source_sha256": "d4c18c0190e8de4b4b38098268196a43b9d50cdcff3963016d5a9836fed6518f"
+    },
+    {
       "id": "community-51",
       "version": 1,
       "title": "Kawaki wo Ameku (TV Size)",
