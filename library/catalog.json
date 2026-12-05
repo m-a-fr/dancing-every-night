@@ -7086,6 +7086,52 @@
       "source_sha256": "fe6dacdae147f2cbd2fa36d927269adb0119dac5793b13de1567a5bd0b839cac"
     },
     {
+      "id": "community-343",
+      "version": 1,
+      "title": "Kibō no Uta",
+      "artist": "Ultra Tower",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 92,
+          "bpm": 177.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 121,
+          "bpm": 177.0
+        },
+        {
+          "name": "HARD",
+          "notes": 180,
+          "bpm": 177.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 222,
+          "bpm": 177.0
+        }
+      ],
+      "duration_s": 90.0,
+      "size_bytes": 9701575,
+      "has_video": true,
+      "zip": "songs/community-343-v1.zip",
+      "zip_bytes": 9670153,
+      "sha256": "4347121781141e6efa3c9c6ca479f2c5187f77fd6b70f17612d09d9a5ac6a310",
+      "thumb": "thumbs/community-343-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 343,
+      "local_id": "food_wars_shokugeki_no_soma_opening_1_10",
+      "previous_objects": [],
+      "source_sha256": "b65c6d5c3c77c73850eab58533e5252a09aa3e6ffe2b5783298f5efa1f292f3f"
+    },
+    {
       "id": "community-117",
       "version": 1,
       "title": "KICK BACK (TV Size)",
