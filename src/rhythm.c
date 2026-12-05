@@ -279,6 +279,12 @@ static void judge_note(RhythmState *rh, Button lane, Judgment j) {
     judge_event(rh, lane, BTN_COUNT, j, 1, false);
 }
 
+/* Sens d'un GOOD (delta > 0 : en retard), pour aider à régler sa synchro */
+static void count_timing(RhythmState *rh, Judgment j, float delta) {
+    if (j != JUDGE_GOOD) return;
+    if (delta > 0.0f) rh->late_count++; else rh->early_count++;
+}
+
 /* Une scratch manquée ne casse pas le combo */
 static void judge_scratch(RhythmState *rh, Judgment j) {
     judge_event(rh, BTN_COUNT, BTN_COUNT, j, 1, true);
@@ -328,6 +334,7 @@ void rhythm_restart(RhythmState *rh) {
     rh->combo = 0;
     rh->score = 0;
     rh->max_combo = 0;
+    rh->early_count = rh->late_count = 0;
     rh->finished = false;
     rh->popup_timer = 0.0f;
     rh->score_display = 0.0f;
@@ -428,13 +435,14 @@ void rhythm_update(RhythmState *rh, const Input *in, float dt) {
             float delta = rh->song_time_ms - hit_time;
             if (fabsf(delta) <= WINDOW_GOOD_MS) {
                 Judgment jd = (fabsf(delta) <= WINDOW_PERFECT_MS) ? JUDGE_PERFECT : JUDGE_GOOD;
-                if (!nr->a_hit && in->pressed[note->lane])  { nr->a_hit = true; nr->ja = jd; }
-                if (!nr->b_hit && in->pressed[note->lane2]) { nr->b_hit = true; nr->jb = jd; }
+                if (!nr->a_hit && in->pressed[note->lane])  { nr->a_hit = true; nr->ja = jd; if (jd == JUDGE_GOOD) nr->good_delta = delta; }
+                if (!nr->b_hit && in->pressed[note->lane2]) { nr->b_hit = true; nr->jb = jd; if (jd == JUDGE_GOOD) nr->good_delta = delta; }
             }
             if (nr->a_hit && nr->b_hit) {
                 Judgment j = nr->ja > nr->jb ? nr->ja : nr->jb;
                 nr->judged = true;
                 nr->judgment = j;
+                count_timing(rh, j, nr->good_delta);
                 judge_event(rh, note->lane, note->lane2, j, 2, false);
             } else if (delta > WINDOW_GOOD_MS) {
                 nr->judged = true;
@@ -455,6 +463,7 @@ void rhythm_update(RhythmState *rh, const Input *in, float dt) {
                 Judgment j = (fabsf(delta) <= SCRATCH_WINDOW_PERFECT_MS) ? JUDGE_PERFECT : JUDGE_GOOD;
                 nr->judged = true;
                 nr->judgment = j;
+                count_timing(rh, j, delta);
                 judge_scratch(rh, j);
             } else if (delta > SCRATCH_WINDOW_GOOD_MS) {
                 nr->judged = true;
@@ -472,6 +481,7 @@ void rhythm_update(RhythmState *rh, const Input *in, float dt) {
                 Judgment j = (fabsf(delta) <= WINDOW_PERFECT_MS) ? JUDGE_PERFECT : JUDGE_GOOD;
                 nr->judged = true;
                 nr->judgment = j;
+                count_timing(rh, j, delta);
                 judge_note(rh, note->lane, j);
             } else if (delta > WINDOW_GOOD_MS) {
                 nr->judged = true;
@@ -495,6 +505,7 @@ void rhythm_update(RhythmState *rh, const Input *in, float dt) {
                 rh->lane_hold[note->lane] = (LaneHold){
                     .active = true, .hit_time_ms = hit_time, .duration_ms = (float)note->duration_ms
                 };
+                count_timing(rh, j, delta);
                 judge_note(rh, note->lane, j);
             } else if (delta > WINDOW_GOOD_MS) {
                 nr->judged = true;
@@ -920,6 +931,11 @@ static void draw_results(const RhythmState *rh, SDL_Renderer *r, const Font *fon
             font_draw_ex(font, r, FONT_AH_HUD, 480.0f, y + 6.0f, ALIGN_RIGHT, 0.78f,
                          ui_alpha(rows[i].color.r == AH_ERR.r ? AH_ERR : AH_IVORY, ra), UI_NONE, num);
         }
+    }
+
+    if (rh->early_count + rh->late_count > 0) {   /* d'où viennent les GOOD : aide à régler la synchro */
+        snprintf(buf, sizeof buf, "%d early  \xC2\xB7  %d late", rh->early_count, rh->late_count);
+        font_draw(font, r, FONT_CARD, 160.0f, 290.0f + 44.0f + 13.0f, ALIGN_LEFT, ui_alpha(AH_MUTED, ra), buf);
     }
 
     /* séparateur et rang : il monte devant l'hôtesse */

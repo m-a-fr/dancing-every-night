@@ -4,6 +4,37 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Reasons to come back
+- Your best rank, Full Combo and All Perfect are kept for each difficulty and shown in the song list and on the song
+  card. Earlier scores have no rank until the song is played again.
+- The song card shows the length of the chart and a level (1 to 15) from how dense its notes are.
+- Favourite songs: Start in the song list; Square then opens a FAVORITES view.
+- New sort, PLAYED: the songs you played last come first. The former RECENT sort is now called ADDED.
+
+### First night
+- HOW TO PLAY: a short screen about the note types (tap, hold, double, scratch) and pausing. It opens once when you
+  leave the title screen (also the first time after updating), can be skipped with Start, and stays in OPTIONS.
+- At its end, audio calibration is offered; you can leave it for later.
+- Results show how many GOOD hits were early and how many were late.
+
+### Nothing lost by accident
+- Restarting a song during play now needs Select held for one second (a single press erased the run).
+- Quitting the game needs Select + Start held for one second.
+- On the results screen, Circle and Select are ignored for the first second and a half, so a late hit no longer
+  skips your results.
+- A song that could not be imported at start-up is announced in the main menu, with the reason.
+
+### Finding and playing songs
+- Song list: hold Up / Down to scroll faster, L / R jump a page.
+- Triangle sorts the list by title, artist or most recently installed; the choice is kept. Titles now sort without
+  regard to capital letters.
+- New buttons in the song list: Square switches between ALL SONGS and PACKS (was L / R), Select deletes a song
+  (was Triangle).
+- LIBRARY: Cross on an installed song ("Play") opens it in the song list.
+- Installing a song no longer sends the song list back to the top.
+- The difficulty you chose is kept from one song to the next, by name.
+- The song card shows all four difficulties (EXPERT was hidden); with more, arrows show that the row scrolls.
+
 ## [1.2.0] — 2026-12-05
 
 A new look, After Hours: a night city, ivory lettering, mint and lilac. The song generator learns many new patterns.

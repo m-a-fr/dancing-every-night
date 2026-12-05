@@ -50,6 +50,8 @@ void settings_load(Settings *s) {
     {
         if (sscanf(line, "AUDIO_OFFSET_MS %d", &v) == 1) s->audio_offset_ms = settings_clamp_offset(v);
         else if (sscanf(line, "UPDATE_CHECK %d", &v) == 1) s->update_check = v != 0;
+        else if (sscanf(line, "TUTORIAL_SEEN %d", &v) == 1) s->tutorial_seen = v != 0;
+        else if (sscanf(line, "SONG_SORT %d", &v) == 1) s->song_sort = v < 0 || v > 3 ? 0 : v;
         else if (sscanf(line, "NOTE_STYLE %d", &v) == 1) s->note_style = v < 0 ? 0 : v > 3 ? 3 : v;
     }
     fclose(f);
@@ -59,6 +61,7 @@ void settings_save(const Settings *s) {
     files_mkdir(SAVE_DIR);
     FILE *f = fopen(SETTINGS_FILE, "w");
     if (!f) { fprintf(stderr, "settings: impossible d'écrire %s\n", SETTINGS_FILE); return; }
-    fprintf(f, "AUDIO_OFFSET_MS %d\nUPDATE_CHECK %d\nNOTE_STYLE %d\n", s->audio_offset_ms, s->update_check ? 1 : 0, s->note_style);
+    fprintf(f, "AUDIO_OFFSET_MS %d\nUPDATE_CHECK %d\nNOTE_STYLE %d\nSONG_SORT %d\nTUTORIAL_SEEN %d\n", s->audio_offset_ms, s->update_check ? 1 : 0, s->note_style, s->song_sort,
+            s->tutorial_seen);
     fclose(f);
 }

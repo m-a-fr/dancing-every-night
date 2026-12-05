@@ -22,6 +22,7 @@ typedef struct {
     bool     hold_done;   /* maintenue jusqu'au bout */
     bool     a_hit, b_hit; /* double note : chaque lane a été frappée dans la fenêtre */
     Judgment ja, jb;      /* jugement de chaque frappe d'une double note */
+    float    good_delta;  /* double note : écart de la frappe jugée GOOD (> 0 = en retard) */
 } NoteRuntime;
 
 /* État d'affichage de la note tenue en cours sur une lane (pour l'anneau de
@@ -53,6 +54,7 @@ typedef struct {
     /* Statistiques et affichage */
     int          judgment_count[4];   /* indexé par Judgment (PERFECT/GOOD/MISS) */
     int          max_combo;
+    int          early_count, late_count;   /* GOOD dus à une frappe en avance / en retard (hors fins de tenue) */
     bool         finished;            /* toutes les notes résolues : écran de résultats */
     Judgment     popup_judgment;      /* dernier jugement affiché au centre */
     const char  *popup_text;

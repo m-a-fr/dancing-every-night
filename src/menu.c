@@ -57,6 +57,50 @@ static int cmp_entries(const void *a, const void *b) {
     return c ? c : x->notes - y->notes;
 }
 
+/* Tri d'une liste de chansons : clés copiées à côté de chaque chanson (qsort n'a pas de contexte) */
+typedef struct { const MenuEntry *e; long long added; MenuSong song; } SortRow;
+
+static int cmp_row_title(const void *a, const void *b) {
+    const SortRow *x = a, *y = b;
+    int c = SDL_strcasecmp(x->e->title, y->e->title);
+    return c ? c : x->song.first - y->song.first;
+}
+static int cmp_row_artist(const void *a, const void *b) {
+    const SortRow *x = a, *y = b;
+    int c = SDL_strcasecmp(x->e->artist, y->e->artist);
+    return c ? c : cmp_row_title(a, b);
+}
+/* Les chansons installées par le joueur d'abord (les officielles changent de date à chaque mise à jour du jeu) */
+static int cmp_row_recent(const void *a, const void *b) {
+    const SortRow *x = a, *y = b;
+    if (x->e->imported != y->e->imported) return x->e->imported ? -1 : 1;
+    if (x->added != y->added) return x->added > y->added ? -1 : 1;
+    return cmp_row_title(a, b);
+}
+
+/* Les dernières jouées d'abord, les jamais jouées ensuite par titre */
+static int cmp_row_played(const void *a, const void *b) {
+    const SortRow *x = a, *y = b;
+    if (x->e->played != y->e->played) return x->e->played > y->e->played ? -1 : 1;
+    return cmp_row_title(a, b);
+}
+
+static void sort_songs(Menu *m) {
+    SortRow *rows = m->song_count > 1 ? malloc(sizeof *rows * (size_t)m->song_count) : NULL;
+    if (!rows) return;
+    for (int i = 0; i < m->song_count; i++) {
+        const MenuSong s = m->songs[i];
+        rows[i] = (SortRow){ &m->entries[s.first], 0, s };
+        for (int k = 0; k < s.count; k++)   /* date d'installation : la carte écrite le plus récemment */
+            if (m->entries[s.first + k].file_mtime > rows[i].added) rows[i].added = m->entries[s.first + k].file_mtime;
+    }
+    qsort(rows, (size_t)m->song_count, sizeof *rows,
+          m->sort == MENU_SORT_ARTIST ? cmp_row_artist : m->sort == MENU_SORT_RECENT ? cmp_row_recent
+          : m->sort == MENU_SORT_PLAYED ? cmp_row_played : cmp_row_title);
+    for (int i = 0; i < m->song_count; i++) m->songs[i] = rows[i].song;
+    free(rows);
+}
+
 /* Remplit m->songs avec les chansons (cartes consécutives du même morceau) du pack `pack`
    (chaîne vide = SINGLES), ou toutes si pack == NULL. */
 static void list_songs(Menu *m, const char *pack) {
@@ -67,6 +111,39 @@ static void list_songs(Menu *m, const char *pack) {
         if (!pack || strcmp(m->entries[i].pack, pack) == 0)
             m->songs[m->song_count++] = (MenuSong){ i, j - i };
         i = j;
+    }
+    sort_songs(m);
+}
+
+/* Remplit m->songs avec les chansons favorites */
+static void list_favorites(Menu *m) {
+    list_songs(m, NULL);
+    int n = 0;
+    for (int s = 0; s < m->song_count; s++)
+        if (m->entries[m->songs[s].first].favorite) m->songs[n++] = m->songs[s];
+    m->song_count = n;
+}
+
+/* Clé d'une chanson dans les records : « @<ID> » (ou son titre sans ID), un seul mot */
+static void song_key(const MenuEntry *e, char *out, size_t size) {
+    snprintf(out, size, "@%s", e->id[0] ? e->id : e->title);
+    for (char *k = out; *k; k++) if (*k == ' ' || *k == '\t') *k = '_';
+}
+
+/* Reporte les records sur les cartes */
+static void apply_records(Menu *m) {
+    m->has_favorites = false;
+    for (int i = 0; i < m->entry_count; i++) {
+        MenuEntry *e = &m->entries[i];
+        const Record *chart = records_find(&m->records, e->score_key);
+        e->rank = chart ? chart->rank : RECORD_NO_RANK;
+        e->medals = chart ? chart->medals : 0;
+        char key[96];
+        song_key(e, key, sizeof key);
+        const Record *song = records_find(&m->records, key);
+        e->favorite = song && song->favorite;
+        e->played = song ? song->played : 0;
+        if (e->favorite) m->has_favorites = true;
     }
 }
 
@@ -156,7 +233,7 @@ static void save_scores(const Menu *m) {
    .chart à chaque lancement. Une ligne par carte, champs séparés par des tabulations ; une ligne ne sert que si la
    taille et la date du fichier n'ont pas changé. L'index est réécrit dès qu'une carte a dû être relue. */
 #define INDEX_FILE    SAVE_DIR "index.txt"
-#define INDEX_HEADER  "DNE-INDEX 2"   /* 2 : ORDER ajouté (champ 16) */
+#define INDEX_HEADER  "DNE-INDEX 3"   /* 3 : durée et niveau (champs 17 et 18) */
 
 static int cmp_entry_path(const void *a, const void *b) {
     return strcmp(((const MenuEntry *)a)->path, ((const MenuEntry *)b)->path);
@@ -179,8 +256,8 @@ static void index_load(Menu *m) {
     int capacity = 0;
     while (fgets(line, sizeof line, f)) {
         line[strcspn(line, "\r\n")] = '\0';
-        char *v[16];
-        if (split_tabs(line, v, 16) != 16) continue;
+        char *v[18];
+        if (split_tabs(line, v, 18) != 18) continue;
         if (m->index_count == capacity) {
             int grown_cap = capacity ? capacity * 2 : 128;
             MenuEntry *grown = realloc(m->index, sizeof *grown * (size_t)grown_cap);
@@ -206,6 +283,8 @@ static void index_load(Menu *m) {
         snprintf(e->audio, sizeof e->audio, "%s", v[13]);
         e->preview_ms = atoi(v[14]);
         e->order = atoi(v[15]);
+        e->length_ms = atoi(v[16]);
+        e->level = atoi(v[17]);
     }
     fclose(f);
     qsort(m->index, (size_t)m->index_count, sizeof *m->index, cmp_entry_path);
@@ -218,11 +297,34 @@ static void index_save(const Menu *m) {
     fprintf(f, "%s\n", INDEX_HEADER);
     for (int i = 0; i < m->entry_count; i++) {
         const MenuEntry *e = &m->entries[i];
-        fprintf(f, "%s\t%lld\t%lld\t%s\t%s\t%s\t%s\t%s\t%.4f\t%d\t%d\t%s\t%d\t%s\t%d\t%d\n", e->path, e->file_size,
+        fprintf(f, "%s\t%lld\t%lld\t%s\t%s\t%s\t%s\t%s\t%.4f\t%d\t%d\t%s\t%d\t%s\t%d\t%d\t%d\t%d\n", e->path, e->file_size,
                 e->file_mtime, e->id, e->title, e->artist, e->pack, e->difficulty, e->bpm, e->offset_ms, e->notes,
-                e->background, e->background_dim, e->audio, e->preview_ms, e->order);
+                e->background, e->background_dim, e->audio, e->preview_ms, e->order,
+                e->length_ms, e->level);
     }
     fclose(f);
+}
+
+/* Durée (fin de la dernière note, ou END) et niveau d'une carte : moyenne entre la densité globale et celle des
+   10 s les plus chargées, en notes par seconde (une double en compte deux), fois 3. Sur les chansons du jeu : EASY 3 à 4,
+   NORMAL 5 à 6, HARD 6 à 10, EXPERT 8 à 11. */
+static void chart_level(const Chart *c, int *length_ms, int *level) {
+    int first = 0, last = 0, total = 0, window = 0, peak = 0, tail = 0;
+    for (int i = 0; i < c->note_count; i++) {
+        const Note *n = &c->notes[i];
+        const int weight = n->type == NOTE_DOUBLE ? 2 : 1;
+        if (i == 0) first = n->time_ms;
+        if (n->time_ms + n->duration_ms > last) last = n->time_ms + n->duration_ms;
+        total += weight;
+        window += weight;
+        while (n->time_ms - c->notes[tail].time_ms >= 10000) window -= c->notes[tail++].type == NOTE_DOUBLE ? 2 : 1;
+        if (window > peak) peak = window;
+    }
+    *length_ms = c->end_ms > 0 ? c->end_ms : last;
+    float span = (float)(last - first) / 1000.0f;
+    if (span < 10.0f) span = 10.0f;
+    const int v = (int)lroundf(((float)total / span + (float)peak / 10.0f) * 0.5f * 3.0f);
+    *level = v < 1 ? 1 : v > 15 ? 15 : v;
 }
 
 /* Champs de la carte `path` : depuis l'index s'il est à jour, sinon en lisant le .chart. false si illisible. */
@@ -256,6 +358,7 @@ static bool entry_fields(Menu *m, MenuEntry *en, const char *path, const char *f
     snprintf(en->audio, sizeof en->audio, "%s", c.audio_path);
     en->preview_ms = c.preview_ms;
     en->order = c.order;
+    chart_level(&c, &en->length_ms, &en->level);
     chart_free(&c);
     m->index_dirty = true;
     return true;
@@ -320,6 +423,9 @@ static void scan_root(Menu *m, const char *root, bool imported, int *capacity) {
 }
 
 static void load_entries(Menu *m);
+static void select_song(Menu *m, int s);
+static void restore_view(Menu *m, MenuTab tab, bool in_pack, const char *pack, int old_pack, const char *id,
+                         const char *title, int old_song);
 
 void menu_init(Menu *m, SDL_Renderer *r) {
     *m = (Menu){0};
@@ -335,6 +441,7 @@ void menu_init(Menu *m, SDL_Renderer *r) {
     m->info_t = 1.0f;
     m->change_t = 10.0f;   /* à l'ouverture : ni éclaboussure qui éclate ni gerbe */
     m->deco_prev = -1;
+    records_load(&m->records);
     load_entries(m);
 }
 
@@ -363,6 +470,7 @@ static void load_entries(Menu *m) {
     }
 
     qsort(m->entries, (size_t)m->entry_count, sizeof m->entries[0], cmp_entries);
+    apply_records(m);
     list_songs(m, NULL);
     build_packs(m);
     load_scores(m);
@@ -370,31 +478,12 @@ static void load_entries(Menu *m) {
             m->has_packs ? m->pack_count : 0, (unsigned)(SDL_GetTicks() - scan_start));
 }
 
-void menu_reload(Menu *m) {
-    bgcache_clear(&m->bgc);
-    bgcache_clear(&m->thumbs);
-    m->bg_shown[0] = '\0';
-    m->bg = NULL;
-    free(m->entries); free(m->songs); free(m->packs); free(m->other_scores);
-    m->entries = NULL; m->songs = NULL; m->packs = NULL; m->other_scores = NULL;
-    m->entry_count = m->song_count = m->pack_count = m->other_score_count = 0;
-    m->has_packs = false;
-    m->tab = MENU_TAB_ALL;
-    m->in_pack = false;
-    m->pack = m->song = m->diff = 0;
-    m->confirm_delete = false;
-    m->cursor = 0.0f;
-    m->info_song = -1;
-    m->info_t = 1.0f;
-    m->deco_prev = -1;
-    load_entries(m);
-}
-
 void menu_shutdown(Menu *m) {
     menu_suspend(m);
     bgcache_shutdown(&m->bgc);
     bgcache_shutdown(&m->thumbs);
     preview_shutdown(&m->preview);
+    records_free(&m->records);
     free(m->entries); free(m->songs); free(m->packs); free(m->other_scores);
     m->entries = NULL; m->songs = NULL; m->packs = NULL; m->other_scores = NULL;
     m->entry_count = m->song_count = m->pack_count = m->other_score_count = 0;
@@ -570,20 +659,19 @@ static void snap_list(Menu *m) {
 
 /* Revient à la liste de tous les morceaux, en gardant le morceau de la carte `keep` s'il y est */
 static void show_all_songs(Menu *m, const MenuEntry *keep) {
-    list_songs(m, NULL);
+    if (m->tab == MENU_TAB_FAVORITES) list_favorites(m);
+    else list_songs(m, NULL);
     m->in_pack = false;
     if (keep)
         for (int s = 0; s < m->song_count; s++)
             if (same_song(&m->entries[m->songs[s].first], keep)) { m->song = s; break; }
-    if (m->song >= m->song_count) m->song = 0;
-    int max_diff = m->song_count ? m->songs[m->song].count - 1 : 0;
-    if (m->diff > max_diff) m->diff = max_diff;
+    select_song(m, m->song < m->song_count ? m->song : 0);
 }
 
 static bool tab_available(const Menu *m, MenuTab t) {
-    return t == MENU_TAB_ALL || (t == MENU_TAB_PACKS && m->has_packs);
+    return t == MENU_TAB_ALL || (t == MENU_TAB_PACKS && m->has_packs) || (t == MENU_TAB_FAVORITES && m->has_favorites);
 }
-static bool tabs_shown(const Menu *m) { return m->has_packs; }
+static bool tabs_shown(const Menu *m) { return m->has_packs || m->has_favorites; }
 
 /* Onglet suivant (dir = 1, R) ou précédent (dir = -1, L) parmi ceux qui existent */
 static void switch_tab(Menu *m, int dir) {
@@ -597,6 +685,80 @@ static void switch_tab(Menu *m, int dir) {
 
 /* Supprime le dossier de la map sélectionnée (importée seulement), puis relit la liste. Les records restent dans le
    fichier : la map les retrouve si elle est réimportée. */
+/* Place la sélection sur la chanson `s` et y reprend la difficulté choisie par le joueur : même nom, sinon la plus
+   proche par rang, sinon la même position */
+static void select_song(Menu *m, int s) {
+    m->song = s;
+    if (s < 0 || s >= m->song_count) { m->song = m->diff = 0; return; }
+    const MenuSong *sg = &m->songs[s];
+    if (m->diff >= sg->count) m->diff = sg->count - 1;
+    if (!m->want_diff[0]) { m->diff = 0; return; }
+    const int want = difficulty_rank(m->want_diff);
+    int best = -1, gap = INT_MAX;
+    for (int i = 0; i < sg->count; i++) {
+        const char *d = m->entries[sg->first + i].difficulty;
+        if (SDL_strcasecmp(d, m->want_diff) == 0) { m->diff = i; return; }
+        const int rank = difficulty_rank(d), g = abs(rank - want);
+        if (want < 4 && rank < 4 && g < gap) { gap = g; best = i; }   /* 4 = nom libre, sans rang */
+    }
+    if (best >= 0) m->diff = best;
+}
+
+/* Rang dans m->songs de la chanson d'ID `id` (ou de titre `title` pour une carte sans ID), -1 si absente */
+static int find_song(const Menu *m, const char *id, const char *title) {
+    for (int s = 0; s < m->song_count; s++) {
+        const MenuEntry *e = &m->entries[m->songs[s].first];
+        if (id[0] ? strcmp(e->id, id) == 0 : title[0] && !e->id[0] && strcmp(e->title, title) == 0) return s;
+    }
+    return -1;
+}
+
+static void restore_view(Menu *m, MenuTab tab, bool in_pack, const char *pack, int old_pack, const char *id,
+                         const char *title, int old_song) {
+    if (m->entry_count == 0) return;
+    m->tab = tab_available(m, tab) ? tab : MENU_TAB_ALL;
+    m->pack = old_pack < m->pack_count ? old_pack : 0;
+    if (m->tab == MENU_TAB_PACKS)
+        for (int p = 0; p < m->pack_count; p++)
+            if (strcmp(m->packs[p].name, pack) == 0) {
+                m->pack = p;
+                if (in_pack) { m->in_pack = true; list_songs(m, pack); }
+                break;
+            }
+    if (m->tab == MENU_TAB_FAVORITES) list_favorites(m);
+    int s = find_song(m, id, title);
+    if (s < 0) s = old_song < m->song_count ? old_song : m->song_count - 1;
+    select_song(m, s);
+    snap_list(m);
+}
+
+void menu_set_sort(Menu *m, MenuSort sort) {
+    char id[CHART_ID_MAX] = "", title[64] = "";
+    if (m->song < m->song_count) {
+        const MenuEntry *e = &m->entries[m->songs[m->song].first];
+        snprintf(id, sizeof id, "%s", e->id);
+        snprintf(title, sizeof title, "%s", e->title);
+    }
+    m->sort = sort;
+    sort_songs(m);
+    const int s = find_song(m, id, title);
+    select_song(m, s < 0 ? 0 : s);
+    snap_list(m);
+}
+
+bool menu_show_song(Menu *m, const char *id, const char *alt_id) {
+    if (m->entry_count == 0) return false;
+    list_songs(m, NULL);
+    int s = id[0] ? find_song(m, id, "") : -1;
+    if (s < 0 && alt_id[0]) s = find_song(m, alt_id, "");
+    m->tab = MENU_TAB_ALL;
+    m->in_pack = false;
+    m->confirm_delete = false;
+    select_song(m, s < 0 ? 0 : s);
+    snap_list(m);
+    return s >= 0;
+}
+
 static void delete_selected_map(Menu *m) {
     const MenuEntry *e = &m->entries[m->songs[m->song].first];
     if (!e->imported) return;
@@ -610,14 +772,68 @@ static void delete_selected_map(Menu *m) {
     m->entry_count = m->song_count = m->pack_count = m->other_score_count = 0;
     load_entries(m);
     if (!tab_available(m, m->tab)) m->tab = MENU_TAB_ALL;
+    if (m->pack >= m->pack_count) m->pack = 0;
     m->in_pack = false;
     show_all_songs(m, NULL);
-    m->song = m->song_count ? (song < m->song_count ? song : m->song_count - 1) : 0;
-    m->diff = 0;
+    select_song(m, song < m->song_count ? song : m->song_count - 1);
     snap_list(m);
     preview_open(&m->preview);
     m->just_deleted = true;
 }
+
+void menu_reload(Menu *m) {
+    /* la vue à retrouver : onglet, pack ouvert, chanson sélectionnée */
+    const MenuTab tab = m->tab;
+    const bool in_pack = m->in_pack;
+    const int old_song = m->song, old_pack = m->pack;
+    char pack[64] = "", id[CHART_ID_MAX] = "", title[64] = "";
+    if (m->pack < m->pack_count) snprintf(pack, sizeof pack, "%s", m->packs[m->pack].name);
+    if (m->song < m->song_count) {
+        const MenuEntry *e = &m->entries[m->songs[m->song].first];
+        snprintf(id, sizeof id, "%s", e->id);
+        snprintf(title, sizeof title, "%s", e->title);
+    }
+    bgcache_clear(&m->bgc);
+    bgcache_clear(&m->thumbs);
+    m->bg_shown[0] = '\0';
+    m->bg = NULL;
+    free(m->entries); free(m->songs); free(m->packs); free(m->other_scores);
+    m->entries = NULL; m->songs = NULL; m->packs = NULL; m->other_scores = NULL;
+    m->entry_count = m->song_count = m->pack_count = m->other_score_count = 0;
+    m->has_packs = false;
+    m->tab = MENU_TAB_ALL;
+    m->in_pack = false;
+    m->pack = m->song = m->diff = 0;
+    m->confirm_delete = false;
+    m->cursor = 0.0f;
+    m->info_song = -1;
+    m->info_t = 1.0f;
+    m->deco_prev = -1;
+    load_entries(m);
+    restore_view(m, tab, in_pack, pack, old_pack, id, title, old_song);
+}
+
+/* Start : ajoute ou retire la chanson sélectionnée des favorites */
+static void toggle_favorite(Menu *m) {
+    const MenuSong sg = m->songs[m->song];
+    char key[96];
+    song_key(&m->entries[sg.first], key, sizeof key);
+    Record *rec = records_get(&m->records, key);
+    if (!rec) return;
+    rec->favorite = !rec->favorite;
+    records_save(&m->records);
+    apply_records(m);
+    m->just_marked = true;
+    if (m->tab != MENU_TAB_FAVORITES) return;
+    const int old = m->song;   /* retirée de la vue des favorites */
+    if (!m->has_favorites) m->tab = MENU_TAB_ALL;
+    show_all_songs(m, &m->entries[sg.first]);
+    if (m->tab == MENU_TAB_FAVORITES) select_song(m, old < m->song_count ? old : m->song_count - 1);
+    snap_list(m);
+}
+
+/* Répétition d'un appui maintenu (mêmes réglages que la bibliothèque) */
+static int hold_steps(float t) { return t < 0.35f ? 0 : 1 + (int)floorf((t - 0.35f) / 0.045f); }
 
 void menu_update(Menu *m, const Input *in, float dt) {
     m->time += dt;
@@ -628,28 +844,42 @@ void menu_update(Menu *m, const Input *in, float dt) {
         else if (in->pressed[BTN_CIRCLE]) m->confirm_delete = false;
         return;
     }
-    if (tabs_shown(m) && in->pressed[BTN_L]) switch_tab(m, -1);
-    else if (tabs_shown(m) && in->pressed[BTN_R]) switch_tab(m, 1);
+    /* Haut / Bas : une ligne, puis de plus en plus vite en maintenant ; L / R : une page */
+    int step = (in->pressed[BTN_DOWN] ? 1 : 0) - (in->pressed[BTN_UP] ? 1 : 0);
+    if (in->held[BTN_DOWN] != in->held[BTN_UP]) {
+        const float prev = m->hold;
+        m->hold += dt;
+        step += (in->held[BTN_DOWN] ? 1 : -1) * (hold_steps(m->hold) - hold_steps(prev));
+    } else m->hold = 0.0f;
+    step += ((in->pressed[BTN_R] ? 1 : 0) - (in->pressed[BTN_L] ? 1 : 0)) * AH_VIS;
+    if (step) {   /* la liste ne boucle pas */
+        const int n = list_count(m);
+        int to = list_sel(m) + step;
+        to = to < 0 ? 0 : to > n - 1 ? n - 1 : to;
+        if (packs_level(m)) m->pack = to;
+        else if (to != m->song) select_song(m, to);
+    }
 
-    if (packs_level(m)) {
-        if (in->pressed[BTN_DOWN] && m->pack < m->pack_count - 1) m->pack++;   /* la liste ne boucle pas */
-        if (in->pressed[BTN_UP] && m->pack > 0) m->pack--;
+    if (tabs_shown(m) && in->pressed[BTN_SQUARE]) switch_tab(m, 1);   /* ALL SONGS / PACKS / FAVORITES */
+    else if (packs_level(m)) {
         if (in->pressed[BTN_CIRCLE]) m->back_requested = true;   /* retour au menu principal */
         if (in->pressed[BTN_CROSS]) {   /* ouvre le pack : ses morceaux deviennent la liste */
             list_songs(m, m->packs[m->pack].name);
             m->in_pack = true;
-            m->song = 0;
+            select_song(m, 0);
             snap_list(m);
         }
     } else {
-        if (in->pressed[BTN_DOWN] && m->song < m->song_count - 1) m->song++;   /* la liste ne boucle pas */
-        if (in->pressed[BTN_UP] && m->song > 0) m->song--;
-        int max_diff = m->songs[m->song].count - 1;
-        if (in->pressed[BTN_RIGHT] && m->diff < max_diff) m->diff++;
-        if (in->pressed[BTN_LEFT] && m->diff > 0) m->diff--;
-        if (m->diff > max_diff) m->diff = max_diff;
+        const int max_diff = m->songs[m->song].count - 1;
+        const int dd = (in->pressed[BTN_RIGHT] && m->diff < max_diff ? 1 : 0) - (in->pressed[BTN_LEFT] && m->diff > 0 ? 1 : 0);
+        if (dd) {
+            m->diff += dd;
+            snprintf(m->want_diff, sizeof m->want_diff, "%s", m->entries[m->songs[m->song].first + m->diff].difficulty);
+        }
+        if (in->pressed[BTN_TRIANGLE]) menu_set_sort(m, (MenuSort)((m->sort + 1) % MENU_SORT_COUNT));
         if (in->pressed[BTN_CROSS]) m->start_requested = true;
-        if (in->pressed[BTN_TRIANGLE] && m->entries[m->songs[m->song].first].imported) m->confirm_delete = true;
+        else if (in->pressed[BTN_START]) { toggle_favorite(m); return; }   /* la liste a pu changer */
+        if (in->pressed[BTN_SELECT] && m->entries[m->songs[m->song].first].imported) m->confirm_delete = true;
         if (!m->in_pack && in->pressed[BTN_CIRCLE]) m->back_requested = true;   /* retour au menu principal */
         if (m->in_pack && in->pressed[BTN_CIRCLE]) {   /* retour à la liste des packs */
             const MenuEntry *keep = &m->entries[m->songs[m->song].first];
@@ -662,8 +892,8 @@ void menu_update(Menu *m, const Input *in, float dt) {
        renouvelle */
     int sel = list_sel(m), count = list_count(m);
     float gap = (float)sel - m->cursor;
-    if (gap > count * 0.5f) m->cursor += (float)count;
-    else if (gap < -count * 0.5f) m->cursor -= (float)count;
+    if (!MENU_AFTER_HOURS && gap > count * 0.5f) m->cursor += (float)count;   /* seule la cascade boucle */
+    else if (!MENU_AFTER_HOURS && gap < -count * 0.5f) m->cursor -= (float)count;
     ui_approach(&m->cursor, (float)sel, 14.0f, dt);
     if (m->info_song != sel) {   /* nouvel élément : la fiche rentre par la droite (pas au changement de liste) */
         if (m->info_song >= 0) { m->info_t = 0.0f; m->change_t = 0.0f; }
@@ -689,11 +919,33 @@ int menu_find_entry(const Menu *m, const char *path) {
     return -1;
 }
 
-bool menu_record_score(Menu *m, int entry, int score) {
-    if (entry < 0 || entry >= m->entry_count || score <= m->entries[entry].best_score) return false;
-    m->entries[entry].best_score = score;
+bool menu_record_result(Menu *m, int entry, int score, int rank, int medals) {
+    if (entry < 0 || entry >= m->entry_count) return false;
+    MenuEntry *e = &m->entries[entry];
+    Record *rec = records_get(&m->records, e->score_key);
+    if (rec) {
+        if (rec->rank == RECORD_NO_RANK || rank < rec->rank) rec->rank = rank;
+        rec->medals |= medals;
+        e->rank = rec->rank;
+        e->medals = rec->medals;
+        records_save(&m->records);
+    }
+    if (score <= e->best_score) return false;
+    e->best_score = score;
     save_scores(m);
     return true;
+}
+
+void menu_mark_played(Menu *m, int entry) {
+    if (entry < 0 || entry >= m->entry_count) return;
+    char key[96];
+    song_key(&m->entries[entry], key, sizeof key);
+    Record *rec = records_get(&m->records, key);
+    if (!rec) return;
+    rec->played = records_next_played(&m->records);
+    records_save(&m->records);
+    apply_records(m);
+    if (m->sort == MENU_SORT_PLAYED) menu_set_sort(m, m->sort);
 }
 
 /* ---------------------------------------------------------------- Dessin */
@@ -1225,7 +1477,7 @@ static void draw_tag(SDL_Renderer *r, const Font *font, FontFace face, float tra
 
 /* Onglets ALL SONGS / PACKS en haut à droite (onglet actif rose), et dessous le pack ouvert ou « SELECT PACK » */
 static void draw_tabs(const Menu *m, SDL_Renderer *r, const Font *font) {
-    static const char *LABELS[MENU_TAB_COUNT] = { "ALL SONGS", "PACKS" };
+    static const char *LABELS[MENU_TAB_COUNT] = { "ALL SONGS", "PACKS", "FAVORITES" };
     const float right = SCREEN_W - 24.0f;
     float x = right;
     for (int i = 0; i < MENU_TAB_COUNT; i++)
@@ -1297,6 +1549,29 @@ static void ah_split_feat(const char *title, char *main, size_t msize, char *fea
     snprintf(feat, fsize, "%s", p ? p + 1 : "");
 }
 
+/* Étoile des favorites, centrée en (cx, cy) */
+static void ah_star(SDL_Renderer *r, float cx, float cy, float radius, SDL_Color c) {
+    SDL_FPoint p[10];
+    for (int i = 0; i < 10; i++) {
+        const float a = (float)i * 0.62831853f - 1.57079633f, d = i % 2 ? radius * 0.45f : radius;
+        p[i] = (SDL_FPoint){ cx + cosf(a) * d, cy + sinf(a) * d };
+    }
+    for (int i = 1; i < 10; i += 2)   /* cinq branches, puis le cœur : ui_poly ne remplit que du convexe */
+        ui_poly(r, (const SDL_FPoint[]){ p[i], p[(i + 1) % 10], p[(i + 2) % 10] }, 3, c);
+    ui_poly(r, (const SDL_FPoint[]){ p[1], p[3], p[5], p[7], p[9] }, 5, c);
+}
+
+static const char *const RANK_NAMES[5] = { "S", "A", "B", "C", "D" };
+
+/* Rang de la difficulté que la sélection prendrait sur cette chanson (la difficulté du joueur, comme select_song) */
+static int row_rank(const Menu *m, int idx) {
+    if (idx == m->song) return m->entries[m->songs[idx].first + m->diff].rank;
+    const MenuSong *sg = &m->songs[idx];
+    for (int i = 0; i < sg->count; i++)
+        if (SDL_strcasecmp(m->entries[sg->first + i].difficulty, m->want_diff) == 0) return m->entries[sg->first + i].rank;
+    return m->entries[sg->first].rank;
+}
+
 static void ah_row(const Menu *m, SDL_Renderer *r, const Font *font, int idx, float y, bool sel) {
     const bool packs = packs_level(m);
     const MenuEntry *e = ah_row_entry(m, idx);
@@ -1313,13 +1588,20 @@ static void ah_row(const Menu *m, SDL_Renderer *r, const Font *font, int idx, fl
     }
     ui_panel(r, (SDL_FRect){AH_LIST_X, y, AH_LIST_W, AH_ROW_H - 6.0f}, 4.0f, sel ? AH_MINT : ui_alpha(AH_PANEL, 220), UI_NONE, 0.0f);
     ah_thumb(m, r, e, (SDL_FRect){AH_LIST_X + 8.0f, y + 7.0f, THUMB_W, THUMB_H});
-    const float tx = AH_LIST_X + 102.0f, tw = 90.0f;
+    const float tx = AH_LIST_X + 102.0f, tw = packs ? 90.0f : 134.0f;
     const int max_w = (int)(AH_LIST_W - 102.0f - tw - 12.0f);
     ah_text(font, r, FONT_AH_ROW, tx, y + 11.0f, ALIGN_LEFT, sel ? AH_NIGHT : AH_IVORY, max_w, title);
     ah_text(font, r, FONT_CARD, tx, y + 36.0f, ALIGN_LEFT, sel ? ui_alpha(AH_NIGHT, 220) : AH_MUTED, max_w, sub);
     if (tag[0])
         font_draw(font, r, FONT_CARD_BOLD, AH_LIST_X + AH_LIST_W - 14.0f, y + (AH_ROW_H - 6.0f - font_cap_height(font, FONT_CARD_BOLD)) * 0.5f,
                   ALIGN_RIGHT, sel ? AH_NIGHT : AH_MUTED, tag);
+    if (packs) return;
+    const float cy = y + (AH_ROW_H - 6.0f) * 0.5f, right = AH_LIST_X + AH_LIST_W;
+    const int rank = row_rank(m, idx);
+    if (rank != RECORD_NO_RANK)
+        font_draw(font, r, FONT_AH_ROW, right - 100.0f, cy - font_cap_height(font, FONT_AH_ROW) * 0.5f, ALIGN_CENTER,
+                  sel ? AH_NIGHT : rank <= 1 ? AH_MINT : AH_LILAC, RANK_NAMES[rank]);
+    if (e->favorite) ah_star(r, right - 128.0f, cy, 8.0f, sel ? AH_NIGHT : AH_LILAC);
 }
 
 /* Fiche de droite : visuel 16:9 (le fond de la chanson, au format de l'écran), titre, artiste, chiffres, difficultés */
@@ -1345,6 +1627,22 @@ static void ah_detail(const Menu *m, SDL_Renderer *r, const Font *font) {
     }
     const MenuSong *sg = &m->songs[m->song];
     const MenuEntry *en = &m->entries[sg->first + m->diff];
+    /* meilleur rang et médailles, sur le visuel */
+    if (en->rank != RECORD_NO_RANK) {
+        const char *medal = en->medals & MEDAL_ALL_PERFECT ? "ALL PERFECT" : en->medals & MEDAL_FULL_COMBO ? "FULL COMBO" : NULL;
+        snprintf(line, sizeof line, "RANK %s", RANK_NAMES[en->rank]);
+        float bx = ix + 8.0f;
+        for (int k = 0; k < 2; k++) {
+            const char *text = k == 0 ? line : medal;
+            if (!text) continue;
+            const float w = (float)font_width(font, FONT_CARD_BOLD, text) + 22.0f;
+            ui_panel(r, (SDL_FRect){bx, py + 16.0f, w, 24.0f}, 12.0f,
+                     k == 0 ? ui_alpha(AH_NIGHT, 225) : en->medals & MEDAL_ALL_PERFECT ? AH_LILAC : AH_MINT, UI_NONE, 0.0f);
+            font_draw(font, r, FONT_CARD_BOLD, bx + w * 0.5f, py + 28.0f - font_cap_height(font, FONT_CARD_BOLD) * 0.5f,
+                      ALIGN_CENTER, k == 0 ? AH_IVORY : AH_NIGHT, text);
+            bx += w + 6.0f;
+        }
+    }
     char main_title[96], feat[96];
     ah_split_feat(en->title, main_title, sizeof main_title, feat, sizeof feat);
     ah_text(font, r, FONT_BODY_BOLD, tx, py + 220.0f, ALIGN_LEFT, AH_IVORY, 320, main_title);
@@ -1352,36 +1650,70 @@ static void ah_detail(const Menu *m, SDL_Renderer *r, const Font *font) {
     ah_text(font, r, FONT_CARD, tx, py + 254.0f, ALIGN_LEFT, AH_MUTED, 320, line);
     char best[32] = "\xE2\x80\x94";
     if (en->best_score > 0) ui_format_score(en->best_score, best, sizeof best);
-    const char *labels[3] = { "BPM", "NOTES", "BEST" };
-    char vals[3][32];
-    snprintf(vals[0], sizeof vals[0], "%.0f", en->bpm); snprintf(vals[1], sizeof vals[1], "%d", en->notes); snprintf(vals[2], sizeof vals[2], "%s", best);
-    for (int k = 0; k < 3; k++) {
-        font_draw(font, r, FONT_CARD_BOLD, tx + k * 84.0f, py + 282.0f, ALIGN_LEFT, AH_MUTED, labels[k]);
-        font_draw(font, r, FONT_AH_ROW, tx + k * 84.0f, py + 300.0f, ALIGN_LEFT, AH_IVORY, vals[k]);
+    static const char *const labels[5] = { "BPM", "NOTES", "TIME", "LEVEL", "BEST" };
+    static const float cols[5] = { 0.0f, 54.0f, 118.0f, 178.0f, 236.0f };
+    char vals[5][32];
+    snprintf(vals[0], sizeof vals[0], "%.0f", en->bpm);
+    snprintf(vals[1], sizeof vals[1], "%d", en->notes);
+    snprintf(vals[2], sizeof vals[2], "%d:%02d", en->length_ms / 60000, en->length_ms / 1000 % 60);
+    snprintf(vals[3], sizeof vals[3], "%d", en->level);
+    snprintf(vals[4], sizeof vals[4], "%s", best);
+    for (int k = 0; k < 5; k++) {
+        font_draw(font, r, FONT_CARD_BOLD, tx + cols[k], py + 282.0f, ALIGN_LEFT, AH_MUTED, labels[k]);
+        font_draw(font, r, FONT_AH_ROW, tx + cols[k], py + 300.0f, ALIGN_LEFT, AH_IVORY, vals[k]);
     }
-    /* difficultés : la sélection pleine menthe, les autres en contour ; trop nombreuses, la fenêtre se cale sur la sélection */
-    const float cy = py + 340.0f, chip_h = 28.0f, gap = 6.0f, room = pw - 32.0f;
+    /* difficultés : la sélection pleine menthe, les autres en contour. La marge des pastilles se resserre pour que les
+       quatre habituelles tiennent ; au-delà, une fenêtre qui suit la sélection, avec une flèche du côté qui continue */
+    const float cy = py + 340.0f, chip_h = 28.0f, room = pw - 32.0f, arrow_w = 14.0f;
     const int count = sg->count < MENU_PILLS_MAX ? sg->count : MENU_PILLS_MAX;
-    float widths[MENU_PILLS_MAX];
+    float widths[MENU_PILLS_MAX], text_w = 0.0f;
     for (int i = 0; i < count; i++) {
         ui_upper(m->entries[sg->first + i].difficulty, up, sizeof up);
-        widths[i] = (float)font_width(font, FONT_CARD_BOLD, up) + 26.0f;
+        widths[i] = (float)font_width(font, FONT_CARD_BOLD, up);
+        text_w += widths[i];
     }
-    int first = 0;
-    for (;;) {
-        float used = 0.0f;
-        for (int i = first; i <= m->diff && i < count; i++) used += widths[i] + (i > first ? gap : 0.0f);
-        if (used <= room || first >= m->diff) break;
-        first++;
+    float gap = 6.0f, pad = 26.0f;   /* pad : marges gauche et droite réunies */
+    if (text_w + count * pad + (count - 1) * gap > room) {
+        gap = 4.0f;
+        pad = floorf((room - text_w - (count - 1) * gap) / (float)count);
+        pad = pad > 26.0f ? 26.0f : pad < 14.0f ? 14.0f : pad;
     }
+    float total = (count - 1) * gap;
+    for (int i = 0; i < count; i++) { widths[i] += pad; total += widths[i]; }
+    int first = 0, last = count - 1;
     float x = tx;
-    for (int i = first; i < count && x + widths[i] <= tx + room + 0.5f; i++) {
+    if (total > room) {
+        const float inner = room - 2.0f * arrow_w;
+        const int sel = m->diff < count ? m->diff : count - 1;
+        float used = widths[sel];
+        first = last = sel;
+        for (bool grew = true; grew; ) {   /* élargit autour de la sélection, à droite d'abord */
+            grew = false;
+            if (last + 1 < count && used + gap + widths[last + 1] <= inner) { used += gap + widths[++last]; grew = true; }
+            if (first > 0 && used + gap + widths[first - 1] <= inner) { used += gap + widths[--first]; grew = true; }
+        }
+        if (first > 0)
+            ui_poly(r, (const SDL_FPoint[]){{x, cy}, {x + 8.0f, cy - 7.0f}, {x + 8.0f, cy + 7.0f}}, 3, AH_MINT);
+        if (last < count - 1) {
+            const float ax = tx + room;
+            ui_poly(r, (const SDL_FPoint[]){{ax, cy}, {ax - 8.0f, cy - 7.0f}, {ax - 8.0f, cy + 7.0f}}, 3, AH_MINT);
+        }
+        x += arrow_w;
+    }
+    for (int i = first; i <= last; i++) {
         ui_upper(m->entries[sg->first + i].difficulty, up, sizeof up);
         const bool sel = i == m->diff;
         ui_panel(r, (SDL_FRect){x, cy - chip_h * 0.5f, widths[i], chip_h}, chip_h * 0.5f, sel ? AH_MINT : UI_NONE,
                  sel ? UI_NONE : ui_alpha(AH_IVORY, 200), 0.0f);
         font_draw(font, r, FONT_CARD_BOLD, x + widths[i] * 0.5f, cy - font_cap_height(font, FONT_CARD_BOLD) * 0.5f, ALIGN_CENTER,
                   sel ? AH_NIGHT : AH_IVORY, up);
+        const int medals = m->entries[sg->first + i].medals;
+        if (medals) {   /* pastille médaillée : point au coin (lilas = all perfect, menthe = full combo) */
+            const float dx = x + widths[i] - 12.0f, dy = cy - chip_h * 0.5f - 4.0f;
+            ui_panel(r, (SDL_FRect){dx - 1.0f, dy - 1.0f, 11.0f, 11.0f}, 5.5f, AH_NIGHT, UI_NONE, 0.0f);
+            ui_panel(r, (SDL_FRect){dx + 1.0f, dy + 1.0f, 7.0f, 7.0f}, 3.5f, medals & MEDAL_ALL_PERFECT ? AH_LILAC : AH_MINT,
+                     UI_NONE, 0.0f);
+        }
         x += widths[i] + gap;
     }
 }
@@ -1392,7 +1724,7 @@ static void draw_ah(const Menu *m, SDL_Renderer *r, const Font *font) {
     /* titre, onglets et compteur */
     font_draw(font, r, FONT_AH_TITLE, 32.0f, 20.0f, ALIGN_LEFT, AH_IVORY, packs_level(m) ? "PACKS" : "SONGS");
     float x = 34.0f;
-    static const char *LABELS[MENU_TAB_COUNT] = { "ALL SONGS", "PACKS" };
+    static const char *LABELS[MENU_TAB_COUNT] = { "ALL SONGS", "PACKS", "FAVORITES" };
     for (int i = 0; i < MENU_TAB_COUNT; i++) {
         if (!tab_available(m, (MenuTab)i)) continue;
         const bool on = (int)m->tab == i;
@@ -1402,6 +1734,11 @@ static void draw_ah(const Menu *m, SDL_Renderer *r, const Font *font) {
     if (m->in_pack) {
         ui_upper(m->packs[m->pack].name[0] ? m->packs[m->pack].name : "SINGLES", up, sizeof up);
         font_draw(font, r, FONT_CARD_BOLD, x, 78.0f, ALIGN_LEFT, AH_MINT, up);
+    }
+    if (!packs_level(m)) {
+        static const char *SORTS[MENU_SORT_COUNT] = { "TITLE", "ARTIST", "ADDED", "PLAYED" };
+        snprintf(buf, sizeof buf, "SORT: %s", SORTS[m->sort]);
+        font_draw(font, r, FONT_CARD, AH_LIST_X + AH_LIST_W - 90.0f, 78.0f, ALIGN_RIGHT, AH_MUTED, buf);
     }
     snprintf(buf, sizeof buf, "%d / %d", sel + 1, count);
     font_draw(font, r, FONT_CARD, AH_LIST_X + AH_LIST_W, 78.0f, ALIGN_RIGHT, AH_MUTED, buf);
@@ -1429,6 +1766,14 @@ static void draw_ah(const Menu *m, SDL_Renderer *r, const Font *font) {
     }
     ah_detail(m, r, font);
     ah_rect(r, 32.0f, 488.0f, 896.0f, 1.0f, ui_alpha(AH_IVORY, 46));
+}
+
+/* Vue que Carré ouvre ensuite */
+static const char *next_tab_label(const Menu *m) {
+    static const char *const SHORT[MENU_TAB_COUNT] = { "ALL", "PACKS", "FAVS" };
+    int t = (int)m->tab;
+    do t = (t + 1) % MENU_TAB_COUNT; while (!tab_available(m, (MenuTab)t));
+    return SHORT[t];
 }
 
 void menu_draw(const Menu *m, SDL_Renderer *r, const Font *font, const Sprites *sprites) {
@@ -1468,20 +1813,24 @@ void menu_draw(const Menu *m, SDL_Renderer *r, const Font *font, const Sprites *
         draw_card(m, r, font);
     }
 
-    const float hy = SCREEN_H - 26.0f, gap = 18.0f;
+    const float hy = SCREEN_H - 26.0f, gap = 12.0f;
     float x = 34.0f;
     if (packs_level(m)) {
-        x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_UP, BTN_DOWN}, 2, "PACK") + gap;
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CROSS}, 1, "OPEN") + gap;
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CIRCLE}, 1, "BACK") + gap;
+        x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_L, BTN_R}, 2, "PAGE") + gap;
+        ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_SQUARE}, 1, next_tab_label(m));
     } else {
-        x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_UP, BTN_DOWN}, 2, "SONG") + gap;
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_LEFT, BTN_RIGHT}, 2, "DIFFICULTY") + gap;
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CROSS}, 1, "PLAY") + gap;
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CIRCLE}, 1, "BACK") + gap;
+        x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_L, BTN_R}, 2, "PAGE") + gap;
+        x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_TRIANGLE}, 1, "SORT") + gap;
+        if (tabs_shown(m))
+            x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_SQUARE}, 1, next_tab_label(m)) + gap;
+        x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_START}, 1, "FAV") + gap;
         if (m->song_count && m->entries[m->songs[m->song].first].imported)
-            x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_TRIANGLE}, 1, "DELETE") + gap;
+            ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_SELECT}, 1, "DELETE");
     }
-    if (tabs_shown(m)) ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_L, BTN_R}, 2, "TAB");
     if (m->confirm_delete) draw_delete_confirm(m, r, font, sprites);
 }

@@ -26,7 +26,8 @@ Il faut une PS Vita avec un firmware modifié (suivre https://vita.hacks.guide) 
 | Triangle, Rond, Croix / Haut, Gauche, Bas | Valider les notes de la cible correspondante |
 | L / R, ou un léger toucher d'un stick | Notes scratch (dans n'importe quel sens) |
 | Start | Pause (L/R en pause : calibration audio ±10 ms) |
-| Select + Start | Quitter |
+| Maintenir Select | Recommencer la chanson |
+| Maintenir Select + Start | Quitter |
 
 Les sauvegardes sont dans `ux0:data/dancingeverynight/`.
 
@@ -40,7 +41,7 @@ Les sauvegardes sont dans `ux0:data/dancingeverynight/`.
 3. La chanson apparaît dans la liste (et dans son pack, si elle en a un).
 
 Réinstaller une chanson de même ID la remplace et garde tes records. Pour supprimer une chanson, la sélectionner dans
-la liste des chansons et appuyer sur **Triangle** ; on peut aussi supprimer son dossier dans
+la liste des chansons et appuyer sur **Select** ; on peut aussi supprimer son dossier dans
 `ux0:data/dancingeverynight/songs/`. Un ZIP ou dossier impossible à installer est déplacé dans `import/failed/`, avec un
 fichier `.txt` qui explique pourquoi.
 

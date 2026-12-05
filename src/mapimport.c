@@ -79,6 +79,7 @@ static bool reject(MapImport *mi, const char *zip, const char *reason) {
     FILE *f = fopen(txt, "w");
     if (f) { fprintf(f, "%s\n", reason); fclose(f); }
     files_remove_tree(STAGING_DIR);
+    snprintf(mi->error, sizeof mi->error, "%s: %s", zip, reason);
     mi->failed++;
     return false;
 }

@@ -26,7 +26,8 @@ You need a PS Vita running custom firmware (follow https://vita.hacks.guide) wit
 | Triangle, Circle, Cross / Up, Left, Down | Hit the notes of the matching target |
 | L / R, or a light touch of either stick | Scratch notes (any direction) |
 | Start | Pause (L/R in pause: audio calibration ±10 ms) |
-| Select + Start | Quit |
+| Hold Select | Restart the song |
+| Hold Select + Start | Quit |
 
 Saves are stored in `ux0:data/dancingeverynight/`.
 
@@ -40,7 +41,7 @@ Saves are stored in `ux0:data/dancingeverynight/`.
 3. The song shows up in the song list (and in its pack, if it has one).
 
 Installing a song with the same ID again replaces it and keeps your best scores. To delete a song, select it in the
-song list and press **Triangle**; you can also delete its folder in `ux0:data/dancingeverynight/songs/`.
+song list and press **Select**; you can also delete its folder in `ux0:data/dancingeverynight/songs/`.
 A ZIP or folder that cannot be installed is moved to `import/failed/`, with a `.txt` file explaining why.
 
 **Bugs and ideas:** open an issue on this repository (there are forms for bugs, ideas and reporting a song) and mention

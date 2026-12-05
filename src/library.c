@@ -315,6 +315,7 @@ void library_open(Library *l) {
     drop_catalog(l);
     l->base[0] = '\0';
     l->hold = 0.0f;
+    l->fresh_id[0] = '\0';
     SDL_AtomicSet(&l->status, LIBST_LOADING);
     SDL_Thread *t = SDL_CreateThread(fetch_thread, "library", l);
     if (t) SDL_DetachThread(t);
@@ -382,6 +383,7 @@ static int cmp_artist(const void *a, const void *b) {
 }
 
 static bool passes(const Library *l, const LibSong *s) {
+    if (l->fresh_id[0] && strcmp(l->fresh_id, s->id) == 0) return true;
     switch (l->filter) {
     case LIBF_NEW:       return s->state == LIB_NEW;
     case LIBF_INSTALLED: return s->state == LIB_INSTALLED;
@@ -545,6 +547,7 @@ int library_update(Library *l, const Input *in, float dt) {
         int keep = l->shown > 0 ? l->order[l->sel] : -1;
         for (int i = 0; i < l->song_count; i++)
             if (!strcmp(l->songs[i].id, l->job_id)) refresh_state(&l->songs[i]);
+        snprintf(l->fresh_id, sizeof l->fresh_id, "%s", l->job_id);
         rebuild(l, keep, l->sel, true);
         SDL_AtomicSet(&l->job, LIBJ_IDLE);
         ev_done = LIB_EV_INSTALLED;
@@ -562,6 +565,9 @@ int library_update(Library *l, const Input *in, float dt) {
     if (in->pressed[BTN_CROSS] && l->shown > 0) {
         const LibSong *s = &l->songs[l->order[l->sel]];
         if (s->state != LIB_INSTALLED) { job_start(l, s); return ev_done | LIB_EV_CONFIRM; }
+        snprintf(l->play_id, sizeof l->play_id, "%s", s->id);
+        snprintf(l->play_alt, sizeof l->play_alt, "%s", s->local_id);
+        return ev_done | LIB_EV_PLAY;
     }
 
     int before = l->sel, step = 0;
@@ -583,6 +589,7 @@ int library_update(Library *l, const Input *in, float dt) {
 
     if (in->pressed[BTN_SQUARE] || in->pressed[BTN_TRIANGLE]) {
         int keep = l->shown > 0 ? l->order[l->sel] : -1;
+        l->fresh_id[0] = '\0';
         if (in->pressed[BTN_SQUARE]) l->filter = (LibFilter)((l->filter + 1) % LIBF_COUNT);
         else l->sort = (LibSort)((l->sort + 1) % LIBS_COUNT);
         rebuild(l, keep, 0, false);
@@ -742,13 +749,13 @@ static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const S
             while (*p == ' ') p++;
         }
         ui_button_hint_pop(r, f, sprites, x, ay + 24.0f, (const Button[]){BTN_CROSS}, 1, "TRY AGAIN");
-    } else if (s->state != LIB_INSTALLED) {
-        /* bouton menthe : Croix + « Install » / « Update » */
+    } else {
+        /* bouton menthe : Croix + « Play » / « Install » / « Update » */
         const float bh = 36.0f, by = PANEL_Y + PANEL_H - 8.0f - bh;
         ui_panel(r, (SDL_FRect){x - 8.0f, by, w + 16.0f, bh}, 4.0f, AH_MINT, UI_NONE, 0.0f);
         sprite_draw_icon(sprites, r, BTN_CROSS, x + 10.0f, by + bh * 0.5f, 26.0f, 255);
         font_draw(f, r, FONT_AH_ROW, x + 40.0f, by + (bh - (float)font_cap_height(f, FONT_AH_ROW)) * 0.5f, ALIGN_LEFT, AH_NIGHT,
-                  s->state == LIB_UPDATE ? "Update" : "Install");
+                  s->state == LIB_INSTALLED ? "Play" : s->state == LIB_UPDATE ? "Update" : "Install");
     }
 }
 

@@ -50,7 +50,8 @@ typedef enum { LIBS_NEWEST, LIBS_TITLE, LIBS_ARTIST, LIBS_COUNT } LibSort;
 
 /* Événements d'un library_update, pour les bruitages et la navigation du jeu */
 enum { LIB_EV_CURSOR = 1, LIB_EV_BACK = 2, LIB_EV_CHANGE = 4, LIB_EV_CONFIRM = 8,
-       LIB_EV_INSTALLED = 16 };   /* une chanson vient d'être installée : le jeu relit sa liste de chansons */
+       LIB_EV_INSTALLED = 16,     /* une chanson vient d'être installée : le jeu relit sa liste de chansons */
+       LIB_EV_PLAY = 32 };        /* Croix sur une chanson installée : le jeu l'ouvre dans SONGS (play_id, play_alt) */
 
 /* Installation d'une chanson : téléchargement, vérification de l'empreinte, décompression. Un seul travail à la fois. */
 typedef enum { LIBJ_IDLE, LIBJ_DOWNLOAD, LIBJ_VERIFY, LIBJ_INSTALL, LIBJ_DONE, LIBJ_FAILED } LibJob;
@@ -89,6 +90,8 @@ typedef struct {
     float    scroll;        /* premier rang affiché (rejoint top) */
     float    hold;          /* durée d'appui haut / bas : répétition */
     float    time;
+    char     fresh_id[CHART_ID_MAX];   /* chanson tout juste installée : reste affichée quel que soit le filtre */
+    char     play_id[CHART_ID_MAX], play_alt[CHART_ID_MAX];   /* chanson demandée (LIB_EV_PLAY) */
 } Library;
 
 /* Allocation unique : un fil encore en attente du réseau à la fermeture utilise la structure, qui n'est alors pas libérée */

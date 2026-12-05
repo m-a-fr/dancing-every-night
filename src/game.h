@@ -19,7 +19,7 @@
 
 /* Titre -> menu principal (SONGS / LIBRARY / OPTIONS / QUIT) -> sélection de chanson (SCREEN_MENU) -> jeu ;
    OPTIONS -> calibration */
-typedef enum { SCREEN_TITLE, SCREEN_MAIN, SCREEN_MENU, SCREEN_LIBRARY, SCREEN_OPTIONS, SCREEN_CALIB, SCREEN_PLAY } Screen;
+typedef enum { SCREEN_TITLE, SCREEN_MAIN, SCREEN_MENU, SCREEN_LIBRARY, SCREEN_OPTIONS, SCREEN_CALIB, SCREEN_HOWTO, SCREEN_PLAY } Screen;
 
 /* Tout l'état du jeu vit ici. Pas de variables globales dans la logique de jeu. */
 typedef struct {
@@ -52,6 +52,10 @@ typedef struct {
     float       countdown_ms;     /* > 0 : compte à rebours avant reprise (jeu figé) */
     int         countdown_n;      /* chiffre affiché du compte à rebours (bruitage à chaque changement) */
     bool        wants_quit;
+    float       restart_hold;     /* durée de Select maintenu en jeu : relance au bout de HOLD_CONFIRM_S */
+    float       quit_hold;        /* durée de Select + Start maintenus : quitte au bout de HOLD_CONFIRM_S */
+    int         import_failed;    /* imports refusés au démarrage, et raison du dernier (menu principal) */
+    char        import_error[200];
     float       time;             /* secondes depuis le lancement : animations d'UI (clignotements, pulsations) */
     bool        fixed_clock;      /* outil d'enregistrement : l'horloge de jeu ne suit pas l'audio (images rendues hors temps réel) */
     float       pause_cursor;     /* position affichée de la sélection du menu pause (suit pause_sel) */
@@ -62,6 +66,8 @@ typedef struct {
     float       main_cursor;
     int         opt_sel;          /* options : OPT_OFFSET / OPT_CALIBRATE */
     float       opt_cursor;
+    int         howto_page;       /* HOW TO PLAY (howto.h) */
+    Screen      howto_return, calib_return;   /* écran retrouvé en sortant */
     Calib       calib;            /* écran de calibration (périphérique audio ouvert seulement sur cet écran) */
 } Game;
 

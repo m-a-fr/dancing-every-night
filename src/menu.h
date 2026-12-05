@@ -9,6 +9,7 @@
 #include "bgcache.h"
 #include "preview.h"
 #include "sprites.h"
+#include "records.h"
 
 /* Une carte jouable (une difficulté d'une chanson), lue dans assets/charts/ */
 typedef struct {
@@ -27,6 +28,12 @@ typedef struct {
     int   offset_ms;       /* position du temps 0 dans la piste (calage des animations au tempo) */
     int   notes;
     int   best_score;      /* 0 = jamais joué */
+    int   rank;            /* meilleur rang (records.h), RECORD_NO_RANK */
+    int   medals;          /* MEDAL_* */
+    bool  favorite;        /* chanson marquée par le joueur */
+    int   played;          /* ordre de la dernière partie de la chanson, 0 = jamais */
+    int   length_ms;       /* fin de la dernière note (ou END) */
+    int   level;           /* difficulté chiffrée, 1..15 : densité des notes (voir chart_level) */
     char  background[CHART_PATH]; /* image de fond de la chanson (chemin complet), vide = aucune */
     int   background_dim;
     char  audio[CHART_PATH];      /* piste (chemin complet), vide = aucune : pas d'aperçu musical */
@@ -48,8 +55,11 @@ typedef struct {
 
 /* Deux onglets, affichés seulement s'il existe au moins un pack nommé :
    ALL SONGS = tous les morceaux ; PACKS = niveau 1 la liste des packs, niveau 2 les morceaux du pack ouvert.
-   Une map importée se supprime avec Triangle depuis n'importe quelle liste de morceaux. */
-typedef enum { MENU_TAB_ALL, MENU_TAB_PACKS, MENU_TAB_COUNT } MenuTab;
+   Une map importée se supprime avec Select depuis n'importe quelle liste de morceaux. */
+typedef enum { MENU_TAB_ALL, MENU_TAB_PACKS, MENU_TAB_FAVORITES, MENU_TAB_COUNT } MenuTab;
+
+/* Ordre des listes de chansons (Triangle) : titre, artiste, ajout le plus récent d'abord */
+typedef enum { MENU_SORT_TITLE, MENU_SORT_ARTIST, MENU_SORT_RECENT, MENU_SORT_PLAYED, MENU_SORT_COUNT } MenuSort;
 
 typedef struct {
     MenuEntry *entries;    /* toutes les cartes, triées par titre puis difficulté (tableau dynamique) */
@@ -63,6 +73,9 @@ typedef struct {
     MenuScore *other_scores;   /* records du fichier sans carte installée (map supprimée...) : réécrits tels quels */
     int        other_score_count;
     int       pack_count;
+    Records   records;     /* rangs, médailles, favoris, dernières parties */
+    bool      has_favorites;   /* au moins une chanson favorite : sinon pas d'onglet FAVORITES */
+    bool      just_marked;     /* favori ajouté ou retiré (bruitage, remis à false par le jeu) */
     bool      has_packs;   /* au moins un pack nommé : sinon pas d'onglet PACKS */
     bool      confirm_delete; /* fenêtre « supprimer cette map ? » ouverte sur la chanson sélectionnée */
     bool      just_deleted;   /* une map vient d'être supprimée (bruitage, remis à false par le jeu) */
@@ -71,6 +84,9 @@ typedef struct {
     int       pack;        /* pack sélectionné / ouvert */
     int       song;        /* chanson sélectionnée */
     int       diff;        /* difficulté sélectionnée dans la chanson */
+    MenuSort  sort;        /* gardé d'une session à l'autre par le jeu (settings.song_sort) */
+    char      want_diff[24];   /* difficulté choisie par le joueur (nom), reprise sur les autres chansons */
+    float     hold;        /* durée d'appui haut / bas : répétition */
     bool      start_requested;
     bool      back_requested;   /* Rond hors d'un pack : retour au menu principal (lu par le jeu) */
     /* Image de fond de la sélection : décodée en arrière-plan (cache + anticipation des voisines), affichée dès
@@ -96,8 +112,11 @@ typedef struct {
 void menu_init(Menu *m, SDL_Renderer *r);
 /* Libère les tableaux du menu et son image de fond */
 void menu_shutdown(Menu *m);
-/* Relit les chansons installées (après une installation depuis la bibliothèque) : la sélection revient au début */
+/* Relit les chansons installées (après une installation depuis la bibliothèque) : la vue et la sélection sont gardées */
 void menu_reload(Menu *m);
+void menu_set_sort(Menu *m, MenuSort sort);
+/* Sélectionne dans ALL SONGS la chanson d'ID `id` (ou `alt_id`, peut être vide) ; false si elle n'est pas installée */
+bool menu_show_song(Menu *m, const char *id, const char *alt_id);
 void menu_update(Menu *m, const Input *in, float dt);
 /* Avant de lancer une chanson : coupe l'aperçu musical (libère le périphérique audio) et les images de fond
    (VRAM). Tout revient au prochain menu_update. */
@@ -106,8 +125,11 @@ void menu_suspend(Menu *m);
 const MenuEntry *menu_take_selection(Menu *m);
 /* Index de l'entrée dont le chemin est `path`, -1 sinon */
 int  menu_find_entry(const Menu *m, const char *path);
-/* Enregistre le score s'il bat le meilleur (sauvegarde sur disque). Retourne true si nouveau record. */
-bool menu_record_score(Menu *m, int entry, int score);
+/* Fin d'une partie : garde le score s'il bat le meilleur, le meilleur rang et les médailles (sauvegarde sur disque).
+   Retourne true si nouveau score record. */
+bool menu_record_result(Menu *m, int entry, int score, int rank, int medals);
+/* Début d'une partie : la chanson passe en tête du tri « récemment jouées » */
+void menu_mark_played(Menu *m, int entry);
 void menu_draw(const Menu *m, SDL_Renderer *r, const Font *font, const Sprites *sprites);
 
 #endif

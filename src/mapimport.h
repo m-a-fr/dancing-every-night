@@ -22,6 +22,7 @@ typedef struct {
     char zips[MAPIMPORT_MAX][96];   /* noms des ZIP ou dossiers trouvés dans IMPORT_DIR */
     int  count;
     int  imported, failed;
+    char error[200];                /* dernier refus : « nom : raison » (annoncé au menu principal) */
 } MapImport;
 
 /* Crée les dossiers d'import et de maps au besoin, puis liste les ZIP et dossiers en attente. Retourne leur nombre. */

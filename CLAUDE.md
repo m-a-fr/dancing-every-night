@@ -85,7 +85,7 @@ Règles d'architecture :
 | Triangle | Y | I | — |
 | L / R | épaules | Q / E | scratch (ou léger toucher d'un stick, dans n'importe quel sens : valide n'importe quelle scratch) ; en pause : calibration audio ±10 ms |
 | Start | START | Entrée | pause |
-| Select | BACK | Retour arrière | Select+Start = quitter |
+| Select | BACK | Retour arrière | maintenir Select = relancer ; maintenir Select+Start = quitter |
 | Stick gauche / croix | axes / DPAD | flèches / WASD | déplacement |
 
 Écrans tactiles : via les événements `SDL_FINGER*` (coordonnées normalisées 0..1,
@@ -117,7 +117,7 @@ Convention occidentale : Croix = valider, Rond = annuler.
   VITAGAME_SHOT_FRAME=300 ./vitagame [carte.chart]` enregistre l'image 300 puis quitte.
 - Atteindre un écran / tester un parcours de menu sans manette (desktop) : `VITAGAME_KEYS="5:CROSS,10:L,30:CROSS"`
   simule des appuis (`image:BOUTON`, boutons UP DOWN LEFT RIGHT CROSS CIRCLE SQUARE TRIANGLE L R START SELECT) ;
-  se combine avec `VITAGAME_SHOT`. Sans carte en argument, le jeu démarre sur l'écran titre (Croix = menu principal, Croix encore = sélection de chanson).
+  se combine avec `VITAGAME_SHOT`. Sans carte en argument, le jeu démarre sur l'écran titre (Croix = menu principal, Croix encore = sélection de chanson). Si `save/settings.txt` n'a pas `TUTORIAL_SEEN 1`, la première Croix ouvre HOW TO PLAY (Start le passe).
 - Capturer l'écran de jeu ou de résultats sans jouer (desktop) : `VITAGAME_AUTOPLAY=1` joue la carte parfaitement
   (Start et les touches simulées restent actifs en pause), à combiner avec `VITAGAME_SHOT` / `VITAGAME_KEYS`.
 - Enregistrer une vidéo de menus (desktop) : `VITAGAME_RECORD=clip.mp4 VITAGAME_RECORD_MENU=420` enregistre les 420 premières images (60 fps, sans son), touches de `VITAGAME_KEYS` actives ; sans `VITAGAME_RECORD_MENU`, `VITAGAME_RECORD` joue une carte en autoplay (`scripts/record-gameplay.sh`).
