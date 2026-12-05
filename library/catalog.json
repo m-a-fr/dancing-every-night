@@ -12054,6 +12054,52 @@
       "source_sha256": "a9596fd299d818456b445aeb53e0eb2c2f63f9d24d33dd051db7f998d6952063"
     },
     {
+      "id": "community-368",
+      "version": 1,
+      "title": "Tenbyou no Uta",
+      "artist": "Mrs. GREEN APPLE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=rWsiVWlvw2E",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 308,
+          "bpm": 137.71
+        },
+        {
+          "name": "NORMAL",
+          "notes": 435,
+          "bpm": 137.71
+        },
+        {
+          "name": "HARD",
+          "notes": 621,
+          "bpm": 137.71
+        },
+        {
+          "name": "EXPERT",
+          "notes": 732,
+          "bpm": 137.71
+        }
+      ],
+      "duration_s": 368.5,
+      "size_bytes": 7348607,
+      "has_video": false,
+      "zip": "songs/community-368-v1.zip",
+      "zip_bytes": 7295719,
+      "sha256": "3580644a596ce445d52903833188adcb2bafe3deae492917a87f4dcb2247a5bf",
+      "thumb": "thumbs/community-368-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 368,
+      "local_id": "mrs_green_apple_tenbyou_no_uta",
+      "previous_objects": [],
+      "source_sha256": "00abf5e3ea8a9917b3c9ae359240222dee6a79b42099f4d6ef80d9d5db83e129"
+    },
+    {
       "id": "community-242",
       "version": 2,
       "title": "TEST ME (TV Size)",
