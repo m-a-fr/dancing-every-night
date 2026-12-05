@@ -14262,6 +14262,52 @@
       "source_sha256": "f059f1a1298813106935d45674776358de62153a1c513705c6345c5ef874ed41"
     },
     {
+      "id": "community-342",
+      "version": 1,
+      "title": "What I've Done",
+      "artist": "Linkin Park",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 139,
+          "bpm": 120.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 203,
+          "bpm": 120.0
+        },
+        {
+          "name": "HARD",
+          "notes": 300,
+          "bpm": 120.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 346,
+          "bpm": 120.0
+        }
+      ],
+      "duration_s": 154.3,
+      "size_bytes": 16620866,
+      "has_video": true,
+      "zip": "songs/community-342-v1.zip",
+      "zip_bytes": 16589124,
+      "sha256": "0fc6060558c8b408b02b88c7717d463333135ebd49521ec6512ecc92a6bdfcad",
+      "thumb": "thumbs/community-342-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 342,
+      "local_id": "transformers_whatve_ive_done_linkin_park",
+      "previous_objects": [],
+      "source_sha256": "cf77801440484e8d6cba69222fdd463d008f77975a87f4d63030809c1149e7ce"
+    },
+    {
       "id": "community-367",
       "version": 1,
       "title": "Wherever you are",
