@@ -5016,6 +5016,52 @@
       "source_sha256": "ec77e06b10255703c177613df3a5d2a35fec239a30d9e1c7a2f0829e1060458b"
     },
     {
+      "id": "community-362",
+      "version": 1,
+      "title": "Hana ni Bourei",
+      "artist": "Yorushika",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=9lVPAWLWtWc",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 238,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 302,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 415,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 518,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 242.3,
+      "size_bytes": 5244733,
+      "has_video": false,
+      "zip": "songs/community-362-v1.zip",
+      "zip_bytes": 5208913,
+      "sha256": "ef5c4443d54342f768142332572beb7b37469d5ec7928e8e3baaa62314c13018",
+      "thumb": "thumbs/community-362-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 362,
+      "local_id": "yorushika_hana_ni_bourei",
+      "previous_objects": [],
+      "source_sha256": "ff0b2a7abce2cc856df8f49eebbcb9481cc66196b12700b072c1e5c5866d199a"
+    },
+    {
       "id": "community-67",
       "version": 1,
       "title": "HANIPAGANDA",
