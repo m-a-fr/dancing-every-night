@@ -5706,6 +5706,52 @@
       "source_sha256": "3b11d0f8b6b8e1189b4458f1bed26e548317444055e25454e0a67354ac49d676"
     },
     {
+      "id": "community-356",
+      "version": 1,
+      "title": "Ichizu",
+      "artist": "King Gnu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=hm1na9R2uYA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 174,
+          "bpm": 160.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 261,
+          "bpm": 160.0
+        },
+        {
+          "name": "HARD",
+          "notes": 402,
+          "bpm": 160.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 469,
+          "bpm": 160.0
+        }
+      ],
+      "duration_s": 190.3,
+      "size_bytes": 21910355,
+      "has_video": true,
+      "zip": "songs/community-356-v1.zip",
+      "zip_bytes": 21792185,
+      "sha256": "4a42c8c898e63915d2dd4951f8f51e09f7edc3101cc4c09e9700921558553c4d",
+      "thumb": "thumbs/community-356-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 356,
+      "local_id": "king_gnu_ichizu",
+      "previous_objects": [],
+      "source_sha256": "2a0eb00453a0872431311ed6b3fcbd86d5c3f5ec4b57c91ecdebd21f1f6f2d6d"
+    },
+    {
       "id": "community-167",
       "version": 1,
       "title": "ideal white",
