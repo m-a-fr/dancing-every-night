@@ -6856,6 +6856,52 @@
       "source_sha256": "9435df7b8e267fabe647e0bfba441f2ae7e2f980fd9880e4acb36be1e020405e"
     },
     {
+      "id": "community-361",
+      "version": 1,
+      "title": "Kisetsu wa Tsugitsugi Shindeiku",
+      "artist": "amazarashi",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=wtJcLWeY114",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 353,
+          "bpm": 181.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 509,
+          "bpm": 181.0
+        },
+        {
+          "name": "HARD",
+          "notes": 705,
+          "bpm": 181.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 873,
+          "bpm": 181.0
+        }
+      ],
+      "duration_s": 362.1,
+      "size_bytes": 7112626,
+      "has_video": false,
+      "zip": "songs/community-361-v1.zip",
+      "zip_bytes": 7060654,
+      "sha256": "058f8f6a14b8fda9a2bda92d2c7dc829e6c230386a22cde2a5a84cbe0cfb2918",
+      "thumb": "thumbs/community-361-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 361,
+      "local_id": "amazarashi_kisetsu",
+      "previous_objects": [],
+      "source_sha256": "55ae4b4d7aafce73111cf98fc2a8381b956ed0d1f30aec4ded37c232a8171601"
+    },
+    {
       "id": "community-202",
       "version": 1,
       "title": "KIZUNA MUSIC (TV Size)",
