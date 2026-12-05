@@ -12330,6 +12330,52 @@
       "source_sha256": "00abf5e3ea8a9917b3c9ae359240222dee6a79b42099f4d6ef80d9d5db83e129"
     },
     {
+      "id": "community-375",
+      "version": 1,
+      "title": "Tentai Kansoku",
+      "artist": "BUMP OF CHICKEN",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=j7CDb610Bg0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 270,
+          "bpm": 167.5
+        },
+        {
+          "name": "NORMAL",
+          "notes": 379,
+          "bpm": 167.5
+        },
+        {
+          "name": "HARD",
+          "notes": 567,
+          "bpm": 167.5
+        },
+        {
+          "name": "EXPERT",
+          "notes": 639,
+          "bpm": 167.5
+        }
+      ],
+      "duration_s": 271.1,
+      "size_bytes": 6094629,
+      "has_video": false,
+      "zip": "songs/community-375-v1.zip",
+      "zip_bytes": 6056728,
+      "sha256": "bce3df12f8df8b321f60e2f511f04ffc12059781b607d84d403d5dc122995dfd",
+      "thumb": "thumbs/community-375-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 375,
+      "local_id": "bump_tentai_kansoku",
+      "previous_objects": [],
+      "source_sha256": "3c76490fb17b4e613f054302c66578ea26d5457f623375e14aee6ed634d9caf1"
+    },
+    {
       "id": "community-242",
       "version": 2,
       "title": "TEST ME (TV Size)",
