@@ -6534,6 +6534,52 @@
       "source_sha256": "62099715c433c406502c122d5d294c8efb4a2d6e2f11134141d9cda49612e445"
     },
     {
+      "id": "community-340",
+      "version": 1,
+      "title": "Judgement",
+      "artist": "ASH DA HERO",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 104,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 146,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 209,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 253,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 10142640,
+      "has_video": true,
+      "zip": "songs/community-340-v1.zip",
+      "zip_bytes": 10111392,
+      "sha256": "98f1ff4d3d9c67939802938dfa1e297f9b2c021d9fbfeeb9bde7e32d21446c25",
+      "thumb": "thumbs/community-340-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 340,
+      "local_id": "20261114_184128_0000",
+      "previous_objects": [],
+      "source_sha256": "3753baa848c847e8b80c7eded4f9e87c006e4707cd726fcaf55892ce2b9212f4"
+    },
+    {
       "id": "community-217",
       "version": 1,
       "title": "Just Awake (TV Size)",
