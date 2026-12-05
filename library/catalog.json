@@ -11410,6 +11410,52 @@
       "source_sha256": "5a20ccd9f8b3a914e8bd268722456bc66645231b5834f24b4eb396ed905c2844"
     },
     {
+      "id": "community-346",
+      "version": 1,
+      "title": "Rough Diamonds",
+      "artist": "Screen Mode",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 99,
+          "bpm": 190.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 138,
+          "bpm": 190.0
+        },
+        {
+          "name": "HARD",
+          "notes": 178,
+          "bpm": 190.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 234,
+          "bpm": 190.0
+        }
+      ],
+      "duration_s": 92.0,
+      "size_bytes": 9931301,
+      "has_video": true,
+      "zip": "songs/community-346-v1.zip",
+      "zip_bytes": 9901242,
+      "sha256": "7aa4519e4693e2328870c2522b4fe9717168391f27ab438b4fdf4b36037e3870",
+      "thumb": "thumbs/community-346-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 346,
+      "local_id": "shokugeki_no_soma_ni_no_sara_opening_rou",
+      "previous_objects": [],
+      "source_sha256": "72bfab9dd6e05d8b79ca532743c165a93410f7d8d0940cdd26535b26a24fdca8"
+    },
+    {
       "id": "community-380",
       "version": 1,
       "title": "RPG",
