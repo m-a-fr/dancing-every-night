@@ -14,13 +14,13 @@ modified versions or use them commercially.
 - `art/logo/`, `art/accueil_assets/` — logo, title screen layers
 - `art/charte/` — style guide
 - `art/hostess/FICHE.md` — character sheet of the hostess (the game's mascot)
-- `assets/ui/title/`, `assets/ui/splash.jpg` — title screen and boot splash
+- `assets/ui/title/`, `assets/ui/splash.jpg`, `assets/ui/city_*.jpg` — title screen, menus and boot splash
 - `sce_sys/` images — LiveArea and icon
 - `assets/songs/*/background.jpg` — the illustrations of the official songs
 
 Forks of the code must replace these files with their own visual identity.
 
-The logo, the hostess and the title screen layers were created with the help of AI image generation
+The logo, the hostess, the title screen layers and the city backgrounds were created with the help of AI image generation
 tools, then selected and edited by hand. Depending on the country, such images may be only partly
 protected by copyright; this licence applies to the extent that they are.
 
@@ -30,7 +30,7 @@ protected by copyright; this licence applies to the extent that they are.
 |---|---|
 | `art/fonts/*.ttf` and the bitmap font `assets/ui/font.png` derived from them | SIL Open Font License 1.1 (see `art/fonts/OFL-*.txt`) |
 | `art/pad_icons/`, `assets/ui/pad_icons*.png` | GPLv3, like the code |
-| `assets/audio/sfx/` (synthesized by `tools/gen_sfx.py`) | CC0 1.0 |
+| `assets/audio/sfx/` (synthesized by `tools/gen_sfx_ah.py`) | CC0 1.0 |
 | `assets/audio/bgm/menu.ogg` | CC0 1.0 — see `assets/CREDITS.md` |
 
 ## Official songs

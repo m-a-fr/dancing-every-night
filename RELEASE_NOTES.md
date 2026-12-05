@@ -1,43 +1,38 @@
-# Dancing Every Night 1.1.0
+# Dancing Every Night 1.2.0
 
 *[Version française plus bas](#version-française)*
 
 A community rhythm game for the **PS Vita** (and your computer). Notes fly in towards two arcs of
 targets; hit the right button on the beat, keep your combo, chase the S rank.
 
-**1.1 changes how song videos work and brings the hostess into the menus.**
+**1.2 gives the game a new look, After Hours, and teaches the song generator many new patterns.**
 
-## What's new since 1.0.0
+## What's new since 1.1.0
 
-### Lighter, sharper song videos
-- Songs now use **H.264** video (Baseline profile): about 20 % smaller files at the same picture quality. The Vita
-  decodes them with its hardware video decoder (almost no CPU), and the computer versions with a built-in decoder.
-- **Songs published before 1.1 keep working**, and the library already has songs with H.264 video: these play their
-  video only from 1.1 on (on 1.0 you get the still picture).
+### A new interface
+- Every screen is redrawn on a night city: title, menus, song list, library, options, calibration, gameplay, pause,
+  loading and results. Flat panels, ivory lettering, mint for the selection, lilac for accents.
+- New icon and LiveArea, new menu music and new interface sounds.
+- **OPTIONS > NOTE STYLE**: CLASSIC, ORB (default), ORB + SYMBOL or GLASS.
+- On the results screen the hostess speaks first, with Japanese subtitles, then your rank appears.
 
-### The hostess
-- She now appears on the **results screen** (a different picture for each rank), on the **loading** screen and on the
-  **pause** screen. The title screen keeps only the logo.
-- She **speaks**: a line at the title screen and one for each rank.
-- Replace her pictures or voices with your own: put files in a `custom/` folder next to your saves
-  (`ux0:data/dancingeverynight/custom/` on the Vita), with the same path as under `assets/`.
-
-### Songs
-- Each difficulty can have its **own note speed** (travel time); songs made with the online editor keep it.
-- The song generator and the editor handle both video formats; creators get a new
-  [generation guide](tools/MAPPING_GUIDE.md).
+### Song creation
+- The automatic draft (online editor and `make song`) finds the beat more reliably and uses many new patterns: level
+  doubles and runs of doubles, double taps, 3-3-2 accents, climbs into the next bar, answers after a rest, more
+  scratches. All of them are described in the [pattern catalogue](tools/MAPPING_PATTERNS.md).
+- The song library has many new songs; they work with 1.1.0 as well.
 
 ## Download
 
 | System | File |
 |---|---|
-| PS Vita | `DancingEveryNight-1.1.0.vpk` |
-| Windows | `DancingEveryNight-1.1.0-windows.zip` |
-| macOS (11+, Intel and Apple Silicon) | `DancingEveryNight-1.1.0-macos.zip` |
-| Linux | `DancingEveryNight-1.1.0-linux.tar.gz` |
+| PS Vita | `DancingEveryNight-1.2.0.vpk` |
+| Windows | `DancingEveryNight-1.2.0-windows.zip` |
+| macOS (11+, Intel and Apple Silicon) | `DancingEveryNight-1.2.0-macos.zip` |
+| Linux | `DancingEveryNight-1.2.0-linux.tar.gz` |
 
 **Vita**: you need a console with custom firmware and VitaShell ([guide](https://vita.hacks.guide)). Copy the
-`.vpk` to the console, open it in VitaShell and press Cross to install. Updating from 1.0 keeps your songs
+`.vpk` to the console, open it in VitaShell and press Cross to install. Updating from an earlier version keeps your songs
 and scores.
 
 **Computer**: nothing to install. Windows is not signed (SmartScreen: *More info → Run anyway*); on macOS, right-click
@@ -76,41 +71,36 @@ Full list of changes: [CHANGELOG.md](CHANGELOG.md).
 Un jeu de rythme communautaire pour la **PS Vita** (et ton ordinateur). Les notes arrivent vers deux arcs de
 cibles ; appuie sur le bon bouton en rythme, garde ton combo, vise le rang S.
 
-**La 1.1 change la vidéo des chansons et fait entrer l'hôtesse dans les menus.**
+**La 1.2 donne au jeu une nouvelle allure, After Hours, et apprend au générateur de chansons beaucoup de nouveaux patterns.**
 
-## Nouveautés depuis la 1.0.0
+## Nouveautés depuis la 1.1.0
 
-### Des vidéos plus légères et plus nettes
-- Les chansons utilisent désormais la vidéo **H.264** (profil Baseline) : des fichiers environ 20 % plus petits à
-  qualité d'image égale. La Vita les décode avec son décodeur vidéo matériel (presque aucun CPU), les versions
-  ordinateur avec un décodeur intégré.
-- **Les chansons publiées avant la 1.1 continuent de marcher**, et la bibliothèque contient déjà des chansons avec
-  vidéo H.264 : leur vidéo ne se lit qu'à partir de la 1.1 (en 1.0 tu vois l'image fixe).
+### Une nouvelle interface
+- Tous les écrans sont redessinés sur une ville de nuit : titre, menus, liste des chansons, bibliothèque, options,
+  calibration, jeu, pause, chargement et résultats. Panneaux à plat, lettrage ivoire, menthe pour la sélection, lilas
+  en accent.
+- Nouvelle icône et nouvelle LiveArea, nouvelle musique de menu et nouveaux bruitages.
+- **OPTIONS > NOTE STYLE** : CLASSIC, ORB (par défaut), ORB + SYMBOL ou GLASS.
+- Sur l'écran de résultats, l'hôtesse parle d'abord, avec des sous-titres japonais, puis le rang apparaît.
 
-### L'hôtesse
-- Elle apparaît maintenant sur l'**écran de résultats** (une image différente par rang), sur l'écran de
-  **chargement** et sur l'écran de **pause**. L'écran titre ne garde que le logo.
-- Elle **parle** : une phrase à l'écran titre et une pour chaque rang.
-- Remplace ses images ou ses voix par les tiennes : mets des fichiers dans un dossier `custom/` à côté de tes
-  sauvegardes (`ux0:data/dancingeverynight/custom/` sur la Vita), avec le même chemin que sous `assets/`.
-
-### Chansons
-- Chaque difficulté peut avoir sa **propre vitesse de notes** (temps de trajet) ; les chansons faites avec l'éditeur
-  en ligne la conservent.
-- Le générateur de chansons et l'éditeur gèrent les deux formats de vidéo ; les créateurs ont un nouveau
-  [guide de génération](tools/MAPPING_GUIDE.md).
+### Création de chansons
+- Le brouillon automatique (éditeur en ligne et `make song`) trouve la pulsation plus sûrement et utilise beaucoup de
+  nouveaux patterns : doubles à hauteur égale et enchaînées, double appui, accents 3-3-2, montées vers la mesure
+  suivante, réponses après un silence, scratchs plus nombreux. Ils sont décrits dans le
+  [catalogue des patterns](tools/MAPPING_PATTERNS.md).
+- La bibliothèque compte beaucoup de nouvelles chansons ; elles marchent aussi avec la 1.1.0.
 
 ## Téléchargement
 
 | Système | Fichier |
 |---|---|
-| PS Vita | `DancingEveryNight-1.1.0.vpk` |
-| Windows | `DancingEveryNight-1.1.0-windows.zip` |
-| macOS (11+, Intel et Apple Silicon) | `DancingEveryNight-1.1.0-macos.zip` |
-| Linux | `DancingEveryNight-1.1.0-linux.tar.gz` |
+| PS Vita | `DancingEveryNight-1.2.0.vpk` |
+| Windows | `DancingEveryNight-1.2.0-windows.zip` |
+| macOS (11+, Intel et Apple Silicon) | `DancingEveryNight-1.2.0-macos.zip` |
+| Linux | `DancingEveryNight-1.2.0-linux.tar.gz` |
 
 **Vita** : il faut une console avec firmware personnalisé et VitaShell ([guide](https://vita.hacks.guide)). Copie le
-`.vpk` sur la console, ouvre-le dans VitaShell et appuie sur Croix pour l'installer. Depuis la 1.0, tes chansons
+`.vpk` sur la console, ouvre-le dans VitaShell et appuie sur Croix pour l'installer. Depuis une version précédente, tes chansons
 et tes scores sont conservés.
 
 **Ordinateur** : rien à installer. Windows n'est pas signé (SmartScreen : *Informations complémentaires →

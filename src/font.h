@@ -23,6 +23,16 @@ typedef enum {
     FONT_LABEL,        /* M PLUS Rounded 1c 800, 14 : bannières, aides de boutons */
     FONT_POP_S,        /* Anton 16 : onglets */
     FONT_POP_HUGE,     /* Anton 148, contour 7 px, chiffres + « SABCD? » : rang, compte à rebours */
+    /* Direction « After Hours » (branche ui-after-hours) : Rajdhani gras, sans contour */
+    FONT_AH_ROW,       /* 22 : titres de ligne, aides */
+    FONT_AH_TITLE,     /* 46, capitales : titre d'écran */
+    FONT_AH_HUD,       /* 36, chiffres : score en jeu */
+    FONT_AH_JUDGE,     /* 48, capitales : PERFECT / GOOD / MISS */
+    FONT_AH_COMBO,     /* 64, chiffres : combo */
+    FONT_AH_SCORE,     /* 78, chiffres : score des résultats */
+    FONT_AH_RANK,      /* 300, « SABCD » : rang des résultats */
+    FONT_AH_LOGO1,     /* 78, « DANCING » : titre de l'accueil */
+    FONT_AH_LOGO2,     /* 52, « EVERY NIGHT » : titre de l'accueil */
     FONT_FACE_COUNT
 } FontFace;
 

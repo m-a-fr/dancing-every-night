@@ -86,7 +86,14 @@ void rhythm_draw(const RhythmState *rh, SDL_Renderer *r, const Font *font, const
                  const Hostess *host, int best_score, bool new_best, int night);
 /* Rang de la partie finie : 0 = S, 1 = A, 2 = B, 3 = C, 4 = D (précision des jugements, comme l'écran de résultats) */
 int rhythm_rank(const RhythmState *rh);
-/* Instant (ms depuis la fin de la partie) où le tampon du rang tombe sur l'écran de résultats */
-#define RESULTS_RANK_MS 1750.0f
+/* Écran de résultats « After Hours » : l'hôtesse entre et parle d'abord (RESULTS_HOST_MS, sa voix démarre), puis le rang
+   passe devant elle quand sa réplique arrive à la seconde moitié (RESULTS_RANK_MS : 960 ms plus tard, calé sur la
+   pause entre les deux phrases de la voix), l'hôtesse s'estompe et les chiffres défilent. Instants en ms depuis la fin de la partie. */
+#define RESULTS_HOST_MS 400.0f
+#define RESULTS_RANK_MS 1360.0f
+
+/* Style des notes (0 d'origine, 1 orbe, 2 orbe à symbole, 3 verre ; voir rhythm.c) et aperçu d'une note à l'écran */
+void rhythm_set_note_style(int style);
+void rhythm_draw_note_sample(SDL_Renderer *r, const Sprites *sprites, Button lane, float x, float y, float size);
 
 #endif

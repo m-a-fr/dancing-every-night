@@ -10,6 +10,7 @@
 typedef struct {
     int audio_offset_ms;   /* calibration de latence (Audio.calib_ms) : < 0 = compense un son entendu en retard */
     int update_check;      /* 1 = vérifier au démarrage s'il existe une nouvelle version (Vita, réseau) ; 0 = jamais */
+    int note_style;        /* style des notes : 0 = disque sombre à symbole, 1 = orbe, 2 = orbe à symbole, 3 = verre (essai « After Hours ») */
 } Settings;
 
 /* Vita : au premier lancement d'une version qui a changé de dossier de sauvegarde, recopie les réglages et

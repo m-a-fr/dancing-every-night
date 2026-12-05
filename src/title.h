@@ -21,5 +21,7 @@ void title_update(Title *t, float dt);
 /* time : horloge des animations (secondes), cale les battements ; prompt = false : scène seule, sans « PRESS ✕ TO
    START » (fond du menu principal et des options) */
 void title_draw(const Title *t, SDL_Renderer *r, const Font *font, const Sprites *sprites, float time, bool prompt);
+/* Comme title_draw ; logo = false : sans le bandeau-titre (fond des écrans « After Hours », qui dessinent leur propre titre) */
+void title_draw_ex(const Title *t, SDL_Renderer *r, const Font *font, const Sprites *sprites, float time, bool prompt, bool logo);
 
 #endif

@@ -32,6 +32,15 @@
 #define CH_WHITE    ((SDL_Color){255, 255, 255, 255})   /* texte sur encre */
 #define CH_MUTED    ((SDL_Color){255, 255, 255, 199})   /* texte secondaire : blanc à 78 % */
 
+/* Palette « After Hours » (branche ui-after-hours, maquette FigCraft du 2026-11-03) : nuit, encre, menthe à gauche, mauve à droite */
+#define AH_NIGHT    ((SDL_Color){  8,  13,  32, 255})   /* fond, texte sur menthe */
+#define AH_PANEL    ((SDL_Color){ 17,  24,  45, 255})   /* lignes et panneaux (posés à ~86 % d'opacité) */
+#define AH_IVORY    ((SDL_Color){244, 240, 231, 255})   /* texte principal */
+#define AH_MUTED    ((SDL_Color){185, 183, 202, 255})   /* texte secondaire */
+#define AH_MINT     ((SDL_Color){ 87, 235, 203, 255})   /* sélection, côté gauche */
+#define AH_LILAC    ((SDL_Color){196, 154, 242, 255})   /* côté droit */
+#define AH_ERR      ((SDL_Color){239, 135, 148, 255})   /* MISS, écart négatif */
+
 /* Même couleur avec une autre opacité */
 SDL_Color ui_alpha(SDL_Color c, Uint8 a);
 

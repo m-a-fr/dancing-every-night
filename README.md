@@ -181,14 +181,14 @@ I want to be clear about where AI was used in this project, and what I think abo
 | Area | What | How |
 |---|---|---|
 | Code | The game (C11 + SDL2), the Python tools (automatic draft, editor, library scripts), the online editor, the CI, the tests, the documentation and its translations | Written with [Claude Code](https://claude.com/claude-code) (Anthropic). I set the design and the goals, play-test on a real Vita, review and decide; the model writes most of the code. |
-| Visual identity | The logo, the hostess (mascot) and the title screen layers, plus the images derived from them: boot splash, LiveArea and icon | Generated with AI image tools (ChatGPT), then selected and edited by hand (the stained-glass look is applied by a script). |
+| Visual identity | The hostess (mascot) and the night city backgrounds | Generated with AI image tools (ChatGPT), then selected and edited by hand. The icon and LiveArea are composed from them by a script. |
+| Menu music and interface sounds | The menu theme and the interface effects | Composed and synthesized by Python scripts written with Claude (no audio generation model). |
 | Hostess pictures | The six poses of the hostess (results, loading, pause) | Generated with AI image tools (ChatGPT), then selected and edited by hand. |
 | Hostess voice | The title and results lines | Synthesized with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache-2.0): an invented voice, no real person cloned. I chose the voice and the takes by ear and trimmed them. |
 | Charts | The difficulties of the official songs | Start from an automatic draft (`tools/mapper.py`: a signal-analysis algorithm I wrote with Claude, not a generative model), then played, corrected and tuned by me. |
 
 **What was not made with AI**: the music (the three official songs are by their artists and used under their label's
-terms; the menu music is by Juhani Junkala), the fonts, the button icons, and the interface sounds (synthesized by a
-script; only the hostess's voice is generative audio). Community songs carry their own rights, declared by their authors.
+terms; the fonts and the button icons (only the hostess's voice is generative audio). Community songs carry their own rights, declared by their authors.
 
 **What I think**
 
@@ -203,5 +203,5 @@ script; only the hostess's voice is generative audio). Community songs carry the
 ## Licence
 
 - Code: [GNU GPL v3](LICENSE).
-- Visual identity (logo, hostess, title screen, LiveArea): CC BY-NC-ND 4.0, see [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md).
+- Visual identity (logo, hostess, backgrounds, LiveArea): CC BY-NC-ND 4.0, see [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md).
 - Credits for fonts, music and third-party code: [`assets/CREDITS.md`](assets/CREDITS.md).

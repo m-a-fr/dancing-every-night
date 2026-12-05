@@ -163,12 +163,13 @@ Je veux être clair sur ce qui a été fait avec de l'IA dans ce projet, et sur 
 | Domaine | Quoi | Comment |
 |---|---|---|
 | Code | Le jeu (C11 + SDL2), les outils Python (brouillon automatique, éditeur, scripts de la bibliothèque), l'éditeur en ligne, la CI, les tests, la documentation et ses traductions | Écrit avec [Claude Code](https://claude.com/claude-code) (Anthropic). Je fixe le design et les objectifs, je teste sur une vraie Vita, je relis et je tranche ; le modèle écrit l'essentiel du code. |
-| Identité visuelle | Le logo, l'hôtesse (la mascotte) et les couches de l'écran titre, plus les images qui en dérivent : splash de démarrage, LiveArea et icône | Générés avec des outils d'image par IA (ChatGPT), puis choisis et retouchés à la main (l'effet vitrail est appliqué par un script). |
+| Identité visuelle | L'hôtesse (la mascotte) et les fonds de ville nocturne | Générés avec des outils d'image par IA (ChatGPT), puis choisis et retouchés à la main. L'icône et la LiveArea en sont composées par un script. |
+| Musique du menu et bruitages | Le thème du menu et les effets d'interface | Composés et synthétisés par des scripts Python écrits avec Claude (aucun modèle de génération audio). |
 | Difficultés | Les difficultés des chansons officielles | Partent d'un brouillon automatique (`tools/mapper.py` : un algorithme d'analyse du signal écrit avec Claude, pas un modèle génératif), puis jouées, corrigées et réglées par moi. |
 
 **Ce qui n'a pas été fait avec de l'IA** : la musique (les trois chansons officielles sont celles de leurs artistes,
-utilisées selon les conditions de leur label ; la musique du menu est de Juhani Junkala), les polices, les icônes des
-boutons et les sons de l'interface (synthétisés par un script, aucun audio génératif). Les chansons de la communauté
+utilisées selon les conditions de leur label ; les polices et les icônes des
+boutons (seule la voix de l'hôtesse est un audio génératif). Les chansons de la communauté
 portent leurs propres droits, déclarés par leurs auteurs.
 
 **Ce que j'en pense**
@@ -185,5 +186,5 @@ portent leurs propres droits, déclarés par leurs auteurs.
 ## Licence
 
 - Code : [GNU GPL v3](LICENSE).
-- Identité visuelle (logo, hôtesse, écran titre, LiveArea) : CC BY-NC-ND 4.0, voir [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md).
+- Identité visuelle (logo, hôtesse, fonds, LiveArea) : CC BY-NC-ND 4.0, voir [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md).
 - Crédits des polices, de la musique et du code tiers : [`assets/CREDITS.md`](assets/CREDITS.md).

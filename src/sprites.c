@@ -299,6 +299,63 @@ bool sprites_build_arcs(Sprites *s, SDL_Renderer *r, float left_cx, float right_
     return s->arc[0] && s->arc[1];
 }
 
+
+/* Un arc de cercle (moitié gauche si left, sinon droite) : trait net de 3 px + halo en trois couches, rastérisé sur la
+   partie de l'écran qu'il traverse (distance analytique au cercle, bords lissés sur 1 px) */
+static SDL_Texture *make_big_arc_texture(SDL_Renderer *r, float cx, float cy, float radius, bool left, SDL_Color color,
+                                         SDL_Color core, SDL_FRect *dst) {
+    static const float HALF[4] = { 1.6f, 3.6f, 6.6f, 11.0f }, ALPHA[4] = { 1.0f, 0.42f, 0.2f, 0.1f };
+    const float margin = HALF[3] + 2.0f;
+    /* étendue horizontale du demi-cercle dans l'écran (0..SCREEN_H en y) */
+    float xs = 1e9f, xe = -1e9f;
+    for (int y = 0; y <= SCREEN_H; y += 4) {
+        float dy = (float)y - cy, q = radius * radius - dy * dy;
+        if (q < 0.0f) continue;
+        float x = cx + (left ? -1.0f : 1.0f) * sqrtf(q);
+        if (x < xs) xs = x;
+        if (x > xe) xe = x;
+    }
+    if (xs > xe) return NULL;
+    int ox = (int)floorf(xs - margin), oy = 0, w = (int)ceilf(xe + margin) - ox, h = SCREEN_H;
+    SDL_Surface *surf = SDL_CreateRGBSurfaceWithFormat(0, w, h, 32, SDL_PIXELFORMAT_RGBA32);
+    if (!surf) return NULL;
+    for (int y = 0; y < h; y++) {
+        Uint8 *row = (Uint8 *)surf->pixels + y * surf->pitch;
+        for (int x = 0; x < w; x++) {
+            const float px = (float)(ox + x) + 0.5f, py = (float)(oy + y) + 0.5f;
+            float d = fabsf(sqrtf((px - cx) * (px - cx) + (py - cy) * (py - cy)) - radius);
+            if ((px < cx) != left) d = 1e9f;   /* l'autre moitié */
+            float keep = 1.0f;   /* alpha cumulé : 1 - produit des (1 - couche) */
+            float core_w = 0.0f;
+            for (int k = 0; k < 4; k++) {
+                float c = (HALF[k] - d) + 0.5f;
+                c = c < 0.0f ? 0.0f : c > 1.0f ? 1.0f : c;
+                keep *= 1.0f - c * ALPHA[k];
+                if (k == 0) core_w = c;
+            }
+            const float a = 1.0f - keep;
+            Uint8 *p = row + x * 4;
+            p[0] = (Uint8)(color.r + (core.r - color.r) * core_w);
+            p[1] = (Uint8)(color.g + (core.g - color.g) * core_w);
+            p[2] = (Uint8)(color.b + (core.b - color.b) * core_w);
+            p[3] = (Uint8)(a * 255.0f + 0.5f);
+        }
+    }
+    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
+    SDL_Texture *t = SDL_CreateTextureFromSurface(r, surf);
+    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "0");
+    SDL_FreeSurface(surf);
+    if (t) SDL_SetTextureBlendMode(t, SDL_BLENDMODE_BLEND);
+    *dst = (SDL_FRect){ (float)ox, (float)oy, (float)w, (float)h };
+    return t;
+}
+
+bool sprites_build_big_arcs(Sprites *s, SDL_Renderer *r, float cx, float cy, float radius) {
+    s->arc[0] = make_big_arc_texture(r, cx, cy, radius, true, NEON_GLOW_COLOR, NEON_CORE_COLOR, &s->arc_dst[0]);
+    s->arc[1] = make_big_arc_texture(r, cx, cy, radius, false, NEON_MAGENTA_GLOW_COLOR, NEON_MAGENTA_CORE_COLOR, &s->arc_dst[1]);
+    return s->arc[0] && s->arc[1];
+}
+
 void sprite_draw_arcs(const Sprites *s, SDL_Renderer *r) {
     for (int i = 0; i < 2; i++)
         if (s->arc[i]) SDL_RenderCopyF(r, s->arc[i], NULL, &s->arc_dst[i]);

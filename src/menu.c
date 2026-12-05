@@ -15,8 +15,16 @@
    échelle) n'est ni lu ni effacé : ses valeurs ne seraient pas comparables. */
 #define SCORES_FILE SAVE_DIR "scores_v2.txt"
 #define CARD_IN_S   0.38f   /* entrée de la fiche */
-#define THUMB_W       72.0f    /* pochettes de la fiche d'un pack (= taille de décodage des vignettes) */
-#define THUMB_H       41.0f
+#define THUMB_W       80.0f    /* vignettes 16:9 : lignes de la liste et pochettes de la fiche d'un pack (= taille de décodage) */
+#define THUMB_H       45.0f
+
+/* Direction « After Hours » (branche ui-after-hours) : 1 = nouvelle liste, 0 = ancienne cascade « Cascade pop » */
+#define MENU_AFTER_HOURS 1
+#define AH_ROW_H   64.0f
+#define AH_LIST_X  32.0f
+#define AH_LIST_Y 116.0f
+#define AH_LIST_W 500.0f
+#define AH_VIS      5      /* lignes pleines ; la suivante dépasse de 18 px pour montrer que la liste défile */
 #define THUMB_COUNT    4
 
 /* Ordre des difficultés d'un morceau : ORDER s'il est donné (l'éditeur le pose sur toutes), sinon les noms
@@ -317,7 +325,7 @@ void menu_init(Menu *m, SDL_Renderer *r) {
     *m = (Menu){0};
     m->renderer = r;
     bgcache_init(&m->bgc, r);
-    m->bgc.grayscale = true;   /* bichromie : teinte posée au dessin (ui_duotone) */
+    m->bgc.grayscale = !MENU_AFTER_HOURS;   /* ancienne direction : bichromie, teinte posée au dessin (ui_duotone) */
     bgcache_init(&m->thumbs, r);
     m->thumbs.thumb_w = (int)THUMB_W;
     m->thumbs.thumb_h = (int)THUMB_H;
@@ -451,11 +459,38 @@ static int pack_songs(const Menu *m, int p, int *out, int max, float *bmin, floa
     return n;
 }
 
+/* ---- Liste « After Hours » ---- */
+/* Défilement de la liste (en lignes, flottant, suit le curseur animé) : la sélection reste à la 2e ligne, sauf aux extrémités
+   (la liste ne boucle pas : en haut la sélection monte jusqu'à la 1re ligne, en bas jusqu'à la dernière) */
+static float ah_scroll(const Menu *m) {
+    const float max = (float)(list_count(m) > AH_VIS ? list_count(m) - AH_VIS : 0), s = m->cursor - 1.0f;
+    return s < 0.0f ? 0.0f : s > max ? max : s;
+}
+/* Première ligne (au moins en partie) visible et nombre de lignes à dessiner */
+static int ah_first_row(const Menu *m) { return (int)floorf(ah_scroll(m)); }
+static int ah_slots(const Menu *m) {
+    const int c = list_count(m), first = ah_first_row(m), n = AH_VIS + 2;
+    return first + n > c ? c - first : n;
+}
+static const MenuEntry *ah_row_entry(const Menu *m, int idx) {
+    return packs_level(m) ? &m->entries[m->packs[idx].first_entry] : &m->entries[m->songs[idx].first];
+}
+
 /* Vignettes des pochettes (liste des packs) : le pack survolé puis ses voisins */
 static void update_thumbs(Menu *m) {
     char paths[BGCACHE_QUEUE][BGCACHE_PATH];
     const char *ptrs[BGCACHE_QUEUE] = {0};
     int dims[BGCACHE_QUEUE] = {0}, n = 0;
+    if (MENU_AFTER_HOURS && list_count(m) > 0) {   /* vignettes des lignes visibles de la liste (celle de la sélection d'abord) */
+        const int base = ah_first_row(m);
+        for (int k = 0; k < ah_slots(m) && n < BGCACHE_QUEUE; k++) {
+            const MenuEntry *e = ah_row_entry(m, base + k);
+            if (!e->background[0]) continue;
+            snprintf(paths[n], BGCACHE_PATH, "%s", e->background);
+            ptrs[n] = paths[n];
+            n++;
+        }
+    }
     if (packs_level(m) && m->pack_count > 0) {
         const int order[3] = { 0, 1, -1 };
         for (int k = 0; k < 3; k++) {
@@ -597,8 +632,8 @@ void menu_update(Menu *m, const Input *in, float dt) {
     else if (tabs_shown(m) && in->pressed[BTN_R]) switch_tab(m, 1);
 
     if (packs_level(m)) {
-        if (in->pressed[BTN_DOWN]) m->pack = (m->pack + 1) % m->pack_count;
-        if (in->pressed[BTN_UP])   m->pack = (m->pack + m->pack_count - 1) % m->pack_count;
+        if (in->pressed[BTN_DOWN] && m->pack < m->pack_count - 1) m->pack++;   /* la liste ne boucle pas */
+        if (in->pressed[BTN_UP] && m->pack > 0) m->pack--;
         if (in->pressed[BTN_CIRCLE]) m->back_requested = true;   /* retour au menu principal */
         if (in->pressed[BTN_CROSS]) {   /* ouvre le pack : ses morceaux deviennent la liste */
             list_songs(m, m->packs[m->pack].name);
@@ -607,8 +642,8 @@ void menu_update(Menu *m, const Input *in, float dt) {
             snap_list(m);
         }
     } else {
-        if (in->pressed[BTN_DOWN]) m->song = (m->song + 1) % m->song_count;
-        if (in->pressed[BTN_UP])   m->song = (m->song + m->song_count - 1) % m->song_count;
+        if (in->pressed[BTN_DOWN] && m->song < m->song_count - 1) m->song++;   /* la liste ne boucle pas */
+        if (in->pressed[BTN_UP] && m->song > 0) m->song--;
         int max_diff = m->songs[m->song].count - 1;
         if (in->pressed[BTN_RIGHT] && m->diff < max_diff) m->diff++;
         if (in->pressed[BTN_LEFT] && m->diff > 0) m->diff--;
@@ -1231,15 +1266,186 @@ static void draw_delete_confirm(const Menu *m, SDL_Renderer *r, const Font *font
     ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CIRCLE}, 1, "CANCEL");
 }
 
+static void ah_rect(SDL_Renderer *r, float x, float y, float w, float h, SDL_Color c) {
+    SDL_SetRenderDrawColor(r, c.r, c.g, c.b, c.a);
+    SDL_FRect f = { x, y, w, h };
+    SDL_RenderFillRectF(r, &f);
+}
+
+/* Vignette 16:9 d'une chanson (cache des vignettes) ; gris-bleu tant qu'elle n'est pas décodée */
+static void ah_thumb(const Menu *m, SDL_Renderer *r, const MenuEntry *e, SDL_FRect rc) {
+    const Background *th = e->background[0] ? bgcache_peek(&m->thumbs, e->background) : NULL;
+    if (th && th->tex) { SDL_SetTextureAlphaMod(th->tex, 255); SDL_RenderCopyF(r, th->tex, NULL, &rc); }
+    else ah_rect(r, rc.x, rc.y, rc.w, rc.h, ui_alpha(AH_MUTED, 40));
+}
+
+/* Texte à (x, haut des majuscules), coupé avec « … » pour tenir dans max_w */
+static void ah_text(const Font *font, SDL_Renderer *r, FontFace face, float x, float y, TextAlign align, SDL_Color c,
+                    int max_w, const char *text) {
+    char buf[200];
+    ui_fit_text(font, face, text, max_w, buf, sizeof buf);
+    font_draw(font, r, face, x, y, align, c, buf);
+}
+
+/* « Titre feat. X » : le titre seul dans `main`, l'invité dans `feat` (vide s'il n'y en a pas) */
+static void ah_split_feat(const char *title, char *main, size_t msize, char *feat, size_t fsize) {
+    const char *p = strstr(title, " feat. ");
+    size_t n = p ? (size_t)(p - title) : strlen(title);
+    if (n >= msize) n = msize - 1;
+    memcpy(main, title, n);
+    main[n] = '\0';
+    snprintf(feat, fsize, "%s", p ? p + 1 : "");
+}
+
+static void ah_row(const Menu *m, SDL_Renderer *r, const Font *font, int idx, float y, bool sel) {
+    const bool packs = packs_level(m);
+    const MenuEntry *e = ah_row_entry(m, idx);
+    char title[160], sub[200], tag[32];
+    if (packs) {
+        snprintf(title, sizeof title, "%s", m->packs[idx].name[0] ? pack_season(m->packs[idx].name) : "SINGLES");
+        snprintf(sub, sizeof sub, m->packs[idx].song_count == 1 ? "%d song" : "%d songs", m->packs[idx].song_count);
+        tag[0] = '\0';
+    } else {
+        char feat[96];
+        ah_split_feat(e->title, title, sizeof title, feat, sizeof feat);
+        snprintf(sub, sizeof sub, "%s%s%s", e->artist[0] ? e->artist : "Unknown artist", feat[0] ? "  \xC2\xB7  " : "", feat);
+        snprintf(tag, sizeof tag, "%.0f BPM", e->bpm);
+    }
+    ui_panel(r, (SDL_FRect){AH_LIST_X, y, AH_LIST_W, AH_ROW_H - 6.0f}, 4.0f, sel ? AH_MINT : ui_alpha(AH_PANEL, 220), UI_NONE, 0.0f);
+    ah_thumb(m, r, e, (SDL_FRect){AH_LIST_X + 8.0f, y + 7.0f, THUMB_W, THUMB_H});
+    const float tx = AH_LIST_X + 102.0f, tw = 90.0f;
+    const int max_w = (int)(AH_LIST_W - 102.0f - tw - 12.0f);
+    ah_text(font, r, FONT_AH_ROW, tx, y + 11.0f, ALIGN_LEFT, sel ? AH_NIGHT : AH_IVORY, max_w, title);
+    ah_text(font, r, FONT_CARD, tx, y + 36.0f, ALIGN_LEFT, sel ? ui_alpha(AH_NIGHT, 220) : AH_MUTED, max_w, sub);
+    if (tag[0])
+        font_draw(font, r, FONT_CARD_BOLD, AH_LIST_X + AH_LIST_W - 14.0f, y + (AH_ROW_H - 6.0f - font_cap_height(font, FONT_CARD_BOLD)) * 0.5f,
+                  ALIGN_RIGHT, sel ? AH_NIGHT : AH_MUTED, tag);
+}
+
+/* Fiche de droite : visuel 16:9 (le fond de la chanson, au format de l'écran), titre, artiste, chiffres, difficultés */
+static void ah_detail(const Menu *m, SDL_Renderer *r, const Font *font) {
+    const float px = 576.0f, py = 112.0f, pw = 352.0f, ph = 364.0f, ix = px + 8.0f, iw = pw - 16.0f, ih = 189.0f;
+    ui_panel(r, (SDL_FRect){px, py, pw, ph}, 4.0f, ui_alpha(AH_PANEL, 224), UI_NONE, 0.0f);
+    if (m->bg && m->bg->tex) { SDL_SetTextureAlphaMod(m->bg->tex, 255); SDL_RenderCopyF(r, m->bg->tex, NULL, &(SDL_FRect){ix, py + 8.0f, iw, ih}); }
+    else ah_rect(r, ix, py + 8.0f, iw, ih, ui_alpha(AH_MUTED, 40));
+    char line[220], up[96];
+    const float tx = px + 16.0f;
+    if (packs_level(m)) {
+        const MenuPack *pk = &m->packs[m->pack];
+        ah_text(font, r, FONT_BODY_BOLD, tx, py + 220.0f, ALIGN_LEFT, AH_IVORY, 320, pk->name[0] ? pack_season(pk->name) : "SINGLES");
+        int songs[THUMB_COUNT], charts = 0;
+        float lo = 0.0f, hi = 0.0f;
+        int nights = pack_songs(m, m->pack, songs, THUMB_COUNT, &lo, &hi, &charts);
+        if (lo == hi) snprintf(line, sizeof line, "%d songs  \xC2\xB7  %.0f BPM  \xC2\xB7  %d charts", nights, lo, charts);
+        else          snprintf(line, sizeof line, "%d songs  \xC2\xB7  %.0f\xE2\x80\x93%.0f BPM  \xC2\xB7  %d charts", nights, lo, hi, charts);
+        ah_text(font, r, FONT_CARD, tx, py + 256.0f, ALIGN_LEFT, AH_MUTED, 320, line);
+        for (int k = 0; k < nights && k < THUMB_COUNT; k++)
+            ah_thumb(m, r, &m->entries[songs[k]], (SDL_FRect){tx + k * (THUMB_W + 6.0f), py + 290.0f, THUMB_W, THUMB_H});
+        return;
+    }
+    const MenuSong *sg = &m->songs[m->song];
+    const MenuEntry *en = &m->entries[sg->first + m->diff];
+    char main_title[96], feat[96];
+    ah_split_feat(en->title, main_title, sizeof main_title, feat, sizeof feat);
+    ah_text(font, r, FONT_BODY_BOLD, tx, py + 220.0f, ALIGN_LEFT, AH_IVORY, 320, main_title);
+    snprintf(line, sizeof line, "%s%s%s", en->artist[0] ? en->artist : "Unknown artist", feat[0] ? "  \xC2\xB7  " : "", feat);
+    ah_text(font, r, FONT_CARD, tx, py + 254.0f, ALIGN_LEFT, AH_MUTED, 320, line);
+    char best[32] = "\xE2\x80\x94";
+    if (en->best_score > 0) ui_format_score(en->best_score, best, sizeof best);
+    const char *labels[3] = { "BPM", "NOTES", "BEST" };
+    char vals[3][32];
+    snprintf(vals[0], sizeof vals[0], "%.0f", en->bpm); snprintf(vals[1], sizeof vals[1], "%d", en->notes); snprintf(vals[2], sizeof vals[2], "%s", best);
+    for (int k = 0; k < 3; k++) {
+        font_draw(font, r, FONT_CARD_BOLD, tx + k * 84.0f, py + 282.0f, ALIGN_LEFT, AH_MUTED, labels[k]);
+        font_draw(font, r, FONT_AH_ROW, tx + k * 84.0f, py + 300.0f, ALIGN_LEFT, AH_IVORY, vals[k]);
+    }
+    /* difficultés : la sélection pleine menthe, les autres en contour ; trop nombreuses, la fenêtre se cale sur la sélection */
+    const float cy = py + 340.0f, chip_h = 28.0f, gap = 6.0f, room = pw - 32.0f;
+    const int count = sg->count < MENU_PILLS_MAX ? sg->count : MENU_PILLS_MAX;
+    float widths[MENU_PILLS_MAX];
+    for (int i = 0; i < count; i++) {
+        ui_upper(m->entries[sg->first + i].difficulty, up, sizeof up);
+        widths[i] = (float)font_width(font, FONT_CARD_BOLD, up) + 26.0f;
+    }
+    int first = 0;
+    for (;;) {
+        float used = 0.0f;
+        for (int i = first; i <= m->diff && i < count; i++) used += widths[i] + (i > first ? gap : 0.0f);
+        if (used <= room || first >= m->diff) break;
+        first++;
+    }
+    float x = tx;
+    for (int i = first; i < count && x + widths[i] <= tx + room + 0.5f; i++) {
+        ui_upper(m->entries[sg->first + i].difficulty, up, sizeof up);
+        const bool sel = i == m->diff;
+        ui_panel(r, (SDL_FRect){x, cy - chip_h * 0.5f, widths[i], chip_h}, chip_h * 0.5f, sel ? AH_MINT : UI_NONE,
+                 sel ? UI_NONE : ui_alpha(AH_IVORY, 200), 0.0f);
+        font_draw(font, r, FONT_CARD_BOLD, x + widths[i] * 0.5f, cy - font_cap_height(font, FONT_CARD_BOLD) * 0.5f, ALIGN_CENTER,
+                  sel ? AH_NIGHT : AH_IVORY, up);
+        x += widths[i] + gap;
+    }
+}
+
+static void draw_ah(const Menu *m, SDL_Renderer *r, const Font *font) {
+    const int count = list_count(m), sel = list_sel(m);
+    char buf[64], up[64];
+    /* titre, onglets et compteur */
+    font_draw(font, r, FONT_AH_TITLE, 32.0f, 20.0f, ALIGN_LEFT, AH_IVORY, packs_level(m) ? "PACKS" : "SONGS");
+    float x = 34.0f;
+    static const char *LABELS[MENU_TAB_COUNT] = { "ALL SONGS", "PACKS" };
+    for (int i = 0; i < MENU_TAB_COUNT; i++) {
+        if (!tab_available(m, (MenuTab)i)) continue;
+        const bool on = (int)m->tab == i;
+        font_draw(font, r, FONT_CARD_BOLD, x, 78.0f, ALIGN_LEFT, on ? AH_IVORY : ui_alpha(AH_MUTED, 150), LABELS[i]);
+        x += (float)font_width(font, FONT_CARD_BOLD, LABELS[i]) + 22.0f;
+    }
+    if (m->in_pack) {
+        ui_upper(m->packs[m->pack].name[0] ? m->packs[m->pack].name : "SINGLES", up, sizeof up);
+        font_draw(font, r, FONT_CARD_BOLD, x, 78.0f, ALIGN_LEFT, AH_MINT, up);
+    }
+    snprintf(buf, sizeof buf, "%d / %d", sel + 1, count);
+    font_draw(font, r, FONT_CARD, AH_LIST_X + AH_LIST_W, 78.0f, ALIGN_RIGHT, AH_MUTED, buf);
+    ah_rect(r, 32.0f, 100.0f, 896.0f, 1.0f, ui_alpha(AH_IVORY, 46));
+
+    /* liste défilante, rognée : AH_VIS lignes pleines + le haut de la suivante */
+    const SDL_Rect clip = { (int)AH_LIST_X, (int)AH_LIST_Y, (int)AH_LIST_W, (int)(AH_VIS * AH_ROW_H + 18.0f) };
+    SDL_RenderSetClipRect(r, &clip);
+    const int base = ah_first_row(m), slots = ah_slots(m);
+    const float scroll = ah_scroll(m);
+    for (int k = 0; k < slots; k++) {
+        const int idx = base + k;
+        ah_row(m, r, font, idx, AH_LIST_Y + ((float)idx - scroll) * AH_ROW_H, idx == sel);
+    }
+    SDL_RenderSetClipRect(r, NULL);
+
+    /* ascenseur */
+    const float th_h = AH_VIS * AH_ROW_H;
+    ah_rect(r, AH_LIST_X + AH_LIST_W + 12.0f, AH_LIST_Y, 4.0f, th_h, ui_alpha(AH_IVORY, 38));
+    if (count > 0) {
+        float len = th_h * (float)AH_VIS / (float)count;
+        len = len < 28.0f ? 28.0f : len > th_h ? th_h : len;
+        const float t = count > 1 ? (float)sel / (float)(count - 1) : 0.0f;
+        ah_rect(r, AH_LIST_X + AH_LIST_W + 12.0f, AH_LIST_Y + (th_h - len) * t, 4.0f, len, AH_MINT);
+    }
+    ah_detail(m, r, font);
+    ah_rect(r, 32.0f, 488.0f, 896.0f, 1.0f, ui_alpha(AH_IVORY, 46));
+}
+
 void menu_draw(const Menu *m, SDL_Renderer *r, const Font *font, const Sprites *sprites) {
     SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
     SDL_SetRenderDrawColor(r, CH_NIGHT.r, CH_NIGHT.g, CH_NIGHT.b, 255);
     SDL_RenderClear(r);
-    if (m->bg) {   /* image du morceau en bichromie (niveaux de gris au décodage + dégradé en multiply) */
-        background_draw(m->bg, r);
-        ui_duotone(r);
+    if (MENU_AFTER_HOURS) {
+        if (m->bg) background_draw(m->bg, r);   /* image du morceau en couleurs d'origine, sous un voile de nuit */
+        ah_rect(r, 0.0f, 0.0f, SCREEN_W, SCREEN_H, ui_alpha(AH_NIGHT, 158));
+        ah_rect(r, 0.0f, 0.0f, 560.0f, SCREEN_H, ui_alpha(AH_NIGHT, 100));
+    } else {
+        if (m->bg) {   /* image du morceau en bichromie (niveaux de gris au décodage + dégradé en multiply) */
+            background_draw(m->bg, r);
+            ui_duotone(r);
+        }
+        ui_veil_left(r);
     }
-    ui_veil_left(r);
     const Beat beat = menu_beat(m);
     if (beat.kd > 0.01f) {   /* temps fort : léger éclair rose (en additif, proche du « screen » de la maquette) */
         SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_ADD);
@@ -1253,10 +1459,14 @@ void menu_draw(const Menu *m, SDL_Renderer *r, const Font *font, const Sprites *
                       0, 0, "NO SONGS FOUND");
         return;
     }
-    if (list_count(m) > 0) draw_deco(m, r, beat);
-    if (tabs_shown(m)) draw_tabs(m, r, font);
-    draw_cascade(m, r, font, beat);
-    draw_card(m, r, font);
+    if (MENU_AFTER_HOURS) {
+        draw_ah(m, r, font);
+    } else {
+        if (list_count(m) > 0) draw_deco(m, r, beat);
+        if (tabs_shown(m)) draw_tabs(m, r, font);
+        draw_cascade(m, r, font, beat);
+        draw_card(m, r, font);
+    }
 
     const float hy = SCREEN_H - 26.0f, gap = 18.0f;
     float x = 34.0f;

@@ -5,16 +5,16 @@
 #include <stdio.h>
 #include "third_party/stb_image.h"
 
-/* Barre : à la place et à la hauteur de la pastille « PRESS ✕ TO START » de l'écran titre */
-#define BAR_W   240.0f
-#define BAR_H    34.0f
-#define BAR_CY  (SCREEN_H - 14.0f - 17.0f)
-#define BAR_PAD   7.0f
+/* Barre : à la place de « Press to start » de l'écran titre */
+#define BAR_X    40.0f
+#define BAR_W   300.0f
+#define BAR_H     8.0f
+#define BAR_Y   (276.0f + 6.0f)
 
 void splash_init(Splash *s, SDL_Renderer *r) {
     *s = (Splash){0};
     int w, h, n;
-    unsigned char *px = stbi_load(ASSET_PATH("ui/splash.jpg"), &w, &h, &n, 4);
+    unsigned char *px = stbi_load(ASSET_PATH("ui/city_title.jpg"), &w, &h, &n, 4);
     if (!px) { fprintf(stderr, "splash: image introuvable\n"); return; }
     SDL_Surface *surf = SDL_CreateRGBSurfaceWithFormatFrom(px, w, h, 32, w * 4, SDL_PIXELFORMAT_RGBA32);
     if (surf) {
@@ -32,21 +32,19 @@ void splash_show_label(const Splash *s, SDL_Renderer *r, float progress, const F
     if (progress < 0.0f) progress = 0.0f;
     if (progress > 1.0f) progress = 1.0f;
     SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
-    SDL_SetRenderDrawColor(r, CH_NIGHT.r, CH_NIGHT.g, CH_NIGHT.b, 255);
+    SDL_SetRenderDrawColor(r, AH_NIGHT.r, AH_NIGHT.g, AH_NIGHT.b, 255);
     SDL_RenderClear(r);
     if (s->image) SDL_RenderCopy(r, s->image, NULL, NULL);
 
-    /* pastille d'encre cerclée de blanc (comme celle du titre), remplie de rose au fil des chargements */
-    const float x = SCREEN_W * 0.5f - BAR_W * 0.5f, y = BAR_CY - BAR_H * 0.5f;
-    shapes_rounded_rect(r, (SDL_FRect){x - 1.5f, y - 1.5f, BAR_W + 3.0f, BAR_H + 3.0f}, BAR_H * 0.5f + 1.5f,
-                        ui_alpha(CH_WHITE, 102));
-    shapes_rounded_rect(r, (SDL_FRect){x, y, BAR_W, BAR_H}, BAR_H * 0.5f, CH_INK);
-    const float inner_h = BAR_H - 2.0f * BAR_PAD, inner_w = BAR_W - 2.0f * BAR_PAD;
-    float fill = inner_h + (inner_w - inner_h) * progress;   /* au moins une pastille ronde dès le départ */
-    shapes_rounded_rect(r, (SDL_FRect){x + BAR_PAD, y + BAR_PAD, fill, inner_h}, inner_h * 0.5f, CH_PINK);
-    if (font && label)
-        font_draw(font, r, FONT_LABEL, SCREEN_W * 0.5f, y - 12.0f - (float)font_cap_height(font, FONT_LABEL),
-                  ALIGN_CENTER, CH_WHITE, label);
+    const Font *f = font ? font : s->font;
+    if (f) {
+        font_draw(f, r, FONT_AH_LOGO1, 40.0f, 56.0f, ALIGN_LEFT, AH_IVORY, "DANCING");
+        font_draw(f, r, FONT_AH_LOGO2, 40.0f, 134.0f, ALIGN_LEFT, AH_IVORY, "EVERY NIGHT");
+        font_draw(f, r, FONT_AH_ROW, BAR_X, BAR_Y - 20.0f - (float)font_cap_height(f, FONT_AH_ROW), ALIGN_LEFT, AH_IVORY,
+                  label ? label : "Loading");
+    }
+    shapes_rounded_rect(r, (SDL_FRect){BAR_X, BAR_Y, BAR_W, BAR_H}, BAR_H * 0.5f, ui_alpha(AH_NIGHT, 190));
+    shapes_rounded_rect(r, (SDL_FRect){BAR_X, BAR_Y, BAR_H + (BAR_W - BAR_H) * progress, BAR_H}, BAR_H * 0.5f, AH_MINT);
     SDL_RenderPresent(r);
 }
 

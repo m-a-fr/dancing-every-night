@@ -27,6 +27,8 @@ typedef struct {
     Screen      screen;
     Menu        menu;
     Title       title;            /* écran d'accueil */
+    SDL_Texture *city_title;      /* « After Hours » : la ville mauve (accueil), statique */
+    SDL_Texture *city_menu;       /* la ville sombre (menus) */
     Hostess     host;             /* images de l'hôtesse (résultats, chargement, pause) */
     Sfx         sfx;              /* bruitages et musique des menus (périphérique fermé pendant une chanson) */
     Font        font;

@@ -92,6 +92,10 @@ static void draw_strip(SDL_Renderer *r, SDL_Texture *tx, float y, float off, Uin
 }
 
 void title_draw(const Title *t, SDL_Renderer *r, const Font *font, const Sprites *sprites, float time, bool prompt) {
+    title_draw_ex(t, r, font, sprites, time, prompt, true);
+}
+
+void title_draw_ex(const Title *t, SDL_Renderer *r, const Font *font, const Sprites *sprites, float time, bool prompt, bool logo) {
     /* Battement : montée de 40 ms puis retombée douce ; temps fort 1 temps sur 4 */
     float beats = time * TITLE_BPM / 60.0f;
     int   n = (int)floorf(beats);
@@ -149,7 +153,7 @@ void title_draw(const Title *t, SDL_Renderer *r, const Font *font, const Sprites
 
     /* 8. Logo : le bandeau-titre bat, centré sur l'écran */
     float s = 1.0f + acc * 0.018f;
-    if (t->logo) {
+    if (t->logo && logo) {
         float w = (float)tex_w(t->logo), h = (float)tex_h(t->logo), ls = s * (1.0f + acc * 0.014f);
         float x = ((float)SCREEN_W - w) * 0.5f, y = ((float)SCREEN_H - h) * 0.5f, ox = x + w * 0.5f, oy = y + h * 0.55f;   /* son propre centre de battement */
         float gx = LOGO_CX + (ox - LOGO_CX) * s, gy = LOGO_CY + (oy - LOGO_CY) * s;

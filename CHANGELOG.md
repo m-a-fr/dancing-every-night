@@ -4,6 +4,18 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-05
+
+A new look, After Hours: a night city, ivory lettering, mint and lilac. The song generator learns many new patterns.
+
+### New interface
+- Title screen, main menu, song list, library, options, calibration, gameplay display, pause, loading and results are
+  redrawn: no more tilted comic-style panels, a flat and readable layout on a night city.
+- New icon and LiveArea: a moon between the two arcs of targets.
+- New menu music and interface sounds, softer than the previous arcade set.
+- OPTIONS: NOTE STYLE (CLASSIC, ORB, ORB + SYMBOL, GLASS). ORB is the default.
+- Results: the hostess comes in and speaks first, then the rank appears; her lines are subtitled in Japanese.
+
 ### Song generation
 - The generator decides beat versus off-beat with three cues instead of the kick drum alone, so songs without a clear kick no longer start half a beat off the music. This affects the editor's automatic draft and `make song`.
 - A final physical pass removes what a player cannot do at section joins: a note on the hand that is holding, a double during a hold, a scratch without free time around it, and EASY/NORMAL peaks above their ceiling.

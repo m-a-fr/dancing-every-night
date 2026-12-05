@@ -88,67 +88,66 @@ static void label(const Font *f, SDL_Renderer *r, FontFace face, float x, float 
     font_draw(f, r, face, x, cy - font_cap_height(f, face) * 0.5f, al, c, text);
 }
 
-/* Échelle des frappes : EARLY à gauche, LATE à droite, 0 au milieu ; un trait par frappe, la dernière en citron */
+/* Grand texte centré (FONT_AH_TITLE agrandie : capitales, chiffres, « + » et « - ») */
+static void big(const Font *f, SDL_Renderer *r, float x, float cy, float sc, SDL_Color c, const char *text) {
+    font_draw_ex(f, r, FONT_AH_TITLE, x, cy - font_cap_height(f, FONT_AH_TITLE) * sc * 0.5f, ALIGN_CENTER, sc, c, UI_NONE, text);
+}
+
+/* Échelle des frappes : EARLY (menthe) à gauche, LATE (lilas) à droite, 0 au milieu ; un trait par frappe, la dernière en ivoire */
 static void draw_scale(const Calib *c, SDL_Renderer *r, const Font *font) {
-    ui_round_rect_rot(r, (SDL_FRect){SCALE_X0 - 24.0f, SCALE_Y - 34.0f, SCALE_X1 - SCALE_X0 + 48.0f, 68.0f}, 18.0f,
-                      (FontRot){0}, ui_alpha(CH_INK, 220));
-    shapes_thick_line(r, SCALE_X0, SCALE_Y, SCALE_X1, SCALE_Y, 2.0f, ui_alpha(CH_WHITE, 90));
-    shapes_thick_line(r, scale_x(0.0f), SCALE_Y - 22.0f, scale_x(0.0f), SCALE_Y + 22.0f, 2.0f, ui_alpha(CH_WHITE, 160));
+    ui_panel(r, (SDL_FRect){SCALE_X0 - 24.0f, SCALE_Y - 34.0f, SCALE_X1 - SCALE_X0 + 48.0f, 68.0f}, 4.0f, ui_alpha(AH_PANEL, 220),
+             UI_NONE, 0.0f);
+    shapes_thick_line(r, SCALE_X0, SCALE_Y, scale_x(0.0f), SCALE_Y, 2.0f, ui_alpha(AH_MINT, 110));
+    shapes_thick_line(r, scale_x(0.0f), SCALE_Y, SCALE_X1, SCALE_Y, 2.0f, ui_alpha(AH_LILAC, 110));
+    shapes_thick_line(r, scale_x(0.0f), SCALE_Y - 22.0f, scale_x(0.0f), SCALE_Y + 22.0f, 2.0f, ui_alpha(AH_IVORY, 190));
     for (int ms = -150; ms <= 150; ms += 50)
         if (ms) shapes_thick_line(r, scale_x((float)ms), SCALE_Y - 6.0f, scale_x((float)ms), SCALE_Y + 6.0f, 2.0f,
-                                  ui_alpha(CH_WHITE, 90));
-    label(font, r, FONT_LABEL, SCALE_X0, SCALE_Y + 52.0f, ALIGN_LEFT, ui_alpha(CH_WHITE, 178), "EARLY");
-    label(font, r, FONT_LABEL, scale_x(0.0f), SCALE_Y + 52.0f, ALIGN_CENTER, ui_alpha(CH_WHITE, 178), "0");
-    label(font, r, FONT_LABEL, SCALE_X1, SCALE_Y + 52.0f, ALIGN_RIGHT, ui_alpha(CH_WHITE, 178), "LATE");
+                                  ui_alpha(AH_IVORY, 90));
+    label(font, r, FONT_CARD_BOLD, SCALE_X0, SCALE_Y + 52.0f, ALIGN_LEFT, AH_MINT, "EARLY");
+    label(font, r, FONT_CARD_BOLD, scale_x(0.0f), SCALE_Y + 52.0f, ALIGN_CENTER, AH_MUTED, "0");
+    label(font, r, FONT_CARD_BOLD, SCALE_X1, SCALE_Y + 52.0f, ALIGN_RIGHT, AH_LILAC, "LATE");
     for (int i = 0; i < c->n; i++) {
         bool last = (i == c->n - 1) && c->phase == CALIB_RUNNING;
         float x = scale_x(c->err[i]), h = last ? 26.0f : 18.0f;
-        shapes_thick_line(r, x, SCALE_Y - h, x, SCALE_Y + h, last ? 5.0f : 3.0f, last ? CH_GOLD : ui_alpha(CH_PINK, 220));
+        SDL_Color col = c->err[i] < 0.0f ? AH_MINT : AH_LILAC;
+        shapes_thick_line(r, x, SCALE_Y - h, x, SCALE_Y + h, last ? 5.0f : 3.0f, last ? AH_IVORY : ui_alpha(col, 220));
     }
     if (c->phase == CALIB_RESULT) {   /* médiane : le retard mesuré */
         float x = scale_x(c->median_ms);
-        shapes_thick_line(r, x, SCALE_Y - 30.0f, x, SCALE_Y + 30.0f, 5.0f, CH_CYAN);
+        shapes_thick_line(r, x, SCALE_Y - 30.0f, x, SCALE_Y + 30.0f, 5.0f, AH_IVORY);
     }
 }
 
+/* Le fond (ville sombre) et l'en-tête sont dessinés par l'appelant (game.c) */
 void calib_draw(const Calib *c, SDL_Renderer *r, const Font *font, const Sprites *sprites, int current_ms) {
     SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
-    SDL_SetRenderDrawColor(r, CH_NIGHT.r, CH_NIGHT.g, CH_NIGHT.b, 255);
-    SDL_RenderClear(r);
-
-    const float hsc = 64.0f / 66.0f, hw = (float)font_width(font, FONT_POP_XL, "CALIBRATION") * hsc;
-    ui_pop_text(r, font, FONT_POP_XL, 40.0f + hw * 0.5f, 81.0f, hsc, 0.0f, -4.0f, 0.0f, CH_GOLD, CH_INK, CH_PINK, 5.0f, 5.0f,
-                "CALIBRATION");
-    label(font, r, FONT_CARD, 46.0f, 139.0f, ALIGN_LEFT, ui_alpha(CH_WHITE, 204),
-          "TAP ON EACH CLICK  \xC2\xB7  LISTEN, DON'T WATCH");
+    label(font, r, FONT_CARD, 42.0f, 112.0f, ALIGN_LEFT, AH_MUTED, "TAP ON EACH CLICK  \xC2\xB7  LISTEN, DON'T WATCH");
 
     char buf[48];
-    const float cx = SCREEN_W * 0.5f, cy = 250.0f;
+    const float cx = SCREEN_W * 0.5f, cy = 238.0f;
     if (c->phase == CALIB_RUNNING) {
         int beat = (int)floorf(c->time_ms / c->beat_ms + 0.5f);
         if (beat < CALIB_COUNT_IN) {   /* décompte (non mesuré) : seul moment où l'écran suit le temps */
             if (beat < 0) snprintf(buf, sizeof buf, "READY");
             else          snprintf(buf, sizeof buf, "%d", CALIB_COUNT_IN - beat);
-            ui_pop_text(r, font, FONT_POP_XL, cx, cy, 1.0f, 2.0f, 0.0f, 0.0f, CH_WHITE, CH_INK, CH_PINK, 5.0f, 5.0f, buf);
+            big(font, r, cx, cy, 2.2f, AH_IVORY, buf);
         } else {
             snprintf(buf, sizeof buf, "%d / %d", c->n, CALIB_TAPS);
             float pop = c->tap_flash < 0.15f ? 1.0f - c->tap_flash / 0.15f : 0.0f;
-            ui_pop_text(r, font, FONT_POP_XL, cx, cy, 1.0f + 0.08f * pop, 2.0f, 0.0f, 0.0f, CH_GOLD, CH_INK, CH_PINK, 5.0f,
-                        5.0f, buf);
+            big(font, r, cx, cy, 2.2f * (1.0f + 0.08f * pop), pop > 0.0f ? AH_IVORY : AH_MINT, buf);
         }
         draw_scale(c, r, font);
     } else if (c->phase == CALIB_RESULT) {
-        label(font, r, FONT_LABEL, cx, 186.0f, ALIGN_CENTER, ui_alpha(CH_WHITE, 178), "SUGGESTED AUDIO OFFSET");
+        label(font, r, FONT_CARD_BOLD, cx, 170.0f, ALIGN_CENTER, AH_MUTED, "SUGGESTED AUDIO OFFSET");
         snprintf(buf, sizeof buf, "%+d MS", c->result_ms);
-        ui_pop_text(r, font, FONT_POP_XL, cx, cy, 1.0f, 2.0f, 0.0f, 0.0f, CH_GOLD, CH_INK, CH_PINK, 5.0f, 5.0f, buf);
+        big(font, r, cx, cy, 2.2f, AH_MINT, buf);
         snprintf(buf, sizeof buf, "CURRENT %+d MS  \xC2\xB7  %d TAPS", current_ms, c->n);
-        label(font, r, FONT_CARD, cx, 314.0f, ALIGN_CENTER, ui_alpha(CH_WHITE, 204), buf);
+        label(font, r, FONT_CARD, cx, 306.0f, ALIGN_CENTER, AH_MUTED, buf);
         draw_scale(c, r, font);
     } else {
-        ui_pop_text(r, font, FONT_POP_XL, cx, cy, 0.8f, 2.0f, 0.0f, 0.0f, CH_WHITE, CH_INK, CH_PINK, 5.0f, 5.0f,
-                    "NOT ENOUGH TAPS");
+        big(font, r, cx, cy, 1.6f, AH_ERR, "NOT ENOUGH TAPS");
         snprintf(buf, sizeof buf, "%d / %d TAPS ON TIME  \xC2\xB7  TRY AGAIN", c->n, CALIB_MIN_TAPS);
-        label(font, r, FONT_CARD, cx, 310.0f, ALIGN_CENTER, ui_alpha(CH_WHITE, 204), buf);
+        label(font, r, FONT_CARD, cx, 306.0f, ALIGN_CENTER, AH_MUTED, buf);
     }
 
     const float hy = SCREEN_H - 26.0f;

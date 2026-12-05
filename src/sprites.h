@@ -31,10 +31,10 @@ typedef struct {
 #define NEON_GLOW_WIDTH       8.0f
 #define NEON_GLOW_PEAK        0.6f   /* opacité du halo au ras du trait */
 /* Couleurs de la charte « Cascade pop » (cyan CH_CYAN, rose CH_PINK), cœur éclairci */
-#define NEON_GLOW_COLOR ((SDL_Color){79, 200, 240, 255})
-#define NEON_CORE_COLOR ((SDL_Color){205, 240, 252, 255})
-#define NEON_MAGENTA_GLOW_COLOR ((SDL_Color){247, 12, 147, 255})
-#define NEON_MAGENTA_CORE_COLOR ((SDL_Color){255, 170, 215, 255})
+#define NEON_GLOW_COLOR ((SDL_Color){87, 235, 203, 255})          /* « After Hours » : menthe (côté gauche) */
+#define NEON_CORE_COLOR ((SDL_Color){214, 255, 246, 255})
+#define NEON_MAGENTA_GLOW_COLOR ((SDL_Color){196, 154, 242, 255})   /* mauve (côté droit) */
+#define NEON_MAGENTA_CORE_COLOR ((SDL_Color){240, 226, 253, 255})
 
 /* Couleurs (halo, cœur) d'un néon */
 SDL_Color neon_glow_color(NeonColor n);
@@ -51,6 +51,10 @@ bool sprites_init(Sprites *s, SDL_Renderer *r);
    pour toutes : ils sont fixes et dessinés à chaque image. Arcs elliptiques de centres (left_cx, cy) et
    (right_cx, cy), demi-axes rx, ry ; angles 0 = midi, sens horaire : 198..342° à gauche, 18..162° à droite. */
 bool sprites_build_arcs(Sprites *s, SDL_Renderer *r, float left_cx, float right_cx, float cy, float rx, float ry);
+/* Grands arcs « After Hours » : le cercle d'approche à l'échelle 1 (centre cx, cy, rayon R) passe par le centre des six
+   cibles et dépasse de l'écran ; moitié gauche menthe, moitié droite mauve, halo néon. Mêmes textures que
+   sprites_build_arcs (sprite_draw_arcs les dessine) ; seule la partie visible à l'écran est rastérisée. */
+bool sprites_build_big_arcs(Sprites *s, SDL_Renderer *r, float cx, float cy, float radius);
 void sprite_draw_arcs(const Sprites *s, SDL_Renderer *r);
 void sprites_shutdown(Sprites *s);
 /* alpha : 255 = opaque */

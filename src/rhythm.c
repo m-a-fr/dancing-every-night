@@ -204,9 +204,9 @@ static SDL_Color lane_color(Button lane) {
 
 static SDL_Color judgment_color(Judgment j) {
     switch (j) {
-    case JUDGE_PERFECT: return CH_GOLD;
-    case JUDGE_GOOD:    return CH_WHITE;
-    case JUDGE_MISS:    return CH_ROSE;
+    case JUDGE_PERFECT: return AH_IVORY;
+    case JUDGE_GOOD:    return AH_MINT;
+    case JUDGE_MISS:    return AH_ERR;
     default:            return (SDL_Color){0, 0, 0, 0};
     }
 }
@@ -532,13 +532,11 @@ void rhythm_update(RhythmState *rh, const Input *in, float dt) {
 
 /* Barre d'encre inclinée (skewX -20°), remplissage rose, repère citron ; liseré blanc translucide */
 static void draw_progress_bar(const RhythmState *rh, SDL_Renderer *r) {
-    const float w = 500.0f, h = 12.0f, x = (SCREEN_W - w) / 2.0f, y = SCREEN_H - 16.0f - h, tan20 = 0.364f;
+    const float w = 507.0f, h = 8.0f, x = (SCREEN_W - w) / 2.0f, y = SCREEN_H - 30.0f;
     float t = rh->song_end_ms > 0.0f ? rh->song_time_ms / rh->song_end_ms : 0.0f;
     t = t < 0.0f ? 0.0f : t > 1.0f ? 1.0f : t;
-    ui_skew_box(r, (SDL_FRect){x - 2.0f, y - 2.0f, w + 4.0f, h + 4.0f}, (h + 4.0f) * 0.5f * tan20, ui_alpha(CH_WHITE, 89));
-    ui_skew_box(r, (SDL_FRect){x, y, w, h}, h * 0.5f * tan20, CH_INK);
-    if (t > 0.0f) ui_skew_box(r, (SDL_FRect){x, y, w * t, h}, h * 0.5f * tan20, CH_PINK);
-    ui_skew_box(r, (SDL_FRect){x + w * t - 2.0f, y - 3.0f, 4.0f, h + 6.0f}, (h + 6.0f) * 0.5f * tan20, CH_GOLD);
+    ui_panel(r, (SDL_FRect){x, y, w, h}, h * 0.5f, ui_alpha(AH_NIGHT, 178), UI_NONE, 0.0f);
+    if (t > 0.0f) ui_panel(r, (SDL_FRect){x, y, fmaxf(h, w * t), h}, h * 0.5f, AH_MINT, UI_NONE, 0.0f);
 }
 
 /* Taille de fond (NOTE_START_SIZE .. NOTE_FINAL_SIZE) à la progression p du trajet (0 = départ, 1 = cible) */
@@ -653,8 +651,67 @@ static SDL_Color note_border_color(Button lane) {
     return (SDL_Color){ (Uint8)v[0], (Uint8)v[1], (Uint8)v[2], 255 };
 }
 
+/* Style des notes (essai « After Hours », réglage NOTE STYLE des options) : 0 disque sombre à symbole coloré (d'origine),
+   1 orbe lumineuse, 2 orbe à symbole, 3 verre. Les styles 1 à 3 prennent la couleur du côté (menthe à gauche, mauve à
+   droite) et laissent une traînée de lumière vers le centre de l'écran. */
+static int g_note_style = 1;
+void rhythm_set_note_style(int style) { g_note_style = style < 0 ? 0 : style > 3 ? 3 : style; }
+
+static bool lane_on_right(Button lane) { return lane == BTN_TRIANGLE || lane == BTN_CIRCLE || lane == BTN_CROSS; }
+
+/* Couleur de la note (contour, traînée de tenue) selon le style */
+static SDL_Color note_ring_color(Button lane) {
+    if (g_note_style == 0) return note_border_color(lane);
+    return lane_on_right(lane) ? NEON_MAGENTA_GLOW_COLOR : NEON_GLOW_COLOR;
+}
+
+static void draw_note_trail(SDL_Renderer *r, float x, float y, float size, SDL_Color c, float alpha) {
+    const float dx = CENTER_X - x, dy = CENTER_Y - y, len = sqrtf(dx * dx + dy * dy);
+    if (len < 70.0f) return;
+    const float ux = dx / len, uy = dy / len;
+    static const float SEG[3][3] = { { 30.0f, 56.0f, 0.55f }, { 56.0f, 86.0f, 0.3f }, { 86.0f, 120.0f, 0.12f } };
+    for (int k = 0; k < 3; k++) {
+        const float a = SEG[k][0] * size, b = SEG[k][1] * size;
+        shapes_thick_line(r, x + ux * a, y + uy * a, x + ux * b, y + uy * b, (3.4f - 0.8f * (float)k) * size,
+                          ui_alpha(c, (Uint8)(255.0f * SEG[k][2] * alpha)));
+    }
+}
+
+static void draw_note_head_ah(SDL_Renderer *r, const Sprites *sprites, Button lane, float x, float y, SDL_Color col, float alpha,
+                              float size, bool white_symbol) {
+    const bool right = lane_on_right(lane);
+    const SDL_Color core = right ? NEON_MAGENTA_CORE_COLOR : NEON_CORE_COLOR;
+    const Uint8 a255 = (Uint8)(255.0f * alpha);
+    const bool is_button = lane_on_right(lane);
+    const float sym = (is_button ? NOTE_BUTTON_SPRITE_SCALE : NOTE_ARROW_SPRITE_SCALE) * size;
+    draw_note_trail(r, x, y, size, col, alpha);
+    if (g_note_style == 3) {   /* verre : disque de nuit translucide, contour lumineux, reflet, symbole de la lane */
+        sprite_draw_note_disc(sprites, r, x, y, size * 1.55f, ui_alpha(col, (Uint8)(48.0f * alpha)), UI_NONE);
+        sprite_draw_note_disc(sprites, r, x, y, size, ui_alpha(AH_NIGHT, (Uint8)(190.0f * alpha)), ui_alpha(col, a255));
+        sprite_draw_note_disc(sprites, r, x, y, size * 0.9f, UI_NONE, ui_alpha(core, (Uint8)(110.0f * alpha)));
+        sprite_draw_note_disc(sprites, r, x - 12.0f * size, y - 14.0f * size, size * 0.14f, ui_alpha(AH_IVORY, (Uint8)(190.0f * alpha)), UI_NONE);
+        if (white_symbol) sprite_draw_note_white(sprites, r, lane, x, y, sym, a255);
+        else              sprite_draw_note(sprites, r, lane, x, y, sym, a255);
+        return;
+    }
+    /* orbe : halo large, corps de la couleur du côté, cœur clair, anneau ivoire */
+    sprite_draw_note_disc(sprites, r, x, y, size * 1.9f, ui_alpha(col, (Uint8)(56.0f * alpha)), UI_NONE);
+    sprite_draw_note_disc(sprites, r, x, y, size * 1.3f, ui_alpha(col, (Uint8)(70.0f * alpha)), UI_NONE);
+    if (g_note_style == 1) {
+        sprite_draw_note_disc(sprites, r, x, y, size * 0.9f, ui_alpha(col, a255), UI_NONE);
+        sprite_draw_note_disc(sprites, r, x, y, size * 0.5f, ui_alpha(core, a255), UI_NONE);
+        sprite_draw_note_disc(sprites, r, x, y, size * 0.95f, UI_NONE, ui_alpha(AH_IVORY, a255));
+    } else {   /* orbe à symbole : corps plus sombre pour que le symbole blanc se lise */
+        SDL_Color deep = { (Uint8)(col.r * 0.45f), (Uint8)(col.g * 0.45f), (Uint8)(col.b * 0.55f), a255 };
+        sprite_draw_note_disc(sprites, r, x, y, size * 0.95f, deep, ui_alpha(col, a255));
+        sprite_draw_note_disc(sprites, r, x, y, size * 1.0f, UI_NONE, ui_alpha(AH_IVORY, (Uint8)(210.0f * alpha)));
+        sprite_draw_note_white(sprites, r, lane, x, y, sym, a255);
+    }
+}
+
 static void draw_note_head_ex(SDL_Renderer *r, const Sprites *sprites, Button lane, float x, float y, SDL_Color ring,
                               float alpha, float size, bool white_symbol) {
+    if (g_note_style != 0) { draw_note_head_ah(r, sprites, lane, x, y, ring, alpha, size, white_symbol); return; }
     ring.a = (Uint8)((float)ring.a * alpha);
     /* halo de la couleur du contour, puis disque sombre (contraste du symbole) et contour */
     const float halo = NOTE_HALO_SCALE * (NOTE_DISC_RADIUS + NOTE_BORDER_WIDTH) / NOTE_DISC_RADIUS;   /* note entière */
@@ -680,10 +737,8 @@ static void draw_note_head(SDL_Renderer *r, const Sprites *sprites, Button lane,
 #define HUD_COMBO_PIVOT_Y 348.0f
 
 static void draw_score(const RhythmState *rh, SDL_Renderer *r, const Font *font) {
-    ui_pop_text(r, font, FONT_LABEL, SCREEN_W / 2.0f, 19.0f, 11.0f / 14.0f, 3.0f, 0.0f, 0.0f,
-                ui_alpha(CH_WHITE, 217), UI_NONE, UI_NONE, 0, 0, "SCORE");
-    /* 7 chiffres au moins (plus au-delà de 9 999 999), groupés par trois (« 0 184 730 ») ; les zéros de tête sont en
-       contour pâle */
+    font_draw(font, r, FONT_CARD_BOLD, SCREEN_W / 2.0f, 12.0f, ALIGN_CENTER, ui_alpha(AH_MUTED, 230), "SCORE");
+    /* 7 chiffres au moins, groupés par trois (« 0 184 730 ») ; les zéros de tête sont estompés */
     char d[16], grouped[24];
     int v = (int)(rh->score_display + 0.5f);
     snprintf(d, sizeof d, "%07d", v < 0 ? 0 : v);
@@ -697,17 +752,15 @@ static void draw_score(const RhythmState *rh, SDL_Renderer *r, const Font *font)
         grouped[k++] = d[i];
     }
     grouped[k] = '\0';
-    const float sc = 34.0f / 38.0f, trk = 2.0f / sc;
-    const FontRot flat = { 0.0f, 0.0f, 0.0f, trk, 0.0f };
-    float total = (float)font_width_tracked(font, FONT_POP, grouped, trk) * sc;
-    float x = SCREEN_W / 2.0f - total * 0.5f, top = HUD_SCORE_CY - font_cap_height(font, FONT_POP) * sc * 0.5f;
+    float total = (float)font_width(font, FONT_AH_HUD, grouped);
+    float x = SCREEN_W / 2.0f - total * 0.5f, top = 30.0f;
     char head[16];
     snprintf(head, sizeof head, "%.*s", split, grouped);
     if (head[0]) {
-        font_draw_hollow_rot(font, r, FONT_POP, x, top, sc, flat, ui_alpha(CH_WHITE, 102), head);
-        x += ((float)font_width_tracked(font, FONT_POP, head, trk) + trk) * sc;
+        font_draw(font, r, FONT_AH_HUD, x, top, ALIGN_LEFT, ui_alpha(AH_IVORY, 77), head);
+        x += (float)font_width(font, FONT_AH_HUD, head);
     }
-    font_draw_ink_rot(font, r, FONT_POP, x, top, sc, flat, CH_GOLD, CH_INK, CH_INK, 3.0f, 3.0f, grouped + split);
+    font_draw(font, r, FONT_AH_HUD, x, top, ALIGN_LEFT, AH_IVORY, grouped + split);
 }
 
 static void draw_judgment(const RhythmState *rh, SDL_Renderer *r, const Font *font) {
@@ -716,33 +769,13 @@ static void draw_judgment(const RhythmState *rh, SDL_Renderer *r, const Font *fo
     float since = POPUP_DURATION_MS - rh->popup_timer;
     float pop = since < POPUP_POP_MS ? 1.0f - since / POPUP_POP_MS : 0.0f;
     Uint8 a = (Uint8)(255.0f * (fade < 0.4f ? fade / 0.4f : 1.0f));
-    const float cx = SCREEN_W / 2.0f, cy = HUD_JUDGE_CY, grow = 1.0f + 0.45f * pop * pop;
-    const SDL_Color ink = ui_alpha(CH_INK, a), none = UI_NONE;
-    switch (rh->popup_judgment) {
-    case JUDGE_PERFECT: {
-        float sc = 50.0f / 66.0f * grow;
-        /* relief : ombres empilées encre, cyan, rose, puis la lettre citron cernée d'encre */
-        ui_pop_text(r, font, FONT_POP_XL, cx, cy, sc, 2.0f, 0.0f, -12.0f, none, none, ink, 11, 11, rh->popup_text);
-        ui_pop_text(r, font, FONT_POP_XL, cx, cy, sc, 2.0f, 0.0f, -12.0f, none, none, ui_alpha(CH_CYAN, a), 8, 8, rh->popup_text);
-        ui_pop_text(r, font, FONT_POP_XL, cx, cy, sc, 2.0f, 0.0f, -12.0f, ui_alpha(CH_GOLD, a), ink, ui_alpha(CH_PINK, a), 4, 4,
-                    rh->popup_text);
-        /* étincelles autour du mot */
-        static const float SPARK[3][3] = { {-139.0f, -35.0f, 1.0f}, {149.0f, 11.0f, 0.7f}, {131.0f, -41.0f, 0.45f} };
-        float k = 1.0f - pop;
-        for (int i = 0; i < 3; i++)
-            ui_star(r, cx + SPARK[i][0], cy + SPARK[i][1], 22.0f * SPARK[i][2] * (0.4f + 0.6f * k), since * 0.15f,
-                    ui_alpha(CH_GOLD, a));
-        break;
-    }
-    case JUDGE_GOOD:
-        ui_pop_text(r, font, FONT_POP_XL, cx, cy, 44.0f / 66.0f * grow, 2.0f, 0.0f, -12.0f, ui_alpha(CH_WHITE, a), ink, ink,
-                    4, 4, rh->popup_text);
-        break;
-    default:   /* MISS : lavande, penché, un peu effacé */
-        ui_pop_text(r, font, FONT_POP_XL, cx, cy, 44.0f / 66.0f * grow, 2.0f, 4.0f, -12.0f,
-                    ui_alpha(CH_ROSE, (Uint8)(a * 0.9f)), ink, ink, 3, 3, rh->popup_text);
-        break;
-    }
+    const float cx = SCREEN_W / 2.0f, cy = HUD_JUDGE_CY, grow = 1.0f + 0.30f * pop * pop;
+    SDL_Color c = rh->popup_judgment == JUDGE_PERFECT ? AH_IVORY : rh->popup_judgment == JUDGE_GOOD ? AH_MINT : AH_ERR;
+    const float top = cy - (float)font_cap_height(font, FONT_AH_JUDGE) * grow * 0.5f;
+    if (rh->popup_judgment == JUDGE_PERFECT)   /* halo : le même mot, plus grand et très pâle, derrière */
+        font_draw_ex(font, r, FONT_AH_JUDGE, cx, cy - (float)font_cap_height(font, FONT_AH_JUDGE) * grow * 1.08f * 0.5f, ALIGN_CENTER,
+                     grow * 1.08f, ui_alpha(AH_MINT, (Uint8)(a / 4)), UI_NONE, rh->popup_text);
+    font_draw_ex(font, r, FONT_AH_JUDGE, cx, top, ALIGN_CENTER, grow, ui_alpha(c, a), UI_NONE, rh->popup_text);
 }
 
 static void draw_combo(const RhythmState *rh, SDL_Renderer *r, const Font *font) {
@@ -750,20 +783,12 @@ static void draw_combo(const RhythmState *rh, SDL_Renderer *r, const Font *font)
     char buf[16];
     snprintf(buf, sizeof buf, "%d", rh->combo);
     float pulse = rh->combo_pulse_ms > 0.0f ? rh->combo_pulse_ms / COMBO_PULSE_MS : 0.0f;
-    const float cx = SCREEN_W / 2.0f, angle = -4.0f;
-    /* le nombre et son étiquette tournent ensemble autour du même point */
-    float sc = 74.0f / 66.0f * (1.0f + 0.12f * pulse);
-    float w = (float)font_width(font, FONT_POP_XL, buf) * sc;
-    const FontRot rot = { angle, cx, HUD_COMBO_PIVOT_Y, 0.0f, 0.0f };
-    font_draw_ink_rot(font, r, FONT_POP_XL, cx - w * 0.5f, HUD_COMBO_CY - font_cap_height(font, FONT_POP_XL) * sc * 0.5f, sc,
-                      rot, CH_WHITE, CH_INK, CH_PINK, 6.0f, 6.0f, buf);
-    const float lsc = 13.0f / 14.0f, trk = 4.0f / lsc;
-    const FontRot lr = { angle, cx, HUD_COMBO_PIVOT_Y, trk, 0.0f };
-    float lw = (float)font_width_tracked(font, FONT_LABEL, "COMBO", trk) * lsc;
-    const float th = 22.0f, ty = HUD_COMBO_CY + 41.0f;
-    ui_fill_rect_rot(r, (SDL_FRect){cx - lw * 0.5f - 10.0f, ty, lw + 20.0f + 4.0f * lsc, th}, lr, CH_INK);
-    font_draw_ink_rot(font, r, FONT_LABEL, cx - lw * 0.5f, ty + (th - font_cap_height(font, FONT_LABEL) * lsc) * 0.5f, lsc,
-                      lr, CH_CYAN, UI_NONE, UI_NONE, 0, 0, "COMBO");
+    const float cx = SCREEN_W / 2.0f, sc = 1.0f + 0.12f * pulse;
+    font_draw_ex(font, r, FONT_AH_COMBO, cx, HUD_COMBO_CY - (float)font_cap_height(font, FONT_AH_COMBO) * sc * 0.5f, ALIGN_CENTER,
+                 sc, AH_IVORY, UI_NONE, buf);
+    const float tw = 76.0f, th = 22.0f, ty = HUD_COMBO_CY + 43.0f;
+    ui_panel(r, (SDL_FRect){cx - tw * 0.5f, ty, tw, th}, 4.0f, ui_alpha(AH_NIGHT, 217), UI_NONE, 0.0f);
+    font_draw(font, r, FONT_CARD_BOLD, cx, ty + (th - (float)font_cap_height(font, FONT_CARD_BOLD)) * 0.5f, ALIGN_CENTER, AH_MUTED, "COMBO");
 }
 
 static void draw_hud(const RhythmState *rh, SDL_Renderer *r, const Font *font) {
@@ -776,13 +801,6 @@ static void draw_hud(const RhythmState *rh, SDL_Renderer *r, const Font *font) {
 static float ease_out(float t) {
     t = t < 0.0f ? 0.0f : t > 1.0f ? 1.0f : t;
     return 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t);
-}
-
-/* Dépassement puis retour (« ressort ») : 0 -> 1 en passant un peu au-delà */
-static float ease_back(float t) {
-    t = t < 0.0f ? 0.0f : t > 1.0f ? 1.0f : t;
-    float u = t - 1.0f;
-    return 1.0f + 2.70158f * u * u * u + 1.70158f * u * u;
 }
 
 /* Précision : points plats (sans le combo), comme dans le jeu de référence où le rang suit la qualité des jugements et
@@ -802,198 +820,152 @@ int rhythm_rank(const RhythmState *rh) {
     return acc >= 0.95f ? 0 : acc >= 0.85f ? 1 : acc >= 0.70f ? 2 : acc >= 0.50f ? 3 : 4;
 }
 
-/* Écran de résultats « Cascade pop » (maquette validée le 2026-10-14) : fiche du morceau en haut à gauche, score
-   qui défile, carte d'encre des compteurs, rang en tampon incliné qui tombe après le décompte, médailles en
-   pastilles. La moitié droite reste libre (réservée à l'hôtesse). */
+static void res_rect(SDL_Renderer *r, float x, float y, float w, float h, SDL_Color c) {
+    SDL_SetRenderDrawColor(r, c.r, c.g, c.b, c.a);
+    SDL_FRect f = { x, y, w, h };
+    SDL_RenderFillRectF(r, &f);
+}
+
+/* Écran de résultats « After Hours » (maquette FigCraft du 2026-11-03). Déroulé : l'hôtesse entre et parle (sous-titre
+   japonais + anglais, onde), puis à sa seconde phrase le rang passe devant elle (elle s'estompe à 38 %), les chiffres
+   défilent, et le sous-titre s'efface. Score et rang à gauche et au centre, stats en lignes, hôtesse à droite. */
 static void draw_results(const RhythmState *rh, SDL_Renderer *r, const Font *font, const Sprites *sprites,
                          const Background *bg, const Hostess *host, int best_score, bool new_best, int night) {
-    char buf[96], num[24];
+    char buf[200], num[32], up[96];
+    (void)night;
 
     float acc = results_accuracy(rh);
-    /* Médailles : ALL PERFECT = aucun GOOD ni MISS (scratch et fins de tenue comprises) ; FULL COMBO = combo jamais cassé */
     bool all_perfect = rh->judgment_count[JUDGE_GOOD] == 0 && rh->judgment_count[JUDGE_MISS] == 0;
     bool full_combo = rh->combo_breaks == 0;
     const char *rank = acc >= 0.95f ? "S" : acc >= 0.85f ? "A" : acc >= 0.70f ? "B" : acc >= 0.50f ? "C" : "D";
-    SDL_Color rank_color = acc >= 0.95f ? CH_GOLD : acc >= 0.85f ? CH_CYAN : acc >= 0.70f ? CH_PINK
-                         : acc >= 0.50f ? CH_ROSE : CH_WHITE;
+    const int rk = acc >= 0.95f ? 0 : acc >= 0.85f ? 1 : acc >= 0.70f ? 2 : 3;   /* pose et réplique : S, A, B, C/D */
+    const SDL_Color rank_color = acc >= 0.85f ? AH_MINT : acc >= 0.70f ? AH_LILAC : acc >= 0.50f ? AH_IVORY : AH_ERR;
 
     const float t = rh->results_ms;
-    float fade = ease_out(t / RESULTS_FADE_MS);
-    Uint8 a = (Uint8)(255.0f * fade);
-    float count = ease_out((t - RESULTS_COUNT_START_MS) / RESULTS_COUNT_MS);   /* décompte des valeurs */
+    const float fade = ease_out(t / RESULTS_FADE_MS);
+    const Uint8 a = (Uint8)(255.0f * fade);
+    const float host_in = ease_out((t - RESULTS_HOST_MS) / 220.0f);     /* l'hôtesse entre */
+    const float rank_in = ease_out((t - RESULTS_RANK_MS) / 350.0f);     /* le rang passe devant, les chiffres arrivent */
+    const float count = ease_out((t - RESULTS_RANK_MS) / 1200.0f);      /* décompte des valeurs */
+    const Uint8 ra = (Uint8)(255.0f * rank_in);
 
-    /* fond : l'image ou la vidéo du morceau revient par-dessus le jeu, puis un voile d'encre à gauche */
+    /* fond : l'image ou la vidéo du morceau, sous un voile de nuit */
     SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
-    SDL_SetRenderDrawColor(r, CH_NIGHT.r, CH_NIGHT.g, CH_NIGHT.b, a);
+    SDL_SetRenderDrawColor(r, AH_NIGHT.r, AH_NIGHT.g, AH_NIGHT.b, a);
     SDL_RenderFillRect(r, NULL);
     background_draw_faded(bg, r, fade);
-    static const float VX[4] = { 0.0f, 0.42f, 0.62f, 1.0f };
-    const float va[4] = { 0.94f * fade, 0.94f * fade, 0.6f * fade, 0.15f * fade };
-    ui_veil_gradient(r, VX, va, 4);
+    res_rect(r, 0.0f, 0.0f, SCREEN_W, SCREEN_H, ui_alpha(AH_NIGHT, (Uint8)(178.0f * fade)));
 
-    /* bandeau, titre, artiste et difficulté */
-    char night_txt[16];
-    snprintf(night_txt, sizeof night_txt, "NIGHT %02d", night);
-    const char *tags[2] = { night_txt, "RESULTS" };
-    const SDL_Color tag_bg[2] = { CH_PINK, CH_INK };
-    if (night > 0) ui_tags(r, font, 30.0f, 20.0f, tags, tag_bg, 2, a);
-    else           ui_tags(r, font, 30.0f, 20.0f, tags + 1, tag_bg + 1, 1, a);
-
-    char up[96];
-    ui_upper(rh->chart.title[0] ? rh->chart.title : "", up, sizeof up);
-    float tsc = 52.0f / 66.0f, tw = (float)font_width(font, FONT_POP_XL, up) * tsc;
-    if (tw > 440.0f) { tsc *= 440.0f / tw; tw = 440.0f; }
-    const FontRot trot = { -3.0f, 30.0f, 78.0f, 0.0f, 0.0f };
-    font_draw_ink_rot(font, r, FONT_POP_XL, 30.0f, 78.0f - font_cap_height(font, FONT_POP_XL) * tsc * 0.5f, tsc, trot,
-                      ui_alpha(CH_GOLD, a), ui_alpha(CH_INK, a), ui_alpha(CH_PINK, a), 5.0f, 5.0f, up);
-
-    float mx = 34.0f;
-    const float my = 136.0f;
-    if (rh->chart.artist[0]) {
-        const float asc = 15.0f / 16.0f;
-        ui_fit_text(font, FONT_CARD, rh->chart.artist, 300, buf, sizeof buf);
-        font_draw_ex(font, r, FONT_CARD, mx, my - font_cap_height(font, FONT_CARD) * 0.5f, ALIGN_LEFT, asc,
-                     ui_alpha(CH_WHITE, (Uint8)(217 * fade)), UI_NONE, buf);
-        mx += (float)font_width(font, FONT_CARD, buf) * asc + 10.0f;
-    }
-    if (rh->chart.difficulty[0]) {
-        ui_upper(rh->chart.difficulty, up, sizeof up);
-        float pw = (float)font_width(font, FONT_CARD_BOLD, up) + 22.0f;
-        ui_panel(r, (SDL_FRect){mx, my - 11.0f, pw, 22.0f}, 11.0f, ui_alpha(CH_CYAN, a), UI_NONE, 0.0f);
-        font_draw(font, r, FONT_CARD_BOLD, mx + pw * 0.5f, my - font_cap_height(font, FONT_CARD_BOLD) * 0.5f, ALIGN_CENTER,
-                  ui_alpha(CH_INK, a), up);
-    }
-
-    /* score qui défile, record précédent dessous */
-    const FontRot lab = { 0.0f, 0.0f, 0.0f, 4.0f / (12.0f / 14.0f), 0.0f };
-    font_draw_ink_rot(font, r, FONT_LABEL, 30.0f, 170.0f - font_cap_height(font, FONT_LABEL) * (12.0f / 14.0f) * 0.5f,
-                      12.0f / 14.0f, lab, ui_alpha(CH_WHITE, (Uint8)(217 * fade)), UI_NONE, UI_NONE, 0, 0, "SCORE");
-    ui_format_score((int)(rh->score * count + 0.5f), num, sizeof num);
-    const float ssc = 70.0f / 66.0f;
-    const FontRot srot = { 0.0f, 0.0f, 0.0f, 1.0f / ssc, 0.0f };
-    font_draw_ink_rot(font, r, FONT_POP_XL, 30.0f, 214.0f - font_cap_height(font, FONT_POP_XL) * ssc * 0.5f, ssc, srot,
-                      ui_alpha(CH_WHITE, a), ui_alpha(CH_INK, a), ui_alpha(CH_PINK, a), 6.0f, 6.0f, num);
-    if (best_score > 0 && !new_best) {
-        const float bsc = 14.0f / 16.0f;
-        font_draw_ex(font, r, FONT_CARD, 30.0f, 262.0f - font_cap_height(font, FONT_CARD) * 0.5f, ALIGN_LEFT, bsc,
-                     ui_alpha(CH_WHITE, (Uint8)(191 * fade)), UI_NONE, "BEST");
-        ui_format_score(best_score, num, sizeof num);
-        font_draw_ex(font, r, FONT_CARD_BOLD, 30.0f + (float)font_width(font, FONT_CARD, "BEST ") * bsc + 4.0f,
-                     262.0f - font_cap_height(font, FONT_CARD_BOLD) * 0.5f, ALIGN_LEFT, 1.0f, ui_alpha(CH_WHITE, a),
-                     UI_NONE, num);
-    }
-
-    /* carte d'encre des compteurs : entre par la gauche */
+    /* titre, ligne titre · artiste · difficulté, filet */
+    font_draw(font, r, FONT_AH_TITLE, 32.0f, 20.0f, ALIGN_LEFT, ui_alpha(AH_IVORY, a), "RESULTS");
+    buf[0] = '\0';
+    ui_upper(rh->chart.title, up, sizeof up);
+    snprintf(buf, sizeof buf, "%s", up);
+    if (rh->chart.artist[0]) { ui_upper(rh->chart.artist, up, sizeof up); snprintf(buf + strlen(buf), sizeof buf - strlen(buf), "  \xC2\xB7  %s", up); }
+    if (rh->chart.difficulty[0]) { ui_upper(rh->chart.difficulty, up, sizeof up); snprintf(buf + strlen(buf), sizeof buf - strlen(buf), "  \xC2\xB7  %s", up); }
     {
-        float ct = ease_out((t - 100.0f) / 450.0f), off = (1.0f - ct) * -80.0f;
-        Uint8 ca = (Uint8)(255.0f * ct);
-        const float cw = 360.0f, ch = 142.0f, cx = 24.0f + off, cy = SCREEN_H - 54.0f - ch, lean = ch * 0.5f * 0.1405f;
-        ui_skew_box(r, (SDL_FRect){cx + 8.0f, cy + 8.0f, cw, ch}, lean, ui_alpha(CH_PINK, ca));
-        ui_skew_box(r, (SDL_FRect){cx, cy, cw, ch}, lean, ui_alpha(CH_INK, ca));
-        const struct { const char *label; SDL_Color color; int value; } rows[] = {
-            { "PERFECT",   CH_GOLD,  rh->judgment_count[JUDGE_PERFECT] },
-            { "GOOD",      CH_WHITE, rh->judgment_count[JUDGE_GOOD] },
-            { "MISS",      CH_ROSE,  rh->judgment_count[JUDGE_MISS] },
-            { "MAX COMBO", CH_CYAN,  rh->max_combo },
+        char fit[200];
+        ui_fit_text(font, FONT_CARD_BOLD, buf, 892, fit, sizeof fit);
+        font_draw(font, r, FONT_CARD_BOLD, 34.0f, 78.0f, ALIGN_LEFT, ui_alpha(AH_MUTED, a), fit);
+    }
+    res_rect(r, 32.0f, 100.0f, 896.0f, 1.0f, ui_alpha(AH_IVORY, (Uint8)(46.0f * fade)));
+
+    /* l'hôtesse du rang, à droite : elle arrive la première, puis s'estompe derrière le rang */
+    const HostPose pose = rk == 0 ? HOST_RANK_S : rk == 1 ? HOST_RANK_A : rk == 2 ? HOST_RANK_B : HOST_RANK_CD;
+    hostess_draw_alpha(host, r, pose, 771.0f, 500.0f, host_in, host_in * (1.0f - 0.62f * rank_in));
+
+    /* bloc de gauche : score, record, médailles, compteurs */
+    font_draw(font, r, FONT_CARD_BOLD, 40.0f, 128.0f, ALIGN_LEFT, ui_alpha(AH_MUTED, ra), "SCORE");
+    ui_format_score((int)(rh->score * count + 0.5f), num, sizeof num);
+    font_draw(font, r, FONT_AH_SCORE, 38.0f, 166.0f, ALIGN_LEFT, ui_alpha(AH_IVORY, ra), num);
+    if (best_score > 0 && !new_best) {   /* record rattaché au score : valeur et écart, alignés à droite de la colonne */
+        font_draw(font, r, FONT_CARD_BOLD, 480.0f, 152.0f, ALIGN_RIGHT, ui_alpha(AH_MUTED, ra), "BEST");
+        ui_format_score(best_score, num, sizeof num);
+        font_draw_ex(font, r, FONT_AH_HUD, 480.0f, 172.0f, ALIGN_RIGHT, 0.78f, ui_alpha(AH_MUTED, ra), UI_NONE, num);
+        ui_format_score(best_score - rh->score, num, sizeof num);
+        snprintf(buf, sizeof buf, "- %s", num);
+        font_draw(font, r, FONT_AH_ROW, 480.0f, 208.0f, ALIGN_RIGHT, ui_alpha(AH_ERR, ra), buf);
+    }
+    if (new_best) {   /* même place que le record : « NEW RECORD » à la place de « BEST », avec le nouveau record */
+        font_draw(font, r, FONT_CARD_BOLD, 480.0f, 152.0f, ALIGN_RIGHT, ui_alpha(AH_MINT, ra), "NEW RECORD");
+        ui_format_score((int)(rh->score * count + 0.5f), num, sizeof num);
+        font_draw_ex(font, r, FONT_AH_HUD, 480.0f, 172.0f, ALIGN_RIGHT, 0.78f, ui_alpha(AH_MINT, ra), UI_NONE, num);
+    }
+    {
+        const struct { bool on; const char *label; SDL_Color bg; } medals[2] = {
+            { full_combo, "FULL COMBO", AH_MINT }, { all_perfect, "ALL PERFECT", AH_LILAC },
         };
-        const float rsc = 17.0f / 28.0f, mid = cy + ch * 0.5f;
+        float mx = 40.0f;
+        for (int i = 0; i < 2; i++) {
+            if (!medals[i].on) continue;
+            const float w = (float)font_width(font, FONT_CARD_BOLD, medals[i].label) + 22.0f;
+            ui_panel(r, (SDL_FRect){mx, 252.0f, w, 24.0f}, 12.0f, ui_alpha(medals[i].bg, ra), UI_NONE, 0.0f);
+            font_draw(font, r, FONT_CARD_BOLD, mx + w * 0.5f, 252.0f + (24.0f - (float)font_cap_height(font, FONT_CARD_BOLD)) * 0.5f,
+                      ALIGN_CENTER, ui_alpha(AH_NIGHT, ra), medals[i].label);
+            mx += w + 8.0f;
+        }
+    }
+    {
+        const struct { const char *label; SDL_Color color; int value; } rows[4] = {
+            { "PERFECT",   AH_MUTED, rh->judgment_count[JUDGE_PERFECT] },
+            { "GOOD",      AH_MUTED, rh->judgment_count[JUDGE_GOOD] },
+            { "MISS",      AH_ERR,   rh->judgment_count[JUDGE_MISS] },
+            { "MAX COMBO", AH_MUTED, rh->max_combo },
+        };
         for (int i = 0; i < 4; i++) {
-            float y = cy + 25.0f + i * 27.0f + (i == 3 ? 10.0f : 0.0f);
-            float lx = cx + 20.0f - 0.1405f * (y - mid), rx = cx + cw - 20.0f - 0.1405f * (y - mid);
-            if (i == 3) {
-                SDL_SetRenderDrawColor(r, 255, 255, 255, (Uint8)(46 * ct));
-                SDL_RenderDrawLine(r, (int)(lx + 1.0f), (int)(y - 17.0f), (int)(rx + 1.0f), (int)(y - 17.0f));
-            }
-            float top = y - font_cap_height(font, FONT_CARD_NAME) * rsc * 0.5f;
-            const FontRot rr = { 0.0f, 0.0f, 0.0f, 1.0f / rsc, 0.0f };
-            font_draw_ink_rot(font, r, FONT_CARD_NAME, lx, top, rsc, rr, ui_alpha(rows[i].color, ca), UI_NONE, UI_NONE, 0, 0,
-                              rows[i].label);
+            const float y = 290.0f + (float)i * 44.0f;
+            res_rect(r, 40.0f, y + 38.0f, 440.0f, 1.0f, ui_alpha(AH_IVORY, (Uint8)(46.0f * rank_in)));
+            font_draw_ex(font, r, FONT_CARD_NAME, 42.0f, y + 12.0f, ALIGN_LEFT, 0.72f, ui_alpha(rows[i].color, ra), UI_NONE, rows[i].label);
             snprintf(num, sizeof num, "%d", (int)(rows[i].value * count + 0.5f));
-            font_draw_ex(font, r, FONT_CARD_NAME, rx, top, ALIGN_RIGHT, rsc, ui_alpha(CH_WHITE, ca), UI_NONE, num);
+            font_draw_ex(font, r, FONT_AH_HUD, 480.0f, y + 6.0f, ALIGN_RIGHT, 0.78f,
+                         ui_alpha(rows[i].color.r == AH_ERR.r ? AH_ERR : AH_IVORY, ra), UI_NONE, num);
         }
     }
 
-    /* l'hôtesse du rang, à droite, arrive avec le tampon (derrière lui) */
-    if (t >= RESULTS_RANK_MS) {
-        const HostPose pose = acc >= 0.95f ? HOST_RANK_S : acc >= 0.85f ? HOST_RANK_A : acc >= 0.70f ? HOST_RANK_B : HOST_RANK_CD;
-        hostess_draw(host, r, pose, HOSTESS_RESULTS_CX, HOSTESS_RESULTS_H, ease_out((t - RESULTS_RANK_MS) / 500.0f));
+    /* séparateur et rang : il monte devant l'hôtesse */
+    res_rect(r, 528.0f, 124.0f, 1.0f, 340.0f, ui_alpha(AH_IVORY, (Uint8)(46.0f * rank_in)));
+    snprintf(buf, sizeof buf, "RANK  %.1f%%", acc * 100.0f);
+    font_draw(font, r, FONT_CARD_BOLD, 728.0f, 126.0f, ALIGN_CENTER, ui_alpha(AH_MUTED, ra), buf);
+    if (rank_in > 0.0f) {
+        const float top = 332.0f - (float)font_cap_height(font, FONT_AH_RANK) * 0.5f + (1.0f - rank_in) * 50.0f;
+        font_draw(font, r, FONT_AH_RANK, 728.0f, top, ALIGN_CENTER, ui_alpha(rank_color, ra), rank);
     }
 
-    /* rang : tampon incliné qui tombe (grand et tourné -> en place, avec un rebond) */
-    if (t >= RESULTS_RANK_MS) {
-        float p = (t - RESULTS_RANK_MS) / 420.0f, e = ease_back(p);
-        float s = 2.4f + (1.0f - 2.4f) * e, ang = -30.0f + 20.0f * e;
-        Uint8 ra = (Uint8)(255.0f * (p < 0.6f ? p / 0.6f : 1.0f));
-        const float cx = 585.0f, cy = 315.0f, half = 115.0f * s;
-        const FontRot rot = { ang, cx, cy, 0.0f, 0.0f };
-        ui_round_rect_rot(r, (SDL_FRect){cx - half + 4.0f * s, cy - half + 4.0f * s, 2.0f * half + 12.0f * s, 2.0f * half + 12.0f * s},
-                          34.0f * s, rot, ui_alpha(CH_INK, ra));
-        ui_round_rect_rot(r, (SDL_FRect){cx - half - 6.0f * s, cy - half - 6.0f * s, 2.0f * half + 12.0f * s, 2.0f * half + 12.0f * s},
-                          34.0f * s, rot, ui_alpha(rank_color, ra));
-        ui_round_rect_rot(r, (SDL_FRect){cx - half, cy - half, 2.0f * half, 2.0f * half}, 28.0f * s, rot, ui_alpha(CH_INK, ra));
-        const float lsc = 13.0f / 14.0f * s, ltrk = 5.0f / (13.0f / 14.0f);
-        const FontRot lr = { ang, cx, cy, ltrk, 0.0f };
-        float lw = (float)font_width_tracked(font, FONT_LABEL, "RANK", ltrk) * lsc;
-        font_draw_ink_rot(font, r, FONT_LABEL, cx - lw * 0.5f, cy - 91.0f * s - font_cap_height(font, FONT_LABEL) * lsc * 0.5f,
-                          lsc, lr, ui_alpha(CH_WHITE, (Uint8)(204 * ra / 255)), UI_NONE, UI_NONE, 0, 0, "RANK");
-        float hsc = s, hw = (float)font_width(font, FONT_POP_HUGE, rank) * hsc;
-        float htop = cy - 3.0f * s - font_cap_height(font, FONT_POP_HUGE) * hsc * 0.5f;
-        font_draw_ink_rot(font, r, FONT_POP_HUGE, cx - hw * 0.5f, htop, hsc, rot, UI_NONE, UI_NONE, ui_alpha(CH_CYAN, ra),
-                          11.0f * s, 11.0f * s, rank);
-        font_draw_ink_rot(font, r, FONT_POP_HUGE, cx - hw * 0.5f, htop, hsc, rot, ui_alpha(rank_color, ra), ui_alpha(CH_INK, ra),
-                          ui_alpha(CH_PINK, ra), 6.0f * s, 6.0f * s, rank);
-        snprintf(buf, sizeof buf, "%.1f%%", acc * 100.0f);
-        const float asc = 15.0f / 28.0f * s;
-        float aw = (float)font_width(font, FONT_CARD_NAME, buf) * asc;
-        font_draw_ink_rot(font, r, FONT_CARD_NAME, cx - aw * 0.5f, cy + 91.0f * s - font_cap_height(font, FONT_CARD_NAME) * asc * 0.5f,
-                          asc, rot, ui_alpha(CH_WHITE, ra), UI_NONE, UI_NONE, 0, 0, buf);
-
-        /* étincelles autour du tampon */
-        static const float SP[3][3] = { {720.0f, 205.0f, 24.0f}, {452.0f, 418.0f, 16.0f}, {706.0f, 436.0f, 12.0f} };
-        float sp = ease_back((t - RESULTS_RANK_MS - 150.0f) / 500.0f);
-        if (t > RESULTS_RANK_MS + 150.0f)
-            for (int i = 0; i < 3; i++)
-                ui_star(r, SP[i][0], SP[i][1], SP[i][2] * sp, -90.0f * (1.0f - sp), CH_GOLD);
-    }
-
-    /* médailles en pastilles, puis l'autocollant NEW RECORD! */
-    const struct { bool on; const char *label; SDL_Color bg; float angle; float delay; } medals[2] = {
-        { full_combo, "FULL COMBO", CH_CYAN, -6.0f, 400.0f },
-        { all_perfect, "ALL PERFECT", CH_GOLD, 4.0f, 550.0f },
-    };
-    float medal_x = 488.0f;
-    for (int i = 0; i < 2; i++) {
-        if (!medals[i].on) continue;
-        float pp = ease_back((t - RESULTS_RANK_MS - medals[i].delay) / 350.0f);
-        const float msc = 14.0f / 28.0f, mtrk = 1.0f / msc;
-        float w = (float)font_width_tracked(font, FONT_CARD_NAME, medals[i].label, mtrk) * msc + 26.0f, h = 30.0f;
-        if (pp > 0.0f) {
-            float cx = medal_x + w * 0.5f, cy = 452.0f + h * 0.5f;
-            const FontRot mr = { medals[i].angle, cx, cy, mtrk, 0.0f };
-            ui_round_rect_rot(r, (SDL_FRect){cx - w * 0.5f * pp + 3.0f, cy - h * 0.5f * pp + 3.0f, w * pp, h * pp}, 15.0f * pp, mr, CH_INK);
-            ui_round_rect_rot(r, (SDL_FRect){cx - w * 0.5f * pp, cy - h * 0.5f * pp, w * pp, h * pp}, 15.0f * pp, mr, medals[i].bg);
-            float tw2 = (float)font_width_tracked(font, FONT_CARD_NAME, medals[i].label, mtrk) * msc * pp;
-            font_draw_ink_rot(font, r, FONT_CARD_NAME, cx - tw2 * 0.5f, cy - font_cap_height(font, FONT_CARD_NAME) * msc * pp * 0.5f,
-                              msc * pp, mr, CH_INK, UI_NONE, UI_NONE, 0, 0, medals[i].label);
-        }
-        medal_x += w + 10.0f;
-    }
-    if (new_best) {
-        float pp = ease_back((t - RESULTS_RANK_MS - 700.0f) / 350.0f);
-        if (pp > 0.0f) {
-            const float nsc = 22.0f / 38.0f * pp, ntrk = 1.0f / (22.0f / 38.0f);
-            float w = ((float)font_width_tracked(font, FONT_POP, "NEW RECORD!", ntrk) * nsc) + 24.0f * pp, h = 36.0f * pp;
-            const float cx = 330.0f + 76.0f, cy = 160.0f + 18.0f;
-            const FontRot nr = { 8.0f, cx, cy, ntrk, 0.0f };
-            ui_fill_rect_rot(r, (SDL_FRect){cx - w * 0.5f + 4.0f, cy - h * 0.5f + 4.0f, w, h}, nr, CH_INK);
-            ui_fill_rect_rot(r, (SDL_FRect){cx - w * 0.5f, cy - h * 0.5f, w, h}, nr, CH_PINK);
-            font_draw_ink_rot(font, r, FONT_POP, cx - w * 0.5f + 12.0f * pp, cy - font_cap_height(font, FONT_POP) * nsc * 0.5f, nsc,
-                              nr, CH_WHITE, UI_NONE, UI_NONE, 0, 0, "NEW RECORD!");
+    /* sous-titre de la voix : japonais (images) puis anglais ; la phrase en cours en ivoire, la précédente à moitié ;
+       sans cadre : un fondu de nuit, et une onde menthe à gauche qui bouge pendant qu'elle parle */
+    {
+        static const char *const EN1[4] = { "Yes!", "Nice!", "Let's go once more!", "Oh my\xE2\x80\xA6" };
+        static const char *const EN2[4] = { "Perfect, amazing!", "As expected!", "", "Want to try again?" };
+        const float cap_end = RESULTS_RANK_MS + 1700.0f;
+        float ca = ease_out((t - RESULTS_HOST_MS) / 180.0f);
+        if (t > cap_end) ca *= 1.0f - ease_out((t - cap_end) / 250.0f);
+        if (ca > 0.0f) {
+            const Uint8 c8 = (Uint8)(255.0f * ca);
+            static const float STEP[6] = { 0.08f, 0.2f, 0.36f, 0.55f, 0.75f, 0.92f };
+            for (int k = 0; k < 6; k++)
+                res_rect(r, 520.0f, 404.0f + 14.0f * (float)k, 428.0f, 14.0f, ui_alpha(AH_NIGHT, (Uint8)(255.0f * STEP[k] * ca)));
+            const bool speaking = t >= RESULTS_HOST_MS && t < RESULTS_HOST_MS + 1900.0f;
+            for (int k = 0; k < 5; k++) {
+                const float h = speaking ? 6.0f + 20.0f * fabsf(sinf(t * 0.010f * (float)(k + 3) + (float)k * 1.7f)) : 4.0f;
+                ui_panel(r, (SDL_FRect){540.0f + 6.0f * (float)k, 441.0f - h * 0.5f, 3.0f, h}, 1.5f, ui_alpha(AH_MINT, c8), UI_NONE, 0.0f);
+            }
+            const HostPose c1 = (HostPose)(HOST_CAP_S1 + 2 * rk), c2 = (HostPose)(HOST_CAP_S2 + 2 * rk);
+            const float w1 = hostess_image_width(host, c1), w2 = hostess_image_width(host, c2);
+            float sc = 1.0f;
+            if (w1 + w2 + 10.0f > 340.0f) sc = 340.0f / (w1 + w2 + 10.0f);
+            const float second = ease_out((t - RESULTS_RANK_MS) / 250.0f);   /* la seconde phrase arrive avec le rang */
+            const float p1 = w2 > 0.0f ? 1.0f - 0.5f * second : 1.0f;          /* la première recule (sauf s'il n'y en a qu'une : rang B) */
+            hostess_draw_image(host, r, c1, 580.0f, 420.0f, sc, ui_alpha(AH_IVORY, (Uint8)(255.0f * ca * p1)));
+            hostess_draw_image(host, r, c2, 580.0f + (w1 + 10.0f) * sc, 420.0f, sc, ui_alpha(AH_IVORY, (Uint8)(255.0f * ca * second)));
+            font_draw(font, r, FONT_CARD_BOLD, 580.0f, 459.0f, ALIGN_LEFT, ui_alpha(AH_MUTED, (Uint8)(255.0f * ca * p1)), EN1[rk]);
+            font_draw(font, r, FONT_CARD_BOLD, 580.0f + (float)font_width(font, FONT_CARD_BOLD, EN1[rk]) + 8.0f, 459.0f, ALIGN_LEFT,
+                      ui_alpha(AH_MUTED, (Uint8)(255.0f * ca * second)), EN2[rk]);
         }
     }
 
+    res_rect(r, 32.0f, 488.0f, 896.0f, 1.0f, ui_alpha(AH_IVORY, (Uint8)(46.0f * fade)));
     const float hy = SCREEN_H - 26.0f;
-    float x = ui_button_hint_pop(r, font, sprites, 30.0f, hy, (const Button[]){BTN_SELECT}, 1, "RETRY") + 18.0f;
+    float x = ui_button_hint_pop(r, font, sprites, 34.0f, hy, (const Button[]){BTN_SELECT}, 1, "RETRY") + 18.0f;
     ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CIRCLE}, 1, "MENU");
 }
 
@@ -1050,92 +1022,47 @@ static float hit_rand(unsigned seed, int k) {
 }
 
 /* Étoile à quatre branches ou losange, ajoutés au lot de géométrie (bords lissés) */
-static void hit_star(SDL_Vertex *v, int *nv, int vmax, int *idx, int *ni, int imax, float cx, float cy, float size,
-                     float deg, SDL_Color c) {
-    static const float P[8][2] = { {.5f, 0}, {.6f, .4f}, {1, .5f}, {.6f, .6f}, {.5f, 1}, {.4f, .6f}, {0, .5f}, {.4f, .4f} };
-    if (size <= 0.5f || c.a == 0) return;
-    const float rad = deg * (PI_F / 180.0f), cs = cosf(rad), sn = sinf(rad);
-    SDL_FPoint p[8];
-    for (int i = 0; i < 8; i++) {
-        float x = (P[i][0] - 0.5f) * size, y = (P[i][1] - 0.5f) * size;
-        p[i] = (SDL_FPoint){ cx + x * cs - y * sn, cy + x * sn + y * cs };
-    }
-    ui_poly_append(v, nv, vmax, idx, ni, imax, p, 8, c);
-}
-
-static void hit_diamond(SDL_Vertex *v, int *nv, int vmax, int *idx, int *ni, int imax, float cx, float cy, float side,
-                        float deg, SDL_Color c) {
-    if (side <= 0.5f || c.a == 0) return;
-    const float rad = (deg + 45.0f) * (PI_F / 180.0f), cs = cosf(rad), sn = sinf(rad), h = side * 0.5f;
-    const float q[4][2] = { {-h, -h}, {h, -h}, {h, h}, {-h, h} };
-    SDL_FPoint p[4];
-    for (int i = 0; i < 4; i++) p[i] = (SDL_FPoint){ cx + q[i][0] * cs - q[i][1] * sn, cy + q[i][0] * sn + q[i][1] * cs };
-    ui_poly_append(v, nv, vmax, idx, ni, imax, p, 4, c);
-}
-
 /* Petites étoiles scintillantes autour des cibles réussies : un seul lot de géométrie (au plus une réussite par lane) */
 static void draw_hit_effects(const RhythmState *rh, SDL_Renderer *r) {
-    SDL_Vertex v[800];
-    int idx[3200], nv = 0, ni = 0;
-    const int vmax = (int)(sizeof v / sizeof v[0]), imax = (int)(sizeof idx / sizeof idx[0]);
+    /* « After Hours » : une onde de choc néon (anneau qui s'élargit et s'éteint, doublé sur PERFECT) et des traits de lumière
+       qui jaillissent de la cible, en ivoire et dans la couleur du côté (menthe à gauche, mauve à droite). Quelques traits
+       et deux anneaux par réussite : peu de dessins, pas de halo recalculé. */
     for (int i = 0; i < LANE_COUNT; i++) {
         const Button b = LANES[i].button;
         if (rh->lane_flash_timer[b] <= 0.0f) continue;
         const Judgment j = rh->lane_flash_judgment[b];
         if (j == JUDGE_MISS) continue;
-        if (nv > 380 || ni > 1600) {   /* une réussite complète tient dans ~380 sommets : on vide le lot avant la suivante */
-            SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
-            SDL_RenderGeometry(r, NULL, v, nv, idx, ni);
-            nv = ni = 0;
-        }
         const bool perfect = j == JUDGE_PERFECT;
         const float t = 1.0f - rh->lane_flash_timer[b] / FLASH_DURATION_MS;   /* 0 -> 1 */
         const unsigned seed = rh->lane_flash_seed[b];
         float x, y;
         lane_pos(LANES[i].side, LANES[i].angle_deg, ARC_RX, ARC_RY, &x, &y);
-        const SDL_Color side = LANES[i].side == ARC_RIGHT ? CH_PINK : CH_CYAN;
-        const int stars = perfect ? HIT_STARS_PERFECT : HIT_STARS_GOOD, shards = perfect ? HIT_SHARDS_PERFECT : HIT_SHARDS_GOOD;
-        const int count = stars + shards;
-        const float size0 = perfect ? HIT_STAR_SIZE_PERFECT : HIT_STAR_SIZE_GOOD;
-        for (int k = 0; k < count; k++) {
-            const bool is_star = k < stars;
-            /* autour de la cible, mais sans régularité : chaque élément tire son angle, son rayon, son départ, sa taille et
-               son sens de rotation indépendamment des autres (tout vient de la graine de l'appui) ; avec peu
-               d'éléments, le hasard fait des grappes et des vides, jamais une couronne */
-            const float ang0 = hit_rand(seed, k * 5) * 6.2831853f;
-            const float start = (1.0f - HIT_STAR_LIFE) * hit_rand(seed, k * 5 + 1);
-            const float u = (t - start) / HIT_STAR_LIFE;
-            if (u <= 0.0f || u >= 1.0f) continue;
-            /* scintille : grandit vite jusqu'à 1,25 puis redescend à 0 ; reste sur son rayon en s'en éloignant un peu de
-               la cible (ease-out) et tourne sur elle-même, dans un sens tiré au hasard */
-            const float tw = u < 0.35f ? u / 0.35f : 1.0f - (u - 0.35f) / 0.65f;
-            const float dir = hit_rand(seed, k * 5 + 4) < 0.5f ? -1.0f : 1.0f;
-            const float ang = ang0;
-            const float rad = HIT_STAR_MIN_R + (HIT_STAR_MAX_R - HIT_STAR_MIN_R) * hit_rand(seed, k * 5 + 2) +
-                              HIT_DRIFT_PX * (1.0f - (1.0f - u) * (1.0f - u));
-            const float lead = k == 0 ? 1.3f : 0.85f;   /* une étoile plus grosse que les autres : un point d'appui visuel */
-            const float sz = size0 * (is_star ? 1.0f : 0.7f) * lead * (0.7f + 0.6f * hit_rand(seed, k * 5 + 3)) * 1.25f * tw;
-            SDL_Color c;
-            switch (k % 3) {
-            case 0:  c = perfect ? CH_GOLD : CH_WHITE; break;
-            case 1:  c = side; break;
-            default: c = CH_WHITE; break;
-            }
-            const float fade = u < HIT_FADE_FROM ? 1.0f : 1.0f - (u - HIT_FADE_FROM) / (1.0f - HIT_FADE_FROM);
-            c.a = (Uint8)(255.0f * fade);
-            const float sx = x + cosf(ang) * rad, sy = y + sinf(ang) * rad, spin = dir * 200.0f * u;
-            if (is_star) {
-                hit_star(v, &nv, vmax, idx, &ni, imax, sx, sy, sz * 1.3f, spin, ui_alpha(CH_INK, (Uint8)(c.a * 0.8f)));
-                hit_star(v, &nv, vmax, idx, &ni, imax, sx, sy, sz, spin, c);
-            } else {
-                hit_diamond(v, &nv, vmax, idx, &ni, imax, sx, sy, sz * 1.3f, spin, ui_alpha(CH_INK, (Uint8)(c.a * 0.8f)));
-                hit_diamond(v, &nv, vmax, idx, &ni, imax, sx, sy, sz, spin, c);
-            }
+        const bool right = LANES[i].side == ARC_RIGHT;
+        const SDL_Color glow = right ? NEON_MAGENTA_GLOW_COLOR : NEON_GLOW_COLOR, core = right ? NEON_MAGENTA_CORE_COLOR : NEON_CORE_COLOR;
+
+        const float e = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t), fade = (1.0f - t) * sqrtf(1.0f - t);
+        const float R = TARGET_RING_RADIUS + (perfect ? 46.0f : 30.0f) * e, a = (perfect ? 255.0f : 200.0f) * fade;
+        shapes_circle_outline(r, x, y, R, 9.0f * (1.0f - t) + 3.0f, ui_alpha(glow, (Uint8)(a * 0.28f)));
+        shapes_circle_outline(r, x, y, R, 3.5f * (1.0f - t) + 1.5f, ui_alpha(core, (Uint8)a));
+        if (perfect && t > 0.18f) {   /* second anneau, plus petit et en retard */
+            const float u = (t - 0.18f) / 0.82f, e2 = 1.0f - (1.0f - u) * (1.0f - u);
+            shapes_circle_outline(r, x, y, TARGET_RING_RADIUS + 26.0f * e2, 2.0f * (1.0f - u) + 1.0f,
+                                  ui_alpha(glow, (Uint8)(190.0f * (1.0f - u) * (1.0f - u))));
         }
-    }
-    if (ni > 0) {
-        SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
-        SDL_RenderGeometry(r, NULL, v, nv, idx, ni);
+
+        const int n = perfect ? 10 : 6;
+        const float spin = hit_rand(seed, 99) * 6.2831853f;
+        for (int k = 0; k < n; k++) {
+            const float u = t / 0.7f;
+            if (u >= 1.0f) break;
+            const float ang = spin + (float)k * 6.2831853f / (float)n + (hit_rand(seed, k) - 0.5f) * 0.4f;
+            const float eu = 1.0f - (1.0f - u) * (1.0f - u);
+            const float len = (perfect ? 12.0f : 9.0f) + 14.0f * hit_rand(seed, k + 40);
+            const float r0 = TARGET_RING_RADIUS + 6.0f + 26.0f * eu, r1 = r0 + len * (1.0f - u);
+            const SDL_Color c = (k & 1) ? core : AH_IVORY;
+            shapes_thick_line(r, x + cosf(ang) * r0, y + sinf(ang) * r0, x + cosf(ang) * r1, y + sinf(ang) * r1, 2.0f,
+                              ui_alpha(c, (Uint8)(255.0f * (1.0f - u))));
+        }
     }
 }
 
@@ -1296,12 +1223,15 @@ void rhythm_draw(const RhythmState *rh, SDL_Renderer *r, const Font *font, const
         float a0 = LANES[i].angle_deg - reach, a1 = LANES[i].angle_deg + reach;
         a0 = a0 < lo ? lo : a0;
         a1 = a1 > hi ? hi : a1;
-        float cx, cy;
-        arc_center(LANES[i].side, &cx, &cy);
-        SDL_Color c = right ? (SDL_Color){255, 190, 225, 255} : (SDL_Color){215, 245, 255, 255};   /* teinte de côté éclaircie */
+        /* grand cercle d'approche « After Hours » : l'éclat s'étend de part et d'autre de la cible, sur le cercle qui la porte */
+        float tx, ty;
+        lane_pos(LANES[i].side, LANES[i].angle_deg, ARC_RX, ARC_RY, &tx, &ty);
+        const float ang = atan2f(tx - CENTER_X, CENTER_Y - ty) * 180.0f / PI_F, span = (a1 - a0) * 0.5f * 0.6f;
+        (void)lo; (void)hi;
+        SDL_Color c = right ? NEON_MAGENTA_CORE_COLOR : NEON_CORE_COLOR;
         if (rh->lane_flash_judgment[b] == JUDGE_PERFECT) c = font_lighten(c, 0.35f);
         c.a = (Uint8)(255.0f * (1.0f - t) * (1.0f - t * 0.4f));
-        shapes_arc_outline(r, cx, cy, ARC_RX, ARC_RY, 11.0f, a0, a1, c);
+        shapes_arc_outline(r, CENTER_X, CENTER_Y, ring_rx, ring_rx, 7.0f, ang - span, ang + span, c);
     }
 
     /* Cibles des lanes, avec flash de jugement derrière */
@@ -1432,7 +1362,7 @@ void rhythm_draw(const RhythmState *rh, SDL_Renderer *r, const Font *font, const
                     float ty = spawn_y + (icon_y - spawn_y) * tail_p;
                     /* capsule de la note de fin à la tête, chaque bout à la taille de sa note (perspective) */
                     float tail_size = note_size(rh, tail_p);
-                    SDL_Color col = note_border_color(lanes[k]);
+                    SDL_Color col = note_ring_color(lanes[k]);
                     float a = fade * later;
                     Uint8 fill_a = (Uint8)((nr->hold_active ? HOLD_CAPSULE_HELD_FILL : HOLD_CAPSULE_IDLE_FILL) * a);
                     draw_hold_capsule(r, tx, ty, tail_size, hx[k], hy[k], size, ui_alpha(col, fill_a),
@@ -1449,7 +1379,7 @@ void rhythm_draw(const RhythmState *rh, SDL_Renderer *r, const Font *font, const
 
             for (int k = 0; k < lane_n; k++) {
                 if (!show[k]) continue;
-                draw_note_head(r, sprites, lanes[k], hx[k], hy[k], note_border_color(lanes[k]), alpha, size);
+                draw_note_head(r, sprites, lanes[k], hx[k], hy[k], note_ring_color(lanes[k]), alpha, size);
             }
         }
     }
@@ -1461,14 +1391,19 @@ void rhythm_draw(const RhythmState *rh, SDL_Renderer *r, const Font *font, const
     } else {
         draw_progress_bar(rh, r);
         draw_hud(rh, r, font);
-        /* bandeau du morceau en haut à gauche : « NIGHT nn » rose, titre d'encre */
-        char night_txt[16], title[96], fit[96];
-        snprintf(night_txt, sizeof night_txt, "NIGHT %02d", night);
-        ui_upper(rh->chart.title, title, sizeof title);
-        ui_fit_text(font, FONT_POP_S, title, 300, fit, sizeof fit);
-        const char *tags[2] = { night_txt, fit };
-        const SDL_Color tag_bg[2] = { CH_PINK, CH_INK };
-        if (night > 0) ui_tags(r, font, 22.0f, 18.0f, tags, tag_bg, fit[0] ? 2 : 1, 255);
-        else if (fit[0]) ui_tags(r, font, 22.0f, 18.0f, tags + 1, tag_bg + 1, 1, 255);
+        /* titre du morceau en haut à gauche, sur un bandeau de nuit */
+        char title[96], fit[96];
+        snprintf(title, sizeof title, "%s", rh->chart.title);
+        ui_fit_text(font, FONT_CARD, title, 340, fit, sizeof fit);
+        (void)night;
+        if (fit[0]) {
+            const float tw = (float)font_width(font, FONT_CARD, fit) + 24.0f;
+            ui_panel(r, (SDL_FRect){22.0f, 16.0f, tw, 34.0f}, 4.0f, ui_alpha(AH_NIGHT, 199), UI_NONE, 0.0f);
+            font_draw(font, r, FONT_CARD, 34.0f, 16.0f + (34.0f - (float)font_cap_height(font, FONT_CARD)) * 0.5f, ALIGN_LEFT, AH_IVORY, fit);
+        }
     }
+}
+
+void rhythm_draw_note_sample(SDL_Renderer *r, const Sprites *sprites, Button lane, float x, float y, float size) {
+    draw_note_head(r, sprites, lane, x, y, note_ring_color(lane), 1.0f, size);
 }

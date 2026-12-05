@@ -1,4 +1,5 @@
 #include "game.h"
+#include "third_party/stb_image.h"
 #include "config.h"
 #include "ui.h"
 #include "shapes.h"
@@ -16,9 +17,27 @@ enum { PAUSE_RESUME, PAUSE_RESTART, PAUSE_MENU, PAUSE_OPTIONS };
 static const char *PAUSE_LABELS[PAUSE_OPTIONS] = { "RESUME", "RESTART", "SONG SELECT" };
 enum { MAIN_BEATMAPS, MAIN_LIBRARY, MAIN_OPTIONS, MAIN_QUIT, MAIN_COUNT };
 static const char *MAIN_LABELS[MAIN_COUNT] = { "SONGS", "LIBRARY", "OPTIONS", "QUIT" };
-enum { OPT_OFFSET, OPT_CALIBRATE, OPT_UPDATES, OPT_COUNT };
-static const char *OPT_LABELS[OPT_COUNT] = { "AUDIO OFFSET", "CALIBRATE", "UPDATE CHECK" };
+enum { OPT_OFFSET, OPT_CALIBRATE, OPT_UPDATES, OPT_NOTES, OPT_COUNT };
+static const char *OPT_LABELS[OPT_COUNT] = { "AUDIO OFFSET", "CALIBRATE", "UPDATE CHECK", "NOTE STYLE" };
+static const char *NOTE_STYLE_NAMES[4] = { "CLASSIC", "ORB", "ORB + SYMBOL", "GLASS" };
 
+
+/* Fond statique « After Hours » (images 960x544 de assets/ui/) : texture, ou NULL si le fichier manque */
+static SDL_Texture *load_city(SDL_Renderer *r, const char *path) {
+    int w, h, n;
+    unsigned char *px = stbi_load(path, &w, &h, &n, 4);
+    if (!px) return NULL;
+    SDL_Texture *t = NULL;
+    SDL_Surface *surf = SDL_CreateRGBSurfaceWithFormatFrom(px, w, h, 32, w * 4, SDL_PIXELFORMAT_RGBA32);
+    if (surf) {
+        SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
+        t = SDL_CreateTextureFromSurface(r, surf);
+        SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "0");
+        SDL_FreeSurface(surf);
+    }
+    stbi_image_free(px);
+    return t;
+}
 
 static void stop_song(Game *g) {
     if (!g->song_loaded) return;
@@ -81,17 +100,21 @@ void game_init(Game *g, SDL_Renderer *r, const char *chart_path) {
     g->renderer = r;
     settings_migrate_legacy();   /* avant tout chargement : les scores (menu_init) en profitent aussi */
     settings_load(&g->settings);
+    rhythm_set_note_style(g->settings.note_style);
     /* Écran de démarrage tout de suite, puis la barre avance entre les chargements (parts mesurées sur desktop) */
     Splash splash;
     splash_init(&splash, r);
     splash_show(&splash, r, 0.0f);
     font_init(&g->font, r);
+    splash.font = &g->font;   /* à partir de là l'écran de démarrage affiche le logo et « LOADING » */
     splash_show(&splash, r, 0.20f);
     sprites_init(&g->sprites, r);
     {
         float lcx, rcx, cy, rx, ry;
         rhythm_arc_geometry(&lcx, &rcx, &cy, &rx, &ry);
-        sprites_build_arcs(&g->sprites, r, lcx, rcx, cy, rx, ry);
+        /* « After Hours » : le cercle d'approche à l'échelle 1 passe par les six cibles (voir rhythm.c) */
+        sprites_build_big_arcs(&g->sprites, r, SCREEN_W / 2.0f, cy, rcx + rx - SCREEN_W / 2.0f);
+        (void)lcx; (void)ry;
     }
     splash_show(&splash, r, 0.32f);
     /* Maps déposées dans import/ : décompressées avant de lister les chansons (voir mapimport.h) */
@@ -107,6 +130,8 @@ void game_init(Game *g, SDL_Renderer *r, const char *chart_path) {
     menu_init(&g->menu, r);
     splash_show(&splash, r, 0.56f);
     title_init(&g->title, r);
+    g->city_title = load_city(r, ASSET_PATH("ui/city_title.jpg"));
+    g->city_menu = load_city(r, ASSET_PATH("ui/city_menu.jpg"));
     hostess_init(&g->host, r);
     splash_show(&splash, r, 0.75f);
     sfx_init(&g->sfx);
@@ -133,6 +158,8 @@ void game_shutdown(Game *g) {
     menu_shutdown(&g->menu);   /* ferme le périphérique qui mixe les bruitages : ils peuvent ensuite être libérés */
     sfx_shutdown(&g->sfx);
     title_shutdown(&g->title);
+    if (g->city_title) SDL_DestroyTexture(g->city_title);
+    if (g->city_menu) SDL_DestroyTexture(g->city_menu);
     hostess_shutdown(&g->host);
     sprites_shutdown(&g->sprites);
     font_shutdown(&g->font);
@@ -243,8 +270,8 @@ static void update_play(Game *g, const Input *in, float dt) {
     if (audio_has_music(&g->audio) && !g->fixed_clock) rhythm_sync_time(&g->rhythm, audio_song_time_ms(&g->audio));
     background_seek(&g->background, g->rhythm.song_time_ms);
 
-    /* voix de l'hôtesse : celle du rang, quand le tampon tombe */
-    if (g->rhythm.finished && !g->results_voice && g->rhythm.results_ms >= RESULTS_RANK_MS) {
+    /* voix de l'hôtesse : celle du rang, dès qu'elle entre (le rang passe devant elle à sa seconde phrase) */
+    if (g->rhythm.finished && !g->results_voice && g->rhythm.results_ms >= RESULTS_HOST_MS) {
         static const SfxId RANK_VOICE[5] = { SFX_VOICE_RANK_S, SFX_VOICE_RANK_A, SFX_VOICE_RANK_B, SFX_VOICE_RANK_CD,
                                              SFX_VOICE_RANK_CD };
         sfx_play(&g->sfx, RANK_VOICE[rhythm_rank(&g->rhythm)]);
@@ -341,6 +368,13 @@ static void update_options(Game *g, const Input *in, float dt) {
         if (g->settings.update_check && !g->update) { g->update = update_create(); update_start(g->update, GAME_VERSION); }
         sfx_play(&g->sfx, SFX_DIFFICULTY);
     }
+    if (g->opt_sel == OPT_NOTES && (in->pressed[BTN_CROSS] || in->pressed[BTN_LEFT] || in->pressed[BTN_RIGHT])) {
+        const int d = in->pressed[BTN_LEFT] ? 3 : 1;   /* ← : précédent, → et Croix : suivant (4 styles) */
+        g->settings.note_style = (g->settings.note_style + d) % 4;
+        rhythm_set_note_style(g->settings.note_style);
+        settings_save(&g->settings);
+        sfx_play(&g->sfx, SFX_DIFFICULTY);
+    }
     if (in->pressed[BTN_CIRCLE]) { g->screen = SCREEN_MAIN; sfx_play(&g->sfx, SFX_CANCEL); return; }
     if (in->pressed[BTN_CROSS] && g->opt_sel == OPT_CALIBRATE) {
         menu_suspend(&g->menu);    /* ferme le périphérique du menu : la calibration ouvre le sien (un seul sur Vita) */
@@ -418,32 +452,84 @@ static int game_night(const Game *g) {
     return g->entry >= 0 && g->menu.song_count > 0 ? g->menu.song + 1 : 0;
 }
 
-/* Éclaboussures des écrans de transition (clip-path des maquettes, en fractions de la boîte) */
-static const float LOAD_SPLASH[19][2] = {
-    {0, .34f}, {.04f, .10f}, {.16f, .16f}, {.26f, 0}, {.40f, .12f}, {.54f, .02f}, {.68f, .14f}, {.82f, .03f}, {.95f, .18f},
-    {1, .40f}, {.97f, .64f}, {1, .86f}, {.86f, 1}, {.70f, .88f}, {.55f, 1}, {.40f, .90f}, {.24f, 1}, {.10f, .88f}, {.02f, .70f},
-};
-static const float PAUSE_SPLASH[15][2] = {
-    {0, .30f}, {.06f, .06f}, {.22f, .14f}, {.40f, 0}, {.58f, .12f}, {.76f, .02f}, {.94f, .16f}, {1, .44f}, {.96f, .72f},
-    {1, .92f}, {.80f, 1}, {.60f, .90f}, {.40f, 1}, {.20f, .90f}, {.03f, .98f},
-};
-
-/* Texte espacé et tourné à partir de (x, cy = milieu des majuscules) */
-static void draw_tracked(const Game *g, SDL_Renderer *r, FontFace face, float x, float cy, float scale, float tracking_px,
-                         FontRot rot, SDL_Color c, const char *text) {
-    rot.tracking = tracking_px / scale;
-    font_draw_ink_rot(&g->font, r, face, x, cy - font_cap_height(&g->font, face) * scale * 0.5f, scale, rot, c, UI_NONE,
-                      UI_NONE, 0, 0, text);
+static void ah_fill(SDL_Renderer *r, float x, float y, float w, float h, SDL_Color c) {
+    SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
+    SDL_SetRenderDrawColor(r, c.r, c.g, c.b, c.a);
+    SDL_FRect f = { x, y, w, h };
+    SDL_RenderFillRectF(r, &f);
 }
 
-/* Chargement (écran fixe : le chargement bloque l'affichage) : bandeau NIGHT, titre sur son éclaboussure, artiste et
-   difficulté, barre indicative. Image du morceau en couleurs d'origine sous un voile d'encre à gauche. */
+/* Effets du fond (additifs, peu coûteux : une trentaine de petits rectangles par image) : étoiles qui scintillent, fenêtres
+   de la ville qui s'allument et s'éteignent, éclats qui glissent sur l'eau ; sur l'accueil (title), la lune respire. */
+static float fx_hash(int i, int salt) {
+    unsigned h = (unsigned)i * 374761393u + (unsigned)salt * 668265263u;
+    h = (h ^ (h >> 13)) * 1274126177u;
+    return (float)((h ^ (h >> 16)) & 0xffffu) / 65535.0f;
+}
+
+static void draw_city_fx(const Game *g, SDL_Renderer *r, bool title) {
+    const float t = g->time;
+    SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_ADD);
+    for (int i = 0; i < 20; i++) {   /* étoiles */
+        const float x = 12.0f + fx_hash(i, 1) * 930.0f, y = 8.0f + fx_hash(i, 2) * 200.0f;
+        if (title && x < 380.0f && y < 200.0f) continue;   /* pas sous le titre */
+        const float k = 0.5f + 0.5f * sinf(t * (1.1f + fx_hash(i, 3) * 1.7f) + fx_hash(i, 4) * 6.2832f);
+        const Uint8 a = (Uint8)((title ? 40.0f : 24.0f) + (title ? 215.0f : 150.0f) * k * k);
+        const float sz = fx_hash(i, 5) > 0.75f ? 3.0f : 2.0f;
+        ah_fill(r, x, y, sz, sz, ui_alpha(fx_hash(i, 6) > 0.5f ? AH_IVORY : AH_LILAC, a));
+    }
+    if (title) {   /* fenêtres : elles s'allument par vagues d'une demi-seconde */
+        for (int i = 0; i < 26; i++) {
+            const float x = 440.0f + fx_hash(i, 7) * 500.0f, y = 130.0f + fx_hash(i, 8) * 150.0f;
+            const int slot = (int)(t * 1.6f + fx_hash(i, 9) * 8.0f);
+            if (fx_hash(i * 31 + slot, 10) < 0.45f) continue;
+            const float edge = fmodf(t * 1.6f + fx_hash(i, 9) * 8.0f, 1.0f), on = edge < 0.15f ? edge / 0.15f : edge > 0.85f ? (1.0f - edge) / 0.15f : 1.0f;
+            ah_fill(r, x, y, 3.0f, 5.0f, ui_alpha(fx_hash(i, 11) > 0.5f ? (SDL_Color){255, 170, 215, 255} : (SDL_Color){255, 236, 190, 255}, (Uint8)(230.0f * on)));
+        }
+        const float breathe = 0.65f + 0.35f * sinf(t * 0.9f);   /* la lune respire */
+        for (int k = 0; k < 9; k++) {   /* halo en cercles fins : le bord de chacun se fond dans le suivant */
+            const SDL_Color c = ui_alpha(AH_LILAC, (Uint8)((8 - k * 0.8f) * breathe));
+            shapes_filled_circle(r, 867.0f, 97.0f, 30.0f + 8.0f * (float)k, c);
+        }
+    }
+    /* éclats sur l'eau : de courts traits verticaux qui descendent en s'éteignant */
+    const float top = title ? 318.0f : 332.0f;
+    for (int i = 0; i < 22; i++) {
+        const float x = 30.0f + fx_hash(i, 12) * 900.0f, speed = 6.0f + fx_hash(i, 13) * 10.0f;
+        const float d = fmodf(t * speed + fx_hash(i, 14) * 200.0f, 190.0f);   /* 0 -> 190 px sous l'horizon */
+        const float fade = 1.0f - d / 190.0f, h = 4.0f + 10.0f * (d / 190.0f);
+        const SDL_Color c = fx_hash(i, 15) > 0.6f ? AH_MINT : fx_hash(i, 15) > 0.3f ? AH_LILAC : (SDL_Color){255, 120, 200, 255};
+        ah_fill(r, x, top + d, 3.0f, h, ui_alpha(c, (Uint8)((title ? 150.0f : 70.0f) * fade)));
+    }
+    SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
+}
+
+/* Fond des menus « After Hours » : la scène de l'accueil (sans son bandeau-titre) sous un voile de nuit */
+static void draw_menu_backdrop(const Game *g, SDL_Renderer *r) {
+    SDL_SetRenderDrawColor(r, AH_NIGHT.r, AH_NIGHT.g, AH_NIGHT.b, 255);
+    SDL_RenderClear(r);
+    if (g->city_menu) SDL_RenderCopy(r, g->city_menu, NULL, NULL);   /* la ville sombre, statique */
+    draw_city_fx(g, r, false);
+    static const float VX[3] = { 0.0f, 0.4f, 0.75f }, VA[3] = { 0.45f, 0.3f, 0.0f };
+    ui_veil_gradient(r, VX, VA, 3);
+}
+
+/* En-tête : nom du jeu en petit, titre de l'écran en grand ; filet sous l'en-tête et au-dessus de l'aide */
+static void draw_header(const Game *g, SDL_Renderer *r, const char *text) {
+    font_draw(&g->font, r, FONT_CARD_BOLD, 40.0f, 34.0f, ALIGN_LEFT, AH_MUTED, "DANCING EVERY NIGHT");
+    font_draw(&g->font, r, FONT_AH_TITLE, 40.0f, 58.0f, ALIGN_LEFT, AH_IVORY, text);
+    ah_fill(r, 32.0f, 488.0f, 896.0f, 1.0f, ui_alpha(AH_IVORY, 46));
+}
+
+/* Chargement (écran fixe : le chargement bloque l'affichage) : numéro dans la liste, titre, artiste et difficulté, barre
+   indicative. Image du morceau en couleurs d'origine sous un voile de nuit à gauche, l'hôtesse à droite. */
 static void draw_loading(const Game *g, SDL_Renderer *r) {
-    SDL_SetRenderDrawColor(r, CH_NIGHT.r, CH_NIGHT.g, CH_NIGHT.b, 255);
+    SDL_SetRenderDrawColor(r, AH_NIGHT.r, AH_NIGHT.g, AH_NIGHT.b, 255);
     SDL_RenderClear(r);
     background_draw_ex(&g->background, r, false);
-    static const float VX[4] = { 0.0f, 0.40f, 0.62f, 1.0f }, VA[4] = { 0.92f, 0.92f, 0.5f, 0.1f };
-    ui_veil_gradient(r, VX, VA, 4);
+    ah_fill(r, 0.0f, 0.0f, SCREEN_W, SCREEN_H, ui_alpha(AH_NIGHT, 110));
+    static const float LVX[3] = { 0.0f, 0.45f, 0.75f }, LVA[3] = { 0.7f, 0.55f, 0.0f };
+    ui_veil_gradient(r, LVX, LVA, 3);
     hostess_draw(&g->host, r, HOST_LOADING, 790.0f, 500.0f, 1.0f);
 
     /* avant la première étape la carte n'est pas lue : titre, artiste et difficulté viennent de la liste du menu */
@@ -452,90 +538,56 @@ static void draw_loading(const Game *g, SDL_Renderer *r) {
     const char *song_title = g->song_loaded ? ch->title : me ? me->title : "";
     const char *song_artist = g->song_loaded ? ch->artist : me ? me->artist : "";
     const char *song_diff = g->song_loaded ? ch->difficulty : me ? me->difficulty : "";
-    char up[96], num[16], total[16];
-    int night = game_night(g);
-    if (night > 0) {   /* « NIGHT 02 / 67 », penché */
-        snprintf(num, sizeof num, "%02d", night);
-        snprintf(total, sizeof total, " / %d", g->menu.song_count);
-        const char *parts[3] = { "NIGHT ", num, total };
-        const SDL_Color cols[3] = { CH_GOLD, CH_WHITE, CH_GOLD };
-        const float sc = 1.0f, trk = 4.0f, h = 30.0f;
-        float w = 24.0f;
-        for (int k = 0; k < 3; k++) w += (float)font_width_tracked(&g->font, FONT_LABEL, parts[k], trk) + trk;
-        const FontRot rot = { -6.0f, 50.0f + w * 0.5f, 92.0f + h * 0.5f, 0.0f, 0.0f };
-        ui_fill_rect_rot(r, (SDL_FRect){50.0f, 92.0f, w, h}, rot, CH_INK);
-        float x = 62.0f;
-        for (int k = 0; k < 3; k++) {
-            draw_tracked(g, r, FONT_LABEL, x, 92.0f + h * 0.5f, sc, trk, rot, cols[k], parts[k]);
-            x += (float)font_width_tracked(&g->font, FONT_LABEL, parts[k], trk) + trk;
-        }
+    char up[96], fit[96], line[64];
+    const int night = game_night(g);
+    if (night > 0) {
+        snprintf(line, sizeof line, "SONG %d / %d", night, g->menu.song_count);
+        font_draw(&g->font, r, FONT_CARD_BOLD, 50.0f, 110.0f, ALIGN_LEFT, AH_MUTED, line);
     }
-
-    /* titre citron cerclé d'encre sur une éclaboussure rose, penché de 6° */
     ui_upper(song_title, up, sizeof up);
-    float tsc = 76.0f / 66.0f, tw = (float)font_width(&g->font, FONT_POP_XL, up) * tsc;
-    if (tw > 560.0f) { tsc *= 560.0f / tw; tw = 560.0f; }
-    const float tcy = 206.0f;
-    const FontRot trot = { -6.0f, 40.0f, tcy, 0.0f, 0.0f };
-    ui_splash_rect(r, (SDL_FRect){40.0f - 28.0f, tcy - 38.0f - 16.0f, tw + 68.0f, 76.0f + 36.0f}, trot, LOAD_SPLASH, 19, CH_PINK);
-    font_draw_ink_rot(&g->font, r, FONT_POP_XL, 40.0f, tcy - font_cap_height(&g->font, FONT_POP_XL) * tsc * 0.5f, tsc, trot,
-                      CH_GOLD, CH_INK, CH_INK, 6.0f, 6.0f, up);
+    ui_fit_text(&g->font, FONT_AH_TITLE, up, 560, fit, sizeof fit);
+    font_draw_ex(&g->font, r, FONT_AH_TITLE, 50.0f, 150.0f, ALIGN_LEFT, 1.4f, AH_IVORY, UI_NONE, fit);
 
-    /* artiste et pastille de difficulté */
-    const float my = 319.0f;
-    const FontRot mrot = { -6.0f, 50.0f, my, 0.0f, 0.0f };
-    float mx = 50.0f;
+    float mx = 52.0f;
+    const float my = 250.0f;
     if (song_artist[0]) {
-        char fit[96];
-        ui_upper(song_artist, up, sizeof up);
-        ui_fit_text(&g->font, FONT_CARD_NAME, up, 420, fit, sizeof fit);
-        const float asc = 26.0f / 28.0f;
-        draw_tracked(g, r, FONT_CARD_NAME, mx, my, asc, 0.0f, mrot, CH_WHITE, fit);
-        mx += (float)font_width(&g->font, FONT_CARD_NAME, fit) * asc + 12.0f;
+        ui_fit_text(&g->font, FONT_CARD_NAME, song_artist, 420, fit, sizeof fit);
+        font_draw_ex(&g->font, r, FONT_CARD_NAME, mx, my, ALIGN_LEFT, 0.8f, AH_MUTED, UI_NONE, fit);
+        mx += (float)font_width(&g->font, FONT_CARD_NAME, fit) * 0.8f + 14.0f;
     }
     if (song_diff[0]) {
         ui_upper(song_diff, up, sizeof up);
-        float pw = (float)font_width(&g->font, FONT_CARD_BOLD, up) + 26.0f;
-        ui_round_rect_rot(r, (SDL_FRect){mx, my - 13.0f, pw, 26.0f}, 13.0f, mrot, CH_CYAN);
-        draw_tracked(g, r, FONT_CARD_BOLD, mx + 13.0f, my, 1.0f, 0.0f, mrot, CH_INK, up);
+        const float pw = (float)font_width(&g->font, FONT_CARD_BOLD, up) + 26.0f;
+        ui_panel(r, (SDL_FRect){mx, my - 2.0f, pw, 26.0f}, 13.0f, AH_MINT, UI_NONE, 0.0f);
+        font_draw(&g->font, r, FONT_CARD_BOLD, mx + pw * 0.5f, my - 2.0f + (26.0f - (float)font_cap_height(&g->font, FONT_CARD_BOLD)) * 0.5f,
+                  ALIGN_CENTER, AH_NIGHT, up);
     }
 
     /* barre : les étapes réellement terminées ; sous la barre, celle qui est en cours (elle bloque l'affichage) */
-    const float bx = 44.0f, bw = 380.0f, bh = 14.0f, by = SCREEN_H - 58.0f - bh, tan20 = 0.364f;
+    const float bx = 50.0f, bw = 380.0f, bh = 8.0f, by = SCREEN_H - 70.0f;
     const float p = (float)g->load_done / (float)g->load_total;
-    ui_skew_box(r, (SDL_FRect){bx - 2.0f, by - 2.0f, bw + 4.0f, bh + 4.0f}, (bh + 4.0f) * 0.5f * tan20, ui_alpha(CH_WHITE, 89));
-    ui_skew_box(r, (SDL_FRect){bx, by, bw, bh}, bh * 0.5f * tan20, CH_INK);
-    if (p > 0.0f) ui_skew_box(r, (SDL_FRect){bx, by, bw * p, bh}, bh * 0.5f * tan20, CH_PINK);
-    const FontRot flat = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-    draw_tracked(g, r, FONT_POP, bx, by - 22.0f, 18.0f / 38.0f, 4.0f, flat, CH_WHITE, "LOADING");
-    const char *step = g->load_done == 0 ? "READING THE SONG" : g->load_done == 1 ? "LOADING THE MUSIC" : "LOADING THE VIDEO";
-    draw_tracked(g, r, FONT_LABEL, bx, by + bh + 18.0f, 1.0f, 2.0f, flat, ui_alpha(CH_WHITE, 200), step);
+    ui_panel(r, (SDL_FRect){bx, by, bw, bh}, bh * 0.5f, ui_alpha(AH_NIGHT, 178), UI_NONE, 0.0f);
+    if (p > 0.0f) ui_panel(r, (SDL_FRect){bx, by, fmaxf(bh, bw * p), bh}, bh * 0.5f, AH_MINT, UI_NONE, 0.0f);
+    font_draw(&g->font, r, FONT_CARD_BOLD, bx, by - 24.0f, ALIGN_LEFT, AH_IVORY, "LOADING");
+    const char *step = g->load_done == 0 ? "Reading the song" : g->load_done == 1 ? "Loading the music" : "Loading the video";
+    font_draw(&g->font, r, FONT_CARD, bx, by + bh + 12.0f, ALIGN_LEFT, AH_MUTED, step);
 }
 
-/* Choix en cascade (pause, menu principal, options) : le courant glisse vers la droite, grossit et passe en citron
-   sur son éclaboussure rose, les autres en contour. cursor suit la sélection en glissant (fractionnaire). */
-static void draw_cascade(const Game *g, SDL_Renderer *r, const char *const *labels, int n, float cursor, float y0, float step) {
+/* Choix (pause, menu principal, options) : une rangée de nuit par choix, la sélection en menthe (elle glisse d'une rangée à
+   l'autre, `cursor` fractionnaire), chevron à droite. Rangées de 48 px tous les `step` px, la première centrée en y0. */
+static void draw_cascade(const Game *g, SDL_Renderer *r, const char *const *labels, int n, float cursor, float y0, float step,
+                         float width) {
+    const float x = 40.0f;
+    for (int i = 0; i < n; i++)
+        ui_panel(r, (SDL_FRect){x, y0 - 24.0f + (float)i * step, width, 48.0f}, 4.0f, ui_alpha(AH_PANEL, 220), UI_NONE, 0.0f);
+    ui_panel(r, (SDL_FRect){x, y0 - 24.0f + cursor * step, width, 48.0f}, 4.0f, AH_MINT, UI_NONE, 0.0f);
     for (int i = 0; i < n; i++) {
-        float k = 1.0f - fabsf((float)i - cursor);
-        k = k < 0.0f ? 0.0f : k;
-        const float cy = y0 + i * step, s = 1.0f + 0.12f * k, x = 60.0f + 22.0f * k;
-        const float base = 40.0f / 66.0f, trk = 1.0f;
-        float w = (float)font_width_tracked(&g->font, FONT_POP_XL, labels[i], trk / base) * base;
-        const FontRot rot = { 0.0f, x, cy, trk / (base * s), 0.0f };
-        if (k > 0.01f) {
-            ui_splash_rect(r, (SDL_FRect){x - 26.0f * s, cy - 32.0f * s - 6.0f * s, (w + 56.0f) * s, (64.0f + 14.0f) * s}, rot,
-                           PAUSE_SPLASH, 15, ui_alpha(CH_PINK, (Uint8)(255.0f * k)));
-            font_draw_ink_rot(&g->font, r, FONT_POP_XL, x, cy - font_cap_height(&g->font, FONT_POP_XL) * base * s * 0.5f, base * s,
-                              rot, ui_alpha(CH_GOLD, (Uint8)(255.0f * k)), ui_alpha(CH_INK, (Uint8)(255.0f * k)),
-                              ui_alpha(CH_INK, (Uint8)(255.0f * k)), 5.0f, 5.0f, labels[i]);
-        }
-        if (k < 0.99f) {
-            const float hs = 40.0f / 38.0f * s;
-            FontRot hr = rot;
-            hr.tracking = trk / hs;
-            font_draw_hollow_rot(&g->font, r, FONT_POP, x, cy - font_cap_height(&g->font, FONT_POP) * hs * 0.5f, hs, hr,
-                                 ui_alpha(CH_WHITE, (Uint8)(255.0f * (1.0f - k))), labels[i]);
-        }
+        const float k = 1.0f - fabsf((float)i - cursor), cy = y0 + (float)i * step;
+        const SDL_Color tc = k > 0.5f ? AH_NIGHT : AH_IVORY, cc = k > 0.5f ? AH_NIGHT : AH_MUTED;
+        font_draw_ex(&g->font, r, FONT_BODY_BOLD, x + 16.0f, cy - (float)font_cap_height(&g->font, FONT_BODY_BOLD) * 0.76f * 0.5f,
+                     ALIGN_LEFT, 0.76f, tc, UI_NONE, labels[i]);
+        font_draw(&g->font, r, FONT_BODY_BOLD, x + width - 20.0f, cy - (float)font_cap_height(&g->font, FONT_BODY_BOLD) * 0.5f,
+                  ALIGN_RIGHT, cc, ">");
     }
 }
 
@@ -543,50 +595,33 @@ static void draw_cascade(const Game *g, SDL_Renderer *r, const char *const *labe
    une éclaboussure rose, les autres en contour), calibration audio (L / R, ±10 ms), aides */
 static void draw_pause(const Game *g, SDL_Renderer *r) {
     SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
-    SDL_SetRenderDrawColor(r, CH_NIGHT.r, CH_NIGHT.g, CH_NIGHT.b, 199);
+    SDL_SetRenderDrawColor(r, AH_NIGHT.r, AH_NIGHT.g, AH_NIGHT.b, 224);
     SDL_RenderFillRect(r, NULL);
     hostess_draw(&g->host, r, HOST_PAUSE, 790.0f, 500.0f, 1.0f);
 
-    const float hsc = 64.0f / 66.0f, hw = (float)font_width(&g->font, FONT_POP_XL, "PAUSE") * hsc;
-    ui_pop_text(r, &g->font, FONT_POP_XL, 40.0f + hw * 0.5f, 81.0f, hsc, 0.0f, -4.0f, 0.0f, CH_GOLD, CH_INK, CH_PINK, 5.0f, 5.0f,
-                "PAUSE");
+    draw_header(g, r, "PAUSE");
     const Chart *c = &g->rhythm.chart;
     char line[128], fit[128];
     if (c->difficulty[0]) snprintf(line, sizeof line, "%s  \xC2\xB7  %s", c->title, c->difficulty);
     else                  snprintf(line, sizeof line, "%s", c->title);
     ui_fit_text(&g->font, FONT_CARD, line, 520, fit, sizeof fit);
-    const FontRot srot = { -4.0f, 46.0f, 139.0f, 0.0f, 0.0f };
-    draw_tracked(g, r, FONT_CARD, 46.0f, 139.0f, 1.0f, 0.0f, srot, ui_alpha(CH_WHITE, 204), fit);
+    font_draw(&g->font, r, FONT_CARD, 42.0f, 114.0f, ALIGN_LEFT, AH_MUTED, fit);
 
-    draw_cascade(g, r, PAUSE_LABELS, PAUSE_OPTIONS, g->pause_cursor, 202.0f, 78.0f);
+    draw_cascade(g, r, PAUSE_LABELS, PAUSE_OPTIONS, g->pause_cursor, 212.0f, 64.0f, 300.0f);
 
-    /* calibration audio : [L −10 MS] [+20 MS] [+10 MS R] dans une pilule d'encre cerclée de cyan */
-    const FontRot flat = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-    draw_tracked(g, r, FONT_LABEL, 60.0f, 414.0f, 12.0f / 14.0f, 4.0f, flat, ui_alpha(CH_WHITE, 178), "AUDIO OFFSET");
-    const float ksc = 11.0f / 14.0f, ry = 429.0f, rh = 40.0f, rcy = ry + rh * 0.5f;
-    float kw = (float)font_width_tracked(&g->font, FONT_LABEL, "-10 MS", 1.0f / ksc) * ksc;
-    const float key_w = 6.0f + 24.0f + 6.0f + kw + 6.0f, val_w = 104.0f, total_w = 6.0f + key_w * 2.0f + val_w + 6.0f;
-    ui_round_rect_rot(r, (SDL_FRect){58.0f, ry - 2.0f, total_w + 4.0f, rh + 4.0f}, 22.0f, flat, ui_alpha(CH_CYAN, 115));
-    ui_round_rect_rot(r, (SDL_FRect){60.0f, ry, total_w, rh}, 20.0f, flat, CH_INK);
-    float x = 66.0f;
-    /* touche L */
-    ui_round_rect_rot(r, (SDL_FRect){x + 6.0f, rcy - 12.0f, 24.0f, 24.0f}, 6.0f, flat, CH_WHITE);
-    font_draw(&g->font, r, FONT_LABEL, x + 18.0f, rcy - font_cap_height(&g->font, FONT_LABEL) * 0.5f, ALIGN_CENTER, CH_INK, "L");
-    draw_tracked(g, r, FONT_LABEL, x + 36.0f, rcy, ksc, 1.0f, flat, ui_alpha(CH_WHITE, 153), "-10 MS");
-    x += key_w;
-    /* valeur, entre deux filets */
-    SDL_SetRenderDrawColor(r, 255, 255, 255, 38);
-    SDL_RenderDrawLine(r, (int)x, (int)(ry + 8.0f), (int)x, (int)(ry + rh - 8.0f));
-    SDL_RenderDrawLine(r, (int)(x + val_w), (int)(ry + 8.0f), (int)(x + val_w), (int)(ry + rh - 8.0f));
+    /* calibration audio : L −10 MS | valeur | +10 MS R */
+    font_draw(&g->font, r, FONT_CARD_BOLD, 40.0f, 382.0f, ALIGN_LEFT, AH_MUTED, "AUDIO OFFSET");
+    ui_panel(r, (SDL_FRect){40.0f, 404.0f, 300.0f, 44.0f}, 4.0f, ui_alpha(AH_PANEL, 220), UI_NONE, 0.0f);
+    const float ky = 404.0f + 22.0f, kc = (float)font_cap_height(&g->font, FONT_CARD_BOLD) * 0.5f;
+    ui_panel(r, (SDL_FRect){52.0f, ky - 12.0f, 24.0f, 24.0f}, 4.0f, AH_IVORY, UI_NONE, 0.0f);
+    font_draw(&g->font, r, FONT_CARD_BOLD, 64.0f, ky - kc, ALIGN_CENTER, AH_NIGHT, "L");
+    font_draw(&g->font, r, FONT_CARD, 84.0f, ky - (float)font_cap_height(&g->font, FONT_CARD) * 0.5f, ALIGN_LEFT, AH_MUTED, "-10");
     char calib[24];
     snprintf(calib, sizeof calib, "%+d MS", g->audio.calib_ms);
-    ui_pop_text(r, &g->font, FONT_POP, x + val_w * 0.5f, rcy, 26.0f / 38.0f, 1.0f, 0.0f, 0.0f, CH_CYAN, UI_NONE, UI_NONE, 0, 0,
-                calib);
-    x += val_w;
-    /* touche R */
-    draw_tracked(g, r, FONT_LABEL, x + 6.0f, rcy, ksc, 1.0f, flat, ui_alpha(CH_WHITE, 153), "+10 MS");
-    ui_round_rect_rot(r, (SDL_FRect){x + 12.0f + kw, rcy - 12.0f, 24.0f, 24.0f}, 6.0f, flat, CH_WHITE);
-    font_draw(&g->font, r, FONT_LABEL, x + 24.0f + kw, rcy - font_cap_height(&g->font, FONT_LABEL) * 0.5f, ALIGN_CENTER, CH_INK, "R");
+    font_draw(&g->font, r, FONT_AH_ROW, 190.0f, ky - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f, ALIGN_CENTER, AH_MINT, calib);
+    font_draw(&g->font, r, FONT_CARD, 270.0f, ky - (float)font_cap_height(&g->font, FONT_CARD) * 0.5f, ALIGN_RIGHT, AH_MUTED, "+10");
+    ui_panel(r, (SDL_FRect){304.0f, ky - 12.0f, 24.0f, 24.0f}, 4.0f, AH_IVORY, UI_NONE, 0.0f);
+    font_draw(&g->font, r, FONT_CARD_BOLD, 316.0f, ky - kc, ALIGN_CENTER, AH_NIGHT, "R");
 
     const float hy = SCREEN_H - 26.0f;
     float hx = ui_button_hint_pop(r, &g->font, &g->sprites, 34.0f, hy, (const Button[]){BTN_UP, BTN_DOWN}, 2, "CHOOSE") + 18.0f;
@@ -599,20 +634,6 @@ static void draw_pause(const Game *g, SDL_Renderer *r) {
 
 /* Fond du menu principal et des options : la scène du titre (sans l'invitation) sous un voile de nuit, plus dense à
    gauche, où se pose la cascade */
-static void draw_menu_backdrop(const Game *g, SDL_Renderer *r) {
-    title_draw(&g->title, r, &g->font, &g->sprites, g->time, false);
-    SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
-    SDL_SetRenderDrawColor(r, CH_NIGHT.r, CH_NIGHT.g, CH_NIGHT.b, 120);
-    SDL_RenderFillRect(r, NULL);
-    ui_veil_left(r);
-}
-
-static void draw_header(const Game *g, SDL_Renderer *r, const char *text) {
-    const float hsc = 64.0f / 66.0f, hw = (float)font_width(&g->font, FONT_POP_XL, text) * hsc;
-    ui_pop_text(r, &g->font, FONT_POP_XL, 40.0f + hw * 0.5f, 81.0f, hsc, 0.0f, -4.0f, 0.0f, CH_GOLD, CH_INK, CH_PINK, 5.0f, 5.0f,
-                text);
-}
-
 /* Copie `text` dans `out`, coupée par « ... » pour tenir dans maxw px (sans casser un caractère UTF-8) */
 static void fit_text(const Font *f, FontFace face, const char *text, int maxw, char *out, size_t cap) {
     snprintf(out, cap, "%s", text);
@@ -629,26 +650,24 @@ static void fit_text(const Font *f, FontFace face, const char *text, int maxw, c
    téléchargement). Les nouveautés sont tronquées pour tenir sur une ligne. */
 static void draw_update_banner(const Game *g, SDL_Renderer *r) {
     if (!g->settings.update_check || update_state(g->update) != UPDATE_AVAILABLE) return;
-    const FontRot flat = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     const SDL_FRect box = { SCREEN_W - 452.0f, 352.0f, 412.0f, 104.0f };
-    ui_round_rect_rot(r, (SDL_FRect){ box.x - 2.0f, box.y - 2.0f, box.w + 4.0f, box.h + 4.0f }, 16.0f, flat, CH_GOLD);
-    ui_round_rect_rot(r, box, 14.0f, flat, CH_INK);
+    ui_panel(r, box, 4.0f, ui_alpha(AH_PANEL, 236), ui_alpha(AH_LILAC, 200), 0.0f);
     char head[64];
-    snprintf(head, sizeof head, "NEW VERSION  %s", g->update->version);
-    font_draw(&g->font, r, FONT_CARD_NAME, box.x + 18.0f, box.y + 12.0f, ALIGN_LEFT, CH_GOLD, head);
+    snprintf(head, sizeof head, "New version  %s", g->update->version);
+    font_draw(&g->font, r, FONT_AH_ROW, box.x + 18.0f, box.y + 14.0f, ALIGN_LEFT, AH_LILAC, head);
     const char *where = g->update->url[0] ? g->update->url : "dancing-every-night.pages.dev";
     if (!strncmp(where, "https://", 8)) where += 8;
     char line[sizeof g->update->notes];
     fit_text(&g->font, FONT_CARD, g->update->notes, (int)box.w - 36, line, sizeof line);
-    font_draw(&g->font, r, FONT_CARD, box.x + 18.0f, box.y + 48.0f, ALIGN_LEFT, CH_WHITE, line);
+    font_draw(&g->font, r, FONT_CARD, box.x + 18.0f, box.y + 48.0f, ALIGN_LEFT, AH_IVORY, line);
     fit_text(&g->font, FONT_CARD, where, (int)box.w - 36, line, sizeof line);
-    font_draw(&g->font, r, FONT_CARD, box.x + 18.0f, box.y + 74.0f, ALIGN_LEFT, CH_CYAN, line);
+    font_draw(&g->font, r, FONT_CARD, box.x + 18.0f, box.y + 74.0f, ALIGN_LEFT, AH_MINT, line);
 }
 
 static void draw_main(const Game *g, SDL_Renderer *r) {
     draw_menu_backdrop(g, r);
     draw_header(g, r, "MAIN MENU");
-    draw_cascade(g, r, MAIN_LABELS, MAIN_COUNT, g->main_cursor, 202.0f, 78.0f);
+    draw_cascade(g, r, MAIN_LABELS, MAIN_COUNT, g->main_cursor, 200.0f, 64.0f, 300.0f);
     draw_update_banner(g, r);
     const float hy = SCREEN_H - 26.0f;
     float hx = ui_button_hint_pop(r, &g->font, &g->sprites, 34.0f, hy, (const Button[]){BTN_UP, BTN_DOWN}, 2, "CHOOSE") + 18.0f;
@@ -658,42 +677,40 @@ static void draw_main(const Game *g, SDL_Renderer *r) {
 
 static void draw_library(const Game *g, SDL_Renderer *r) {
     draw_menu_backdrop(g, r);
-    draw_header(g, r, "LIBRARY");
+    SDL_SetRenderDrawColor(r, AH_NIGHT.r, AH_NIGHT.g, AH_NIGHT.b, 150);
+    SDL_RenderFillRect(r, NULL);
     library_draw(g->library, r, &g->font, &g->sprites);
 }
 
 static void draw_options(const Game *g, SDL_Renderer *r) {
     draw_menu_backdrop(g, r);
     draw_header(g, r, "OPTIONS");
-    const float y0 = 202.0f, step = 78.0f;
-    draw_cascade(g, r, OPT_LABELS, OPT_COUNT, g->opt_cursor, y0, step);
+    const float y0 = 200.0f, step = 64.0f;
+    draw_cascade(g, r, OPT_LABELS, OPT_COUNT, g->opt_cursor, y0, step, 520.0f);
 
-    /* valeur du décalage, dans une pilule d'encre cerclée de cyan à droite de son libellé */
-    char val[24];
-    snprintf(val, sizeof val, "%+d MS", g->settings.audio_offset_ms);
-    const float px = 470.0f, pw = 150.0f, ph = 46.0f, pcy = y0;
-    const FontRot flat = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-    ui_round_rect_rot(r, (SDL_FRect){px - 2.0f, pcy - ph * 0.5f - 2.0f, pw + 4.0f, ph + 4.0f}, ph * 0.5f + 2.0f, flat,
-                      ui_alpha(CH_CYAN, g->opt_sel == OPT_OFFSET ? 230 : 110));
-    ui_round_rect_rot(r, (SDL_FRect){px, pcy - ph * 0.5f, pw, ph}, ph * 0.5f, flat, CH_INK);
-    ui_pop_text(r, &g->font, FONT_POP, px + pw * 0.5f, pcy, 28.0f / 38.0f, 1.0f, 0.0f, 0.0f, CH_CYAN, UI_NONE, UI_NONE, 0, 0, val);
-    if (g->opt_sel == OPT_OFFSET) {   /* flèches de réglage */
-        shapes_filled_triangle(r, px - 18.0f, pcy, 9.0f, -1.5707963f, CH_WHITE);
-        shapes_filled_triangle(r, px + pw + 18.0f, pcy, 9.0f, 1.5707963f, CH_WHITE);
+    /* valeurs, à droite de leur rangée (en encre sur la rangée menthe, en ivoire sinon) */
+    {
+        const float vx = 40.0f + 520.0f - 20.0f;
+        char val[40];
+        snprintf(val, sizeof val, g->opt_sel == OPT_OFFSET ? "<  %+d MS  >" : "%+d MS", g->settings.audio_offset_ms);
+        font_draw(&g->font, r, FONT_AH_ROW, vx - 30.0f, y0 - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f, ALIGN_RIGHT,
+                  g->opt_sel == OPT_OFFSET ? AH_NIGHT : AH_IVORY, val);
+        font_draw(&g->font, r, FONT_AH_ROW, vx - 30.0f, y0 + 2.0f * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
+                  ALIGN_RIGHT, g->opt_sel == OPT_UPDATES ? AH_NIGHT : g->settings.update_check ? AH_MINT : AH_MUTED,
+                  g->settings.update_check ? "ON" : "OFF");
     }
-    {   /* vérification des mises à jour : pastille ON / OFF sur sa ligne */
-        const float ucy = y0 + 2.0f * step, uw = 110.0f;
-        ui_round_rect_rot(r, (SDL_FRect){px - 2.0f, ucy - ph * 0.5f - 2.0f, uw + 4.0f, ph + 4.0f}, ph * 0.5f + 2.0f, flat,
-                          ui_alpha(CH_CYAN, g->opt_sel == OPT_UPDATES ? 230 : 110));
-        ui_round_rect_rot(r, (SDL_FRect){px, ucy - ph * 0.5f, uw, ph}, ph * 0.5f, flat, CH_INK);
-        ui_pop_text(r, &g->font, FONT_POP, px + uw * 0.5f, ucy, 28.0f / 38.0f, 1.0f, 0.0f, 0.0f,
-                    g->settings.update_check ? CH_CYAN : ui_alpha(CH_WHITE, 150), UI_NONE, UI_NONE, 0, 0,
-                    g->settings.update_check ? "ON" : "OFF");
+    font_draw(&g->font, r, FONT_AH_ROW, 40.0f + 520.0f - 50.0f, y0 + 3.0f * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
+              ALIGN_RIGHT, g->opt_sel == OPT_NOTES ? AH_NIGHT : AH_MINT, NOTE_STYLE_NAMES[g->settings.note_style]);
+    {   /* aperçu : les six notes dans le style choisi */
+        static const Button LANES6[6] = { BTN_UP, BTN_LEFT, BTN_DOWN, BTN_TRIANGLE, BTN_CIRCLE, BTN_CROSS };
+        for (int k = 0; k < 6; k++)
+            rhythm_draw_note_sample(r, &g->sprites, LANES6[k], 630.0f + 76.0f * (float)(k % 3), 220.0f + 74.0f * (float)(k / 3), 0.8f);
     }
     const char *help = g->opt_sel == OPT_OFFSET ? "HITS JUDGED LATE? LOWER IT  \xC2\xB7  JUDGED EARLY? RAISE IT"
                      : g->opt_sel == OPT_UPDATES ? "ON: ASKS THE WEBSITE AT START IF A NEW VERSION EXISTS. NOTHING ELSE IS SENT."
+                     : g->opt_sel == OPT_NOTES ? "ALL FOUR LOOKS PLAY THE SAME. LEFT / RIGHT TO CHANGE"
                                                  : "TAP ALONG A CLICK TO MEASURE YOUR OFFSET";
-    font_draw(&g->font, r, FONT_CARD, 62.0f, 438.0f, ALIGN_LEFT, ui_alpha(CH_WHITE, 204), help);
+    font_draw(&g->font, r, FONT_CARD, 42.0f, 428.0f, ALIGN_LEFT, AH_MUTED, help);
 
     const float hy = SCREEN_H - 26.0f;
     float hx = ui_button_hint_pop(r, &g->font, &g->sprites, 34.0f, hy, (const Button[]){BTN_UP, BTN_DOWN}, 2, "CHOOSE") + 18.0f;
@@ -702,7 +719,7 @@ static void draw_options(const Game *g, SDL_Renderer *r) {
         hx = ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_L, BTN_R}, 2, "10 MS") + 18.0f;
     } else {
         hx = ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_CROSS}, 1,
-                                g->opt_sel == OPT_UPDATES ? "SWITCH" : "START") + 18.0f;
+                                g->opt_sel == OPT_UPDATES ? "SWITCH" : g->opt_sel == OPT_NOTES ? "NEXT" : "START") + 18.0f;
     }
     ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_CIRCLE}, 1, "BACK");
 }
@@ -717,30 +734,48 @@ static void draw_countdown(const Game *g, SDL_Renderer *r) {
     float since = 1.0f - frac;
     float pop = since < 0.18f ? 1.0f - since / 0.18f : 0.0f;
 
-    shapes_circle_outline(r, cx, cy, 122.0f, 16.0f, CH_INK);
-    shapes_arc_outline(r, cx, cy, 122.0f, 122.0f, 9.0f, 0.0f, 360.0f * frac, CH_PINK);
+    shapes_circle_outline(r, cx, cy, 122.0f, 8.0f, ui_alpha(AH_NIGHT, 190));
+    shapes_arc_outline(r, cx, cy, 122.0f, 122.0f, 5.0f, 0.0f, 360.0f * frac, AH_MINT);
     char buf[8];
     snprintf(buf, sizeof buf, "%d", n);
-    const float s = 170.0f / 148.0f * (1.0f + 0.5f * pop * pop);
-    ui_pop_text(r, &g->font, FONT_POP_HUGE, cx, cy, s, 0.0f, 0.0f, 0.0f, UI_NONE, UI_NONE, CH_CYAN, 13.0f, 13.0f, buf);
-    ui_pop_text(r, &g->font, FONT_POP_HUGE, cx, cy, s, 0.0f, 0.0f, 0.0f, CH_GOLD, CH_INK, CH_PINK, 7.0f, 7.0f, buf);
+    const float sc = 2.6f * (1.0f + 0.4f * pop * pop);
+    font_draw_ex(&g->font, r, FONT_AH_COMBO, cx, cy - (float)font_cap_height(&g->font, FONT_AH_COMBO) * sc * 0.5f, ALIGN_CENTER, sc,
+                 AH_IVORY, UI_NONE, buf);
+    const float lw = (float)font_width(&g->font, FONT_CARD_BOLD, "GET READY");
+    ui_panel(r, (SDL_FRect){cx - lw * 0.5f - 16.0f, 410.0f, lw + 32.0f, 30.0f}, 4.0f, ui_alpha(AH_NIGHT, 217), UI_NONE, 0.0f);
+    font_draw(&g->font, r, FONT_CARD_BOLD, cx, 410.0f + (30.0f - (float)font_cap_height(&g->font, FONT_CARD_BOLD)) * 0.5f, ALIGN_CENTER,
+              AH_IVORY, "GET READY");
+}
 
-    const float lsc = 16.0f / 14.0f, trk = 6.0f;
-    float lw = ((float)font_width_tracked(&g->font, FONT_LABEL, "GET READY", trk / lsc) + trk / lsc) * lsc;
-    const FontRot flat = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-    ui_round_rect_rot(r, (SDL_FRect){cx - lw * 0.5f - 16.0f, 410.0f, lw + 32.0f, 30.0f}, 15.0f, flat, CH_INK);
-    draw_tracked(g, r, FONT_LABEL, cx - lw * 0.5f, 425.0f, lsc, trk, flat, CH_WHITE, "GET READY");
+/* Accueil « After Hours » : la scène animée sans son bandeau-titre, le nom du jeu en grand à gauche, l'invitation à démarrer qui bat à 60 BPM et la version */
+static void draw_title_ah(const Game *g, SDL_Renderer *r) {
+    SDL_SetRenderDrawColor(r, AH_NIGHT.r, AH_NIGHT.g, AH_NIGHT.b, 255);
+    SDL_RenderClear(r);
+    if (g->city_title) SDL_RenderCopy(r, g->city_title, NULL, NULL);   /* la ville mauve, statique */
+    draw_city_fx(g, r, true);
+    font_draw(&g->font, r, FONT_AH_LOGO1, 40.0f, 56.0f, ALIGN_LEFT, AH_IVORY, "DANCING");
+    font_draw(&g->font, r, FONT_AH_LOGO2, 40.0f, 134.0f, ALIGN_LEFT, AH_IVORY, "EVERY NIGHT");
+    /* « Press to start » bat à 60 BPM : la croix gonfle à chaque temps et le texte respire */
+    const float beat = fmodf(g->time, 1.0f), pop = (1.0f - beat) * (1.0f - beat);
+    const float isz = 28.0f * (1.0f + 0.22f * pop);
+    sprite_draw_icon(&g->sprites, r, BTN_CROSS, 54.0f, 276.0f, isz, 255);
+    font_draw(&g->font, r, FONT_AH_ROW, 76.0f, 276.0f - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f, ALIGN_LEFT,
+              ui_alpha(AH_IVORY, (Uint8)(165.0f + 90.0f * pop)), "Press to start");
+    font_draw(&g->font, r, FONT_CARD, SCREEN_W - 14.0f, SCREEN_H - 14.0f - (float)font_cap_height(&g->font, FONT_CARD), ALIGN_RIGHT,
+              ui_alpha(AH_MUTED, 160), "v" GAME_VERSION);
 }
 
 void game_draw(const Game *g, SDL_Renderer *r) {
     if (g->screen == SCREEN_TITLE) {
-        title_draw(&g->title, r, &g->font, &g->sprites, g->time, true);
+        draw_title_ah(g, r);
         return;
     }
     if (g->screen == SCREEN_MAIN)    { draw_main(g, r); return; }
     if (g->screen == SCREEN_LIBRARY) { draw_library(g, r); return; }
     if (g->screen == SCREEN_OPTIONS) { draw_options(g, r); return; }
     if (g->screen == SCREEN_CALIB) {
+        draw_menu_backdrop(g, r);
+        draw_header(g, r, "CALIBRATION");
         calib_draw(&g->calib, r, &g->font, &g->sprites, g->settings.audio_offset_ms);
         return;
     }

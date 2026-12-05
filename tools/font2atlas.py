@@ -51,12 +51,12 @@ ROUND = "MPLUSRounded1c-ExtraBold.ttf"
 #   sans halo (style « Cascade pop », charte du 15/10/2026), 0 = aucun
 FACES = [
     ("FONT_SMALL",       "Rajdhani-SemiBold.ttf", None,    22, False, FULL, 0),
-    ("FONT_BODY",        "Rajdhani-SemiBold.ttf", None,    28, False, FULL, 0),
+    ("FONT_BODY",        "Rajdhani-SemiBold.ttf", None,    28, False, "?", 0),   # inutilisée : une face vide garde les indices
     ("FONT_BODY_BOLD",   "Rajdhani-Bold.ttf",     None,    34, False, FULL, 0),
-    ("FONT_TITLE_SMALL", ORB,                     "Bold",  28, True,  FULL, 0),
-    ("FONT_TITLE",       ORB,                     "Black", 38, True,  FULL, 0),
-    ("FONT_DISPLAY",     ORB,                     "Black", 56, True,  ASCII, 0),
-    ("FONT_HUGE",        ORB,                     "Black", 128, True, DIGITS, 0),
+    ("FONT_TITLE_SMALL", ORB,                     "Bold",  28, True,  "?", 0),   # inutilisée
+    ("FONT_TITLE",       ORB,                     "Black", 38, True,  "?", 0),   # inutilisée
+    ("FONT_DISPLAY",     ORB,                     "Black", 56, True,  "?", 0),   # inutilisée
+    ("FONT_HUGE",        ORB,                     "Black", 128, True, "?", 0),   # inutilisée
     ("FONT_POP_XL",      ANTON,                   None,    66, False, UPPER, 6),
     ("FONT_POP",         ANTON,                   None,    38, False, FULL, 3),
     ("FONT_CARD_NAME",   BRICO,                   [28, 800, 100], 28, False, FULL, 0),
@@ -65,6 +65,16 @@ FACES = [
     ("FONT_LABEL",       ROUND,                   None,    14, False, FULL, 0),
     ("FONT_POP_S",       ANTON,                   None,    16, False, FULL, 0),
     ("FONT_POP_HUGE",    ANTON,                   None,   148, False, " 0123456789SABCD?", 7),
+    # Direction « After Hours » (branche ui-after-hours) : Rajdhani gras, sans contour ni halo
+    ("FONT_AH_ROW",      "Rajdhani-Bold.ttf",     None,    22, False, FULL, 0),
+    ("FONT_AH_TITLE",    "Rajdhani-Bold.ttf",     None,    46, False, UPPER, 0),
+    ("FONT_AH_HUD",      "Rajdhani-Bold.ttf",     None,    36, False, " 0123456789", 0),
+    ("FONT_AH_JUDGE",    "Rajdhani-Bold.ttf",     None,    48, False, UPPER, 0),
+    ("FONT_AH_COMBO",    "Rajdhani-Bold.ttf",     None,    64, False, " 0123456789", 0),
+    ("FONT_AH_SCORE",    "Rajdhani-Bold.ttf",     None,    78, False, " 0123456789", 0),
+    ("FONT_AH_RANK",     "Rajdhani-Bold.ttf",     None,   300, False, "SABCD", 0),
+    ("FONT_AH_LOGO1",    "Rajdhani-Bold.ttf",     None,    78, False, " DANCING", 0),
+    ("FONT_AH_LOGO2",    "Rajdhani-Bold.ttf",     None,    52, False, " EVRYNIGHT", 0),
 ]
 HOLLOW = {"FONT_POP"}   # faces avec la couche creuse (rangée à la place du halo)
 ATLAS_W = 2048

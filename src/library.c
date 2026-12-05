@@ -16,15 +16,15 @@
 #define LIB_JSON_MAX (4 * 1024 * 1024)   /* catalogue au plus : quelques centaines de chansons font ~0,5 Mo */
 
 /* Liste (dessin et défilement) */
-#define ROWS       10
-#define ROW_H      36.0f
-#define LIST_X     40.0f
-#define LIST_W     540.0f
-#define LIST_TOP   128.0f
-#define PANEL_X    612.0f
-#define PANEL_W    308.0f
-#define PANEL_Y    108.0f
-#define PANEL_H    (LIST_TOP + ROWS * ROW_H - PANEL_Y)
+#define ROWS       5       /* « After Hours » : 5 lignes pleines de 64 px (vignette 16:9) */
+#define ROW_H      64.0f
+#define LIST_X     32.0f
+#define LIST_W     480.0f
+#define LIST_TOP   116.0f
+#define PANEL_X    528.0f
+#define PANEL_W    400.0f
+#define PANEL_Y    112.0f
+#define PANEL_H    364.0f
 #define THUMB_W    280
 #define THUMB_H    100
 #define THUMB_DIR  SAVE_DIR "download/thumbs/"
@@ -608,143 +608,102 @@ static void text(const Font *f, SDL_Renderer *r, FontFace face, float x, float c
     font_draw_ex(f, r, face, x, cy - (float)font_cap_height(f, face) * 0.5f, al, scale, c, UI_NONE, s);
 }
 
-/* Texte en capitales, coupé pour tenir dans max_w px à cette échelle */
-static void text_fit(const Font *f, SDL_Renderer *r, FontFace face, float x, float cy, TextAlign al, float scale, SDL_Color c,
-                     const char *s, float max_w) {
-    char up[160], fitted[160];
-    ui_upper(s, up, sizeof up);
-    ui_fit_text(f, face, up, (int)(max_w / scale), fitted, sizeof fitted);
-    text(f, r, face, x, cy, al, scale, c, fitted);
-}
-
-/* Coche (installée) ou flèche haute (mise à jour), de la couleur `c`, dans un cercle de rayon rad */
-static void draw_glyph(SDL_Renderer *r, float cx, float cy, float rad, LibState s, SDL_Color c) {
-    if (s == LIB_INSTALLED) {
-        const float t = rad * 0.26f;
-        shapes_thick_line(r, cx - rad * 0.46f, cy + rad * 0.02f, cx - rad * 0.12f, cy + rad * 0.38f, t, c);
-        shapes_thick_line(r, cx - rad * 0.12f, cy + rad * 0.38f, cx + rad * 0.48f, cy - rad * 0.36f, t, c);
-    } else if (s == LIB_UPDATE) {
-        ui_poly(r, (const SDL_FPoint[]){{cx, cy - rad * 0.55f}, {cx - rad * 0.52f, cy + rad * 0.06f}, {cx + rad * 0.52f, cy + rad * 0.06f}}, 3, c);
-        shapes_thick_line(r, cx, cy + rad * 0.02f, cx, cy + rad * 0.52f, rad * 0.3f, c);
-    }
-}
-
-/* Pastille d'état : cercle vide (absente), coche sur cyan (installée), flèche haute sur or (mise à jour) */
-static void draw_badge(SDL_Renderer *r, float cx, float cy, float rad, LibState s, Uint8 a) {
-    if (s == LIB_NEW) { shapes_circle_outline(r, cx, cy, rad, 1.5f, ui_alpha(CH_WHITE, (Uint8)(a / 5))); return; }
-    shapes_filled_circle(r, cx, cy, rad, ui_alpha(s == LIB_INSTALLED ? CH_CYAN : CH_GOLD, a));
-    draw_glyph(r, cx, cy, rad, s, ui_alpha(CH_INK, a));
-}
-
 static void fmt_size(int bytes, char *out, size_t cap) {
     if (bytes >= 1024 * 1024) snprintf(out, cap, "%.1f MB", (double)bytes / (1024.0 * 1024.0));
     else snprintf(out, cap, "%d KB", (bytes + 1023) / 1024);
 }
 
-static void draw_row(const Library *l, SDL_Renderer *r, const Font *f, const LibSong *s, float y, bool sel) {
-    const float cy = y + ROW_H * 0.5f, lean = ROW_H * 0.5f * 0.1405f;
-    const bool dim = s->state == LIB_INSTALLED && !sel;   /* déjà dans la bibliothèque : en retrait */
-    if (sel) {
-        ui_skew_box(r, (SDL_FRect){LIST_X + 4.0f, y + 6.0f, LIST_W - 4.0f, ROW_H - 4.0f}, lean, CH_PINK);
-        ui_skew_box(r, (SDL_FRect){LIST_X, y + 2.0f, LIST_W - 4.0f, ROW_H - 4.0f}, lean, CH_INK);
-    } else {
-        ui_skew_box(r, (SDL_FRect){LIST_X, y + 2.0f, LIST_W - 4.0f, ROW_H - 4.0f}, lean, ui_alpha(CH_INK, dim ? 120 : 175));
-    }
-    draw_badge(r, LIST_X + 24.0f, cy, 10.0f, s->state, dim ? 190 : 255);
-    const SDL_Color tc = sel ? CH_GOLD : dim ? ui_alpha(CH_WHITE, 150) : CH_WHITE;
-    text_fit(f, r, FONT_CARD_NAME, LIST_X + 46.0f, cy, ALIGN_LEFT, 0.62f, tc, s->title, 232.0f);
-    text_fit(f, r, FONT_CARD, LIST_X + 290.0f, cy, ALIGN_LEFT, 1.0f, ui_alpha(CH_MUTED, dim ? 120 : 199), s->artist, 142.0f);
-    float dx = LIST_X + LIST_W - 14.0f - (float)s->diff_count * 14.0f;
-    for (int i = 0; i < s->diff_count; i++, dx += 14.0f)
-        shapes_filled_circle(r, dx + 5.0f, cy, 4.5f, ui_alpha(ui_difficulty_color(s->diffs[i].name), dim ? 140 : 255));
-    (void)l;
-}
-
-static void draw_pill(SDL_Renderer *r, const Font *f, float right, float cy, const char *s, SDL_Color c, float *left) {
-    const float w = (float)font_width_tracked(f, FONT_LABEL, s, 1.5f) + 28.0f, h = 28.0f, x = right - w;
-    ui_round_rect_rot(r, (SDL_FRect){x - 2.0f, cy - h * 0.5f - 2.0f, w + 4.0f, h + 4.0f}, h * 0.5f + 2.0f, FLAT, ui_alpha(c, 150));
-    ui_round_rect_rot(r, (SDL_FRect){x, cy - h * 0.5f, w, h}, h * 0.5f, FLAT, CH_INK);
-    float px = x + 14.0f;
-    for (const char *p = s; *p; p++) {   /* texte espacé, lettre à lettre (ASCII) */
-        char one[2] = { *p, '\0' };
-        font_draw(f, r, FONT_LABEL, px, cy - (float)font_cap_height(f, FONT_LABEL) * 0.5f, ALIGN_LEFT, CH_WHITE, one);
-        px += (float)font_width(f, FONT_LABEL, one) + 1.5f;
-    }
-    *left = x;
-}
-
-static const char *FILTER_NAMES[LIBF_COUNT] = { "ALL SONGS", "NOT INSTALLED", "INSTALLED", "UPDATES" };
-static const char *SORT_NAMES[LIBS_COUNT] = { "NEWEST", "TITLE", "ARTIST" };
-
-static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const Sprites *sprites, const LibSong *s) {
-    ui_round_rect_rot(r, (SDL_FRect){PANEL_X + 6.0f, PANEL_Y + 6.0f, PANEL_W, PANEL_H}, 14.0f, FLAT, CH_PINK);
-    ui_round_rect_rot(r, (SDL_FRect){PANEL_X, PANEL_Y, PANEL_W, PANEL_H}, 14.0f, FLAT, CH_INK);
-    const float x = PANEL_X + 18.0f, w = PANEL_W - 36.0f;
-    char line[160];
-
-    /* vignette (la place reste réservée tant qu'elle n'est pas là) */
-    const SDL_FRect img = { PANEL_X + 14.0f, PANEL_Y + 14.0f, (float)THUMB_W, (float)THUMB_H };
-    ui_panel(r, (SDL_FRect){img.x - 2.0f, img.y - 2.0f, img.w + 4.0f, img.h + 4.0f}, 5.0f, ui_alpha(CH_WHITE, 64), UI_NONE, 0.0f);
+/* Vignette 16:9 recadrée au centre depuis l'image du catalogue (plus large) ; gris-bleu tant qu'elle n'est pas là */
+static void draw_thumb(const Library *l, SDL_Renderer *r, const LibSong *s, SDL_FRect rc) {
     const Background *th = NULL;
     if (s->thumb_state == LIBTH_READY) {
         char path[BGCACHE_PATH];
         thumb_file(s, path, sizeof path);
         th = bgcache_peek(&l->thumbs, path);
     }
-    if (th && th->tex) {
-        SDL_SetTextureAlphaMod(th->tex, 255);
-        SDL_RenderCopyF(r, th->tex, NULL, &img);
-    } else {
-        ui_skew_box(r, img, 0.0f, ui_alpha(CH_VIOLET, 90));
+    if (!th || !th->tex) {
+        SDL_SetRenderDrawColor(r, AH_MUTED.r, AH_MUTED.g, AH_MUTED.b, 40);
+        SDL_RenderFillRectF(r, &rc);
+        return;
     }
+    SDL_Rect src = { 0, 0, th->tex_w, th->tex_h };
+    if (src.w * 9 > src.h * 16) { int w = src.h * 16 / 9; src.x = (src.w - w) / 2; src.w = w; }
+    else { int h = src.w * 9 / 16; src.y = (src.h - h) / 2; src.h = h; }
+    SDL_SetTextureAlphaMod(th->tex, 255);
+    SDL_RenderCopyF(r, th->tex, &src, &rc);
+}
+
+static void draw_row(const Library *l, SDL_Renderer *r, const Font *f, const LibSong *s, float y, bool sel) {
+    const bool dim = s->state == LIB_INSTALLED && !sel;   /* déjà dans la bibliothèque : en retrait */
+    ui_panel(r, (SDL_FRect){LIST_X, y, LIST_W, ROW_H - 6.0f}, 4.0f, sel ? AH_MINT : ui_alpha(AH_PANEL, 220), UI_NONE, 0.0f);
+    draw_thumb(l, r, s, (SDL_FRect){LIST_X + 8.0f, y + 7.0f, 80.0f, 45.0f});
+    const char *tag = s->state == LIB_INSTALLED ? "Installed" : s->state == LIB_UPDATE ? "Update" : "Not installed";
+    const float tw = (float)font_width(f, FONT_CARD_BOLD, tag), tx = LIST_X + 102.0f;
+    const int max_w = (int)(LIST_W - 102.0f - tw - 28.0f);
+    char title[160], fit[160];
+    const char *feat = strstr(s->title, " feat. ");
+    snprintf(title, sizeof title, "%.*s", feat ? (int)(feat - s->title) : (int)strlen(s->title), s->title);
+    ui_fit_text(f, FONT_AH_ROW, title, max_w, fit, sizeof fit);
+    font_draw(f, r, FONT_AH_ROW, tx, y + 11.0f, ALIGN_LEFT, sel ? AH_NIGHT : dim ? ui_alpha(AH_IVORY, 150) : AH_IVORY, fit);
+    ui_fit_text(f, FONT_CARD, s->artist[0] ? s->artist : "Unknown artist", max_w, fit, sizeof fit);
+    font_draw(f, r, FONT_CARD, tx, y + 36.0f, ALIGN_LEFT, sel ? ui_alpha(AH_NIGHT, 220) : dim ? ui_alpha(AH_MUTED, 150) : AH_MUTED, fit);
+    SDL_Color tc = sel ? AH_NIGHT : s->state == LIB_UPDATE ? AH_LILAC : ui_alpha(AH_MUTED, dim ? 150 : 255);
+    font_draw(f, r, FONT_CARD_BOLD, LIST_X + LIST_W - 14.0f, y + (ROW_H - 6.0f - (float)font_cap_height(f, FONT_CARD_BOLD)) * 0.5f, ALIGN_RIGHT, tc, tag);
+}
+
+static const char *FILTER_NAMES[LIBF_COUNT] = { "ALL SONGS", "NOT INSTALLED", "INSTALLED", "UPDATES" };
+static const char *SORT_NAMES[LIBS_COUNT] = { "NEWEST", "TITLE", "ARTIST" };
+
+static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const Sprites *sprites, const LibSong *s) {
+    ui_panel(r, (SDL_FRect){PANEL_X, PANEL_Y, PANEL_W, PANEL_H}, 4.0f, ui_alpha(AH_PANEL, 224), UI_NONE, 0.0f);
+    const float x = PANEL_X + 16.0f, w = PANEL_W - 32.0f;
+    char line[160], title[160], fit[160];
+
+    /* visuel : l'image du catalogue est plus large que 16:9, recadrée au centre */
+    const SDL_FRect img = { PANEL_X + 8.0f, PANEL_Y + 8.0f, PANEL_W - 16.0f, 150.0f };
+    draw_thumb(l, r, s, (SDL_FRect){img.x, img.y, img.w, img.w * 9.0f / 16.0f > img.h ? img.h : img.w * 9.0f / 16.0f});
 
     /* état dans la bibliothèque du joueur, posé en bas à gauche de l'image */
-    const float ph = 26.0f;
     const char *label;
-    SDL_Color pc, tc;
-    if (s->state == LIB_INSTALLED) { label = "IN YOUR LIBRARY"; pc = CH_CYAN; tc = CH_INK; }
+    SDL_Color pc;
+    if (s->state == LIB_INSTALLED) { label = "In your library"; pc = AH_MINT; }
     else if (s->state == LIB_UPDATE) {
-        if (s->installed_version > 0) snprintf(line, sizeof line, "UPDATE  V%d TO V%d", s->installed_version, s->version);
-        else snprintf(line, sizeof line, "UPDATE  V%d", s->version);
-        label = line; pc = CH_GOLD; tc = CH_INK;
-    } else { label = "NOT IN YOUR LIBRARY"; pc = CH_INK; tc = ui_alpha(CH_WHITE, 220); }
-    const float lw = (float)font_width(f, FONT_LABEL, label);
-    const float lead = s->state == LIB_NEW ? 14.0f : 32.0f;   /* la pastille d'état précède le texte, sauf pour une chanson absente */
-    const float py = img.y + img.h - ph - 8.0f;
-    ui_round_rect_rot(r, (SDL_FRect){img.x + 8.0f, py, lw + lead + 16.0f, ph}, ph * 0.5f, FLAT, ui_alpha(CH_INK, 215));
-    if (s->state != LIB_NEW) ui_round_rect_rot(r, (SDL_FRect){img.x + 10.0f, py + 2.0f, lw + lead + 12.0f, ph - 4.0f}, ph * 0.5f - 2.0f, FLAT, pc);
-    draw_glyph(r, img.x + 23.0f, py + ph * 0.5f, 8.0f, s->state, CH_INK);
-    text(f, r, FONT_LABEL, img.x + 8.0f + lead, py + ph * 0.5f, ALIGN_LEFT, 1.0f, tc, label);
+        if (s->installed_version > 0) snprintf(line, sizeof line, "Update  v%d to v%d", s->installed_version, s->version);
+        else snprintf(line, sizeof line, "Update  v%d", s->version);
+        label = line; pc = AH_LILAC;
+    } else { label = "Not in your library"; pc = AH_IVORY; }
+    const float lw = (float)font_width(f, FONT_CARD_BOLD, label), ph = 24.0f, py = img.y + 150.0f - ph - 8.0f;
+    ui_panel(r, (SDL_FRect){img.x + 8.0f, py, lw + 24.0f, ph}, 4.0f, ui_alpha(AH_NIGHT, 215), UI_NONE, 0.0f);
+    font_draw(f, r, FONT_CARD_BOLD, img.x + 20.0f, py + (ph - (float)font_cap_height(f, FONT_CARD_BOLD)) * 0.5f, ALIGN_LEFT, pc, label);
 
-    float y = img.y + img.h + 26.0f;
-    char title[160];
-    ui_upper(s->title, title, sizeof title);
-    float tsc = 0.95f;   /* le titre rétrécit pour tenir (jusqu'à 0,7), puis il est coupé */
-    const float tw = (float)font_width(f, FONT_CARD_NAME, title) * tsc;
-    if (tw > w) tsc = fmaxf(0.7f, tsc * w / tw);
-    text_fit(f, r, FONT_CARD_NAME, x, y, ALIGN_LEFT, tsc, CH_WHITE, title, w);
-    y += 26.0f;
-    text_fit(f, r, FONT_CARD, x, y, ALIGN_LEFT, 1.0f, CH_CYAN, s->artist[0] ? s->artist : "UNKNOWN ARTIST", w);
-    y += 23.0f;
+    float y = img.y + 150.0f + 12.0f;
+    const char *feat = strstr(s->title, " feat. ");
+    snprintf(title, sizeof title, "%.*s", feat ? (int)(feat - s->title) : (int)strlen(s->title), s->title);
+    ui_fit_text(f, FONT_BODY_BOLD, title, (int)w, fit, sizeof fit);
+    font_draw(f, r, FONT_BODY_BOLD, x, y, ALIGN_LEFT, AH_IVORY, fit);
+    y += 36.0f;
+    snprintf(line, sizeof line, "%s%s%s", s->artist[0] ? s->artist : "Unknown artist", feat ? "  \xC2\xB7  " : "", feat ? feat + 1 : "");
+    ui_fit_text(f, FONT_CARD, line, (int)w, fit, sizeof fit);
+    font_draw(f, r, FONT_CARD, x, y, ALIGN_LEFT, AH_MUTED, fit);
+    y += 24.0f;
 
-    const SDL_Color mc = CH_MUTED;
-    if (s->pack[0]) { snprintf(line, sizeof line, "PACK  %s", s->pack); text_fit(f, r, FONT_CARD, x, y, ALIGN_LEFT, 1.0f, mc, line, w); y += 20.0f; }
-    if (s->mapper[0]) { snprintf(line, sizeof line, "BY  %s", s->mapper); text_fit(f, r, FONT_CARD, x, y, ALIGN_LEFT, 1.0f, mc, line, w); y += 20.0f; }
     char size[24];
     fmt_size(s->zip_bytes, size, sizeof size);
-    snprintf(line, sizeof line, "%d:%02d  \xC2\xB7  %s  \xC2\xB7  V%d", s->duration_s / 60, s->duration_s % 60, size, s->version);
-    text(f, r, FONT_CARD, x, y, ALIGN_LEFT, 1.0f, mc, line);
-    y += 27.0f;
+    if (s->mapper[0]) snprintf(line, sizeof line, "by %s  \xC2\xB7  %d:%02d  \xC2\xB7  %s  \xC2\xB7  v%d", s->mapper, s->duration_s / 60, s->duration_s % 60, size, s->version);
+    else snprintf(line, sizeof line, "%d:%02d  \xC2\xB7  %s  \xC2\xB7  v%d", s->duration_s / 60, s->duration_s % 60, size, s->version);
+    ui_fit_text(f, FONT_CARD, line, (int)w, fit, sizeof fit);
+    font_draw(f, r, FONT_CARD, x, y, ALIGN_LEFT, AH_MUTED, fit);
+    y += 22.0f;
 
-    for (int i = 0; i < s->diff_count; i++, y += 19.0f) {
-        const SDL_Color dc = ui_difficulty_color(s->diffs[i].name);
-        shapes_filled_circle(r, x + 5.0f, y, 5.0f, dc);
-        char up[32];
-        ui_upper(s->diffs[i].name, up, sizeof up);
-        text(f, r, FONT_CARD_BOLD, x + 20.0f, y, ALIGN_LEFT, 1.0f, dc, up);
-        snprintf(line, sizeof line, "%d NOTES", s->diffs[i].notes);
-        text(f, r, FONT_CARD, x + w, y, ALIGN_RIGHT, 1.0f, mc, line);
+    line[0] = '\0';
+    for (int i = 0; i < s->diff_count; i++) {
+        char nm[32];
+        snprintf(nm, sizeof nm, "%s", s->diffs[i].name);
+        for (char *c = nm + 1; *c; c++) if (*c >= 'A' && *c <= 'Z') *c = (char)(*c + 32);
+        snprintf(line + strlen(line), sizeof line - strlen(line), "%s%s %d", i ? "  \xC2\xB7  " : "", nm, s->diffs[i].notes);
     }
+    ui_fit_text(f, FONT_CARD_BOLD, line, (int)w, fit, sizeof fit);
+    font_draw(f, r, FONT_CARD_BOLD, x, y, ALIGN_LEFT, AH_IVORY, fit);
 
     /* action : installer, avancement, ou raison de l'échec (pour cette chanson seulement) */
     const float ay = PANEL_Y + PANEL_H - 42.0f;
@@ -756,19 +715,18 @@ static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const S
         float frac = total > 0 ? (float)done / (float)total : 0.0f;
         if (job != LIBJ_DOWNLOAD) frac = 1.0f;
         frac = frac < 0.0f ? 0.0f : frac > 1.0f ? 1.0f : frac;
-        ui_round_rect_rot(r, (SDL_FRect){x, ay - 16.0f, w, 10.0f}, 5.0f, FLAT, ui_alpha(CH_WHITE, 36));
-        if (frac > 0.0f) ui_round_rect_rot(r, (SDL_FRect){x, ay - 16.0f, fmaxf(10.0f, w * frac), 10.0f}, 5.0f, FLAT, CH_CYAN);
-        snprintf(line, sizeof line, job == LIBJ_DOWNLOAD ? "DOWNLOADING  %d%%" : job == LIBJ_VERIFY ? "CHECKING THE FILE" : "INSTALLING",
+        ui_round_rect_rot(r, (SDL_FRect){x, ay - 16.0f, w, 10.0f}, 5.0f, FLAT, ui_alpha(AH_IVORY, 36));
+        if (frac > 0.0f) ui_round_rect_rot(r, (SDL_FRect){x, ay - 16.0f, fmaxf(10.0f, w * frac), 10.0f}, 5.0f, FLAT, AH_MINT);
+        snprintf(line, sizeof line, job == LIBJ_DOWNLOAD ? "Downloading  %d%%" : job == LIBJ_VERIFY ? "Checking the file" : "Installing",
                  (int)(frac * 100.0f));
-        text(f, r, FONT_LABEL, x, ay + 8.0f, ALIGN_LEFT, 1.0f, CH_WHITE, line);
+        font_draw(f, r, FONT_CARD_BOLD, x, ay + 4.0f, ALIGN_LEFT, AH_IVORY, line);
         if (job == LIBJ_DOWNLOAD) {
             const Button cancel[] = { BTN_CIRCLE };
             ui_button_hint_pop(r, f, sprites, x + w - ui_button_hint_pop_width(f, cancel, 1, "CANCEL"), ay + 10.0f, cancel, 1, "CANCEL");
         }
     } else if (mine && job == LIBJ_FAILED) {
-        char up[96], seg[96];
-        ui_upper(l->job_err, up, sizeof up);
-        const char *p = up;
+        char seg[96];
+        const char *p = l->job_err;
         for (int row = 0; row < 2 && *p; row++) {   /* deux lignes au plus, coupées entre deux mots */
             size_t n = strlen(p), cut = n;
             while (cut > 0) {
@@ -779,25 +737,29 @@ static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const S
             }
             if (cut == 0) cut = n;
             snprintf(seg, sizeof seg, "%.*s", (int)cut, p);
-            text(f, r, FONT_CARD, x, ay - 18.0f + 17.0f * (float)row, ALIGN_LEFT, 1.0f, CH_ROSE, seg);
+            font_draw(f, r, FONT_CARD, x, ay - 24.0f + 17.0f * (float)row, ALIGN_LEFT, AH_ERR, seg);
             p += cut;
             while (*p == ' ') p++;
         }
         ui_button_hint_pop(r, f, sprites, x, ay + 24.0f, (const Button[]){BTN_CROSS}, 1, "TRY AGAIN");
     } else if (s->state != LIB_INSTALLED) {
-        ui_button_hint_pop(r, f, sprites, x, ay, (const Button[]){BTN_CROSS}, 1, s->state == LIB_UPDATE ? "UPDATE" : "INSTALL");
+        /* bouton menthe : Croix + « Install » / « Update » */
+        const float bh = 36.0f, by = PANEL_Y + PANEL_H - 8.0f - bh;
+        ui_panel(r, (SDL_FRect){x - 8.0f, by, w + 16.0f, bh}, 4.0f, AH_MINT, UI_NONE, 0.0f);
+        sprite_draw_icon(sprites, r, BTN_CROSS, x + 10.0f, by + bh * 0.5f, 26.0f, 255);
+        font_draw(f, r, FONT_AH_ROW, x + 40.0f, by + (bh - (float)font_cap_height(f, FONT_AH_ROW)) * 0.5f, ALIGN_LEFT, AH_NIGHT,
+                  s->state == LIB_UPDATE ? "Update" : "Install");
     }
 }
 
 static void draw_message(SDL_Renderer *r, const Font *f, const char *head, const char *body, float time, bool dots) {
     const float cx = LIST_X + (PANEL_X + PANEL_W - LIST_X) * 0.5f, cy = 290.0f;
-    ui_round_rect_rot(r, (SDL_FRect){cx - 330.0f + 6.0f, cy - 70.0f + 6.0f, 660.0f, 140.0f}, 16.0f, FLAT, CH_PINK);
-    ui_round_rect_rot(r, (SDL_FRect){cx - 330.0f, cy - 70.0f, 660.0f, 140.0f}, 16.0f, FLAT, CH_INK);
+    ui_panel(r, (SDL_FRect){cx - 330.0f, cy - 70.0f, 660.0f, 140.0f}, 4.0f, ui_alpha(AH_PANEL, 232), UI_NONE, 0.0f);
     static const char *const DOTS[4] = { "", " .", " . .", " . . ." };
     char h[64];
     snprintf(h, sizeof h, "%s%s", head, dots ? DOTS[(int)(time * 3.0f) % 4] : "");
-    text(f, r, FONT_CARD_NAME, cx, cy - 20.0f, ALIGN_CENTER, 1.0f, CH_GOLD, h);
-    text(f, r, FONT_CARD, cx, cy + 24.0f, ALIGN_CENTER, 1.0f, CH_MUTED, body);
+    text(f, r, FONT_CARD_NAME, cx, cy - 20.0f, ALIGN_CENTER, 1.0f, AH_IVORY, h);
+    text(f, r, FONT_CARD, cx, cy + 24.0f, ALIGN_CENTER, 1.0f, AH_MUTED, body);
 }
 
 void library_draw(const Library *l, SDL_Renderer *r, const Font *f, const Sprites *sprites) {
@@ -821,35 +783,36 @@ void library_draw(const Library *l, SDL_Renderer *r, const Font *f, const Sprite
         return;
     }
 
-    /* filtre, tri et compteur, alignés à droite sous le haut de l'écran */
-    float left = 920.0f;
-    char cnt[32];
+    /* titre, filtre / tri et compteur */
+    font_draw(f, r, FONT_AH_TITLE, 32.0f, 20.0f, ALIGN_LEFT, AH_IVORY, "LIBRARY");
+    char cnt[96];
+    ui_upper(FILTER_NAMES[l->filter], cnt, sizeof cnt);
+    snprintf(cnt + strlen(cnt), sizeof cnt - strlen(cnt), "  /  SORT: %s", SORT_NAMES[l->sort]);
+    font_draw(f, r, FONT_CARD_BOLD, 34.0f, 78.0f, ALIGN_LEFT, AH_MUTED, cnt);
     snprintf(cnt, sizeof cnt, "%d / %d", l->shown ? l->sel + 1 : 0, l->shown);
-    draw_pill(r, f, left, 78.0f, cnt, CH_GOLD, &left);
-    char buf[48];
-    snprintf(buf, sizeof buf, "SORT  %s", SORT_NAMES[l->sort]);
-    draw_pill(r, f, left - 8.0f, 78.0f, buf, CH_CYAN, &left);
-    snprintf(buf, sizeof buf, "%s", FILTER_NAMES[l->filter]);
-    draw_pill(r, f, left - 8.0f, 78.0f, buf, l->filter == LIBF_ALL ? CH_CYAN : CH_PINK, &left);
+    font_draw(f, r, FONT_CARD, LIST_X + LIST_W, 78.0f, ALIGN_RIGHT, AH_MUTED, cnt);
+    SDL_SetRenderDrawColor(r, AH_IVORY.r, AH_IVORY.g, AH_IVORY.b, 46);
+    SDL_RenderFillRectF(r, &(SDL_FRect){32.0f, 100.0f, 896.0f, 1.0f});
+    SDL_RenderFillRectF(r, &(SDL_FRect){32.0f, 488.0f, 896.0f, 1.0f});
 
     if (l->shown == 0) {
         draw_message(r, f, "NOTHING HERE", l->filter == LIBF_UPDATE ? "ALL YOUR SONGS ARE UP TO DATE." : "NO SONG MATCHES THIS FILTER.", l->time, false);
     } else {
-        const SDL_Rect clip = { 0, (int)LIST_TOP, SCREEN_W, (int)(ROWS * ROW_H) };
+        const SDL_Rect clip = { (int)LIST_X, (int)LIST_TOP, (int)LIST_W, (int)(ROWS * ROW_H + 18.0f) };
         SDL_RenderSetClipRect(r, &clip);
         int first = (int)floorf(l->scroll);
-        for (int i = first; i <= first + ROWS && i < l->shown; i++) {
+        for (int i = first; i <= first + ROWS + 1 && i < l->shown; i++) {
             if (i < 0) continue;
             draw_row(l, r, f, &l->songs[l->order[i]], LIST_TOP + ((float)i - l->scroll) * ROW_H, i == l->sel);
         }
         SDL_RenderSetClipRect(r, NULL);
 
         if (l->shown > ROWS) {   /* barre de défilement */
-            const float tx = LIST_X + LIST_W + 10.0f, th = ROWS * ROW_H;
-            ui_round_rect_rot(r, (SDL_FRect){tx, LIST_TOP, 6.0f, th}, 3.0f, FLAT, ui_alpha(CH_INK, 170));
-            const float frac = (float)ROWS / (float)l->shown, bh = th * frac < 24.0f ? 24.0f : th * frac;
+            const float tx = LIST_X + LIST_W + 12.0f, th = ROWS * ROW_H;
+            ui_round_rect_rot(r, (SDL_FRect){tx, LIST_TOP, 4.0f, th}, 2.0f, FLAT, ui_alpha(AH_IVORY, 38));
+            const float frac = (float)ROWS / (float)l->shown, bh = th * frac < 28.0f ? 28.0f : th * frac;
             const float pos = l->scroll / (float)(l->shown - ROWS);
-            ui_round_rect_rot(r, (SDL_FRect){tx, LIST_TOP + (th - bh) * (pos < 0 ? 0 : pos > 1 ? 1 : pos), 6.0f, bh}, 3.0f, FLAT, CH_PINK);
+            ui_round_rect_rot(r, (SDL_FRect){tx, LIST_TOP + (th - bh) * (pos < 0 ? 0 : pos > 1 ? 1 : pos), 4.0f, bh}, 2.0f, FLAT, AH_MINT);
         }
         draw_panel(l, r, f, sprites, &l->songs[l->order[l->sel]]);
     }
@@ -860,10 +823,4 @@ void library_draw(const Library *l, SDL_Renderer *r, const Font *f, const Sprite
     hx = ui_button_hint_pop(r, f, sprites, hx, hy, (const Button[]){BTN_TRIANGLE}, 1, "SORT") + 18.0f;
     if (!library_busy(l)) ui_button_hint_pop(r, f, sprites, hx, hy, (const Button[]){BTN_CIRCLE}, 1, "BACK");
 
-    /* légende des pastilles, à droite de la barre d'aide */
-    const float lx = PANEL_X - 24.0f;
-    draw_badge(r, lx, hy, 8.0f, LIB_INSTALLED, 255);
-    text(f, r, FONT_LABEL, lx + 14.0f, hy, ALIGN_LEFT, 1.0f, ui_alpha(CH_WHITE, 170), "IN LIBRARY");
-    draw_badge(r, lx + 134.0f, hy, 8.0f, LIB_UPDATE, 255);
-    text(f, r, FONT_LABEL, lx + 148.0f, hy, ALIGN_LEFT, 1.0f, ui_alpha(CH_WHITE, 170), "UPDATE");
 }
