@@ -13480,6 +13480,52 @@
       "source_sha256": "f059f1a1298813106935d45674776358de62153a1c513705c6345c5ef874ed41"
     },
     {
+      "id": "community-367",
+      "version": 1,
+      "title": "Wherever you are",
+      "artist": "ONE OK ROCK",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=qs4Q4cQxyU4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 272,
+          "bpm": 174.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 387,
+          "bpm": 174.0
+        },
+        {
+          "name": "HARD",
+          "notes": 523,
+          "bpm": 174.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 652,
+          "bpm": 174.0
+        }
+      ],
+      "duration_s": 295.6,
+      "size_bytes": 6741821,
+      "has_video": false,
+      "zip": "songs/community-367-v1.zip",
+      "zip_bytes": 6686401,
+      "sha256": "3ec11041667c39cf7d82b616b64f43d568e11554ac761ab79a88d4dd303e043f",
+      "thumb": "thumbs/community-367-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 367,
+      "local_id": "one_ok_rock_wherever_you_are",
+      "previous_objects": [],
+      "source_sha256": "0ab9d0679604cca60d25cbd44b438ec0da63499f2b99ebd58b4969d7893c942e"
+    },
+    {
       "id": "community-89",
       "version": 1,
       "title": "Who Killed U.N.Owen",
