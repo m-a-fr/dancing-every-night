@@ -9202,6 +9202,52 @@
       "source_sha256": "6dc2ab4c369160be00fb172fb251ab7a637b58c4eea9e3c31459e8574857bb53"
     },
     {
+      "id": "community-377",
+      "version": 1,
+      "title": "oddloop",
+      "artist": "Frederic",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=PCp2iXA1uLE",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 255,
+          "bpm": 172.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 374,
+          "bpm": 172.0
+        },
+        {
+          "name": "HARD",
+          "notes": 528,
+          "bpm": 172.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 633,
+          "bpm": 172.0
+        }
+      ],
+      "duration_s": 262.0,
+      "size_bytes": 5994954,
+      "has_video": false,
+      "zip": "songs/community-377-v1.zip",
+      "zip_bytes": 5961405,
+      "sha256": "4f095c96f106c6ccf65487f38702acc820f72ac195be22fedacea6522a775072",
+      "thumb": "thumbs/community-377-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 377,
+      "local_id": "frederic_oddloop",
+      "previous_objects": [],
+      "source_sha256": "e418eecf5a99f2bd689c9ca06c85a6582869bb8a562d760ad238cac3a310f924"
+    },
+    {
       "id": "community-311",
       "version": 1,
       "title": "Odo",
