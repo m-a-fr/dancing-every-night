@@ -71,7 +71,7 @@
 #define SCRATCH_EDGE        ((SDL_Color){150, 200, 255, 255})
 #define SCRATCH_GROUPS      8       /* motifs (nom ou consigne, puis chevrons) sur le tour */
 #define SCRATCH_NAME        "SCRATCH"      /* le nom de la note... */
-#define SCRATCH_LABEL       "R  OR  L"     /* ...et ce que le joueur doit faire (une gâchette, ou toucher un stick), en alternance */
+/* ...en alternance avec ce que le joueur doit faire (scratch_label, selon le style de symboles) */
 #define SCRATCH_SPIN_SPEED  0.09f   /* rotation du motif, degrés / ms (un tour en 4 s), dans le sens du stick */
 #define NOTE_BUTTON_SPRITE_SCALE 0.68f /* symbole bouton réduit dans le disque, pour ne pas toucher le contour */
 #define NOTE_ARROW_SPRITE_SCALE  0.68f /* flèches au trait : même réduction que les symboles bouton */
@@ -981,13 +981,14 @@ static void draw_results(const RhythmState *rh, SDL_Renderer *r, const Font *fon
 
     res_rect(r, 32.0f, 488.0f, 896.0f, 1.0f, ui_alpha(AH_IVORY, (Uint8)(46.0f * fade)));
     const float hy = SCREEN_H - 26.0f;
-    float x = ui_button_hint_pop(r, font, sprites, 34.0f, hy, (const Button[]){BTN_SELECT}, 1, "RETRY") + 18.0f;
-    ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CIRCLE}, 1, "MENU");
+    float x = ui_button_hint_pop(r, font, sprites, 34.0f, hy, (const Button[]){BTN_CROSS}, 1, "RETRY") + 18.0f;
+    if (rh->has_next) x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_TRIANGLE}, 1, "NEXT SONG") + 18.0f;
+    ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CIRCLE}, 1, "SONGS");
 }
 
 /* Bande scratch centrée sur l'ellipse (rx, ry) : bande bleue + liserés clairs + motif « SCRATCH >> R OR L >> » blanc qui
    tourne dans le sens à donner au stick. s = taille relative de l'anneau (épaisseur et texte suivent). */
-static void draw_scratch_ring(SDL_Renderer *r, const Font *font, float rx, float ry, float s, float time_ms,
+static void draw_scratch_ring(SDL_Renderer *r, const Font *font, const char *label, float rx, float ry, float s, float time_ms,
                               bool ccw, Uint8 alpha) {
     const float dir = ccw ? -1.0f : 1.0f;    /* angles comptés dans le sens horaire */
     float t = SCRATCH_RING_WIDTH * s;
@@ -1006,14 +1007,14 @@ static void draw_scratch_ring(SDL_Renderer *r, const Font *font, float rx, float
     const float deg = 180.0f / PI_F;
     bool show_text = s > 0.45f;                                 /* trop petit au départ : chevrons seuls */
     const float name_deg = show_text ? font_angle_on_ellipse(font, face, rx, ry, text_scale, SCRATCH_NAME) : 0.0f;
-    const float label_deg = show_text ? font_angle_on_ellipse(font, face, rx, ry, text_scale, SCRATCH_LABEL) : 0.0f;
+    const float label_deg = show_text ? font_angle_on_ellipse(font, face, rx, ry, text_scale, label) : 0.0f;
     const float chev_step = h * 0.75f / ((rx + ry) * 0.5f) * deg;       /* écart entre les deux chevrons « >> » */
     for (int g = 0; g < SCRATCH_GROUPS; g++) {
         float a0 = g * group + spin;
         const bool name = g % 2 == 0;   /* « SCRATCH » puis « R OR L », un groupe sur deux */
         const float text_deg = name ? name_deg : label_deg;
         if (show_text)
-            font_draw_on_ellipse(font, r, face, CENTER_X, CENTER_Y, rx, ry, a0, text_scale, white, name ? SCRATCH_NAME : SCRATCH_LABEL);
+            font_draw_on_ellipse(font, r, face, CENTER_X, CENTER_Y, rx, ry, a0, text_scale, white, name ? SCRATCH_NAME : label);
         float mid = a0 + text_deg + (group - text_deg) * 0.5f;   /* « >> » centrés dans la place restante */
         for (int c = 0; c < 2; c++) {
             float a = (mid + (c - 0.5f) * chev_step) / deg;
@@ -1217,7 +1218,8 @@ void rhythm_draw(const RhythmState *rh, SDL_Renderer *r, const Font *font, const
             float fade = (NOTE_FADE_IN_P > 0.0f && p < NOTE_FADE_IN_P) ? p / NOTE_FADE_IN_P : 1.0f;
             if (late > 0.0f) fade = 1.0f - late / SCRATCH_WINDOW_GOOD_MS;   /* dépasse les arcs en s'estompant */
             float s = NOTE_SPAWN_SCALE_RING + (1.0f - NOTE_SPAWN_SCALE_RING) * p;
-            draw_scratch_ring(r, font, ring_rx * s, ring_ry * s, s, rh->song_time_ms, note->scratch_ccw,
+            draw_scratch_ring(r, font, sprites->glyphs == GLYPH_XBOX ? "RB  OR  LB" : sprites->glyphs == GLYPH_KEYS ? sprites->scratch_key
+                              : "R  OR  L", ring_rx * s, ring_ry * s, s, rh->song_time_ms, note->scratch_ccw,
                               (Uint8)(255.0f * fade));
         }
     }
@@ -1412,7 +1414,7 @@ void rhythm_draw(const RhythmState *rh, SDL_Renderer *r, const Font *font, const
         snprintf(title, sizeof title, "%s", rh->chart.title);
         ui_fit_text(font, FONT_CARD, title, 340, fit, sizeof fit);
         (void)night;
-        if (fit[0]) {
+        if (fit[0] && !rh->hide_title) {
             const float tw = (float)font_width(font, FONT_CARD, fit) + 24.0f;
             ui_panel(r, (SDL_FRect){22.0f, 16.0f, tw, 34.0f}, 4.0f, ui_alpha(AH_NIGHT, 199), UI_NONE, 0.0f);
             font_draw(font, r, FONT_CARD, 34.0f, 16.0f + (34.0f - (float)font_cap_height(font, FONT_CARD)) * 0.5f, ALIGN_LEFT, AH_IVORY, fit);

@@ -6,7 +6,6 @@
 #include <string.h>
 
 #define GRID_STEP 48
-#define HINT_ICON 28.0f
 
 SDL_Color ui_alpha(SDL_Color c, Uint8 a) {
     c.a = a;
@@ -74,47 +73,9 @@ SDL_Color ui_difficulty_color(const char *name) {
     return UI_SLATE;
 }
 
-static const char *button_name(Button b) {
-    switch (b) {
-    case BTN_SELECT: return "SELECT";
-    case BTN_START:  return "START";
-    case BTN_L:      return "L";
-    case BTN_R:      return "R";
-    case BTN_SQUARE: return "SQUARE";
-    default:         return "?";
-    }
-}
-
-float ui_button_hint(SDL_Renderer *r, const Font *f, const Sprites *s, float x, float y,
-                     const Button *buttons, int n, const char *label) {
-    for (int i = 0; i < n; i++) {
-        if (sprite_has_icon(buttons[i])) {
-            sprite_draw_icon(s, r, buttons[i], x + HINT_ICON / 2.0f, y, HINT_ICON, 255);
-            x += HINT_ICON + 2.0f;
-        } else {
-            /* pas d'icône dans l'atlas (Select, Start, L, R, Carré) : pastille avec le nom */
-            const char *name = button_name(buttons[i]);
-            float w = (float)font_width(f, FONT_SMALL, name) + 16.0f;
-            ui_panel(r, (SDL_FRect){x, y - 12, w, 24}, 12, UI_SLATE, UI_NONE, 0.0f);
-            font_draw(f, r, FONT_SMALL, x + w / 2, y - font_cap_height(f, FONT_SMALL) / 2.0f, ALIGN_CENTER, UI_NAVY, name);
-            x += w + 2.0f;
-        }
-    }
-    x += 6.0f;
-    font_draw(f, r, FONT_SMALL, x, y - font_cap_height(f, FONT_SMALL) / 2.0f, ALIGN_LEFT, UI_SLATE, label);
-    return x + (float)font_width(f, FONT_SMALL, label);
-}
-
 void ui_approach(float *v, float target, float speed, float dt) {
     *v += (target - *v) * (1.0f - expf(-speed * dt));
     if (fabsf(target - *v) < 0.001f) *v = target;
-}
-
-float ui_button_hint_width(const Font *f, const Button *buttons, int n, const char *label) {
-    float w = 0.0f;
-    for (int i = 0; i < n; i++)
-        w += sprite_has_icon(buttons[i]) ? HINT_ICON + 2.0f : (float)font_width(f, FONT_SMALL, button_name(buttons[i])) + 18.0f;
-    return w + 6.0f + (float)font_width(f, FONT_SMALL, label);
 }
 
 void ui_duotone(SDL_Renderer *r) {
@@ -244,26 +205,66 @@ void ui_fill_rect_rot(SDL_Renderer *r, SDL_FRect rect, FontRot rot, SDL_Color co
 #define PAD_FACE ((SDL_Color){175, 193, 209, 255})
 #define PAD_MARK ((SDL_Color){27, 28, 45, 255})
 
-/* Largeur du bouton dessiné */
-static float pad_width(const Font *f, Button b) {
-    if (b == BTN_SQUARE) return POP_ICON;
-    if (b == BTN_L || b == BTN_R) return 30.0f;   /* gâchettes : plus larges que hautes */
-    return (float)font_width(f, FONT_LABEL, button_name(b)) + 14.0f;
+/* Nom écrit sur le bouton selon le style, NULL s'il est dessiné par son icône (flèches, boutons PlayStation) */
+static const char *button_name(const Sprites *s, Button b) {
+    if (b == BTN_UP || b == BTN_DOWN || b == BTN_LEFT || b == BTN_RIGHT) return NULL;
+    if (s->glyphs == GLYPH_KEYS) return s->menu_key[b];
+    switch (b) {   /* style Xbox : images (sprite_draw_xbox), le nom n'est que le repli */
+    case BTN_SQUARE:   return "";     /* PlayStation : le carré est tracé ici */
+    case BTN_L:        return "L";
+    case BTN_R:        return "R";
+    case BTN_START:    return "START";
+    case BTN_SELECT:   return "SELECT";
+    default:           return NULL;
+    }
+}
+
+/* Bouton dessiné par l'atlas Xbox (hors flèches) */
+static bool xbox_button(const Sprites *s, Button b) {
+    return s->glyphs == GLYPH_XBOX && b != BTN_UP && b != BTN_DOWN && b != BTN_LEFT && b != BTN_RIGHT;
+}
+
+/* Rond (carré PlayStation) */
+static bool round_button(const Sprites *s, Button b) {
+    return s->glyphs == GLYPH_PS && b == BTN_SQUARE;
+}
+
+static float pad_width(const Font *f, const Sprites *s, Button b) {
+    if (xbox_button(s, b)) return b == BTN_L || b == BTN_R ? 28.0f : POP_ICON;
+    const char *name = button_name(s, b);
+    if (!name || round_button(s, b)) return POP_ICON;
+    if (s->glyphs != GLYPH_KEYS && (b == BTN_L || b == BTN_R)) return 30.0f;   /* gâchettes : plus larges que hautes */
+    const float w = (float)font_width(f, FONT_LABEL, name) + 14.0f;
+    return w < POP_ICON ? POP_ICON : w;
 }
 
 /* Bouton dessiné à partir de x, centré sur y */
-static void pad_draw(SDL_Renderer *r, const Font *f, float x, float y, Button b) {
-    const float w = pad_width(f, b);
-    if (b == BTN_SQUARE) {
-        ui_panel(r, (SDL_FRect){x, y - w * 0.5f, w, w}, w * 0.5f, PAD_FACE, UI_NONE, 0.0f);
-        const float c = x + w * 0.5f, h = 5.0f, t = 2.5f;   /* h : demi-côté du carré, t : épaisseur */
-        const SDL_FRect sides[4] = { { c - h, y - h, 2 * h, t }, { c - h, y + h - t, 2 * h, t },
-                                     { c - h, y - h, t, 2 * h }, { c + h - t, y - h, t, 2 * h } };
-        SDL_SetRenderDrawColor(r, PAD_MARK.r, PAD_MARK.g, PAD_MARK.b, 255);
-        SDL_RenderFillRectsF(r, sides, 4);
+static void pad_draw(SDL_Renderer *r, const Font *f, const Sprites *s, float x, float y, Button b) {
+    if (xbox_button(s, b)) {
+        const bool trigger = b == BTN_L || b == BTN_R;   /* LB / RB : plus larges que hauts, dessinés plus grands */
+        sprite_draw_xbox(s, r, b, x + pad_width(f, s, b) * 0.5f, y, trigger ? 28.0f : POP_ICON, 255);
         return;
     }
-    if (b == BTN_L || b == BTN_R) {   /* gâchette : un coin supérieur extérieur très arrondi */
+    const char *name = button_name(s, b);
+    if (!name) {
+        if (b == BTN_UP || b == BTN_DOWN || b == BTN_LEFT || b == BTN_RIGHT) sprite_draw_arrow(s, r, b, x + POP_ICON * 0.5f, y, POP_ICON);
+        else sprite_draw_icon(s, r, b, x + POP_ICON * 0.5f, y, POP_ICON, 255);
+        return;
+    }
+    const float w = pad_width(f, s, b);
+    if (s->glyphs == GLYPH_KEYS) {   /* touche de clavier */
+        ui_panel(r, (SDL_FRect){x, y - 10.0f, w, 20.0f}, 4.0f, PAD_FACE, UI_NONE, 0.0f);
+    } else if (round_button(s, b)) {
+        ui_panel(r, (SDL_FRect){x, y - w * 0.5f, w, w}, w * 0.5f, PAD_FACE, UI_NONE, 0.0f);
+        if (!name[0]) {
+            const float c = x + w * 0.5f, h = 5.0f, t = 2.5f;   /* h : demi-côté du carré, t : épaisseur */
+            const SDL_FRect sides[4] = { { c - h, y - h, 2 * h, t }, { c - h, y + h - t, 2 * h, t },
+                                         { c - h, y - h, t, 2 * h }, { c + h - t, y - h, t, 2 * h } };
+            SDL_SetRenderDrawColor(r, PAD_MARK.r, PAD_MARK.g, PAD_MARK.b, 255);
+            SDL_RenderFillRectsF(r, sides, 4);
+            return;
+        }
+    } else if (b == BTN_L || b == BTN_R) {   /* gâchette : un coin supérieur extérieur très arrondi */
         const float top = y - 9.0f, bottom = y + 9.0f, big = 11.0f, small = 3.0f;
         const float tl = b == BTN_L ? big : small, tr = b == BTN_R ? big : small;
         const float corners[4][3] = { { x + tl, top + tl, tl }, { x + w - tr, top + tr, tr },
@@ -279,20 +280,21 @@ static void pad_draw(SDL_Renderer *r, const Font *f, float x, float y, Button b)
     } else {
         ui_panel(r, (SDL_FRect){x, y - 9.0f, w, 18.0f}, 9.0f, PAD_FACE, UI_NONE, 0.0f);
     }
-    font_draw(f, r, FONT_LABEL, x + w * 0.5f, y - (float)font_cap_height(f, FONT_LABEL) * 0.5f, ALIGN_CENTER, PAD_MARK,
-              button_name(b));
+    if (s->glyphs == GLYPH_KEYS) font_draw_centered(f, r, FONT_LABEL, x + w * 0.5f, y, 1.0f, PAD_MARK, name);
+    else font_draw(f, r, FONT_LABEL, x + w * 0.5f, y - (float)font_cap_height(f, FONT_LABEL) * 0.5f, ALIGN_CENTER, PAD_MARK, name);
+}
+
+void ui_menu_button(SDL_Renderer *r, const Font *f, const Sprites *s, float cx, float cy, Button b, float size) {
+    if (s->glyphs == GLYPH_XBOX && sprite_draw_xbox(s, r, b, cx, cy, size, 255)) return;
+    if (!button_name(s, b)) sprite_draw_icon(s, r, b, cx, cy, size, 255);
+    else pad_draw(r, f, s, cx - pad_width(f, s, b) * 0.5f, cy, b);
 }
 
 float ui_button_hint_pop(SDL_Renderer *r, const Font *f, const Sprites *s, float x, float y,
                          const Button *buttons, int n, const char *label) {
     for (int i = 0; i < n; i++) {
-        if (sprite_has_icon(buttons[i])) {
-            sprite_draw_icon(s, r, buttons[i], x + POP_ICON / 2.0f, y, POP_ICON, 255);
-            x += POP_ICON + 2.0f;
-        } else {
-            pad_draw(r, f, x, y, buttons[i]);
-            x += pad_width(f, buttons[i]) + 2.0f;
-        }
+        pad_draw(r, f, s, x, y, buttons[i]);
+        x += pad_width(f, s, buttons[i]) + 2.0f;
     }
     x += 4.0f;
     font_draw(f, r, FONT_LABEL, x, y - font_cap_height(f, FONT_LABEL) / 2.0f, ALIGN_LEFT, CH_WHITE, label);
@@ -359,10 +361,10 @@ void ui_upper(const char *in, char *out, size_t size) {
     out[n] = '\0';
 }
 
-float ui_button_hint_pop_width(const Font *f, const Button *buttons, int n, const char *label) {
+float ui_button_hint_pop_width(const Font *f, const Sprites *s, const Button *buttons, int n, const char *label) {
     float w = 0.0f;
     for (int i = 0; i < n; i++) {
-        w += (sprite_has_icon(buttons[i]) ? POP_ICON : pad_width(f, buttons[i])) + 2.0f;
+        w += pad_width(f, s, buttons[i]) + 2.0f;
     }
     return w + 4.0f + (float)font_width(f, FONT_LABEL, label);
 }

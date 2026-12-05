@@ -27,7 +27,7 @@ static inline Sint16 clamp16(int v) { return (Sint16)(v > 32767 ? 32767 : v < -3
 void sfx_mix(Sfx *s, Sint16 *out, int frames) {
     /* La voix de l'accueil passe au-dessus de la musique : celle-ci baisse (en fondu) tant qu'elle parle */
     bool talking = false;
-    for (int v = 0; v < SFX_VOICES; v++) if (s->voices[v].id == SFX_VOICE_TITLE) talking = true;
+    for (int v = 0; v < SFX_VOICES; v++) if (s->voices[v].id == SFX_VOICE_TITLE && s->user_voice > 0.0f) talking = true;
     const float duck_target = talking ? SFX_DUCK_GAIN : 1.0f;
     const float duck_step = 1.0f / ((float)s->freq * SFX_DUCK_FADE_S);
     /* Musique de fond : décodée en continu, boucle au début du fichier. Gain en fondu vers la cible. */
@@ -47,7 +47,7 @@ void sfx_mix(Sfx *s, Sint16 *out, int frames) {
                 else if (s->bgm_gain > s->bgm_target) { s->bgm_gain -= step; if (s->bgm_gain < s->bgm_target) s->bgm_gain = s->bgm_target; }
                 if (s->duck < duck_target) { s->duck += duck_step; if (s->duck > duck_target) s->duck = duck_target; }
                 else if (s->duck > duck_target) { s->duck -= duck_step; if (s->duck < duck_target) s->duck = duck_target; }
-                float g = s->bgm_gain * s->bgm_vol * s->duck;
+                float g = s->bgm_gain * s->bgm_vol * s->duck * s->user_music;
                 out[(done + i) * 2]     = clamp16(out[(done + i) * 2]     + (int)(buf[i * 2] * g));
                 out[(done + i) * 2 + 1] = clamp16(out[(done + i) * 2 + 1] + (int)(buf[i * 2 + 1] * g));
             }
@@ -62,8 +62,9 @@ void sfx_mix(Sfx *s, Sint16 *out, int frames) {
         const Sint16 *pcm = s->pcm[vc->id];
         int n = s->len[vc->id] - vc->pos;
         if (n > frames) n = frames;
+        const float vol = s->sfx_vol * (vc->id >= SFX_VOICE_TITLE ? s->user_voice : s->user_sfx);   /* voix : en fin de liste */
         for (int i = 0; i < n; i++) {
-            int m = (int)(pcm[vc->pos + i] * s->sfx_vol);
+            int m = (int)(pcm[vc->pos + i] * vol);
             out[i * 2]     = clamp16(out[i * 2] + m);
             out[i * 2 + 1] = clamp16(out[i * 2 + 1] + m);
         }
@@ -79,6 +80,7 @@ void sfx_init(Sfx *s) {
     s->bgm_vol = 0.6f;
     s->bgm_target = 1.0f;
     s->duck = 1.0f;
+    s->user_music = s->user_sfx = s->user_voice = 1.0f;
     for (int v = 0; v < SFX_VOICES; v++) s->voices[v].id = -1;
     for (int i = 0; i < SFX_COUNT; i++) {
         char rel[64], path[192];
@@ -168,6 +170,15 @@ void sfx_bgm_load(Sfx *s, const char *path) {
         }
     }
     s->bgm_gain = 0.0f;
+    if (s->dev) SDL_UnlockAudioDevice(s->dev);
+}
+
+void sfx_set_volumes(Sfx *s, int music, int effects, int voice) {
+    if (s->dev) SDL_LockAudioDevice(s->dev);
+    /* courbe au carré : les pas s'entendent à peu près réguliers */
+    s->user_music = (float)(music * music) / 100.0f;
+    s->user_sfx = (float)(effects * effects) / 100.0f;
+    s->user_voice = (float)(voice * voice) / 100.0f;
     if (s->dev) SDL_UnlockAudioDevice(s->dev);
 }
 

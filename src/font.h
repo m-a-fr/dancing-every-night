@@ -60,6 +60,12 @@ bool font_init(Font *f, SDL_Renderer *r);
 void font_shutdown(Font *f);
 int  font_width(const Font *f, FontFace face, const char *text);
 int  font_cap_height(const Font *f, FontFace face);
+/* Rectangle réellement dessiné par `text` à l'échelle 1, relatif au crayon (bord gauche, haut des majuscules) ;
+   false si rien n'est visible */
+bool font_ink_box(const Font *f, FontFace face, const char *text, SDL_FRect *box);
+/* Centre le dessin des lettres (et non la hauteur des majuscules) sur (cx, cy) : pour un caractère dans une pastille */
+void font_draw_centered(const Font *f, SDL_Renderer *r, FontFace face, float cx, float cy, float scale, SDL_Color color,
+                        const char *text);
 /* y = haut des majuscules ; x selon align (bord gauche, centre ou bord droit) */
 void font_draw(const Font *f, SDL_Renderer *r, FontFace face, float x, float y, TextAlign align,
                SDL_Color color, const char *text);

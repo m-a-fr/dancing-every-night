@@ -4,6 +4,8 @@
 /* Réglages du joueur, gardés d'une session à l'autre dans SAVE_DIR "settings.txt" (une ligne « CLÉ valeur » par
    réglage ; les clés inconnues sont ignorées, les absentes gardent leur valeur par défaut). */
 
+#include "input.h"
+
 #define SETTINGS_OFFSET_MIN  -300
 #define SETTINGS_OFFSET_MAX   300
 
@@ -13,6 +15,9 @@ typedef struct {
     int note_style;        /* style des notes : 0 = disque sombre à symbole, 1 = orbe, 2 = orbe à symbole, 3 = verre (essai « After Hours ») */
     int song_sort;         /* ordre de la liste des chansons (MenuSort) */
     int tutorial_seen;     /* HOW TO PLAY déjà montré (ou passé) */
+    int music_vol, sfx_vol, voice_vol;   /* 0 (coupé) .. 10 */
+    int button_style;      /* symboles (desktop) : 0 = automatique, 1 = PlayStation, 2 = Xbox, 3 = clavier */
+    int keys[KEY_ACTION_COUNT];   /* touches de jeu au clavier (SDL_Scancode) */
 } Settings;
 
 /* Vita : au premier lancement d'une version qui a changé de dossier de sauvegarde, recopie les réglages et

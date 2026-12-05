@@ -39,6 +39,8 @@ typedef struct {
     int       len[SFX_COUNT];
     float     sfx_vol;           /* 0..1 */
     float     bgm_vol;           /* 0..1 */
+    /* Réglages du joueur, 0..1 : musique (menu, extraits, chansons), bruitages, voix de l'hôtesse */
+    float     user_music, user_sfx, user_voice;
     /* Lus par le callback (thread audio) : modifiés sous SDL_LockAudioDevice */
     SfxVoice  voices[SFX_VOICES];
     struct stb_vorbis *bgm;      /* NULL = pas de musique */
@@ -63,6 +65,8 @@ void sfx_mix(Sfx *s, Sint16 *out, int frames);
 void sfx_play(Sfx *s, SfxId id);
 /* Musique de fond en boucle (fichier OGG 44100 Hz, NULL ou "" = aucune). Même chemin = rien à faire. */
 void sfx_bgm_load(Sfx *s, const char *path);
+/* Réglages de volume du joueur, de 0 (coupé) à 10 */
+void sfx_set_volumes(Sfx *s, int music, int effects, int voice);
 /* Volume cible de la musique (0..1) : le gain y glisse en ~0,5 s (baisse pendant l'aperçu d'une chanson) */
 void sfx_bgm_target(Sfx *s, float target);
 

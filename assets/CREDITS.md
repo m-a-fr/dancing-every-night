@@ -34,6 +34,10 @@ them free of charge, with the song file included. The song files may not be redi
 - Orbitron — The Orbitron Project Authors (The League of Moveable Type)
 - Rajdhani — Indian Type Foundry
 
+## Button icons
+
+Xbox button icons from "Input Prompts" by Kenney (https://kenney.nl/assets/input-prompts), CC0.
+
 ## Third-party code
 
 - SDL2 — zlib licence — https://libsdl.org

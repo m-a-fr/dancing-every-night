@@ -2,9 +2,12 @@
 #include "config.h"
 #include "files.h"
 #include <stdio.h>
+#include <string.h>
 
 
 #define SETTINGS_FILE SAVE_DIR "settings.txt"
+
+static const char *const KEY_NAMES[KEY_ACTION_COUNT] = { "UP", "LEFT", "DOWN", "TRIANGLE", "CIRCLE", "CROSS", "SCRATCH" };
 
 int settings_clamp_offset(int ms) {
     return ms < SETTINGS_OFFSET_MIN ? SETTINGS_OFFSET_MIN : ms > SETTINGS_OFFSET_MAX ? SETTINGS_OFFSET_MAX : ms;
@@ -41,15 +44,25 @@ void settings_migrate_legacy(void) {
 }
 
 void settings_load(Settings *s) {
-    *s = (Settings){ .audio_offset_ms = 0, .update_check = 1, .note_style = 1 };
+    *s = (Settings){ .audio_offset_ms = 0, .update_check = 1, .note_style = 1, .music_vol = 10, .sfx_vol = 10, .voice_vol = 10 };
+    for (int i = 0; i < KEY_ACTION_COUNT; i++) s->keys[i] = input_default_key((KeyAction)i);
     FILE *f = fopen(SETTINGS_FILE, "r");
     if (!f) return;
     char line[128];
     int v;
+    char name[16];
     while (fgets(line, sizeof line, f))
     {
-        if (sscanf(line, "AUDIO_OFFSET_MS %d", &v) == 1) s->audio_offset_ms = settings_clamp_offset(v);
+        if (sscanf(line, "KEY_%15s %d", name, &v) == 2) {
+            for (int i = 0; i < KEY_ACTION_COUNT; i++)
+                if (!strcmp(name, KEY_NAMES[i]) && v > 0 && v < 512 && !input_key_reserved(v)) s->keys[i] = v;
+        }
+        else if (sscanf(line, "BUTTON_STYLE %d", &v) == 1) s->button_style = v < 0 || v > 3 ? 0 : v;
+        else if (sscanf(line, "AUDIO_OFFSET_MS %d", &v) == 1) s->audio_offset_ms = settings_clamp_offset(v);
         else if (sscanf(line, "UPDATE_CHECK %d", &v) == 1) s->update_check = v != 0;
+        else if (sscanf(line, "MUSIC_VOL %d", &v) == 1) s->music_vol = v < 0 ? 0 : v > 10 ? 10 : v;
+        else if (sscanf(line, "SFX_VOL %d", &v) == 1) s->sfx_vol = v < 0 ? 0 : v > 10 ? 10 : v;
+        else if (sscanf(line, "VOICE_VOL %d", &v) == 1) s->voice_vol = v < 0 ? 0 : v > 10 ? 10 : v;
         else if (sscanf(line, "TUTORIAL_SEEN %d", &v) == 1) s->tutorial_seen = v != 0;
         else if (sscanf(line, "SONG_SORT %d", &v) == 1) s->song_sort = v < 0 || v > 3 ? 0 : v;
         else if (sscanf(line, "NOTE_STYLE %d", &v) == 1) s->note_style = v < 0 ? 0 : v > 3 ? 3 : v;
@@ -63,5 +76,8 @@ void settings_save(const Settings *s) {
     if (!f) { fprintf(stderr, "settings: impossible d'écrire %s\n", SETTINGS_FILE); return; }
     fprintf(f, "AUDIO_OFFSET_MS %d\nUPDATE_CHECK %d\nNOTE_STYLE %d\nSONG_SORT %d\nTUTORIAL_SEEN %d\n", s->audio_offset_ms, s->update_check ? 1 : 0, s->note_style, s->song_sort,
             s->tutorial_seen);
+    fprintf(f, "MUSIC_VOL %d\nSFX_VOL %d\nVOICE_VOL %d\n", s->music_vol, s->sfx_vol, s->voice_vol);
+    fprintf(f, "BUTTON_STYLE %d\n", s->button_style);
+    for (int i = 0; i < KEY_ACTION_COUNT; i++) fprintf(f, "KEY_%s %d\n", KEY_NAMES[i], s->keys[i]);
     fclose(f);
 }

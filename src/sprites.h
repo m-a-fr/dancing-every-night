@@ -3,12 +3,17 @@
 #include <stdbool.h>
 #include "sdl.h"
 #include "input.h"
+#include "font.h"
 
 /* Sprites des cibles et des notes : atlas assets/ui/pad_icons.png (+ _64 et _32, mêmes icônes plus petites),
    générés par tools/svg2atlas.py depuis art/pad_icons/. Ligne 0 = cibles, ligne 1 = notes,
    colonnes = lanes (TRIANGLE, CIRCLE, CROSS, UP, LEFT, DOWN). */
 /* Deux néons : turquoise pour la croix directionnelle (arc gauche), magenta pour les boutons face
    (arc droit), pour distinguer les deux côtés d'un coup d'œil. */
+/* Symboles des boutons : PlayStation (les images), Xbox (lettres sur les boutons de droite) ou clavier (la touche de
+   chaque lane ; les aides montrent les touches de menu) */
+typedef enum { GLYPH_PS, GLYPH_XBOX, GLYPH_KEYS } GlyphStyle;
+
 typedef enum { NEON_TEAL, NEON_MAGENTA, NEON_COLOR_COUNT } NeonColor;
 
 typedef struct {
@@ -18,6 +23,12 @@ typedef struct {
     SDL_Texture *note_border;   /* contour des notes, bords lissés (blanc, teinté au dessin) */
     SDL_Texture *arc[2];        /* arcs « Cascade pop » (0 = gauche, 1 = droite), générés par sprites_build_arcs */
     SDL_FRect    arc_dst[2];    /* leur place à l'écran (1 texel = 1 px) */
+    SDL_Texture *xbox[3];       /* symboles Xbox (xbox_icons*.png, tools/xbox_atlas.py) */
+    GlyphStyle glyphs;          /* choisi par le jeu à chaque image (sprites_set_glyphs) */
+    const Font *font;           /* pour les lettres des symboles */
+    char lane_key[BTN_COUNT][16];   /* GLYPH_KEYS : touche de jeu de chaque lane */
+    char menu_key[BTN_COUNT][16];   /* GLYPH_KEYS : touche de menu de chaque bouton */
+    char scratch_key[16];
 } Sprites;
 
 /* Disque de fond des notes (px écran, taille finale) : isole le symbole de la traîne et des liaisons */
@@ -57,6 +68,18 @@ bool sprites_build_arcs(Sprites *s, SDL_Renderer *r, float left_cx, float right_
 bool sprites_build_big_arcs(Sprites *s, SDL_Renderer *r, float cx, float cy, float radius);
 void sprite_draw_arcs(const Sprites *s, SDL_Renderer *r);
 void sprites_shutdown(Sprites *s);
+/* keys : touches de jeu (Settings.keys) ; pause : en pause, la touche de Start est Échap */
+void sprites_set_glyphs(Sprites *s, GlyphStyle style, const Font *font, const int keys[KEY_ACTION_COUNT], bool pause);
+/* Bouton Xbox (A, B, X, Y, L, R, Start, Select) centré en (cx, cy), `size` = diamètre ; false si ce bouton n'a pas
+   d'image */
+bool sprite_draw_xbox(const Sprites *s, SDL_Renderer *r, Button b, float cx, float cy, float size, Uint8 alpha);
+/* Flèche d'une aide de menu : toujours l'image, même au clavier (ce sont les flèches qui naviguent) */
+void sprite_draw_arrow(const Sprites *s, SDL_Renderer *r, Button b, float cx, float cy, float size);
+/* Texte du symbole d'une lane, NULL s'il reste une image */
+const char *sprite_lane_text(const Sprites *s, Button b);
+/* Texte centré en (cx, cy), réduit pour tenir dans maxw x maxh (capitales) ; la ponctuation basse est recentrée */
+void sprite_draw_letter(const Sprites *s, SDL_Renderer *r, const char *text, float cx, float cy, float maxw, float maxh,
+                        SDL_Color c);
 /* alpha : 255 = opaque */
 void sprite_draw_target(const Sprites *s, SDL_Renderer *r, Button lane, float cx, float cy, Uint8 alpha);
 /* Liseré néon turquoise autour d'une cible (à dessiner avant la cible). boost > 0 : surbrillance

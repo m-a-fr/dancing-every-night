@@ -47,7 +47,7 @@ static bool screenshot_due(SDL_Renderer *ren, int frame) {
 /* Outil de dev (desktop) : VITAGAME_KEYS="30:CROSS,60:DOWN,90:L" simule un appui sur le bouton donné à
    l'image donnée (numérotée comme VITAGAME_SHOT_FRAME). Sert à atteindre un écran ou à tester un parcours de
    menu sans manette, en combinaison avec VITAGAME_SHOT. Boutons : UP DOWN LEFT RIGHT CROSS CIRCLE SQUARE
-   TRIANGLE L R START SELECT. */
+   TRIANGLE L R START SELECT, et KEY_<nom SDL> pour une touche brute (écran KEYBOARD). */
 static void inject_keys(Input *in, int frame) {
     static const struct { const char *name; Button b; } NAMES[] = {
         {"UP", BTN_UP}, {"DOWN", BTN_DOWN}, {"LEFT", BTN_LEFT}, {"RIGHT", BTN_RIGHT},
@@ -62,6 +62,11 @@ static void inject_keys(Input *in, int frame) {
         if (end == p || *end != ':') break;
         const char *name = end + 1;
         size_t len = strcspn(name, ",");
+        if ((int)f == frame && len > 4 && strncmp(name, "KEY_", 4) == 0) {   /* touche du clavier, ex. KEY_G */
+            char key[32];
+            snprintf(key, sizeof key, "%.*s", (int)len - 4, name + 4);
+            in->key = SDL_GetScancodeFromName(key);
+        }
         if ((int)f == frame)
             for (size_t i = 0; i < sizeof NAMES / sizeof NAMES[0]; i++)
                 if (strlen(NAMES[i].name) == len && strncmp(NAMES[i].name, name, len) == 0)
@@ -162,6 +167,7 @@ int main(int argc, char *argv[]) {
 #endif
     input_init();
     Input in = {0};
+    in.keyboard = input_starts_on_keyboard();
     Game game;
     /* Desktop : ./vitagame [chemin/vers/carte.chart] */
     game_init(&game, ren, argc > 1 ? argv[1] : NULL);
@@ -190,6 +196,7 @@ int main(int argc, char *argv[]) {
         if (dt > MAX_DT) dt = MAX_DT;
 
         perf_frame_begin();
+        game_input_config(&game, &in);
         input_poll(&in, dt);
         perf_toggle_input(&perf, in.held[BTN_L], in.held[BTN_R], dt);
 #ifndef __vita__

@@ -150,6 +150,26 @@ int font_width(const Font *f, FontFace face, const char *text) {
     return w;
 }
 
+bool font_ink_box(const Font *f, FontFace face, const char *text, SDL_FRect *box) {
+    if (!f->glyphs) return false;
+    float x = 0.0f, x0 = 1e9f, y0 = 1e9f, x1 = -1e9f, y1 = -1e9f;
+    for (const char *p = text; *p;) {
+        const FontGlyph *g = find_glyph(f, face, next_codepoint(&p));
+        if (!g) continue;
+        const GlyphRect *gr = &g->sharp;
+        if (gr->w > 0) {
+            if (x + gr->xoff < x0) x0 = x + gr->xoff;
+            if (gr->yoff < y0) y0 = gr->yoff;
+            if (x + gr->xoff + gr->w > x1) x1 = x + gr->xoff + gr->w;
+            if (gr->yoff + gr->h > y1) y1 = gr->yoff + gr->h;
+        }
+        x += g->advance;
+    }
+    if (x1 < x0) return false;
+    *box = (SDL_FRect){ x0, y0, x1 - x0, y1 - y0 };
+    return true;
+}
+
 int font_cap_height(const Font *f, FontFace face) {
     return f->faces[face].cap_height;
 }
@@ -201,6 +221,16 @@ void font_draw_ex(const Font *f, SDL_Renderer *r, FontFace face, float x, float 
 void font_draw(const Font *f, SDL_Renderer *r, FontFace face, float x, float y, TextAlign align,
                SDL_Color color, const char *text) {
     font_draw_ex(f, r, face, x, y, align, 1.0f, color, (SDL_Color){0, 0, 0, 0}, text);
+}
+
+void font_draw_centered(const Font *f, SDL_Renderer *r, FontFace face, float cx, float cy, float scale, SDL_Color color,
+                        const char *text) {
+    SDL_FRect b;
+    if (!font_ink_box(f, face, text, &b)) return;
+    const float half_cap = f->faces[face].cap_height * 0.5f;
+    float x = cx - (b.x + b.w * 0.5f) * scale, top = cy - (b.y + b.h * 0.5f) * scale;
+    if (scale == 1.0f) { x = floorf(x + 0.5f); top = floorf(top + 0.5f); }
+    font_draw_ex(f, r, face, x, top - half_cap + half_cap * scale, ALIGN_LEFT, scale, color, (SDL_Color){0, 0, 0, 0}, text);
 }
 
 void font_draw_glow(const Font *f, SDL_Renderer *r, FontFace face, float x, float y, TextAlign align,

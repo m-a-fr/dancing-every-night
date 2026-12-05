@@ -112,6 +112,10 @@ static void preview_music(Preview *p, Uint8 *stream, int len) {
 static void SDLCALL preview_callback(void *userdata, Uint8 *stream, int len) {
     Preview *p = userdata;
     preview_music(p, stream, len);
+    if (p->sfx && p->sfx->user_music < 1.0f) {   /* réglage de volume de la musique */
+        Sint16 *s = (Sint16 *)stream;
+        for (int i = 0; i < len / (int)sizeof(Sint16); i++) s[i] = (Sint16)((float)s[i] * p->sfx->user_music);
+    }
     if (p->sfx) sfx_mix(p->sfx, (Sint16 *)stream, len / (int)(2 * sizeof(Sint16)));
 }
 

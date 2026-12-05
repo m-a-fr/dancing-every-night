@@ -80,15 +80,10 @@ void ui_format_score(int score, char *out, size_t out_size);
 /* Couleur d'une difficulté : EASY turquoise, NORMAL lavande, HARD corail, EXPERT magenta, autres gris-bleu */
 SDL_Color ui_difficulty_color(const char *name);
 
-/* Aide de boutons : icônes (n boutons) puis libellé, à partir de x ; y = centre vertical.
-   Retourne la position x de fin (pour enchaîner plusieurs aides). */
-float ui_button_hint(SDL_Renderer *r, const Font *f, const Sprites *s, float x, float y,
-                     const Button *buttons, int n, const char *label);
-
-/* Largeur qu'occuperait ui_button_hint (pour aligner une aide à droite) */
-float ui_button_hint_width(const Font *f, const Button *buttons, int n, const char *label);
-
-/* Aide de boutons « Cascade pop » (icônes 22 px, libellé FONT_LABEL blanc) ; même usage que ui_button_hint */
+/* Aide de boutons « Cascade pop » (icônes 22 px, libellé FONT_LABEL blanc), selon le style de symboles de `s` ;
+   renvoie le x qui suit */
+/* Un bouton de menu seul, centré en (cx, cy) */
+void ui_menu_button(SDL_Renderer *r, const Font *f, const Sprites *s, float cx, float cy, Button b, float size);
 float ui_button_hint_pop(SDL_Renderer *r, const Font *f, const Sprites *s, float x, float y,
                          const Button *buttons, int n, const char *label);
 
@@ -105,7 +100,7 @@ void ui_pop_text(SDL_Renderer *r, const Font *f, FontFace face, float cx, float 
                  float angle_deg, float skew_deg, SDL_Color fill, SDL_Color ink, SDL_Color shadow, float sdx, float sdy,
                  const char *text);
 /* Largeur qu'occuperait ui_button_hint_pop (pour aligner une aide à droite) */
-float ui_button_hint_pop_width(const Font *f, const Button *buttons, int n, const char *label);
+float ui_button_hint_pop_width(const Font *f, const Sprites *s, const Button *buttons, int n, const char *label);
 /* Rectangle arrondi plein, tourné selon rot (tracking et skew ignorés), en un seul dessin */
 void ui_round_rect_rot(SDL_Renderer *r, SDL_FRect rect, float radius, FontRot rot, SDL_Color c);
 /* Éclaboussure anguleuse : polygone pts (fractions 0..1 de rect, comme un clip-path CSS), tourné, un seul dessin */

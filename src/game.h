@@ -16,10 +16,11 @@
 #include "update.h"
 #include "calib.h"
 #include "library.h"
+#include "keys.h"
 
 /* Titre -> menu principal (SONGS / LIBRARY / OPTIONS / QUIT) -> sélection de chanson (SCREEN_MENU) -> jeu ;
    OPTIONS -> calibration */
-typedef enum { SCREEN_TITLE, SCREEN_MAIN, SCREEN_MENU, SCREEN_LIBRARY, SCREEN_OPTIONS, SCREEN_CALIB, SCREEN_HOWTO, SCREEN_PLAY } Screen;
+typedef enum { SCREEN_TITLE, SCREEN_MAIN, SCREEN_MENU, SCREEN_LIBRARY, SCREEN_OPTIONS, SCREEN_CALIB, SCREEN_HOWTO, SCREEN_KEYS, SCREEN_PLAY } Screen;
 
 /* Tout l'état du jeu vit ici. Pas de variables globales dans la logique de jeu. */
 typedef struct {
@@ -68,13 +69,18 @@ typedef struct {
     float       opt_cursor;
     int         howto_page;       /* HOW TO PLAY (howto.h) */
     Screen      howto_return, calib_return;   /* écran retrouvé en sortant */
+    char         next_path[CHART_PATH];   /* chanson suivante de la liste (résultats), vide = aucune */
     bool         songs_dirty;     /* chanson installée en arrière-plan : liste à relire dès que possible */
+    KeyConfig   keyconfig;        /* écran OPTIONS > KEYBOARD (desktop) */
+    bool        keyboard;         /* dernier appui au clavier : affiche le rappel des touches */
     Calib       calib;            /* écran de calibration (périphérique audio ouvert seulement sur cet écran) */
 } Game;
 
 /* chart_path : NULL = ouvre le menu ; sinon lance directement cette carte (desktop : ./vitagame carte.chart) */
 void game_init(Game *g, SDL_Renderer *r, const char *chart_path);
 void game_shutdown(Game *g);
+/* Avant chaque lecture : contexte (menu, pause, jeu) et touches choisies */
+void game_input_config(const Game *g, Input *in);
 void game_update(Game *g, const Input *in, float dt);
 void game_draw(const Game *g, SDL_Renderer *r);
 

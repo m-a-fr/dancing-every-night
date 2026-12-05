@@ -20,8 +20,24 @@ enum { PAUSE_RESUME, PAUSE_RESTART, PAUSE_MENU, PAUSE_OPTIONS };
 static const char *PAUSE_LABELS[PAUSE_OPTIONS] = { "RESUME", "RESTART", "SONG SELECT" };
 enum { MAIN_BEATMAPS, MAIN_LIBRARY, MAIN_OPTIONS, MAIN_QUIT, MAIN_COUNT };
 static const char *MAIN_LABELS[MAIN_COUNT] = { "SONGS", "LIBRARY", "OPTIONS", "QUIT" };
-enum { OPT_OFFSET, OPT_CALIBRATE, OPT_UPDATES, OPT_NOTES, OPT_HOWTO, OPT_COUNT };
-static const char *OPT_LABELS[OPT_COUNT] = { "AUDIO OFFSET", "CALIBRATE", "UPDATE CHECK", "NOTE STYLE", "HOW TO PLAY" };
+enum { OPT_OFFSET, OPT_CALIBRATE, OPT_MUSIC, OPT_EFFECTS, OPT_VOICE, OPT_UPDATES, OPT_NOTES,
+#ifndef __vita__
+       OPT_BUTTONS, OPT_KEYBOARD,
+#endif
+       OPT_HOWTO, OPT_COUNT };
+static const char *OPT_LABELS[OPT_COUNT] = { "AUDIO OFFSET", "CALIBRATE", "MUSIC", "EFFECTS", "HOSTESS VOICE", "UPDATE CHECK", "NOTE STYLE",
+#ifndef __vita__
+    "BUTTON STYLE", "KEYBOARD",
+#endif
+    "HOW TO PLAY" };
+#ifdef __vita__
+#define OPT_STEP 35.0f
+#define OPT_Y0  150.0f
+#else
+#define OPT_STEP 30.0f   /* deux rangées de plus */
+#define OPT_Y0  138.0f
+static const char *BUTTON_STYLE_NAMES[4] = { "AUTO", "PLAYSTATION", "XBOX", "KEYBOARD" };
+#endif
 static const char *NOTE_STYLE_NAMES[4] = { "CLASSIC", "ORB", "ORB + SYMBOL", "GLASS" };
 
 
@@ -64,6 +80,8 @@ static void start_song(Game *g, const char *path, int entry) {
     stop_song(g);
     snprintf(g->load_path, sizeof g->load_path, "%s", path);
     g->entry = entry;
+    const int next = menu_next_entry(&g->menu, entry);   /* retenue avant que le tri « récemment jouées » ne bouge */
+    snprintf(g->next_path, sizeof g->next_path, "%s", next >= 0 ? g->menu.entries[next].path : "");
     menu_mark_played(&g->menu, entry);
     g->load_done = 0;
     g->load_total = 2;
@@ -144,6 +162,7 @@ void game_init(Game *g, SDL_Renderer *r, const char *chart_path) {
     hostess_init(&g->host, r);
     splash_show(&splash, r, 0.75f);
     sfx_init(&g->sfx);
+    sfx_set_volumes(&g->sfx, g->settings.music_vol, g->settings.sfx_vol, g->settings.voice_vol);
     g->entry = -1;
     g->menu.preview.sfx = &g->sfx;
     if (chart_path) {
@@ -238,7 +257,11 @@ static void update_play(Game *g, const Input *in, float dt) {
     const float before = g->restart_hold;
     g->restart_hold = restart_held ? before + dt : 0.0f;
     if (!finished) held_in.pressed[BTN_SELECT] = before < HOLD_CONFIRM_S && g->restart_hold >= HOLD_CONFIRM_S;
-    else if (g->rhythm.results_ms < RESULTS_LOCK_MS) held_in.pressed[BTN_SELECT] = held_in.pressed[BTN_CIRCLE] = false;
+    else {   /* résultats : Croix = rejouer, Triangle = chanson suivante, Rond = liste */
+        const bool open = g->rhythm.results_ms >= RESULTS_LOCK_MS;
+        held_in.pressed[BTN_SELECT] = open && in->pressed[BTN_CROSS];   /* même chemin que la relance en jeu */
+        if (!open) held_in.pressed[BTN_CIRCLE] = held_in.pressed[BTN_TRIANGLE] = false;
+    }
     in = &held_in;
 
     background_update(&g->background, dt); /* fondus + téléversement de l'image vidéo, même en pause */
@@ -248,6 +271,18 @@ static void update_play(Game *g, const Input *in, float dt) {
         stop_song(g);
         go_menu(g);
         return;
+    }
+
+    if (finished && in->pressed[BTN_TRIANGLE] && g->next_path[0]) {
+        char path[CHART_PATH];
+        snprintf(path, sizeof path, "%s", g->next_path);
+        const int next = menu_find_entry(&g->menu, path);
+        if (next >= 0) {
+            menu_select_entry(&g->menu, next);   /* la liste suit, pour le retour */
+            sfx_play(&g->sfx, SFX_START);
+            start_song(g, path, next);
+            return;
+        }
     }
 
     if (g->paused) { update_pause_menu(g, in, dt); return; }
@@ -303,6 +338,7 @@ static void update_play(Game *g, const Input *in, float dt) {
         audio_fade_out(&g->audio, MUSIC_FADE_MS);   /* fin du morceau : la musique s'éteint sous les résultats */
         const int medals = (g->rhythm.combo_breaks == 0 ? MEDAL_FULL_COMBO : 0)
                          | (g->rhythm.judgment_count[JUDGE_GOOD] == 0 && g->rhythm.judgment_count[JUDGE_MISS] == 0 ? MEDAL_ALL_PERFECT : 0);
+        g->rhythm.has_next = g->next_path[0] != '\0';
         g->new_best = menu_record_result(&g->menu, g->entry, g->rhythm.score, rhythm_rank(&g->rhythm), medals);
     }
 }
@@ -431,6 +467,17 @@ static void update_options(Game *g, const Input *in, float dt) {
             sfx_play(&g->sfx, SFX_DIFFICULTY);
         }
     }
+    if (g->opt_sel >= OPT_MUSIC && g->opt_sel <= OPT_VOICE) {   /* ← → : volume, 0 = coupé */
+        int *vol = g->opt_sel == OPT_MUSIC ? &g->settings.music_vol : g->opt_sel == OPT_EFFECTS ? &g->settings.sfx_vol
+                                                                                             : &g->settings.voice_vol;
+        const int to = *vol + (in->pressed[BTN_RIGHT] ? 1 : 0) - (in->pressed[BTN_LEFT] ? 1 : 0);
+        if (to != *vol && to >= 0 && to <= 10) {
+            *vol = to;
+            sfx_set_volumes(&g->sfx, g->settings.music_vol, g->settings.sfx_vol, g->settings.voice_vol);
+            settings_save(&g->settings);
+            sfx_play(&g->sfx, g->opt_sel == OPT_VOICE ? SFX_VOICE_TITLE : SFX_DIFFICULTY);   /* on entend le réglage */
+        }
+    }
     if (g->opt_sel == OPT_UPDATES && (in->pressed[BTN_CROSS] || in->pressed[BTN_LEFT] || in->pressed[BTN_RIGHT])) {
         g->settings.update_check = !g->settings.update_check;
         settings_save(&g->settings);
@@ -444,9 +491,23 @@ static void update_options(Game *g, const Input *in, float dt) {
         settings_save(&g->settings);
         sfx_play(&g->sfx, SFX_DIFFICULTY);
     }
+#ifndef __vita__
+    if (g->opt_sel == OPT_BUTTONS && (in->pressed[BTN_CROSS] || in->pressed[BTN_LEFT] || in->pressed[BTN_RIGHT])) {
+        g->settings.button_style = (g->settings.button_style + (in->pressed[BTN_LEFT] ? 3 : 1)) % 4;
+        settings_save(&g->settings);
+        sfx_play(&g->sfx, SFX_DIFFICULTY);
+    }
+#endif
     if (in->pressed[BTN_CIRCLE]) { g->screen = SCREEN_MAIN; sfx_play(&g->sfx, SFX_CANCEL); return; }
     if (in->pressed[BTN_CROSS] && g->opt_sel == OPT_CALIBRATE) start_calib(g, SCREEN_OPTIONS);
     else if (in->pressed[BTN_CROSS] && g->opt_sel == OPT_HOWTO) open_howto(g, SCREEN_OPTIONS);
+#ifndef __vita__
+    else if (in->pressed[BTN_CROSS] && g->opt_sel == OPT_KEYBOARD) {
+        g->keyconfig = (KeyConfig){0};
+        g->screen = SCREEN_KEYS;
+        sfx_play(&g->sfx, SFX_CONFIRM);
+    }
+#endif
 }
 
 static void leave_calib(Game *g) {
@@ -482,8 +543,38 @@ static void update_downloads(Game *g) {
     sfx_play(&g->sfx, SFX_START);
 }
 
+void game_input_config(const Game *g, Input *in) {
+    in->mode = g->screen != SCREEN_PLAY || (g->song_loaded && !g->loading && g->rhythm.finished) ? INPUT_MENU
+               : g->paused ? INPUT_PAUSE : INPUT_PLAY;
+    memcpy(in->keys, g->settings.keys, sizeof in->keys);
+}
+
+static void update_keys(Game *g, const Input *in, float dt) {
+    menu_ambient(g, dt);
+    switch (keys_update(&g->keyconfig, &g->settings, in)) {
+    case KEYS_BACK:    g->screen = SCREEN_OPTIONS; sfx_play(&g->sfx, SFX_CANCEL); break;
+    case KEYS_MOVED:   sfx_play(&g->sfx, SFX_CURSOR); break;
+    case KEYS_CONFIRM: sfx_play(&g->sfx, SFX_CONFIRM); break;
+    case KEYS_CHANGED: settings_save(&g->settings); sfx_play(&g->sfx, SFX_DIFFICULTY); break;
+    case KEYS_CANCEL:  sfx_play(&g->sfx, SFX_CANCEL); break;
+    case KEYS_NONE:    break;
+    }
+}
+
 void game_update(Game *g, const Input *in, float dt) {
     g->time += dt;
+    g->keyboard = in->keyboard;
+    {
+        const int pick = g->settings.button_style;
+#ifdef __vita__
+        const GlyphStyle style = GLYPH_PS;
+        (void)pick;
+#else
+        const GlyphStyle style = pick == 1 ? GLYPH_PS : pick == 2 ? GLYPH_XBOX : pick == 3 ? GLYPH_KEYS
+                                 : in->keyboard ? GLYPH_KEYS : in->pad_xbox ? GLYPH_XBOX : GLYPH_PS;
+#endif
+        sprites_set_glyphs(&g->sprites, style, &g->font, g->settings.keys, g->paused);
+    }
     /* Select + Start maintenus : quitter. Start avec Select enfoncé ne fait rien d'autre (ni pause ni reprise). */
     Input all = *in;
     g->quit_hold = in->held[BTN_SELECT] && in->held[BTN_START] ? g->quit_hold + dt : 0.0f;
@@ -491,6 +582,7 @@ void game_update(Game *g, const Input *in, float dt) {
     if (all.held[BTN_SELECT]) all.pressed[BTN_START] = false;
     in = &all;
     update_downloads(g);
+    g->rhythm.hide_title = g->paused;
 
     if (g->screen == SCREEN_TITLE) {
         title_update(&g->title, dt);
@@ -508,6 +600,7 @@ void game_update(Game *g, const Input *in, float dt) {
     if (g->screen == SCREEN_OPTIONS) { update_options(g, in, dt); return; }
     if (g->screen == SCREEN_CALIB)   { update_calib(g, in, dt); return; }
     if (g->screen == SCREEN_HOWTO)   { update_howto(g, in, dt); return; }
+    if (g->screen == SCREEN_KEYS)    { update_keys(g, in, dt); return; }
 
     if (g->screen == SCREEN_MENU) {
         const MenuSel before = { g->menu.tab, g->menu.in_pack, g->menu.pack, g->menu.song, g->menu.diff,
@@ -651,6 +744,8 @@ static void draw_loading(const Game *g, SDL_Renderer *r) {
                   ALIGN_CENTER, AH_NIGHT, up);
     }
 
+    if (g->keyboard) keys_draw_map(&g->settings, r, &g->font, &g->sprites, 58.0f, 300.0f);
+
     /* barre : les étapes réellement terminées ; sous la barre, celle qui est en cours (elle bloque l'affichage) */
     const float bx = 50.0f, bw = 380.0f, bh = 8.0f, by = SCREEN_H - 70.0f;
     const float p = (float)g->load_done / (float)g->load_total;
@@ -665,10 +760,11 @@ static void draw_loading(const Game *g, SDL_Renderer *r) {
    l'autre, `cursor` fractionnaire), chevron à droite. Rangées de 48 px tous les `step` px, la première centrée en y0. */
 static void draw_cascade(const Game *g, SDL_Renderer *r, const char *const *labels, int n, float cursor, float y0, float step,
                          float width) {
+    const float rh = step - 6.0f > 48.0f ? 48.0f : step - 6.0f;   /* hauteur d'une rangée */
     const float x = 40.0f;
     for (int i = 0; i < n; i++)
-        ui_panel(r, (SDL_FRect){x, y0 - 24.0f + (float)i * step, width, 48.0f}, 4.0f, ui_alpha(AH_PANEL, 220), UI_NONE, 0.0f);
-    ui_panel(r, (SDL_FRect){x, y0 - 24.0f + cursor * step, width, 48.0f}, 4.0f, AH_MINT, UI_NONE, 0.0f);
+        ui_panel(r, (SDL_FRect){x, y0 - rh * 0.5f + (float)i * step, width, rh}, 4.0f, ui_alpha(AH_PANEL, 220), UI_NONE, 0.0f);
+    ui_panel(r, (SDL_FRect){x, y0 - rh * 0.5f + cursor * step, width, rh}, 4.0f, AH_MINT, UI_NONE, 0.0f);
     for (int i = 0; i < n; i++) {
         const float k = 1.0f - fabsf((float)i - cursor), cy = y0 + (float)i * step;
         const SDL_Color tc = k > 0.5f ? AH_NIGHT : AH_IVORY, cc = k > 0.5f ? AH_NIGHT : AH_MUTED;
@@ -697,6 +793,8 @@ static void draw_pause(const Game *g, SDL_Renderer *r) {
 
     draw_cascade(g, r, PAUSE_LABELS, PAUSE_OPTIONS, g->pause_cursor, 212.0f, 64.0f, 300.0f);
 
+    if (g->keyboard) keys_draw_map(&g->settings, r, &g->font, &g->sprites, 372.0f, 182.0f);
+
     /* calibration audio : L −10 MS | valeur | +10 MS R */
     font_draw(&g->font, r, FONT_CARD_BOLD, 40.0f, 382.0f, ALIGN_LEFT, AH_MUTED, "AUDIO OFFSET");
     ui_panel(r, (SDL_FRect){40.0f, 404.0f, 300.0f, 44.0f}, 4.0f, ui_alpha(AH_PANEL, 220), UI_NONE, 0.0f);
@@ -714,7 +812,7 @@ static void draw_pause(const Game *g, SDL_Renderer *r) {
     hx = ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_CROSS}, 1, "OK") + 18.0f;
     ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_START}, 1, "RESUME");
     const Button quit[] = { BTN_SELECT, BTN_START };
-    float qw = ui_button_hint_pop_width(&g->font, quit, 2, "HOLD TO QUIT");
+    float qw = ui_button_hint_pop_width(&g->font, &g->sprites, quit, 2, "HOLD TO QUIT");
     ui_panel(r, (SDL_FRect){SCREEN_W - 44.0f - qw, hy - 17.0f, qw + 20.0f, 34.0f}, 4.0f, ui_alpha(AH_NIGHT, 235), UI_NONE, 0.0f);   /* sur l'hôtesse */
     ui_button_hint_pop(r, &g->font, &g->sprites, SCREEN_W - 34.0f - qw, hy, quit, 2, "HOLD TO QUIT");
 }
@@ -797,7 +895,7 @@ static void draw_library(const Game *g, SDL_Renderer *r) {
 static void draw_options(const Game *g, SDL_Renderer *r) {
     draw_menu_backdrop(g, r);
     draw_header(g, r, "OPTIONS");
-    const float y0 = 170.0f, step = 54.0f;   /* cinq rangées au-dessus de l'aide */
+    const float y0 = OPT_Y0, step = OPT_STEP;   /* toutes les rangées au-dessus de l'aide */
     draw_cascade(g, r, OPT_LABELS, OPT_COUNT, g->opt_cursor, y0, step, 520.0f);
 
     /* valeurs, à droite de leur rangée (en encre sur la rangée menthe, en ivoire sinon) */
@@ -807,32 +905,57 @@ static void draw_options(const Game *g, SDL_Renderer *r) {
         snprintf(val, sizeof val, g->opt_sel == OPT_OFFSET ? "<  %+d MS  >" : "%+d MS", g->settings.audio_offset_ms);
         font_draw(&g->font, r, FONT_AH_ROW, vx - 30.0f, y0 - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f, ALIGN_RIGHT,
                   g->opt_sel == OPT_OFFSET ? AH_NIGHT : AH_IVORY, val);
-        font_draw(&g->font, r, FONT_AH_ROW, vx - 30.0f, y0 + 2.0f * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
+        font_draw(&g->font, r, FONT_AH_ROW, vx - 30.0f, y0 + (float)OPT_UPDATES * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
                   ALIGN_RIGHT, g->opt_sel == OPT_UPDATES ? AH_NIGHT : g->settings.update_check ? AH_MINT : AH_MUTED,
                   g->settings.update_check ? "ON" : "OFF");
     }
-    font_draw(&g->font, r, FONT_AH_ROW, 40.0f + 520.0f - 50.0f, y0 + 3.0f * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
+    font_draw(&g->font, r, FONT_AH_ROW, 40.0f + 520.0f - 50.0f, y0 + (float)OPT_NOTES * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
               ALIGN_RIGHT, g->opt_sel == OPT_NOTES ? AH_NIGHT : AH_MINT, NOTE_STYLE_NAMES[g->settings.note_style]);
+    for (int i = OPT_MUSIC; i <= OPT_VOICE; i++) {
+        const int vol = i == OPT_MUSIC ? g->settings.music_vol : i == OPT_EFFECTS ? g->settings.sfx_vol : g->settings.voice_vol;
+        char val[24];
+        if (g->opt_sel == i) snprintf(val, sizeof val, "<  %d  >", vol);
+        else if (vol == 0) snprintf(val, sizeof val, "OFF");
+        else snprintf(val, sizeof val, "%d", vol);
+        font_draw(&g->font, r, FONT_AH_ROW, 40.0f + 520.0f - 50.0f, y0 + (float)i * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
+                  ALIGN_RIGHT, g->opt_sel == i ? AH_NIGHT : vol ? AH_IVORY : AH_MUTED, val);
+    }
+#ifndef __vita__
+    font_draw(&g->font, r, FONT_AH_ROW, 40.0f + 520.0f - 50.0f, y0 + (float)OPT_BUTTONS * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
+              ALIGN_RIGHT, g->opt_sel == OPT_BUTTONS ? AH_NIGHT : AH_MINT, BUTTON_STYLE_NAMES[g->settings.button_style]);
+#endif
     {   /* aperçu : les six notes dans le style choisi */
         static const Button LANES6[6] = { BTN_UP, BTN_LEFT, BTN_DOWN, BTN_TRIANGLE, BTN_CIRCLE, BTN_CROSS };
         for (int k = 0; k < 6; k++)
             rhythm_draw_note_sample(r, &g->sprites, LANES6[k], 630.0f + 76.0f * (float)(k % 3), 220.0f + 74.0f * (float)(k / 3), 0.8f);
     }
-    const char *help = g->opt_sel == OPT_OFFSET ? "HITS JUDGED LATE? LOWER IT  \xC2\xB7  JUDGED EARLY? RAISE IT"
+    const char *help = g->opt_sel >= OPT_MUSIC && g->opt_sel <= OPT_VOICE ? "LEFT / RIGHT TO CHANGE. 0 TURNS IT OFF"
+                     : g->opt_sel == OPT_OFFSET ? "HITS JUDGED LATE? LOWER IT  \xC2\xB7  JUDGED EARLY? RAISE IT"
                      : g->opt_sel == OPT_UPDATES ? "ON: ASKS THE WEBSITE AT START IF A NEW VERSION EXISTS. NOTHING ELSE IS SENT."
                      : g->opt_sel == OPT_NOTES ? "ALL FOUR LOOKS PLAY THE SAME. LEFT / RIGHT TO CHANGE"
                                                  : g->opt_sel == OPT_HOWTO ? "TAP, HOLD, DOUBLE AND SCRATCH NOTES"
+#ifndef __vita__
+                     : g->opt_sel == OPT_BUTTONS ? "AUTO FOLLOWS THE LAST DEVICE USED. LEFT / RIGHT TO CHANGE"
+                     : g->opt_sel == OPT_KEYBOARD ? "SEE AND CHANGE THE KEYS USED IN GAME"
+#endif
                                                  : "TAP ALONG A CLICK TO MEASURE YOUR OFFSET";
-    font_draw(&g->font, r, FONT_CARD, 42.0f, 428.0f, ALIGN_LEFT, AH_MUTED, help);
+    font_draw(&g->font, r, FONT_CARD, 42.0f, 440.0f, ALIGN_LEFT, AH_MUTED, help);
 
     const float hy = SCREEN_H - 26.0f;
     float hx = ui_button_hint_pop(r, &g->font, &g->sprites, 34.0f, hy, (const Button[]){BTN_UP, BTN_DOWN}, 2, "CHOOSE") + 18.0f;
     if (g->opt_sel == OPT_OFFSET) {
         hx = ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_LEFT, BTN_RIGHT}, 2, "1 MS") + 18.0f;
         hx = ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_L, BTN_R}, 2, "10 MS") + 18.0f;
+    } else if (g->opt_sel >= OPT_MUSIC && g->opt_sel <= OPT_VOICE) {
+        hx = ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_LEFT, BTN_RIGHT}, 2, "VOLUME") + 18.0f;
     } else {
         hx = ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_CROSS}, 1,
-                                g->opt_sel == OPT_UPDATES ? "SWITCH" : g->opt_sel == OPT_NOTES ? "NEXT" : g->opt_sel == OPT_HOWTO ? "OPEN" : "START") + 18.0f;
+                                g->opt_sel == OPT_UPDATES ? "SWITCH" : g->opt_sel == OPT_NOTES ? "NEXT" : g->opt_sel == OPT_HOWTO ? "OPEN"
+#ifndef __vita__
+                                : g->opt_sel == OPT_KEYBOARD ? "OPEN"
+                                : g->opt_sel == OPT_BUTTONS ? "NEXT"
+#endif
+                                : "START") + 18.0f;
     }
     ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_CIRCLE}, 1, "BACK");
 }
@@ -871,8 +994,9 @@ static void draw_title_ah(const Game *g, SDL_Renderer *r) {
     /* « Press to start » bat à 60 BPM : la croix gonfle à chaque temps et le texte respire */
     const float beat = fmodf(g->time, 1.0f), pop = (1.0f - beat) * (1.0f - beat);
     const float isz = 28.0f * (1.0f + 0.22f * pop);
-    sprite_draw_icon(&g->sprites, r, BTN_CROSS, 54.0f, 276.0f, isz, 255);
-    font_draw(&g->font, r, FONT_AH_ROW, 76.0f, 276.0f - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f, ALIGN_LEFT,
+    const float cw = g->sprites.glyphs == GLYPH_KEYS ? 22.0f : 0.0f;   /* « ENTER » est plus large */
+    ui_menu_button(r, &g->font, &g->sprites, 54.0f + cw * 0.6f, 276.0f, BTN_CROSS, isz);
+    font_draw(&g->font, r, FONT_AH_ROW, 76.0f + cw * 1.6f, 276.0f - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f, ALIGN_LEFT,
               ui_alpha(AH_IVORY, (Uint8)(165.0f + 90.0f * pop)), "Press to start");
     font_draw(&g->font, r, FONT_CARD, SCREEN_W - 14.0f, SCREEN_H - 14.0f - (float)font_cap_height(&g->font, FONT_CARD), ALIGN_RIGHT,
               ui_alpha(AH_MUTED, 160), "v" GAME_VERSION);
@@ -890,6 +1014,12 @@ static void draw_screen(const Game *g, SDL_Renderer *r) {
         draw_menu_backdrop(g, r);
         draw_header(g, r, "HOW TO PLAY");
         howto_draw(g->howto_page, r, &g->font, &g->sprites, g->time);
+        return;
+    }
+    if (g->screen == SCREEN_KEYS) {
+        draw_menu_backdrop(g, r);
+        draw_header(g, r, "KEYBOARD");
+        keys_draw(&g->keyconfig, &g->settings, r, &g->font, &g->sprites);
         return;
     }
     if (g->screen == SCREEN_CALIB) {

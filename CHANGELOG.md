@@ -4,6 +4,22 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Keyboard (PC)
+- New default keys, matching the six targets: E / S / X for up, left and down; I / K / comma (M on QWERTY) for
+  Triangle, Circle and Cross; Space to scratch; Escape to pause. Keys follow their position on any keyboard layout.
+- OPTIONS > KEYBOARD changes them. In menus: arrows, Enter and Escape.
+- The keys are shown on the loading and pause screens, and in HOW TO PLAY.
+
+### Button symbols (PC)
+- Targets, notes and on-screen hints follow what you play with: PlayStation, Xbox or your keyboard letters.
+  OPTIONS > BUTTON STYLE forces one if the automatic choice is wrong.
+
+### After a song, and sound
+- Results: Cross retries, Triangle starts the next song of the list (same difficulty when it has it), Circle goes back
+  to the song list. Select is no longer used there.
+- OPTIONS: separate volumes for music, effects (hit sounds included) and the hostess voice, from 0 (off) to 10.
+- The song title no longer shows through the pause screen.
+
 ### Consistent button hints
 - Square now has its own icon, L and R are drawn as shoulder buttons, and Start and Select share the colour and
   style of the other button icons.
@@ -31,8 +47,8 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 ### Nothing lost by accident
 - Restarting a song during play now needs Select held for one second (a single press erased the run).
 - Quitting the game needs Select + Start held for one second.
-- On the results screen, Circle and Select are ignored for the first second and a half, so a late hit no longer
-  skips your results.
+- On the results screen, buttons are ignored for the first second and a half, so a late hit no longer skips your
+  results.
 - A song that could not be imported at start-up is announced in the main menu, with the reason.
 
 ### Finding and playing songs

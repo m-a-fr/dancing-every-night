@@ -117,6 +117,10 @@ void menu_reload(Menu *m);
 void menu_set_sort(Menu *m, MenuSort sort);
 /* Sélectionne dans ALL SONGS la chanson d'ID `id` (ou `alt_id`, peut être vide) ; false si elle n'est pas installée */
 bool menu_show_song(Menu *m, const char *id, const char *alt_id);
+/* Carte de la chanson qui suit celle de `entry` dans la liste affichée, même difficulté si elle l'a ; -1 = aucune */
+int  menu_next_entry(const Menu *m, int entry);
+/* Place la sélection sur la carte `entry` si elle est dans la liste affichée */
+void menu_select_entry(Menu *m, int entry);
 void menu_update(Menu *m, const Input *in, float dt);
 /* Avant de lancer une chanson : coupe l'aperçu musical (libère le périphérique audio) et les images de fond
    (VRAM). Tout revient au prochain menu_update. */

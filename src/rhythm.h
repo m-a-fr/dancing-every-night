@@ -56,6 +56,8 @@ typedef struct {
     int          max_combo;
     int          early_count, late_count;   /* GOOD dus à une frappe en avance / en retard (hors fins de tenue) */
     bool         finished;            /* toutes les notes résolues : écran de résultats */
+    bool         has_next;            /* une chanson suit dans la liste : Triangle proposé aux résultats */
+    bool         hide_title;          /* pause : le bandeau du titre ne transparaît pas derrière l'en-tête */
     Judgment     popup_judgment;      /* dernier jugement affiché au centre */
     const char  *popup_text;
     float        popup_timer;         /* ms restantes */

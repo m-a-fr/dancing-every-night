@@ -823,14 +823,14 @@ static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const S
         font_draw(f, r, FONT_CARD_BOLD, x, ay + 4.0f, ALIGN_LEFT, AH_IVORY, line);
         if (job == LIBJ_DOWNLOAD) {
             const Button cancel[] = { BTN_CROSS };
-            ui_button_hint_pop(r, f, sprites, x + w - ui_button_hint_pop_width(f, cancel, 1, "CANCEL"), ay + 10.0f, cancel, 1, "CANCEL");
+            ui_button_hint_pop(r, f, sprites, x + w - ui_button_hint_pop_width(f, sprites, cancel, 1, "CANCEL"), ay + 10.0f, cancel, 1, "CANCEL");
         }
     } else if (q >= 0) {
         if (q == 0) snprintf(line, sizeof line, "Starting");
         else snprintf(line, sizeof line, q == 1 ? "Next in the queue" : "In the queue  \xC2\xB7  %d before it", q);
         font_draw(f, r, FONT_CARD_BOLD, x, ay + 4.0f, ALIGN_LEFT, AH_IVORY, line);
         const Button remove[] = { BTN_CROSS };
-        ui_button_hint_pop(r, f, sprites, x + w - ui_button_hint_pop_width(f, remove, 1, "REMOVE"), ay + 10.0f, remove, 1, "REMOVE");
+        ui_button_hint_pop(r, f, sprites, x + w - ui_button_hint_pop_width(f, sprites, remove, 1, "REMOVE"), ay + 10.0f, remove, 1, "REMOVE");
     } else if (!strcmp(l->fail_id, s->id)) {
         char seg[96];
         const char *p = l->fail_err;
@@ -853,8 +853,8 @@ static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const S
         /* bouton menthe : Croix + « Play » / « Install » / « Update » */
         const float bh = 36.0f, by = PANEL_Y + PANEL_H - 8.0f - bh;
         ui_panel(r, (SDL_FRect){x - 8.0f, by, w + 16.0f, bh}, 4.0f, AH_MINT, UI_NONE, 0.0f);
-        sprite_draw_icon(sprites, r, BTN_CROSS, x + 10.0f, by + bh * 0.5f, 26.0f, 255);
-        font_draw(f, r, FONT_AH_ROW, x + 40.0f, by + (bh - (float)font_cap_height(f, FONT_AH_ROW)) * 0.5f, ALIGN_LEFT, AH_NIGHT,
+        ui_menu_button(r, f, sprites, x + (sprites->glyphs == GLYPH_KEYS ? 22.0f : 10.0f), by + bh * 0.5f, BTN_CROSS, 26.0f);
+        font_draw(f, r, FONT_AH_ROW, x + (sprites->glyphs == GLYPH_KEYS ? 62.0f : 40.0f), by + (bh - (float)font_cap_height(f, FONT_AH_ROW)) * 0.5f, ALIGN_LEFT, AH_NIGHT,
                   s->state == LIB_INSTALLED ? "Play" : s->state == LIB_UPDATE ? "Update" : "Install");
     }
 }

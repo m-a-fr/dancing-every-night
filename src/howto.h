@@ -9,6 +9,7 @@
 #define HOWTO_PAGES 4
 #define HOWTO_CALIB (HOWTO_PAGES - 1)   /* dernière page : proposer la calibration */
 
+/* Symboles et textes suivent le style de `sprites` */
 void howto_draw(int page, SDL_Renderer *r, const Font *font, const Sprites *sprites, float time);
 
 #endif

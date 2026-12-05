@@ -77,16 +77,21 @@ Règles d'architecture :
 
 ## Contrôles
 
-| Vita | SDL GameController | Clavier (desktop) | Usage démo |
+| Vita | SDL GameController | Clavier en jeu (positions, réglables) | Clavier en menu (fixe) |
 |---|---|---|---|
-| Croix | A | Espace / J | dash |
-| Rond | B | K | — |
-| Carré | X | U | changer couleur |
-| Triangle | Y | I | — |
-| L / R | épaules | Q / E | scratch (ou léger toucher d'un stick, dans n'importe quel sens : valide n'importe quelle scratch) ; en pause : calibration audio ±10 ms |
-| Start | START | Entrée | pause |
-| Select | BACK | Retour arrière | maintenir Select = relancer ; maintenir Select+Start = quitter |
-| Stick gauche / croix | axes / DPAD | flèches / WASD | déplacement |
+| Croix | A | , (M en QWERTY) | Entrée / Espace |
+| Rond | B | K | Échap |
+| Triangle | Y | I | I |
+| Carré | X | — | U |
+| Croix directionnelle haut / gauche / bas | DPAD | E / S / X | flèches |
+| L / R | épaules | Espace (scratch) | Q / E |
+| Start | START | Échap (pause) | F (en pause : Échap) |
+| Select | BACK | Retour arrière (maintenir = relancer) | Retour arrière |
+
+Au clavier, `input.c` choisit la correspondance selon `Input.mode` (menu, pause, jeu) ; les touches de jeu sont dans
+`Settings.keys` (OPTIONS > KEYBOARD, `keys.c`). Les touches sont repérées par position (scancode) et affichées avec
+la disposition du joueur (`input_key_label`). Manette : sur un stick, un léger toucher dans n'importe quel sens valide
+n'importe quelle scratch.
 
 Écrans tactiles : via les événements `SDL_FINGER*` (coordonnées normalisées 0..1,
 `touchId` 0 = avant, 1 = pavé arrière). Ne jamais rendre le tactile obligatoire sans

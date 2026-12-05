@@ -60,8 +60,8 @@ The Releases page also has PC versions, with nothing else to install:
   `xattr -cr "/Applications/Dancing Every Night.app"`
 - **Linux**: extract `DancingEveryNight-<version>-linux.tar.gz` and run `DancingEveryNight`.
 
-Keyboard: arrows / WASD, Space or J (Cross), K (Circle), U (Square), I (Triangle), Q / E (scratch), Enter (Start),
-Backspace (Select); a game controller works too. Songs install the same way, through an `import/` folder: in the
+Keyboard, in game: E / S / X (up, left, down), I / K / comma — M on QWERTY — (Triangle, Circle, Cross), Space
+(scratch), Escape (pause); change them in OPTIONS > KEYBOARD. In menus: arrows, Enter, Escape; a game controller works too. Songs install the same way, through an `import/` folder: in the
 `save/` folder next to the game on Windows and Linux, in `~/Library/Application Support/Dancing Every Night/save/`
 on macOS.
 

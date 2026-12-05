@@ -913,6 +913,31 @@ const MenuEntry *menu_take_selection(Menu *m) {
     return &m->entries[m->songs[m->song].first + m->diff];
 }
 
+/* Rang dans m->songs de la chanson qui contient la carte `entry`, -1 sinon */
+static int song_of(const Menu *m, int entry) {
+    for (int s = 0; s < m->song_count; s++)
+        if (entry >= m->songs[s].first && entry < m->songs[s].first + m->songs[s].count) return s;
+    return -1;
+}
+
+int menu_next_entry(const Menu *m, int entry) {
+    const int s = entry >= 0 ? song_of(m, entry) : -1;
+    if (s < 0 || s + 1 >= m->song_count) return -1;
+    const MenuSong *sg = &m->songs[s + 1];
+    for (int i = 0; i < sg->count; i++)
+        if (SDL_strcasecmp(m->entries[sg->first + i].difficulty, m->entries[entry].difficulty) == 0) return sg->first + i;
+    const int d = entry - m->songs[s].first;
+    return sg->first + (d < sg->count ? d : sg->count - 1);
+}
+
+void menu_select_entry(Menu *m, int entry) {
+    const int s = song_of(m, entry);
+    if (s < 0) return;
+    m->song = s;
+    m->diff = entry - m->songs[s].first;
+    snap_list(m);
+}
+
 int menu_find_entry(const Menu *m, const char *path) {
     for (int i = 0; i < m->entry_count; i++)
         if (strcmp(m->entries[i].path, path) == 0) return i;
@@ -1511,8 +1536,8 @@ static void draw_delete_confirm(const Menu *m, SDL_Renderer *r, const Font *font
     ui_fit_text(font, FONT_CARD_NAME, e->title, (int)box.w - 40, title, sizeof title);
     font_draw(font, r, FONT_CARD_NAME, SCREEN_W * 0.5f, box.y + 82.0f, ALIGN_CENTER, CH_WHITE, title);
     const float hy = box.y + box.h - 30.0f;
-    float w = ui_button_hint_pop_width(font, (const Button[]){BTN_CROSS}, 1, "DELETE") + 24.0f
-            + ui_button_hint_pop_width(font, (const Button[]){BTN_CIRCLE}, 1, "CANCEL");
+    float w = ui_button_hint_pop_width(font, sprites, (const Button[]){BTN_CROSS}, 1, "DELETE") + 24.0f
+            + ui_button_hint_pop_width(font, sprites, (const Button[]){BTN_CIRCLE}, 1, "CANCEL");
     float x = SCREEN_W * 0.5f - w * 0.5f;
     x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CROSS}, 1, "DELETE") + 24.0f;
     ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CIRCLE}, 1, "CANCEL");

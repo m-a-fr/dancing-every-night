@@ -11,6 +11,10 @@ static const char *const ATLAS_FILES[3] = {
     ASSET_PATH("ui/pad_icons.png"), ASSET_PATH("ui/pad_icons_64.png"), ASSET_PATH("ui/pad_icons_32.png")
 };
 
+static const char *const XBOX_FILES[3] = {
+    ASSET_PATH("ui/xbox_icons.png"), ASSET_PATH("ui/xbox_icons_64.png"), ASSET_PATH("ui/xbox_icons_32.png")
+};
+
 /* Liseré des cibles : anneau net + halo, en px écran. Le disque d'une cible fait ~26 px de rayon. */
 #define RING_TEX        128
 #define RING_DRAW_SIZE 116.0f   /* anneau + halo : 2 x (TARGET_RING_RADIUS + ~3 x NEON_GLOW_WIDTH) */
@@ -62,6 +66,7 @@ static SDL_Texture *atlas_for(const Sprites *s, float display, int *cell) {
 bool sprites_init(Sprites *s, SDL_Renderer *r) {
     *s = (Sprites){0};
     for (int i = 0; i < 3; i++) s->atlas[i] = load_atlas(r, ATLAS_FILES[i]);
+    for (int i = 0; i < 3; i++) s->xbox[i] = load_atlas(r, XBOX_FILES[i]);
     if (!s->atlas[0]) return false;   /* les petites tailles sont facultatives */
     for (int i = 0; i < NEON_COLOR_COUNT; i++)
         s->ring[i] = make_ring_texture(r, (NeonColor)i);   /* facultatif : sans lui, pas de liseré */
@@ -111,6 +116,8 @@ void sprites_shutdown(Sprites *s) {
     for (int i = 0; i < 3; i++) {
         if (s->atlas[i]) SDL_DestroyTexture(s->atlas[i]);
         s->atlas[i] = NULL;
+        if (s->xbox[i]) SDL_DestroyTexture(s->xbox[i]);
+        s->xbox[i] = NULL;
     }
     for (int i = 0; i < NEON_COLOR_COUNT; i++) {
         if (s->ring[i]) SDL_DestroyTexture(s->ring[i]);
@@ -139,6 +146,111 @@ void sprite_draw_target_ring(const Sprites *s, SDL_Renderer *r, NeonColor color,
     }
 }
 
+static void draw_tinted(SDL_Renderer *r, SDL_Texture *t, float cx, float cy, float size, SDL_Color c) {
+    if (!t || c.a == 0) return;
+    float w = NOTE_TEX * size;
+    SDL_FRect dst = { cx - w / 2.0f, cy - w / 2.0f, w, w };
+    SDL_SetTextureColorMod(t, c.r, c.g, c.b);
+    SDL_SetTextureAlphaMod(t, c.a);
+    SDL_RenderCopyF(r, t, NULL, &dst);
+}
+
+void sprites_set_glyphs(Sprites *s, GlyphStyle style, const Font *font, const int keys[KEY_ACTION_COUNT], bool pause) {
+    s->glyphs = style;
+    s->font = font;
+    if (style != GLYPH_KEYS) return;
+    static const Button LANE[KEY_SCRATCH] = { BTN_UP, BTN_LEFT, BTN_DOWN, BTN_TRIANGLE, BTN_CIRCLE, BTN_CROSS };
+    for (int i = 0; i < KEY_SCRATCH; i++) input_key_label(keys[i], s->lane_key[LANE[i]], (int)sizeof s->lane_key[0]);
+    input_key_label(keys[KEY_SCRATCH], s->scratch_key, (int)sizeof s->scratch_key);
+    static const struct { Button b; int sc; } MENU[] = {
+        { BTN_SQUARE, SDL_SCANCODE_U }, { BTN_TRIANGLE, SDL_SCANCODE_I }, { BTN_L, SDL_SCANCODE_Q },
+        { BTN_R, SDL_SCANCODE_E }, { BTN_START, SDL_SCANCODE_F },
+    };
+    for (size_t i = 0; i < sizeof MENU / sizeof MENU[0]; i++)
+        input_key_label(MENU[i].sc, s->menu_key[MENU[i].b], (int)sizeof s->menu_key[0]);
+    snprintf(s->menu_key[BTN_CROSS], sizeof s->menu_key[0], "ENTER");
+    snprintf(s->menu_key[BTN_CIRCLE], sizeof s->menu_key[0], "ESC");
+    snprintf(s->menu_key[BTN_SELECT], sizeof s->menu_key[0], "BKSP");
+    if (pause) snprintf(s->menu_key[BTN_START], sizeof s->menu_key[0], "ESC");
+}
+
+const char *sprite_lane_text(const Sprites *s, Button b) {
+    if (s->glyphs == GLYPH_KEYS) return lane_column(b) >= 0 ? s->lane_key[b] : NULL;
+    return NULL;
+}
+
+static int xbox_column(Button b) {
+    switch (b) {
+    case BTN_TRIANGLE: return 0;
+    case BTN_CIRCLE:   return 1;
+    case BTN_CROSS:    return 2;
+    case BTN_SQUARE:   return 3;
+    case BTN_L:        return 4;
+    case BTN_R:        return 5;
+    case BTN_START:    return 6;
+    case BTN_SELECT:   return 7;
+    default:           return -1;
+    }
+}
+
+/* row 0 = bouton, 1 = symbole blanc ; `box` = côté de la cellule affichée ; tint teinte le symbole */
+static bool xbox_cell(const Sprites *s, SDL_Renderer *r, Button b, int row, float cx, float cy, float box, SDL_Color tint) {
+    const int col = xbox_column(b);
+    if (col < 0) return false;
+    SDL_Texture *t = NULL;
+    int cell = 0;
+    for (int i = 2; i >= 0 && !t; i--)
+        if (s->xbox[i] && (CELLS[i] >= box || i == 0)) { t = s->xbox[i]; cell = CELLS[i]; }
+    if (!t) return false;
+    SDL_Rect src = { col * cell, row * cell, cell, cell };
+    SDL_FRect dst = { cx - box / 2.0f, cy - box / 2.0f, box, box };
+    SDL_SetTextureColorMod(t, tint.r, tint.g, tint.b);
+    SDL_SetTextureAlphaMod(t, tint.a);
+    SDL_RenderCopyF(r, t, &src, &dst);
+    return true;
+}
+
+bool sprite_draw_xbox(const Sprites *s, SDL_Renderer *r, Button b, float cx, float cy, float size, Uint8 alpha) {
+    /* même proportion que les icônes du jeu : le bouton occupe 48 des 64 px de l'image */
+    return xbox_cell(s, r, b, 0, cx, cy, size * 64.0f / 48.0f, (SDL_Color){255, 255, 255, alpha});
+}
+
+/* En style Xbox, les boutons de droite viennent de leur propre atlas ; la croix directionnelle reste celle du jeu */
+static bool xbox_face(const Sprites *s, Button b) {
+    return s->glyphs == GLYPH_XBOX && (b == BTN_CROSS || b == BTN_CIRCLE || b == BTN_TRIANGLE);
+}
+
+void sprite_draw_letter(const Sprites *s, SDL_Renderer *r, const char *text, float cx, float cy, float maxw, float maxh,
+                        SDL_Color c) {
+    if (!s->font || !text[0]) return;
+    const FontFace face = FONT_BODY_BOLD;
+    const float cap = (float)font_cap_height(s->font, face);
+    float sc = maxh / cap;
+    if (!text[1] && (text[0] == ',' || text[0] == '.' || text[0] == '_')) sc *= 1.5f;   /* trop petits à l'échelle des lettres */
+    SDL_FRect box;
+    if (!font_ink_box(s->font, face, text, &box)) return;
+    if (box.w * sc > maxw) sc = maxw / box.w;
+    font_draw_centered(s->font, r, face, cx, cy, sc, c, text);
+}
+
+/* Couleur d'un symbole de note quand il est écrit (mêmes teintes que les images) */
+static SDL_Color letter_color(Button b) {
+    switch (b) {
+    case BTN_TRIANGLE: return (SDL_Color){8, 191, 181, 255};
+    case BTN_CIRCLE:   return (SDL_Color){214, 92, 92, 255};
+    case BTN_CROSS:    return (SDL_Color){130, 144, 186, 255};
+    case BTN_UP:       return (SDL_Color){174, 220, 217, 255};
+    case BTN_LEFT:     return (SDL_Color){225, 178, 178, 255};
+    default:           return (SDL_Color){180, 187, 208, 255};
+    }
+}
+
+/* Cible écrite : pastille claire (diamètre `d`) et lettre sombre, comme les images */
+static void draw_letter_target(const Sprites *s, SDL_Renderer *r, const char *text, float cx, float cy, float d, Uint8 alpha) {
+    draw_tinted(r, s->note_disc, cx, cy, d / (2.0f * NOTE_DISC_RADIUS), (SDL_Color){175, 193, 209, alpha});
+    sprite_draw_letter(s, r, text, cx, cy, d * 0.76f, d * 0.42f, (SDL_Color){27, 28, 45, alpha});
+}
+
 static void draw_cell(const Sprites *s, SDL_Renderer *r, int row, Button lane, float cx, float cy, Uint8 alpha, float scale) {
     int col = lane_column(lane), cell;
     float size = SPRITE_DRAW_SIZE * scale;
@@ -151,18 +263,49 @@ static void draw_cell(const Sprites *s, SDL_Renderer *r, int row, Button lane, f
 }
 
 void sprite_draw_target(const Sprites *s, SDL_Renderer *r, Button lane, float cx, float cy, Uint8 alpha) {
-    draw_cell(s, r, 0, lane, cx, cy, alpha, 1.0f);
+    if (xbox_face(s, lane) && sprite_draw_xbox(s, r, lane, cx, cy, SPRITE_DRAW_SIZE * 0.75f, alpha)) return;
+    const char *text = sprite_lane_text(s, lane);
+    if (text) draw_letter_target(s, r, text, cx, cy, SPRITE_DRAW_SIZE * 0.75f, alpha);
+    else draw_cell(s, r, 0, lane, cx, cy, alpha, 1.0f);
+}
+
+/* Symbole d'une note : l'image (ligne `row` de l'atlas) ou la lettre dans la même teinte */
+static void draw_symbol(const Sprites *s, SDL_Renderer *r, int row, Button lane, float cx, float cy, float scale, Uint8 alpha) {
+    if (xbox_face(s, lane)) {
+        SDL_Color tint = row == 2 ? (SDL_Color){255, 255, 255, 255} : letter_color(lane);
+        tint.a = alpha;
+        if (xbox_cell(s, r, lane, 1, cx, cy, SPRITE_DRAW_SIZE * scale, tint)) return;
+    }
+    const char *text = sprite_lane_text(s, lane);
+    if (!text) { draw_cell(s, r, row, lane, cx, cy, alpha, scale); return; }
+    SDL_Color c = row == 2 ? (SDL_Color){255, 255, 255, 255} : letter_color(lane);
+    c.a = alpha;
+    const float size = SPRITE_DRAW_SIZE * scale;
+    sprite_draw_letter(s, r, text, cx, cy, size * 0.66f, size * 0.42f, c);
 }
 
 void sprite_draw_note_white(const Sprites *s, SDL_Renderer *r, Button lane, float cx, float cy, float scale, Uint8 alpha) {
-    draw_cell(s, r, 2, lane, cx, cy, alpha, scale);
+    draw_symbol(s, r, 2, lane, cx, cy, scale, alpha);
 }
 
 void sprite_draw_note(const Sprites *s, SDL_Renderer *r, Button lane, float cx, float cy, float scale, Uint8 alpha) {
-    draw_cell(s, r, 1, lane, cx, cy, alpha, scale);
+    draw_symbol(s, r, 1, lane, cx, cy, scale, alpha);
+}
+
+static void draw_pad_icon(const Sprites *s, SDL_Renderer *r, Button b, float cx, float cy, float size, Uint8 alpha);
+
+void sprite_draw_arrow(const Sprites *s, SDL_Renderer *r, Button b, float cx, float cy, float size) {
+    draw_pad_icon(s, r, b, cx, cy, size, 255);
 }
 
 void sprite_draw_icon(const Sprites *s, SDL_Renderer *r, Button b, float cx, float cy, float size, Uint8 alpha) {
+    if (xbox_face(s, b) && sprite_draw_xbox(s, r, b, cx, cy, size, alpha)) return;
+    const char *text = sprite_lane_text(s, b);
+    if (text) { draw_letter_target(s, r, text, cx, cy, size, alpha); return; }
+    draw_pad_icon(s, r, b, cx, cy, size, alpha);
+}
+
+static void draw_pad_icon(const Sprites *s, SDL_Renderer *r, Button b, float cx, float cy, float size, Uint8 alpha) {
     bool flip = (b == BTN_RIGHT);
     int col = lane_column(flip ? BTN_LEFT : b), cell;
     /* le sprite occupe 24/32 de sa cellule (voir SPRITE_DRAW_SIZE) : on agrandit la cellule d'autant */
@@ -207,15 +350,6 @@ static SDL_Texture *make_disc_texture(SDL_Renderer *r, float inner_radius, float
     SDL_FreeSurface(surf);
     if (t) SDL_SetTextureBlendMode(t, SDL_BLENDMODE_BLEND);
     return t;
-}
-
-static void draw_tinted(SDL_Renderer *r, SDL_Texture *t, float cx, float cy, float size, SDL_Color c) {
-    if (!t || c.a == 0) return;
-    float w = NOTE_TEX * size;
-    SDL_FRect dst = { cx - w / 2.0f, cy - w / 2.0f, w, w };
-    SDL_SetTextureColorMod(t, c.r, c.g, c.b);
-    SDL_SetTextureAlphaMod(t, c.a);
-    SDL_RenderCopyF(r, t, NULL, &dst);
 }
 
 void sprite_draw_note_disc(const Sprites *s, SDL_Renderer *r, float cx, float cy, float size,

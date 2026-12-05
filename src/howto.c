@@ -27,6 +27,7 @@ static void approach(SDL_Renderer *r, const Sprites *s, Button lane, float from_
 }
 
 void howto_draw(int page, SDL_Renderer *r, const Font *font, const Sprites *sprites, float time) {
+    const bool keys = sprites->glyphs == GLYPH_KEYS, xbox = sprites->glyphs == GLYPH_XBOX;
     SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
     const float t = fmodf(time, 1.6f) / 1.6f, x0 = ILLU_X + 20.0f, x1 = ILLU_X + ILLU_W - 40.0f;
     char num[16];
@@ -54,13 +55,16 @@ void howto_draw(int page, SDL_Renderer *r, const Font *font, const Sprites *spri
         sprite_draw_icon(sprites, r, BTN_LEFT, a, 380.0f, 58.0f, 255);
         sprite_draw_icon(sprites, r, BTN_CIRCLE, b, 380.0f, 58.0f, 255);
     } else if (page == 2) {
-        block(font, r, 140.0f, "SCRATCH", "A wide blue ring grows from the centre.", "When it reaches the targets, flick a stick");
-        line(font, r, FONT_CARD, 42.0f, 226.0f, ui_alpha(AH_IVORY, 190), "in any direction, or press L or R.");
-        block(font, r, 300.0f, "PAUSE", "Start pauses the song.", "Hold Select to restart it.");
+        block(font, r, 140.0f, "SCRATCH", "A wide blue ring grows from the centre.", keys ? "When it reaches the targets, press" : "When it reaches the targets, flick a stick");
+        char how[64];
+        if (keys) snprintf(how, sizeof how, "the %s key.", sprites->scratch_key);
+        line(font, r, FONT_CARD, 42.0f, 226.0f, ui_alpha(AH_IVORY, 190), keys ? how : xbox ? "in any direction, or press LB or RB." : "in any direction, or press L or R.");
+        block(font, r, 300.0f, "PAUSE", keys ? "Esc pauses the song." : xbox ? "Menu pauses the song." : "Start pauses the song.",
+              keys ? "Hold Backspace to restart it." : xbox ? "Hold View to restart it." : "Hold Select to restart it.");
         const float cx = ILLU_X + ILLU_W * 0.5f - 8.0f, rad = 40.0f + 90.0f * t;
         shapes_circle_outline(r, cx, 295.0f, rad, 22.0f, (SDL_Color){50, 110, 255, 220});
         shapes_circle_outline(r, cx, 295.0f, 130.0f, 2.0f, ui_alpha(AH_IVORY, 110));
-        font_draw(font, r, FONT_AH_ROW, cx, 285.0f, ALIGN_CENTER, AH_IVORY, "L / R");
+        font_draw(font, r, FONT_AH_ROW, cx, 285.0f, ALIGN_CENTER, AH_IVORY, keys ? sprites->scratch_key : xbox ? "LB / RB" : "L / R");
     } else {
         block(font, r, 150.0f, "SET YOUR AUDIO TIMING", "Speakers and headphones add a delay.",
               "Tap along a click for 15 seconds so that your hits are judged fairly.");

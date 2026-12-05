@@ -29,6 +29,8 @@ static void SDLCALL audio_callback(void *userdata, Uint8 *stream, int len) {
         int want = frames - silent;
         if (want > 0)
             stb_vorbis_get_samples_short_interleaved(a->music, 2, out + silent * 2, want * 2);
+        if (a->sfx && a->sfx->user_music < 1.0f)   /* réglage de volume de la musique */
+            for (int i = 0; i < frames * 2; i++) out[i] = (Sint16)((float)out[i] * a->sfx->user_music);
         if (a->fade_start >= 0) {   /* fondu de sortie : gain linéaire jusqu'au silence */
             for (int i = 0; i < frames; i++) {
                 Sint64 k = a->samples_played + i - a->fade_start;
