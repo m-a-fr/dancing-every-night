@@ -3360,6 +3360,52 @@
       "source_sha256": "c91dbc7de8920764f82e9ca15e5c862aa19086c302cba9a2ec543bfbe5770096"
     },
     {
+      "id": "community-378",
+      "version": 1,
+      "title": "Dakara Boku wa Ongaku wo Yameta",
+      "artist": "Yorushika",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=KTZ-y85Erus",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 219,
+          "bpm": 125.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 334,
+          "bpm": 125.0
+        },
+        {
+          "name": "HARD",
+          "notes": 506,
+          "bpm": 125.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 585,
+          "bpm": 125.0
+        }
+      ],
+      "duration_s": 246.1,
+      "size_bytes": 5348589,
+      "has_video": false,
+      "zip": "songs/community-378-v1.zip",
+      "zip_bytes": 5319755,
+      "sha256": "7746c107c9583e6e9c63b53c2e5adb64f86067ba90185ba5ad13b55352d26e64",
+      "thumb": "thumbs/community-378-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 378,
+      "local_id": "yorushika_dakara_boku_wa",
+      "previous_objects": [],
+      "source_sha256": "c3e527f1ae4746ac6008ecc2ae2a19cffe5bd736e4f624499fac52ee19910a8b"
+    },
+    {
       "id": "community-370",
       "version": 1,
       "title": "Dance Hall",
