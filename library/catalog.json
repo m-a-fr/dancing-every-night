@@ -11134,6 +11134,52 @@
       "source_sha256": "5a20ccd9f8b3a914e8bd268722456bc66645231b5834f24b4eb396ed905c2844"
     },
     {
+      "id": "community-380",
+      "version": 1,
+      "title": "RPG",
+      "artist": "SEKAI NO OWARI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Mi9uNu35Gmk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 256,
+          "bpm": 135.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 410,
+          "bpm": 135.0
+        },
+        {
+          "name": "HARD",
+          "notes": 560,
+          "bpm": 135.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 667,
+          "bpm": 135.0
+        }
+      ],
+      "duration_s": 295.6,
+      "size_bytes": 6971378,
+      "has_video": false,
+      "zip": "songs/community-380-v1.zip",
+      "zip_bytes": 6924037,
+      "sha256": "9546986365bc47d431c7f5ea20e9abf0f2a7013430289b76ce2effd71086e8b2",
+      "thumb": "thumbs/community-380-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 380,
+      "local_id": "sekai_no_owari_rpg",
+      "previous_objects": [],
+      "source_sha256": "dc4129a4670fdc723c32bb94de3090f261d526b73295a4f6a2b75643162c7871"
+    },
+    {
       "id": "community-324",
       "version": 1,
       "title": "Rydeen",
