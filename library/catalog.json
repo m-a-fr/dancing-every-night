@@ -10858,6 +10858,52 @@
       "source_sha256": "8657265d697c04b8f9cdc3dda60ca0d298c7dcf46c9ab87a455f401d0ecc602e"
     },
     {
+      "id": "community-376",
+      "version": 1,
+      "title": "Robinson",
+      "artist": "Spitz",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=51CH3dPaWXc",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 210,
+          "bpm": 111.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 346,
+          "bpm": 111.0
+        },
+        {
+          "name": "HARD",
+          "notes": 524,
+          "bpm": 111.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 631,
+          "bpm": 111.0
+        }
+      ],
+      "duration_s": 269.0,
+      "size_bytes": 6306203,
+      "has_video": false,
+      "zip": "songs/community-376-v1.zip",
+      "zip_bytes": 6269586,
+      "sha256": "41e7a6b99b26d1c2f65f0bc814e6a7ec48eaa8e61d83d2c5bb09d325648d9966",
+      "thumb": "thumbs/community-376-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 376,
+      "local_id": "spitz_robinson",
+      "previous_objects": [],
+      "source_sha256": "101b587eea7453cb468ae9a5ddd1f45985ebd215452c1a972ec9c63534638d46"
+    },
+    {
       "id": "community-204",
       "version": 1,
       "title": "ROKI",
