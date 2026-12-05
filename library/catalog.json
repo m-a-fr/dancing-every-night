@@ -12928,6 +12928,52 @@
       "source_sha256": "904eea53732a596ffec07ba3bc83804809eb6bc5f72c4c3b33ec7ae2ad726fe3"
     },
     {
+      "id": "community-374",
+      "version": 1,
+      "title": "Tokyo Flash",
+      "artist": "Vaundy",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=SIuF37EWaLU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 273,
+          "bpm": 196.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 393,
+          "bpm": 196.0
+        },
+        {
+          "name": "HARD",
+          "notes": 533,
+          "bpm": 196.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 670,
+          "bpm": 196.0
+        }
+      ],
+      "duration_s": 262.0,
+      "size_bytes": 5494851,
+      "has_video": false,
+      "zip": "songs/community-374-v1.zip",
+      "zip_bytes": 5451700,
+      "sha256": "1b524a16edfd97e1181a8c70645c2774c967abb558cd9374906e0974b6b34252",
+      "thumb": "thumbs/community-374-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 374,
+      "local_id": "vaundy_tokyo_flash",
+      "previous_objects": [],
+      "source_sha256": "2c97013f6cbbf77a405812acf2c939df2bf9a33b86e6547c73eabf2f98259350"
+    },
+    {
       "id": "community-268",
       "version": 1,
       "title": "Tokyo Teddy Bear",
