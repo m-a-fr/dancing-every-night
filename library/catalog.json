@@ -7914,6 +7914,52 @@
       "source_sha256": "51e9f16af9dc0ab297d76d328dbf750af61eca726d54ceb6a9a8cd8dea1f97db"
     },
     {
+      "id": "community-339",
+      "version": 1,
+      "title": "Lost in Paradise",
+      "artist": "ALI feat. AKLO",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 86,
+          "bpm": 122.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 131,
+          "bpm": 122.0
+        },
+        {
+          "name": "HARD",
+          "notes": 194,
+          "bpm": 122.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 233,
+          "bpm": 122.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 9634848,
+      "has_video": true,
+      "zip": "songs/community-339-v1.zip",
+      "zip_bytes": 9572288,
+      "sha256": "354b4c1fed287719da78f7c0a46d11a302b86a9b26fa5d8112672ec12f0e88d6",
+      "thumb": "thumbs/community-339-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 339,
+      "local_id": "lost_in_paradise",
+      "previous_objects": [],
+      "source_sha256": "2f30a0b1d49d7b783ce8a9f79d0cabc9c789009c0657701b1cc8e2b08d463a2b"
+    },
+    {
       "id": "community-74",
       "version": 1,
       "title": "Lost One's Weeping",
