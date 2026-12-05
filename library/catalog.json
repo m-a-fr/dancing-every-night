@@ -8742,6 +8742,52 @@
       "source_sha256": "014e703fcedf382f785ad958fd6b5cb6a4ece16b77b2ab50c1aefcf38a04f1b2"
     },
     {
+      "id": "community-366",
+      "version": 1,
+      "title": "New Genesis",
+      "artist": "Ado",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=1FliVTcX8bQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 240,
+          "bpm": 175.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 338,
+          "bpm": 175.0
+        },
+        {
+          "name": "HARD",
+          "notes": 448,
+          "bpm": 175.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 561,
+          "bpm": 175.0
+        }
+      ],
+      "duration_s": 237.3,
+      "size_bytes": 5294929,
+      "has_video": false,
+      "zip": "songs/community-366-v1.zip",
+      "zip_bytes": 5263655,
+      "sha256": "840c780804549527a1b9cb2967a12dec28ffc15264f361eb5907bfcc40b7340a",
+      "thumb": "thumbs/community-366-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 366,
+      "local_id": "ado_new_genesis",
+      "previous_objects": [],
+      "source_sha256": "c51e71801463bb9021d44c08aa3e013830bb234d93c122eb5354dc8b4365a168"
+    },
+    {
       "id": "community-14",
       "version": 1,
       "title": "Nexen II (Phase Two)",
