@@ -7132,6 +7132,52 @@
       "source_sha256": "28cb76d41e6bf5646a0fee82b788199df5e91393c5d06d2e3605c920062b3f98"
     },
     {
+      "id": "community-365",
+      "version": 1,
+      "title": "Kura Kura",
+      "artist": "Ado",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=W_fHWaoQwkw",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 210,
+          "bpm": 188.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 288,
+          "bpm": 188.0
+        },
+        {
+          "name": "HARD",
+          "notes": 403,
+          "bpm": 188.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 473,
+          "bpm": 188.0
+        }
+      ],
+      "duration_s": 190.1,
+      "size_bytes": 21088326,
+      "has_video": true,
+      "zip": "songs/community-365-v1.zip",
+      "zip_bytes": 21051096,
+      "sha256": "faf190f483262e8328cebd77da070b4f4f689fd18b51746be1956283f69b28ad",
+      "thumb": "thumbs/community-365-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 365,
+      "local_id": "ado_kura_kura",
+      "previous_objects": [],
+      "source_sha256": "d153639b9c593ae57a1293b67683b5c84158f09987f7768a9ae7bd63b21fe4e9"
+    },
+    {
       "id": "community-53",
       "version": 1,
       "title": "Kyouran Hey Kids!! (TV Size)",
