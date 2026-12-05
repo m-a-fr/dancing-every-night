@@ -48,6 +48,52 @@
       "source_sha256": "f382a8838aa8f83163e3f6459dbc0a7f66342cb2f9dc68f8ca03713e0ccbe39c"
     },
     {
+      "id": "community-358",
+      "version": 1,
+      "title": "4:00 A.M.",
+      "artist": "Taeko Ohnuki",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=_sOKkON_UnQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 263,
+          "bpm": 103.85
+        },
+        {
+          "name": "NORMAL",
+          "notes": 391,
+          "bpm": 103.85
+        },
+        {
+          "name": "HARD",
+          "notes": 577,
+          "bpm": 103.85
+        },
+        {
+          "name": "EXPERT",
+          "notes": 693,
+          "bpm": 103.85
+        }
+      ],
+      "duration_s": 337.0,
+      "size_bytes": 7474755,
+      "has_video": false,
+      "zip": "songs/community-358-v1.zip",
+      "zip_bytes": 7441479,
+      "sha256": "8aa43cfae64a26ddd03af2999efa7f188c9f58af3204d364898e2dd15465cf6f",
+      "thumb": "thumbs/community-358-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 358,
+      "local_id": "taeko_ohnuki_4am",
+      "previous_objects": [],
+      "source_sha256": "d6ec9e77c4bbe7c18a8423cbc25f5e7976005949325034d1c9f10daf8eb83cd7"
+    },
+    {
       "id": "community-90",
       "version": 1,
       "title": "99 (TV Size)",
