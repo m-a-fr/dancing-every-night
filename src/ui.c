@@ -238,8 +238,50 @@ void ui_fill_rect_rot(SDL_Renderer *r, SDL_FRect rect, FontRot rot, SDL_Color co
     ui_poly(r, p, 4, color);
 }
 
-/* Aides « Cascade pop » : icônes de 22 px, pastille blanche pour les boutons sans icône, libellé FONT_LABEL */
+/* Aides de boutons : icônes de 22 px. Les boutons absents de l'atlas des lanes (Carré, L, R, Start, Select) sont
+   dessinés ici dans la même couleur, symbole ou nom en sombre */
 #define POP_ICON 22.0f
+#define PAD_FACE ((SDL_Color){175, 193, 209, 255})
+#define PAD_MARK ((SDL_Color){27, 28, 45, 255})
+
+/* Largeur du bouton dessiné */
+static float pad_width(const Font *f, Button b) {
+    if (b == BTN_SQUARE) return POP_ICON;
+    if (b == BTN_L || b == BTN_R) return 30.0f;   /* gâchettes : plus larges que hautes */
+    return (float)font_width(f, FONT_LABEL, button_name(b)) + 14.0f;
+}
+
+/* Bouton dessiné à partir de x, centré sur y */
+static void pad_draw(SDL_Renderer *r, const Font *f, float x, float y, Button b) {
+    const float w = pad_width(f, b);
+    if (b == BTN_SQUARE) {
+        ui_panel(r, (SDL_FRect){x, y - w * 0.5f, w, w}, w * 0.5f, PAD_FACE, UI_NONE, 0.0f);
+        const float c = x + w * 0.5f, h = 5.0f, t = 2.5f;   /* h : demi-côté du carré, t : épaisseur */
+        const SDL_FRect sides[4] = { { c - h, y - h, 2 * h, t }, { c - h, y + h - t, 2 * h, t },
+                                     { c - h, y - h, t, 2 * h }, { c + h - t, y - h, t, 2 * h } };
+        SDL_SetRenderDrawColor(r, PAD_MARK.r, PAD_MARK.g, PAD_MARK.b, 255);
+        SDL_RenderFillRectsF(r, sides, 4);
+        return;
+    }
+    if (b == BTN_L || b == BTN_R) {   /* gâchette : un coin supérieur extérieur très arrondi */
+        const float top = y - 9.0f, bottom = y + 9.0f, big = 11.0f, small = 3.0f;
+        const float tl = b == BTN_L ? big : small, tr = b == BTN_R ? big : small;
+        const float corners[4][3] = { { x + tl, top + tl, tl }, { x + w - tr, top + tr, tr },
+                                      { x + w - small, bottom - small, small }, { x + small, bottom - small, small } };
+        SDL_FPoint p[28];
+        int n = 0;
+        for (int k = 0; k < 4; k++)
+            for (int i = 0; i <= 6; i++) {
+                const float a = 3.14159265f * (1.0f + 0.5f * ((float)k + (float)i / 6.0f));
+                p[n++] = (SDL_FPoint){ corners[k][0] + cosf(a) * corners[k][2], corners[k][1] + sinf(a) * corners[k][2] };
+            }
+        ui_poly(r, p, n, PAD_FACE);
+    } else {
+        ui_panel(r, (SDL_FRect){x, y - 9.0f, w, 18.0f}, 9.0f, PAD_FACE, UI_NONE, 0.0f);
+    }
+    font_draw(f, r, FONT_LABEL, x + w * 0.5f, y - (float)font_cap_height(f, FONT_LABEL) * 0.5f, ALIGN_CENTER, PAD_MARK,
+              button_name(b));
+}
 
 float ui_button_hint_pop(SDL_Renderer *r, const Font *f, const Sprites *s, float x, float y,
                          const Button *buttons, int n, const char *label) {
@@ -248,12 +290,8 @@ float ui_button_hint_pop(SDL_Renderer *r, const Font *f, const Sprites *s, float
             sprite_draw_icon(s, r, buttons[i], x + POP_ICON / 2.0f, y, POP_ICON, 255);
             x += POP_ICON + 2.0f;
         } else {
-            const char *name = button_name(buttons[i]);
-            float w = (float)font_width(f, FONT_LABEL, name) + 12.0f;
-            if (w < POP_ICON - 2.0f) w = POP_ICON - 2.0f;
-            ui_panel(r, (SDL_FRect){x, y - 10, w, 20}, 10, CH_WHITE, UI_NONE, 0.0f);
-            font_draw(f, r, FONT_LABEL, x + w / 2, y - font_cap_height(f, FONT_LABEL) / 2.0f, ALIGN_CENTER, CH_INK, name);
-            x += w + 2.0f;
+            pad_draw(r, f, x, y, buttons[i]);
+            x += pad_width(f, buttons[i]) + 2.0f;
         }
     }
     x += 4.0f;
@@ -324,9 +362,7 @@ void ui_upper(const char *in, char *out, size_t size) {
 float ui_button_hint_pop_width(const Font *f, const Button *buttons, int n, const char *label) {
     float w = 0.0f;
     for (int i = 0; i < n; i++) {
-        if (sprite_has_icon(buttons[i])) { w += POP_ICON + 2.0f; continue; }
-        float bw = (float)font_width(f, FONT_LABEL, button_name(buttons[i])) + 12.0f;
-        w += (bw < POP_ICON - 2.0f ? POP_ICON - 2.0f : bw) + 2.0f;
+        w += (sprite_has_icon(buttons[i]) ? POP_ICON : pad_width(f, buttons[i])) + 2.0f;
     }
     return w + 4.0f + (float)font_width(f, FONT_LABEL, label);
 }

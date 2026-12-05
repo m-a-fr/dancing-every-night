@@ -4,6 +4,10 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Consistent button hints
+- Square now has its own icon, L and R are drawn as shoulder buttons, and Start and Select share the colour and
+  style of the other button icons.
+
 ### A smoother library
 - Downloads no longer block the screen: keep browsing, go back to the menus, and queue up to 16 songs. Progress shows
   on each row and in the top corner of the menus.

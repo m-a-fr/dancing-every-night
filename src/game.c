@@ -700,16 +700,14 @@ static void draw_pause(const Game *g, SDL_Renderer *r) {
     /* calibration audio : L −10 MS | valeur | +10 MS R */
     font_draw(&g->font, r, FONT_CARD_BOLD, 40.0f, 382.0f, ALIGN_LEFT, AH_MUTED, "AUDIO OFFSET");
     ui_panel(r, (SDL_FRect){40.0f, 404.0f, 300.0f, 44.0f}, 4.0f, ui_alpha(AH_PANEL, 220), UI_NONE, 0.0f);
-    const float ky = 404.0f + 22.0f, kc = (float)font_cap_height(&g->font, FONT_CARD_BOLD) * 0.5f;
-    ui_panel(r, (SDL_FRect){52.0f, ky - 12.0f, 24.0f, 24.0f}, 4.0f, AH_IVORY, UI_NONE, 0.0f);
-    font_draw(&g->font, r, FONT_CARD_BOLD, 64.0f, ky - kc, ALIGN_CENTER, AH_NIGHT, "L");
+    const float ky = 404.0f + 22.0f;
+    ui_button_hint_pop(r, &g->font, &g->sprites, 50.0f, ky, (const Button[]){BTN_L}, 1, "");
     font_draw(&g->font, r, FONT_CARD, 84.0f, ky - (float)font_cap_height(&g->font, FONT_CARD) * 0.5f, ALIGN_LEFT, AH_MUTED, "-10");
     char calib[24];
     snprintf(calib, sizeof calib, "%+d MS", g->audio.calib_ms);
     font_draw(&g->font, r, FONT_AH_ROW, 190.0f, ky - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f, ALIGN_CENTER, AH_MINT, calib);
     font_draw(&g->font, r, FONT_CARD, 270.0f, ky - (float)font_cap_height(&g->font, FONT_CARD) * 0.5f, ALIGN_RIGHT, AH_MUTED, "+10");
-    ui_panel(r, (SDL_FRect){304.0f, ky - 12.0f, 24.0f, 24.0f}, 4.0f, AH_IVORY, UI_NONE, 0.0f);
-    font_draw(&g->font, r, FONT_CARD_BOLD, 316.0f, ky - kc, ALIGN_CENTER, AH_NIGHT, "R");
+    ui_button_hint_pop(r, &g->font, &g->sprites, 300.0f, ky, (const Button[]){BTN_R}, 1, "");
 
     const float hy = SCREEN_H - 26.0f;
     float hx = ui_button_hint_pop(r, &g->font, &g->sprites, 34.0f, hy, (const Button[]){BTN_UP, BTN_DOWN}, 2, "CHOOSE") + 18.0f;
