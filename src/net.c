@@ -50,7 +50,7 @@ void net_log(const char *fmt, ...) {
 #  define NLOG(...) net_log(__VA_ARGS__)
 
 /* Initialise la couche réseau une fois (update.c l'a peut-être déjà fait au lancement) */
-static bool net_up(void) {
+static bool net_up_once(void) {
     static bool done, ok;
     if (done) return ok;
     done = true;
@@ -67,6 +67,15 @@ static bool net_up(void) {
     CURLcode g = curl_global_init(CURL_GLOBAL_DEFAULT);
     net_log("netctl=%08x curl_global_init=%d", cc, (int)g);
     return ok = g == CURLE_OK;
+}
+
+/* Plusieurs fils demandent le réseau (catalogue, vignettes, téléchargement) : un seul l'initialise, les autres attendent */
+static bool net_up(void) {
+    static SDL_SpinLock lock;
+    SDL_AtomicLock(&lock);
+    const bool ok = net_up_once();
+    SDL_AtomicUnlock(&lock);
+    return ok;
 }
 
 bool net_supported(void) { return true; }
@@ -100,7 +109,7 @@ typedef struct {
 } CurlApi;
 static CurlApi cu;
 
-static bool curl_load(void) {
+static bool curl_load_once(void) {
     static bool tried, ok;
     if (tried) return ok;
     tried = true;
@@ -121,6 +130,13 @@ static bool curl_load(void) {
         !cu.global_init)
         return false;
     return ok = cu.global_init(CURL_GLOBAL_DEFAULT) == CURLE_OK;
+}
+static bool curl_load(void) {
+    static SDL_SpinLock lock;
+    SDL_AtomicLock(&lock);
+    const bool ok = curl_load_once();
+    SDL_AtomicUnlock(&lock);
+    return ok;
 }
 #  undef curl_easy_setopt   /* certaines versions de curl.h les définissent en macros même sans contrôle de types */
 #  undef curl_easy_getinfo

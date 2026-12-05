@@ -366,7 +366,6 @@ static void update_main(Game *g, const Input *in, float dt) {
 static void update_library(Game *g, const Input *in, float dt) {
     menu_ambient(g, dt);
     int ev = library_update(g->library, in, dt);
-    if (ev & LIB_EV_INSTALLED) { menu_reload(&g->menu); sfx_play(&g->sfx, SFX_START); }
     if (ev & LIB_EV_BACK) { g->screen = SCREEN_MAIN; sfx_play(&g->sfx, SFX_CANCEL); }
     else if (ev & LIB_EV_PLAY) {   /* la chanson installée, prête à être lancée dans SONGS */
         if (menu_show_song(&g->menu, g->library->play_id, g->library->play_alt)) {
@@ -471,6 +470,18 @@ static void update_calib(Game *g, const Input *in, float dt) {
     }
 }
 
+/* File de téléchargement : avance quel que soit l'écran. La liste des chansons n'est relue qu'hors partie (la partie
+   désigne sa carte par son rang dans la liste) et hors confirmation de suppression. */
+static void update_downloads(Game *g) {
+    const bool playing = g->screen == SCREEN_PLAY || g->screen == SCREEN_CALIB;
+    const int ev = library_tick(g->library, playing, g->screen == SCREEN_MENU);
+    if (ev & LIB_EV_INSTALLED) g->songs_dirty = true;
+    if (!g->songs_dirty || playing || (g->screen == SCREEN_MENU && g->menu.confirm_delete)) return;
+    g->songs_dirty = false;
+    menu_reload(&g->menu);
+    sfx_play(&g->sfx, SFX_START);
+}
+
 void game_update(Game *g, const Input *in, float dt) {
     g->time += dt;
     /* Select + Start maintenus : quitter. Start avec Select enfoncé ne fait rien d'autre (ni pause ni reprise). */
@@ -479,6 +490,7 @@ void game_update(Game *g, const Input *in, float dt) {
     if (g->quit_hold >= HOLD_CONFIRM_S) { g->wants_quit = true; return; }
     if (all.held[BTN_SELECT]) all.pressed[BTN_START] = false;
     in = &all;
+    update_downloads(g);
 
     if (g->screen == SCREEN_TITLE) {
         title_update(&g->title, dt);
@@ -903,7 +915,21 @@ static void draw_screen(const Game *g, SDL_Renderer *r) {
     else if (g->countdown_ms > 0.0f) draw_countdown(g, r);
 }
 
+/* Avancement des téléchargements, en haut à droite des menus */
+static void draw_downloads(const Game *g, SDL_Renderer *r) {
+    if (g->screen != SCREEN_MAIN && g->screen != SCREEN_OPTIONS && !(g->screen == SCREEN_MENU && !g->menu.confirm_delete)) return;
+    char line[160], fit[160];
+    bool failed;
+    if (!library_summary(g->library, line, sizeof line, &failed)) return;
+    ui_fit_text(&g->font, FONT_CARD_BOLD, line, 340, fit, sizeof fit);
+    const float w = (float)font_width(&g->font, FONT_CARD_BOLD, fit) + 24.0f, x = SCREEN_W - 32.0f - w, y = 28.0f;
+    ui_panel(r, (SDL_FRect){x, y, w, 28.0f}, 4.0f, ui_alpha(AH_NIGHT, 225), UI_NONE, 0.0f);
+    font_draw(&g->font, r, FONT_CARD_BOLD, x + 12.0f, y + 14.0f - (float)font_cap_height(&g->font, FONT_CARD_BOLD) * 0.5f,
+              ALIGN_LEFT, failed ? AH_ERR : AH_MINT, fit);
+}
+
 void game_draw(const Game *g, SDL_Renderer *r) {
     draw_screen(g, r);
+    draw_downloads(g, r);
     draw_hold(g, r);
 }

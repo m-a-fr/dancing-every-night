@@ -246,6 +246,9 @@ bool library_busy(const Library *l) {
     return j == LIBJ_DOWNLOAD || j == LIBJ_VERIFY || j == LIBJ_INSTALL;
 }
 
+static int queue_find(const Library *l, const char *id);
+static int job_percent(const Library *l);
+
 static void drop_catalog(Library *l) {
     free(l->songs);
     free(l->order);
@@ -307,8 +310,8 @@ static int fetch_thread(void *data) {
 }
 
 void library_open(Library *l) {
-    if (!l || library_status(l) == LIBST_LOADING || library_busy(l)) return;
-    SDL_AtomicSet(&l->job, LIBJ_IDLE);
+    if (!l || library_status(l) == LIBST_LOADING) return;
+    if (l->order && l->shown > 0) snprintf(l->keep_id, sizeof l->keep_id, "%s", l->songs[l->order[l->sel]].id);
     l->gen++;
     bgcache_clear(&l->thumbs);
     if (SDL_AtomicGet(&l->thumb_busy) != 1) files_remove_tree(THUMB_DIR);
@@ -421,7 +424,10 @@ static void rebuild(Library *l, int keep, int fallback, bool keep_view) {
 
 static void prepare(Library *l) {
     for (int i = 0; i < l->song_count; i++) refresh_state(&l->songs[i]);
-    rebuild(l, -1, 0, false);
+    int keep = -1;   /* la chanson quittée la dernière fois */
+    for (int i = 0; i < l->song_count; i++)
+        if (!strcmp(l->songs[i].id, l->keep_id)) keep = i;
+    rebuild(l, keep, 0, false);
     l->prepared = true;
 }
 
@@ -503,6 +509,7 @@ static int job_thread(void *data) {
         job_fail(l, "the downloaded file is damaged: try again");
         return 0;
     }
+    while (SDL_AtomicGet(&l->hold_install)) SDL_Delay(100);
     SDL_AtomicSet(&l->job, LIBJ_INSTALL);
     const char *why = mapimport_install(path, l->job_id);
     files_remove(path);
@@ -511,15 +518,12 @@ static int job_thread(void *data) {
     return 0;
 }
 
-static void job_start(Library *l, const LibSong *s) {
-    snprintf(l->job_id, sizeof l->job_id, "%s", s->id);
-    snprintf(l->job_sha, sizeof l->job_sha, "%s", s->sha256);
-    l->job_bytes = s->zip_bytes;
+static void job_start(Library *l, const LibQueued *q) {
+    snprintf(l->job_id, sizeof l->job_id, "%s", q->id);
+    snprintf(l->job_sha, sizeof l->job_sha, "%s", q->sha);
+    snprintf(l->job_url, sizeof l->job_url, "%s", q->url);
+    l->job_bytes = q->bytes;
     l->job_err[0] = '\0';
-    if (!l->base[0] || snprintf(l->job_url, sizeof l->job_url, "%s/%s", l->base, s->zip) >= (int)sizeof l->job_url) {
-        job_fail(l, "this song cannot be downloaded");
-        return;
-    }
     if (!net_online()) { job_fail(l, "no connection. Connect the console to Wi-Fi."); return; }
     SDL_AtomicSet(&l->prog.cancel, 0);
     SDL_AtomicSet(&l->prog.done, 0);
@@ -530,6 +534,106 @@ static void job_start(Library *l, const LibSong *s) {
     else job_fail(l, "could not start the download");
 }
 
+/* ---------------------------------------------------------------- file d'attente */
+
+static int queue_find(const Library *l, const char *id) {
+    for (int i = 0; i < l->queue_len; i++)
+        if (!strcmp(l->queue[i].id, id)) return i;
+    return -1;
+}
+
+static void queue_remove(Library *l, int i) {
+    memmove(&l->queue[i], &l->queue[i + 1], sizeof l->queue[0] * (size_t)(l->queue_len - i - 1));
+    l->queue_len--;
+}
+
+static void queue_fail(Library *l, const char *id, const char *title, const char *why) {
+    snprintf(l->fail_id, sizeof l->fail_id, "%s", id);
+    snprintf(l->fail_title, sizeof l->fail_title, "%s", title);
+    snprintf(l->fail_err, sizeof l->fail_err, "%s", why);
+}
+
+/* Croix sur une chanson à installer : l'ajoute à la file, ou l'en retire si elle y est déjà */
+static void queue_toggle(Library *l, const LibSong *s) {
+    const int i = queue_find(l, s->id);
+    if (i == 0 && library_busy(l)) {   /* en cours : annulable pendant le téléchargement seulement */
+        if (job_state(l) == LIBJ_DOWNLOAD) { l->drop_head = true; SDL_AtomicSet(&l->prog.cancel, 1); }
+        return;
+    }
+    if (i >= 0) { queue_remove(l, i); if (i == 0) l->drop_head = false; return; }
+    if (!strcmp(l->fail_id, s->id)) l->fail_id[0] = '\0';
+    if (l->queue_len == LIB_QUEUE_MAX) { queue_fail(l, s->id, s->title, "the download queue is full"); return; }
+    LibQueued *q = &l->queue[l->queue_len];
+    *q = (LibQueued){ .bytes = s->zip_bytes, .update = s->state == LIB_UPDATE };
+    snprintf(q->id, sizeof q->id, "%s", s->id);
+    snprintf(q->title, sizeof q->title, "%s", s->title);
+    snprintf(q->sha, sizeof q->sha, "%s", s->sha256);
+    if (!l->base[0] || snprintf(q->url, sizeof q->url, "%s/%s", l->base, s->zip) >= (int)sizeof q->url) {
+        queue_fail(l, s->id, s->title, "this song cannot be downloaded");
+        return;
+    }
+    l->queue_len++;
+}
+
+int library_tick(Library *l, bool playing, bool in_songs) {
+    if (!l) return 0;
+    SDL_AtomicSet(&l->hold_install, playing || (in_songs && l->queue_len > 0 && l->queue[0].update));
+    const LibJob job = job_state(l);
+    if (job == LIBJ_DONE) {   /* installée : sa pastille suit ; la suivante démarre à l'image d'après, la liste relue */
+        if (library_status(l) == LIBST_READY && l->prepared) {
+            const int keep = l->shown > 0 ? l->order[l->sel] : -1;
+            for (int i = 0; i < l->song_count; i++)
+                if (!strcmp(l->songs[i].id, l->job_id)) refresh_state(&l->songs[i]);
+            snprintf(l->fresh_id, sizeof l->fresh_id, "%s", l->job_id);
+            rebuild(l, keep, l->sel, true);
+        }
+        if (l->queue_len) queue_remove(l, 0);
+        l->drop_head = false;
+        SDL_AtomicSet(&l->job, LIBJ_IDLE);
+        return LIB_EV_INSTALLED;
+    }
+    if (job == LIBJ_FAILED) {
+        queue_fail(l, l->job_id, l->queue_len ? l->queue[0].title : "", l->job_err);
+        if (l->queue_len) queue_remove(l, 0);
+        l->drop_head = false;
+        SDL_AtomicSet(&l->job, LIBJ_IDLE);
+        return LIB_EV_FAILED;
+    }
+    if (job == LIBJ_DOWNLOAD && playing) SDL_AtomicSet(&l->prog.cancel, 1);   /* reste en tête de file */
+    if (job != LIBJ_IDLE) return 0;
+    if (l->drop_head) {
+        if (l->queue_len) queue_remove(l, 0);
+        l->drop_head = false;
+    }
+    if (!playing && l->queue_len) job_start(l, &l->queue[0]);
+    return 0;
+}
+
+/* Part téléchargée de la chanson en cours, 0..100 */
+static int job_percent(const Library *l) {
+    const int done = SDL_AtomicGet((SDL_atomic_t *)&l->prog.done);
+    int total = SDL_AtomicGet((SDL_atomic_t *)&l->prog.total);
+    if (total <= 0) total = l->job_bytes;
+    const int p = total > 0 ? (int)(100.0f * (float)done / (float)total) : 0;
+    return p < 0 ? 0 : p > 100 ? 100 : p;
+}
+
+bool library_summary(const Library *l, char *out, size_t size, bool *failed) {
+    if (!l) return false;
+    *failed = false;
+    if (l->queue_len) {
+        char more[24] = "";
+        if (l->queue_len > 1) snprintf(more, sizeof more, "  \xC2\xB7  %d more", l->queue_len - 1);
+        if (job_state(l) == LIBJ_DOWNLOAD) snprintf(out, size, "Downloading  %d%%%s", job_percent(l), more);
+        else snprintf(out, size, "Installing%s", more);
+        return true;
+    }
+    if (!l->fail_id[0]) return false;
+    *failed = true;
+    snprintf(out, size, "Download failed: %s", l->fail_title);
+    return true;
+}
+
 /* ---------------------------------------------------------------- navigation */
 
 static int hold_steps(float t) { return t < 0.35f ? 0 : 1 + (int)floorf((t - 0.35f) / 0.045f); }
@@ -538,21 +642,10 @@ int library_update(Library *l, const Input *in, float dt) {
     int ev = 0;
     l->time += dt;
     bgcache_update(&l->thumbs);   /* téléverse la vignette décodée, même pendant une installation */
-    if (library_busy(l)) {   /* installation en cours : Rond l'annule pendant le téléchargement, sinon on attend */
-        if (in->pressed[BTN_CIRCLE] && job_state(l) == LIBJ_DOWNLOAD) SDL_AtomicSet(&l->prog.cancel, 1);
-        return 0;
+    if (in->pressed[BTN_CIRCLE]) {
+        if (l->order && l->shown > 0) snprintf(l->keep_id, sizeof l->keep_id, "%s", l->songs[l->order[l->sel]].id);
+        return LIB_EV_BACK;
     }
-    int ev_done = 0;
-    if (job_state(l) == LIBJ_DONE) {   /* la chanson est installée : sa pastille et la liste suivent */
-        int keep = l->shown > 0 ? l->order[l->sel] : -1;
-        for (int i = 0; i < l->song_count; i++)
-            if (!strcmp(l->songs[i].id, l->job_id)) refresh_state(&l->songs[i]);
-        snprintf(l->fresh_id, sizeof l->fresh_id, "%s", l->job_id);
-        rebuild(l, keep, l->sel, true);
-        SDL_AtomicSet(&l->job, LIBJ_IDLE);
-        ev_done = LIB_EV_INSTALLED;
-    }
-    if (in->pressed[BTN_CIRCLE]) return LIB_EV_BACK | ev_done;
     LibStatus st = library_status(l);
     if (st == LIBST_READY && !l->prepared) prepare(l);
     if ((st == LIBST_OFFLINE || st == LIBST_FAILED) && in->pressed[BTN_CROSS]) {
@@ -564,10 +657,10 @@ int library_update(Library *l, const Input *in, float dt) {
 
     if (in->pressed[BTN_CROSS] && l->shown > 0) {
         const LibSong *s = &l->songs[l->order[l->sel]];
-        if (s->state != LIB_INSTALLED) { job_start(l, s); return ev_done | LIB_EV_CONFIRM; }
+        if (s->state != LIB_INSTALLED) { queue_toggle(l, s); return LIB_EV_CONFIRM; }
         snprintf(l->play_id, sizeof l->play_id, "%s", s->id);
         snprintf(l->play_alt, sizeof l->play_alt, "%s", s->local_id);
-        return ev_done | LIB_EV_PLAY;
+        return LIB_EV_PLAY;
     }
 
     int before = l->sel, step = 0;
@@ -603,7 +696,7 @@ int library_update(Library *l, const Input *in, float dt) {
     if (l->top > max_top) l->top = max_top;
     if (l->top < 0) l->top = 0;
     ui_approach(&l->scroll, (float)l->top, 16.0f, dt);
-    return ev | ev_done;
+    return ev;
 }
 
 /* ---------------------------------------------------------------- dessin */
@@ -645,6 +738,11 @@ static void draw_row(const Library *l, SDL_Renderer *r, const Font *f, const Lib
     ui_panel(r, (SDL_FRect){LIST_X, y, LIST_W, ROW_H - 6.0f}, 4.0f, sel ? AH_MINT : ui_alpha(AH_PANEL, 220), UI_NONE, 0.0f);
     draw_thumb(l, r, s, (SDL_FRect){LIST_X + 8.0f, y + 7.0f, 80.0f, 45.0f});
     const char *tag = s->state == LIB_INSTALLED ? "Installed" : s->state == LIB_UPDATE ? "Update" : "Not installed";
+    char progress[16];
+    const int q = queue_find(l, s->id);
+    if (q == 0 && job_state(l) == LIBJ_DOWNLOAD) { snprintf(progress, sizeof progress, "%d%%", job_percent(l)); tag = progress; }
+    else if (q == 0 && library_busy(l)) tag = "Installing";
+    else if (q >= 0) tag = "Queued";
     const float tw = (float)font_width(f, FONT_CARD_BOLD, tag), tx = LIST_X + 102.0f;
     const int max_w = (int)(LIST_W - 102.0f - tw - 28.0f);
     char title[160], fit[160];
@@ -654,7 +752,7 @@ static void draw_row(const Library *l, SDL_Renderer *r, const Font *f, const Lib
     font_draw(f, r, FONT_AH_ROW, tx, y + 11.0f, ALIGN_LEFT, sel ? AH_NIGHT : dim ? ui_alpha(AH_IVORY, 150) : AH_IVORY, fit);
     ui_fit_text(f, FONT_CARD, s->artist[0] ? s->artist : "Unknown artist", max_w, fit, sizeof fit);
     font_draw(f, r, FONT_CARD, tx, y + 36.0f, ALIGN_LEFT, sel ? ui_alpha(AH_NIGHT, 220) : dim ? ui_alpha(AH_MUTED, 150) : AH_MUTED, fit);
-    SDL_Color tc = sel ? AH_NIGHT : s->state == LIB_UPDATE ? AH_LILAC : ui_alpha(AH_MUTED, dim ? 150 : 255);
+    SDL_Color tc = sel ? AH_NIGHT : q >= 0 ? AH_MINT : s->state == LIB_UPDATE ? AH_LILAC : ui_alpha(AH_MUTED, dim ? 150 : 255);
     font_draw(f, r, FONT_CARD_BOLD, LIST_X + LIST_W - 14.0f, y + (ROW_H - 6.0f - (float)font_cap_height(f, FONT_CARD_BOLD)) * 0.5f, ALIGN_RIGHT, tc, tag);
 }
 
@@ -715,25 +813,27 @@ static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const S
     /* action : installer, avancement, ou raison de l'échec (pour cette chanson seulement) */
     const float ay = PANEL_Y + PANEL_H - 42.0f;
     const LibJob job = job_state(l);
-    const bool mine = job != LIBJ_IDLE && !strcmp(l->job_id, s->id);
-    if (mine && (job == LIBJ_DOWNLOAD || job == LIBJ_VERIFY || job == LIBJ_INSTALL)) {
-        int done = SDL_AtomicGet((SDL_atomic_t *)&l->prog.done), total = SDL_AtomicGet((SDL_atomic_t *)&l->prog.total);
-        if (total <= 0) total = s->zip_bytes;
-        float frac = total > 0 ? (float)done / (float)total : 0.0f;
-        if (job != LIBJ_DOWNLOAD) frac = 1.0f;
-        frac = frac < 0.0f ? 0.0f : frac > 1.0f ? 1.0f : frac;
+    const int q = queue_find(l, s->id);
+    if (q == 0 && library_busy(l)) {
+        const float frac = job == LIBJ_DOWNLOAD ? (float)job_percent(l) / 100.0f : 1.0f;
         ui_round_rect_rot(r, (SDL_FRect){x, ay - 16.0f, w, 10.0f}, 5.0f, FLAT, ui_alpha(AH_IVORY, 36));
         if (frac > 0.0f) ui_round_rect_rot(r, (SDL_FRect){x, ay - 16.0f, fmaxf(10.0f, w * frac), 10.0f}, 5.0f, FLAT, AH_MINT);
         snprintf(line, sizeof line, job == LIBJ_DOWNLOAD ? "Downloading  %d%%" : job == LIBJ_VERIFY ? "Checking the file" : "Installing",
                  (int)(frac * 100.0f));
         font_draw(f, r, FONT_CARD_BOLD, x, ay + 4.0f, ALIGN_LEFT, AH_IVORY, line);
         if (job == LIBJ_DOWNLOAD) {
-            const Button cancel[] = { BTN_CIRCLE };
+            const Button cancel[] = { BTN_CROSS };
             ui_button_hint_pop(r, f, sprites, x + w - ui_button_hint_pop_width(f, cancel, 1, "CANCEL"), ay + 10.0f, cancel, 1, "CANCEL");
         }
-    } else if (mine && job == LIBJ_FAILED) {
+    } else if (q >= 0) {
+        if (q == 0) snprintf(line, sizeof line, "Starting");
+        else snprintf(line, sizeof line, q == 1 ? "Next in the queue" : "In the queue  \xC2\xB7  %d before it", q);
+        font_draw(f, r, FONT_CARD_BOLD, x, ay + 4.0f, ALIGN_LEFT, AH_IVORY, line);
+        const Button remove[] = { BTN_CROSS };
+        ui_button_hint_pop(r, f, sprites, x + w - ui_button_hint_pop_width(f, remove, 1, "REMOVE"), ay + 10.0f, remove, 1, "REMOVE");
+    } else if (!strcmp(l->fail_id, s->id)) {
         char seg[96];
-        const char *p = l->job_err;
+        const char *p = l->fail_err;
         for (int row = 0; row < 2 && *p; row++) {   /* deux lignes au plus, coupées entre deux mots */
             size_t n = strlen(p), cut = n;
             while (cut > 0) {
@@ -828,6 +928,6 @@ void library_draw(const Library *l, SDL_Renderer *r, const Font *f, const Sprite
     hx = ui_button_hint_pop(r, f, sprites, hx, hy, (const Button[]){BTN_L, BTN_R}, 2, "PAGE") + 18.0f;
     hx = ui_button_hint_pop(r, f, sprites, hx, hy, (const Button[]){BTN_SQUARE}, 1, "FILTER") + 18.0f;
     hx = ui_button_hint_pop(r, f, sprites, hx, hy, (const Button[]){BTN_TRIANGLE}, 1, "SORT") + 18.0f;
-    if (!library_busy(l)) ui_button_hint_pop(r, f, sprites, hx, hy, (const Button[]){BTN_CIRCLE}, 1, "BACK");
+    ui_button_hint_pop(r, f, sprites, hx, hy, (const Button[]){BTN_CIRCLE}, 1, "BACK");
 
 }

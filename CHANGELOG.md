@@ -4,6 +4,13 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### A smoother library
+- Downloads no longer block the screen: keep browsing, go back to the menus, and queue up to 16 songs. Progress shows
+  on each row and in the top corner of the menus.
+- Cross cancels a download or removes a song from the queue (Circle now always goes back).
+- Nothing is downloaded or installed while you play or calibrate; the current file starts over afterwards.
+- LIBRARY reopens on the song you left.
+
 ### Reasons to come back
 - Your best rank, Full Combo and All Perfect are kept for each difficulty and shown in the song list and on the song
   card. Earlier scores have no rank until the song is played again.

@@ -68,6 +68,7 @@ typedef struct {
     float       opt_cursor;
     int         howto_page;       /* HOW TO PLAY (howto.h) */
     Screen      howto_return, calib_return;   /* écran retrouvé en sortant */
+    bool         songs_dirty;     /* chanson installée en arrière-plan : liste à relire dès que possible */
     Calib       calib;            /* écran de calibration (périphérique audio ouvert seulement sur cet écran) */
 } Game;
 
