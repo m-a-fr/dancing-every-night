@@ -2072,6 +2072,52 @@
       "source_sha256": "367de7aec7e85377bdcbba4d8b64dab1ec1f8aaf15f0f2f7fe10f946b5449899"
     },
     {
+      "id": "community-347",
+      "version": 1,
+      "title": "Braver",
+      "artist": "ZAQ",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 98,
+          "bpm": 188.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 135,
+          "bpm": 188.0
+        },
+        {
+          "name": "HARD",
+          "notes": 183,
+          "bpm": 188.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 228,
+          "bpm": 188.0
+        }
+      ],
+      "duration_s": 95.5,
+      "size_bytes": 10305507,
+      "has_video": true,
+      "zip": "songs/community-347-v1.zip",
+      "zip_bytes": 10268708,
+      "sha256": "8ae731541921da03448c818cca70598fb667531acac302d476b896986fac5e8c",
+      "thumb": "thumbs/community-347-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 347,
+      "local_id": "shokugeki_no_souma_op_4_braver_4k_24fps_",
+      "previous_objects": [],
+      "source_sha256": "26d5417fd266c5b17ca4fe424a81680fc4efdfba9af8a7a2a04f70fa85b7300b"
+    },
+    {
       "id": "community-84",
       "version": 1,
       "title": "BRING IT ON",
