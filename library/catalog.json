@@ -3590,6 +3590,52 @@
       "source_sha256": "0b98e76fccba6aafd8a28f561e09b815b17b54b59d3a3bc0cdd1f79ea9245af4"
     },
     {
+      "id": "community-353",
+      "version": 1,
+      "title": "Dry Flower",
+      "artist": "Yuuri",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=kzZ6KXDM1RI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 265,
+          "bpm": 148.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 389,
+          "bpm": 148.0
+        },
+        {
+          "name": "HARD",
+          "notes": 581,
+          "bpm": 148.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 675,
+          "bpm": 148.0
+        }
+      ],
+      "duration_s": 287.7,
+      "size_bytes": 6364987,
+      "has_video": false,
+      "zip": "songs/community-353-v1.zip",
+      "zip_bytes": 6321218,
+      "sha256": "e4601edd3df6dddb63473ba05c3dda87878a48eee20d46cec1bf287fa7660cba",
+      "thumb": "thumbs/community-353-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 353,
+      "local_id": "yuuri_dry_flower",
+      "previous_objects": [],
+      "source_sha256": "8a027db1a1f2d3bdfcf13a2ddf84ce22b44c982ecbbbc9058e9aefa302aa8c25"
+    },
+    {
       "id": "community-131",
       "version": 1,
       "title": "End Time",
