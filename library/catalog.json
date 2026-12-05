@@ -8650,6 +8650,52 @@
       "source_sha256": "c8b80811e37868d3e1549ac1803d509ed800ce96083f5cdd7e21e26058994899"
     },
     {
+      "id": "community-350",
+      "version": 1,
+      "title": "Mastermind",
+      "artist": "Bryce Pinkham, Brandon Rogers, Patrick Page",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 203,
+          "bpm": 123.9
+        },
+        {
+          "name": "NORMAL",
+          "notes": 302,
+          "bpm": 123.9
+        },
+        {
+          "name": "HARD",
+          "notes": 439,
+          "bpm": 123.9
+        },
+        {
+          "name": "EXPERT",
+          "notes": 525,
+          "bpm": 123.9
+        }
+      ],
+      "duration_s": 210.3,
+      "size_bytes": 23916690,
+      "has_video": true,
+      "zip": "songs/community-350-v1.zip",
+      "zip_bytes": 23879105,
+      "sha256": "8ca8ee62e04b2fff44e5c40c2c90e51a21f174b715267ec8a492a0e64805dd71",
+      "thumb": "thumbs/community-350-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 350,
+      "local_id": "mastermind_original_song_from_helluva_bo",
+      "previous_objects": [],
+      "source_sha256": "98722e8b510dc2fb237d621a6f242143be1905d1250de1bb3437fb22c3bc83b5"
+    },
+    {
       "id": "community-239",
       "version": 1,
       "title": "Matryoshka",
