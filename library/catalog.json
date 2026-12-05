@@ -7776,6 +7776,52 @@
       "source_sha256": "1ecc9fc40ff6bb6b764dbfea8346a04d03ee067912fec95904d44888adb290ab"
     },
     {
+      "id": "community-355",
+      "version": 1,
+      "title": "Matsuri",
+      "artist": "Fujii Kaze",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=NwOvu-j_WjY",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 237,
+          "bpm": 194.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 326,
+          "bpm": 194.0
+        },
+        {
+          "name": "HARD",
+          "notes": 465,
+          "bpm": 194.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 591,
+          "bpm": 194.0
+        }
+      ],
+      "duration_s": 249.3,
+      "size_bytes": 5436705,
+      "has_video": false,
+      "zip": "songs/community-355-v1.zip",
+      "zip_bytes": 5406452,
+      "sha256": "774be117b52d6f1d34089405ed7a0d078131414b0e6efcb9a1944506026a48ae",
+      "thumb": "thumbs/community-355-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 355,
+      "local_id": "fujii_kaze_matsuri",
+      "previous_objects": [],
+      "source_sha256": "18fc89c181d95b1550e38d1bbc242dd44f8f272687016a9f1779ea121ebdc1d8"
+    },
+    {
       "id": "community-264",
       "version": 1,
       "title": "Mayonaka no Door ~ Stay With Me",
