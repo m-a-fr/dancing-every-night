@@ -7454,6 +7454,52 @@
       "source_sha256": "d9e8fd6cacbf73f5db2b6454293000c576df88e6458677205e7d1ffa9a1d37fa"
     },
     {
+      "id": "community-351",
+      "version": 1,
+      "title": "Marigold",
+      "artist": "Aimyon",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=0xSiBpUdW4E",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 217,
+          "bpm": 106.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 364,
+          "bpm": 106.0
+        },
+        {
+          "name": "HARD",
+          "notes": 580,
+          "bpm": 106.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 692,
+          "bpm": 106.0
+        }
+      ],
+      "duration_s": 321.6,
+      "size_bytes": 6643901,
+      "has_video": false,
+      "zip": "songs/community-351-v1.zip",
+      "zip_bytes": 6593223,
+      "sha256": "d9ce56ec79b265359beaf465e2f8e36405e023546d78ac2dbb2540e18939667e",
+      "thumb": "thumbs/community-351-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 351,
+      "local_id": "aimyon_marigold",
+      "previous_objects": [],
+      "source_sha256": "9808bcb7d6521b21c7f856e3531be11eafa2f9734a190f9b096de90e545f93e6"
+    },
+    {
       "id": "community-76",
       "version": 1,
       "title": "Marisa Stole the Precious Thing (PV Edit)",
