@@ -7638,6 +7638,52 @@
       "source_sha256": "0b8a7bd3eab11bd25c808784c5ac6bc7b0486ec592d71132cc7e972712126b31"
     },
     {
+      "id": "community-344",
+      "version": 1,
+      "title": "Last Chapter",
+      "artist": "nano.RIPE",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 98,
+          "bpm": 181.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 129,
+          "bpm": 181.0
+        },
+        {
+          "name": "HARD",
+          "notes": 183,
+          "bpm": 181.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 224,
+          "bpm": 181.0
+        }
+      ],
+      "duration_s": 95.6,
+      "size_bytes": 2114692,
+      "has_video": false,
+      "zip": "songs/community-344-v1.zip",
+      "zip_bytes": 2099515,
+      "sha256": "42b5e7fc0b3a03002de96e743c318329269c99a5af6d18a376379b0fb3278fed",
+      "thumb": "thumbs/community-344-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 344,
+      "local_id": "shokugeki_no_souma_op_7_last_chapter_4k_",
+      "previous_objects": [],
+      "source_sha256": "44354be5040bb9fbf59272a9258b53e14d0de376933fa1d95a3535a70f26febf"
+    },
+    {
       "id": "community-304",
       "version": 1,
       "title": "Last Surprise",
