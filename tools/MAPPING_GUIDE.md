@@ -51,6 +51,9 @@ Every pattern with an example, its levels and the placement rules: [`MAPPING_PAT
 | `turnaround` | Cross to the other hand, take a short detour, return to the initial hand/button | A melodic turn or developed phrase; avoid applying it to every bar | HARD/EXPERT, at least five attacks |
 | `oompah` | Bass: one hand on the strong beat (beat 1, and beat 3 in 4/4), always the same button; chord: the other hand between the beats, alternating two buttons | Accompaniment feel: waltz in 3/4, a regular kick in 4/4, bass-and-chord arrangements | All levels, at least three attacks, with both a strong-beat attack and an attack between beats in the bar; counts toward the repeated-gesture cap; favoured in 3/4 and with a steady kick |
 | `push_land` | An off-beat note (leader hand) leans into the next beat, which the other hand lands on at the same height; other notes keep the pulse | Syncopation: anticipation of a downbeat, vocal pickups | NORMAL/HARD/EXPERT, at least three attacks and at least one off-beat attack followed within 0.75 beat by an on-beat attack; never in EASY |
+| `tresillo` | 3-3-2 accents walk the arc; passing notes stay level | Syncopated hooks | NORMAL/HARD/EXPERT, 4/4 bar with attacks on beats 1, 2½ and 4 |
+| `runup` | One hand climbs into the next bar while the other has waited low | Pickups and fills | NORMAL/HARD/EXPERT, a tight tail ending on the last beat |
+| `breath` | Same shape on the other hand after a silence | Question and answer split by a rest | All levels, two attacks on each side of a 1½-beat silence |
 | `contour` | One hand follows the melody: higher pitch, higher button | Singing line with a real range | All levels, at least three pitched attacks spanning 4 semitones or more |
 | `orbit` | Walk around the six buttons, neighbour by neighbour | A fill or flourish | NORMAL/HARD/EXPERT, at least four attacks spaced by the same-hand gap or more |
 

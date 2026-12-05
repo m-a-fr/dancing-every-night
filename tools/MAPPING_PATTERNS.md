@@ -43,10 +43,13 @@ Each example starts with the left hand on the top button. The real starting hand
 | `turnaround` | Cross over, take a short detour, come back | ↑ △ ○ ← ↑ △ | HARD, EXPERT | 5 notes |
 | `oompah` | Bass on the strong beat (always the same button), the other hand plays "chords" in between | ↑ ○ ✕ ○ ↑ ✕ ○ ✕ | all | 3 notes, on a strong beat and between |
 | `push_land` | An off-beat note leans into the next beat; the other hand lands on it at the same height | ↑ ↑ △ ← ○ ↓ ✕ △ | NORMAL and up | 3 notes, one off-beat note at most ¾ beat before an on-beat one |
+| `tresillo` | The three 3-3-2 accents walk down or up the arc; passing notes are played at the same height and the hand changes after them | ↑ △ ○ ← ↓ ✕ | NORMAL and up | 4/4, attacks on beats 1, 2½ and 4 |
+| `runup` | The other hand waits at the bottom, then one hand climbs into the next bar | ✕ ✕ ↓ ← ↑ | NORMAL and up | two or more attacks in the last 1½ beats, one on the last beat, at most ½ beat apart |
+| `breath` | A group, a silence, then the other hand answers with the same shape | ↑ ← △ ○ | all | a silence of 1½ beats or more with two attacks on each side |
 | `contour` | Buttons follow the melody: higher pitch, higher button, with one hand | ↓ ← ← ↑ ← ↓ | all | 3 pitched notes spanning at least 4 semitones |
 | `orbit` | A walk around the six buttons, one neighbour at a time | △ ○ ✕ ↓ ← ↑ | NORMAL and up | 4 notes, spaced by at least the same-hand gap |
 
-Strong beats are beat 1, plus beat 3 in 4/4. The `contour` example is for the pitches C, E, G, high C, G, C. The `oompah` and `push_land` examples are for eight eighth notes, the `doubletap` one for eight quarter notes. The game draws no link between the two notes of a double tap.
+Strong beats are beat 1, plus beat 3 in 4/4. The `contour` example is for the pitches C, E, G, high C, G, C. The `oompah` and `push_land` examples are for eight eighth notes, the `doubletap` one for eight quarter notes. The `tresillo`, `runup` and `breath` examples use their own typical rhythms. The game draws no link between the two notes of a double tap.
 
 ## Level side switch
 
@@ -59,8 +62,8 @@ Every song gets its own **palette**. Base weights per level (`FEEL_SETS`) are ad
 | The song… | Favours |
 |---|---|
 | has a voice that repeats notes | `doubletap`, `jack`, `jack3`, `jackpair`, `pedal_return` |
-| has a moving melody | `roll`, `sweep`, `contour`, `turnaround`, `orbit` |
-| trades between voice and drums | `callresp`, `relay_pair`, `push_land` |
+| has a moving melody | `roll`, `sweep`, `contour`, `turnaround`, `orbit`, `tresillo`, `runup` |
+| trades between voice and drums | `callresp`, `relay_pair`, `push_land`, `breath` |
 | has a steady kick | `anchor`, `alternate`, `oompah`, `pedal_return` |
 | is in 3/4 | `oompah` |
 | is slow (under 125 BPM) | `jack3`, `handtrill` |
@@ -68,7 +71,8 @@ Every song gets its own **palette**. Base weights per level (`FEEL_SETS`) are ad
 Then, bar by bar:
 
 - A melody stuck on one note raises `jack`, `jack3`, `jackpair` and `anchor`; a rising or falling line raises `roll` and `sweep`.
-- Just before a stronger section, `roll`, `sweep` and `handtrill` prepare the arrival.
+- Just before a stronger section, `roll`, `sweep`, `handtrill` and `runup` prepare the arrival.
+- `tresillo` and `breath` start with a high weight: their rhythm is not in every bar.
 - The two previous gestures are strongly discouraged.
 - `doubletap` starts with a high weight on every level; `anchor` with a low one.
 - `alternate` and the repeated-button gestures are capped as a share of the difficulty.
@@ -136,7 +140,7 @@ The direction follows the melody (rising: counter-clockwise, falling: clockwise)
 
 The same button also needs at least 18 % of the note travel time. When a wanted button breaks a limit, the arranger tries the other hand (same height, mirrored height, middle), then the same hand on another button, then drops the note.
 
-The final pass removes what remains unplayable: notes for a hand that is holding, notes too close to a scratch or an EXPERT double, notes placed in silence, and note peaks on EASY and NORMAL.
+The final pass removes what remains unplayable: notes for a hand that is holding, notes too close to a scratch or an EXPERT double, notes placed in silence, note peaks on EASY and NORMAL, and runs longer than the HARD or EXPERT maximum where two sections meet.
 
 ## Observed, not yet in the generator
 

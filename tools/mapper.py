@@ -620,6 +620,9 @@ FEELS = {
     "oompah":    "basse sur le temps fort, accord de l'autre main entre les temps",
     "push_land": "une note à contretemps pousse, l'autre main retombe sur le temps",
     "doubletap": "deux appuis sur le même bouton, puis le voisin ; l'autre main reprend à la même hauteur",
+    "tresillo":  "les trois accents 3-3-2 descendent ou montent l'arc, la main change après chacun",
+    "runup":     "la série qui mène à la mesure suivante grimpe vers le haut",
+    "breath":    "un groupe, un silence, puis l'autre main reprend la même forme",
     "contour":   "les boutons suivent la mélodie : plus haut quand elle monte, plus bas quand elle descend",
     "orbit":     "les boutons font le tour de l'écran, d'un arc à l'autre",
 }
@@ -634,6 +637,10 @@ FEEL_SETS = {
 }
 for _level in FEEL_SETS:
     FEEL_SETS[_level]["relay_pair"] = 0.35 if _level == "EASY" else 0.6
+    FEEL_SETS[_level]["breath"] = 2.4                                 # question, silence, réponse
+    if _level != "EASY":                                              # figures du lot du 2026-12-05
+        FEEL_SETS[_level]["tresillo"] = 2.6                           # rare : prioritaire quand la mesure l'a
+        FEEL_SETS[_level]["runup"] = 1.2
     FEEL_SETS[_level]["doubletap"] = 2.6                              # double appui lié, tous niveaux
     FEEL_SETS[_level]["anchor"] *= 0.5                               # croise les hauteurs : moins fréquent
     if _level != "EASY":
@@ -698,6 +705,33 @@ def tap_pairs(offs, lo=0.5, hi=1.0):
     return out
 
 
+def tresillo_accents(offs, meter):
+    """Indices des trois accents 3-3-2 (temps 0, 1,5 et 3 d'une mesure à 4 temps), ou [] s'il en manque un."""
+    if meter != 4:
+        return []
+    found = [i for i, x in enumerate(offs) if any(abs(x - a) < 1e-6 for a in (0.0, 1.5, 3.0))]
+    return found if len(found) == 3 else []
+
+
+def runup_start(offs, meter):
+    """Début de la série finale : au moins deux attaques dans les 1,5 derniers temps, dont une sur le dernier temps,
+    à un demi-temps ou moins l'une de l'autre. None sinon."""
+    tail = [i for i, x in enumerate(offs) if x >= meter - 1.5 - 1e-6]
+    if len(tail) < 2 or offs[tail[-1]] < meter - 1 - 1e-6:
+        return None
+    if any(offs[b] - offs[a] > 0.5 + 1e-6 for a, b in zip(tail, tail[1:])):
+        return None
+    return tail[0]
+
+
+def breath_split(offs):
+    """Indice du premier son après le silence qui coupe la mesure en deux groupes d'au moins deux notes (silence d'au
+    moins 1,5 temps). None sinon."""
+    cuts = [(offs[i] - offs[i - 1], i) for i in range(2, len(offs) - 1)]
+    gap, i = max(cuts, default=(0.0, None))
+    return i if gap >= 1.5 - 1e-6 else None
+
+
 def level_switches(seq, offs, prev=None):
     """Changer de main à hauteur égale : quand la ligne passe à l'autre main à un temps ou moins, la première note
     prend la hauteur de la précédente, et la suite de cette main garde ses écarts. prev = (main, position, décalage)
@@ -754,6 +788,22 @@ def feel_template(feel, n, h, s, rng, offs=None, meter=4, pitches=None, pair_min
             pah = [adj, 2 - adj] if s == 1 else [1, 2 - s]
             k = sum(1 for j in range(i) if not is_strong(offs[j], meter))     # n-ième accord entre les temps
             seq.append((h, s) if is_strong(offs[i], meter) else (o, pah[k % 2]))
+        elif feel == "tresillo" and offs:
+            path = [0, 1, 2] if s != 2 else [2, 1, 0]
+            acc = tresillo_accents(offs, meter)
+            done = [a for a in acc if a <= i]
+            k = max(0, len(done) - 1)
+            # la main change après chaque accent qui est suivi de notes de passage
+            turns = sum(1 for j, a in enumerate(acc[:k + 1]) if a < i and a + 1 < n and a + 1 not in acc)
+            seq.append((o if turns % 2 else h, path[k]))
+        elif feel == "runup" and offs:
+            start = runup_start(offs, meter)
+            if start is None or i < start: seq.append((o, 2))
+            else: seq.append((h, [2, 1, 0][min(2, i - start)]))
+        elif feel == "breath" and offs:
+            cut = breath_split(offs)
+            j = i if cut is None or i < cut else i - cut
+            seq.append((h if cut is None or i < cut else o, [s, adj][j % 2]))
         elif feel == "doubletap" and offs:
             pairs = tap_pairs(offs, pair_min)
             if (i - 1, i) in pairs:                                          # second appui : le même bouton
@@ -814,7 +864,8 @@ class Arranger:
                  "push_land": 1 + character["dialog"],
                  # mélodie mobile -> les boutons la suivent ; tour de l'écran : fioriture, un peu plus avec une mélodie mobile
                  "contour": 1 + 2 * character["motion"], "orbit": 1 + character["motion"],
-                 "doubletap": 1 + character["repeat"]}
+                 "doubletap": 1 + character["repeat"], "tresillo": 1 + character["motion"],
+                 "runup": 1 + character["motion"], "breath": 1 + character["dialog"]}
         for k in base:
             base[k] *= boost.get(k, 1.0)
         keys = list(base)
@@ -849,7 +900,7 @@ class Arranger:
             for k in ("roll", "sweep"):
                 if k in w: w[k] *= 2.2
         if next_rises:                                # pont : on prépare l'arrivée de la section suivante
-            for k in ("roll", "sweep", "handtrill"):
+            for k in ("roll", "sweep", "handtrill", "runup"):
                 if k in w: w[k] *= 2.0
         if self.bars >= 4 and self.alt_bars / self.bars > ALT_CAP[self.name] and "alternate" in w:
             w["alternate"] *= 0.1
@@ -873,6 +924,12 @@ class Arranger:
             w.pop("oompah", None)
         if not offs or not push_pairs(offs, M):
             w.pop("push_land", None)
+        if not offs or not tresillo_accents(offs, M):
+            w.pop("tresillo", None)
+        if not offs or runup_start(offs, M) is None:
+            w.pop("runup", None)
+        if not offs or breath_split(offs) is None:
+            w.pop("breath", None)
         if not offs or not tap_pairs(offs, self.jack_beats()):
             w.pop("doubletap", None)
         # contour : au moins trois notes avec une hauteur et une vraie étendue (4 demi-tons) ; sinon il n'y a pas de ligne à suivre
@@ -1954,6 +2011,17 @@ def physical_pass(notes, name, bpm, stats=None):
                 i = ev.index(e)
                 return min([abs(ev[j].b - e.b) for j in (i - 1, i + 1) if 0 <= j < len(ev)] or [99])
             min(taps, key=tight).dead = True; st["EASY/NORMAL : pic éclairci"] += 1
+    # 7. HARD / EXPERT : une rafale née à la jointure de deux sections ne dépasse pas max_run
+    if "max_run" in sp:
+        near, run = sp["run_ms"] / beat_ms, []
+        for e in sorted(live(), key=lambda e: e.b):
+            if run and e.b - run[-1].b < 1e-6:
+                continue
+            if run and e.b - run[-1].b >= near - 1e-6:
+                run = []
+            if len(run) >= sp["max_run"] and e.typ == "TAP":
+                e.dead = True; st["rafale trop longue : appui retiré"] += 1; continue
+            run.append(e)
     return [e.tuple() for e in live()]
 
 
@@ -2194,7 +2262,7 @@ def run(args, log=print):
         if arr:
             report.append("         personnalité : " + ", ".join(FEELS[k] for k in arr.favorites[:3]))
             report.append("         forme : " + ", ".join(f"{v} {k}" for k, v in arr.forms.most_common()))
-            for feel in ("pedal_return", "relay_pair", "turnaround", "oompah", "push_land", "doubletap", "contour", "orbit"):
+            for feel in ("pedal_return", "relay_pair", "turnaround", "oompah", "push_land", "doubletap", "tresillo", "runup", "breath", "contour", "orbit"):
                 detail = arr.realization.get(feel)
                 if detail:
                     report.append(f"         {FEELS[feel]} : {detail['preserved']}/{detail['requested']} gestes préservés, "

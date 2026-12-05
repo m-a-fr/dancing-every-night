@@ -134,6 +134,33 @@ class ArrangerTests(unittest.TestCase):
         self.assertEqual(mapper.level_switches(seq[:2],[0,2]),seq[:2])        # note éloignée : libre
         self.assertEqual(mapper.level_switches([('R',2)],[0],('L',0,-.5)),[('R',0)])     # jointure avec la mesure d'avant
 
+    def test_tresillo_walks_the_arc_and_changes_hand_after_passing_notes(self):
+        self.assertEqual(mapper.tresillo_accents([0,1.5,3],4),[0,1,2])
+        self.assertEqual(mapper.tresillo_accents([0,1,3],4),[]);self.assertEqual(mapper.tresillo_accents([0,1.5,3],3),[])
+        self.assertEqual(mapper.feel_template('tresillo',3,'L',0,random.Random(1),[0,1.5,3],4),[('L',0),('L',1),('L',2)])
+        offs=[0,.5,1.5,2,3]
+        seq=mapper.feel_template('tresillo',5,'L',0,random.Random(1),offs,4)
+        self.assertEqual(seq,[('L',0),('R',0),('R',1),('L',1),('L',2)])
+        self.assertEqual(mapper.level_switches(seq,offs),seq)               # on change toujours de main à hauteur égale
+
+    def test_runup_climbs_into_the_next_bar(self):
+        self.assertEqual(mapper.runup_start([0,1,3,3.5],4),2)
+        self.assertIsNone(mapper.runup_start([0,1,2,3],4));self.assertIsNone(mapper.runup_start([0,2.5,3.5],4))
+        seq=mapper.feel_template('runup',5,'L',0,random.Random(1),[0,1,2.5,3,3.5],4)
+        self.assertEqual(seq,[('R',2),('R',2),('L',2),('L',1),('L',0)])
+
+    def test_breath_answers_with_the_other_hand_after_a_silence(self):
+        self.assertEqual(mapper.breath_split([0,.5,2.5,3]),2)
+        self.assertIsNone(mapper.breath_split([0,1,2,3]));self.assertIsNone(mapper.breath_split([0,2,3]))
+        seq=mapper.feel_template('breath',4,'L',1,random.Random(5),[0,.5,2.5,3],4)
+        self.assertEqual([h for h,_ in seq],['L','L','R','R'])
+        self.assertEqual([p for _,p in seq[:2]],[p for _,p in seq[2:]])
+
+    def test_a_run_created_at_a_section_join_is_trimmed(self):
+        notes=[(i*.25,'UP' if i%2 else 'CIRCLE','TAP',None) for i in range(9)]
+        out=mapper.physical_pass(notes,'HARD',120)
+        self.assertEqual(len([n for n in out if n[0]<1.6]),mapper.SIMPLE['HARD']['max_run'])
+
     def test_sweep_travels_without_crossing(self):
         seq=mapper.feel_template('sweep',6,'L',0,random.Random(1))
         self.assertEqual([p for _,p in seq],[0,0,1,1,2,2])

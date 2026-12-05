@@ -10,6 +10,7 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 - Two new gestures when the rhythm supports them: an accompaniment pattern (bass on the strong beat, chord between the beats, natural in waltzes) and a push-and-land pattern for off-beat notes that lead into a beat.
 - Two more gestures: buttons that follow the melody up and down, and a walk around the six buttons (not on EASY).
 - Generated difficulties play differently: more doubles, with both buttons at the same height below EXPERT, runs of three doubles on HARD and EXPERT, a double-tap gesture on one button, hand changes that stay level, and more scratches, some off the beat on HARD and EXPERT.
+- Three more gestures drawn from common rhythms: 3-3-2 accents that walk the arc, a climb into the next bar, and an answer on the other hand after a rest. Runs created where two sections meet are trimmed.
 - `tools/MAPPING_PATTERNS.md` documents every gesture, placement rule and limit of the generator.
 - `tools/audit_song.py` reads the music back against the written difficulties: tempo, beat phase, where the notes fall, and the two-hand physical checks.
 
