@@ -8742,6 +8742,52 @@
       "source_sha256": "e83ea320af76eda91639f2619b175c7d43eb62c95d469c3a4c915aa360f1e9aa"
     },
     {
+      "id": "community-360",
+      "version": 1,
+      "title": "Odoriko",
+      "artist": "Vaundy",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=7HgJIAUtICU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 216,
+          "bpm": 157.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 308,
+          "bpm": 157.0
+        },
+        {
+          "name": "HARD",
+          "notes": 487,
+          "bpm": 157.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 562,
+          "bpm": 157.0
+        }
+      ],
+      "duration_s": 245.4,
+      "size_bytes": 4804047,
+      "has_video": false,
+      "zip": "songs/community-360-v1.zip",
+      "zip_bytes": 4774882,
+      "sha256": "438a17ff6b24b2ee6ec7c986abb6266eb0b3e4507b9a67328b2642c312c0fda5",
+      "thumb": "thumbs/community-360-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 360,
+      "local_id": "vaundy_odoriko",
+      "previous_objects": [],
+      "source_sha256": "cb4b53741273a9218692c97bf06320680b3b8ca4f193eaa45dfdfb2308934d29"
+    },
+    {
       "id": "community-80",
       "version": 1,
       "title": "Okuu's Nuclear Fusion Dojo",
