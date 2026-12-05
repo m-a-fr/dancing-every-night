@@ -2532,6 +2532,52 @@
       "source_sha256": "528472cc8037b8841fc482ee1800e84721654e8c00685842cc138988f9d8ff0a"
     },
     {
+      "id": "community-364",
+      "version": 1,
+      "title": "Charles",
+      "artist": "Balloon",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=VUIEJu4ZSUo",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 222,
+          "bpm": 145.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 322,
+          "bpm": 145.0
+        },
+        {
+          "name": "HARD",
+          "notes": 462,
+          "bpm": 145.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 554,
+          "bpm": 145.0
+        }
+      ],
+      "duration_s": 228.4,
+      "size_bytes": 5472965,
+      "has_video": false,
+      "zip": "songs/community-364-v1.zip",
+      "zip_bytes": 5437638,
+      "sha256": "794ad475669afd855d03886537d580291d1102f6999e6dca1494181824b9ec4b",
+      "thumb": "thumbs/community-364-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 364,
+      "local_id": "balloon_charles",
+      "previous_objects": [],
+      "source_sha256": "3dfbfd952b6b2955e4de3d2cf3f438ad69f86eed863d51a88f587c0f5bafe5e5"
+    },
+    {
       "id": "community-19",
       "version": 1,
       "title": "Chibi Ninja",
