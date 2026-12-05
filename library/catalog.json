@@ -7270,6 +7270,52 @@
       "source_sha256": "a71b661bc81c2c30af8d2897fd74655ffddb76e644a54c5bff50d9c837869d64"
     },
     {
+      "id": "community-357",
+      "version": 1,
+      "title": "Lilac",
+      "artist": "Mrs. GREEN APPLE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=QjrkrVmC-8M",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 279,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 429,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 625,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 730,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 303.3,
+      "size_bytes": 6899781,
+      "has_video": false,
+      "zip": "songs/community-357-v1.zip",
+      "zip_bytes": 6854302,
+      "sha256": "23fe74bfd39197846ea7038f351a0ae0e8549163a81311be63206b102664b753",
+      "thumb": "thumbs/community-357-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 357,
+      "local_id": "mrs_green_apple_lilac",
+      "previous_objects": [],
+      "source_sha256": "93cc7121d46f25bd7bd5abede882e02c3b0302390afa448a6aec167c2cdcc353"
+    },
+    {
       "id": "community-199",
       "version": 1,
       "title": "Limit-Break x Survivor",
