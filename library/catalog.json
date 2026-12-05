@@ -3360,6 +3360,52 @@
       "source_sha256": "c91dbc7de8920764f82e9ca15e5c862aa19086c302cba9a2ec543bfbe5770096"
     },
     {
+      "id": "community-370",
+      "version": 1,
+      "title": "Dance Hall",
+      "artist": "Mrs. GREEN APPLE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=x2rvSf0STBM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 158,
+          "bpm": 110.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 265,
+          "bpm": 110.0
+        },
+        {
+          "name": "HARD",
+          "notes": 405,
+          "bpm": 110.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 490,
+          "bpm": 110.0
+        }
+      ],
+      "duration_s": 210.9,
+      "size_bytes": 4677021,
+      "has_video": false,
+      "zip": "songs/community-370-v1.zip",
+      "zip_bytes": 4647934,
+      "sha256": "c3273da97414d5efa3a990f6593587784b1113e692dde4321c98e71905c52505",
+      "thumb": "thumbs/community-370-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 370,
+      "local_id": "mrs_green_apple_dance_hall",
+      "previous_objects": [],
+      "source_sha256": "1040fa5e18c09340a858ef17d13809bdc6c913c6234c4e87f3e91ad3ef1c4df2"
+    },
+    {
       "id": "community-127",
       "version": 1,
       "title": "database (TV Size)",
