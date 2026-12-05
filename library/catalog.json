@@ -8696,6 +8696,52 @@
       "source_sha256": "51bc10f45f6460c4f8be0149d5b6563163a53353cedd578d0559331042f43600"
     },
     {
+      "id": "community-371",
+      "version": 1,
+      "title": "Nandemonaiya",
+      "artist": "RADWIMPS",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=n89SKAymNfA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 334,
+          "bpm": 168.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 447,
+          "bpm": 168.0
+        },
+        {
+          "name": "HARD",
+          "notes": 659,
+          "bpm": 168.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 755,
+          "bpm": 168.0
+        }
+      ],
+      "duration_s": 344.1,
+      "size_bytes": 7172941,
+      "has_video": false,
+      "zip": "songs/community-371-v1.zip",
+      "zip_bytes": 7114006,
+      "sha256": "01ceddbad1c7de3289b5a65756ecdd65b20a8d556c9a6837936678d958ba0300",
+      "thumb": "thumbs/community-371-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 371,
+      "local_id": "radwimps_nandemonaiya",
+      "previous_objects": [],
+      "source_sha256": "ba77ec932027f5a5c734779a6cb203256c6cc82a5857f34d1a7e0138b3d0bd68"
+    },
+    {
       "id": "community-78",
       "version": 1,
       "title": "Necromantic",
