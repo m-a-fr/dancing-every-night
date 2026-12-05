@@ -232,6 +232,52 @@
       "source_sha256": "6e2e0ac9b5b327ed95b07f95052fb9292ba84168b050486315de597ee1b5d063"
     },
     {
+      "id": "community-254",
+      "version": 1,
+      "title": "Abyss (TV Size)",
+      "artist": "YUNGBLUD",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=CFjI21M9wZs",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 73,
+          "bpm": 115.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 112,
+          "bpm": 115.0
+        },
+        {
+          "name": "HARD",
+          "notes": 154,
+          "bpm": 115.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 195,
+          "bpm": 115.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 9341883,
+      "has_video": true,
+      "zip": "songs/community-254-v1.zip",
+      "zip_bytes": 9322061,
+      "sha256": "cdcc4090fb6b51a848f61cfbc3625e8b55d8f614108a193b52ce1a06b3ec252a",
+      "thumb": "thumbs/community-254-v1.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 254,
+      "local_id": "yungblud_abyss",
+      "previous_objects": [],
+      "source_sha256": "98e7e161c5fb77d0e24fd2b492906e811140034ca1a54136a3764a1e80c32e28"
+    },
+    {
       "id": "community-91",
       "version": 1,
       "title": "ADAMAS (TV Size)",
@@ -370,6 +416,52 @@
       "source_sha256": "863ebcaaee2c619a54da3b498e33c31dd5945c5d009ab7ca8ab2aab21edb0c3f"
     },
     {
+      "id": "community-243",
+      "version": 2,
+      "title": "AIZO (TV Size)",
+      "artist": "King Gnu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Xr032EhUDPw",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 100,
+          "bpm": 190.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 141,
+          "bpm": 190.0
+        },
+        {
+          "name": "HARD",
+          "notes": 198,
+          "bpm": 190.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 238,
+          "bpm": 190.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 10070800,
+      "has_video": true,
+      "zip": "songs/community-243-v2.zip",
+      "zip_bytes": 10041259,
+      "sha256": "e4f7ce85ee06d4c309984927356b7be20bb1ffefcec2cd1b1fd23a7e1784b43e",
+      "thumb": "thumbs/community-243-v2.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 243,
+      "local_id": "king_gnu_aizo",
+      "previous_objects": [],
+      "source_sha256": "9e585f4825789ff77b7a0382847539346ce6d2d7e0ea2160d6717573b4440728"
+    },
+    {
       "id": "community-164",
       "version": 1,
       "title": "ambiguous",
@@ -414,6 +506,144 @@
       "local_id": "popular7_ambiguous",
       "previous_objects": [],
       "source_sha256": "d65a2705c74ad7f985b45bd117423acda15efefa25642d8414d9b23730480112"
+    },
+    {
+      "id": "community-266",
+      "version": 1,
+      "title": "Ano Yume wo Nazotte",
+      "artist": "YOASOBI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=sAuEeM_6zpk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 237,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 350,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 494,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 608,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 239.5,
+      "size_bytes": 5561467,
+      "has_video": false,
+      "zip": "songs/community-266-v1.zip",
+      "zip_bytes": 5528685,
+      "sha256": "cfdc34cb432aedb6d5ea9978c18a8b3cf9ddc1166c812c707e1ba5962db2a776",
+      "thumb": "thumbs/community-266-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 266,
+      "local_id": "yoasobi_ano_yume_wo_nazotte",
+      "previous_objects": [],
+      "source_sha256": "be2f7d3f773ee7360771da2038c6b44a0200a04f93e139f53a221e0b3ed20629"
+    },
+    {
+      "id": "community-279",
+      "version": 1,
+      "title": "Anytime Anywhere (TV Size)",
+      "artist": "milet",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=7pmd0kt3FOs",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 87,
+          "bpm": 164.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 125,
+          "bpm": 164.0
+        },
+        {
+          "name": "HARD",
+          "notes": 176,
+          "bpm": 164.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 213,
+          "bpm": 164.0
+        }
+      ],
+      "duration_s": 93.0,
+      "size_bytes": 10446678,
+      "has_video": true,
+      "zip": "songs/community-279-v1.zip",
+      "zip_bytes": 10395525,
+      "sha256": "b5136caac54f14afc1bbf951d62b39f87fb59cb6563657281b625f400f486487",
+      "thumb": "thumbs/community-279-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 279,
+      "local_id": "milet_anytime_anywhere",
+      "previous_objects": [],
+      "source_sha256": "c24444d7be98e605aabd611a5d5347cad25f88961ca7a39b2039563a14600c43"
+    },
+    {
+      "id": "community-314",
+      "version": 1,
+      "title": "Ao to Natsu",
+      "artist": "Mrs. GREEN APPLE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=m34DPnRUfMU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 328,
+          "bpm": 185.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 456,
+          "bpm": 185.0
+        },
+        {
+          "name": "HARD",
+          "notes": 628,
+          "bpm": 185.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 781,
+          "bpm": 185.0
+        }
+      ],
+      "duration_s": 313.2,
+      "size_bytes": 7264330,
+      "has_video": false,
+      "zip": "songs/community-314-v1.zip",
+      "zip_bytes": 7219714,
+      "sha256": "003af7c8a75f6dc4c249124d606a767b330fa4ef5937e3f2282e57afebff5b40",
+      "thumb": "thumbs/community-314-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 314,
+      "local_id": "mrs_green_apple_ao_to_natsu",
+      "previous_objects": [],
+      "source_sha256": "7cac21fb33a53d91e4c484bde5f2372233dc89b597a97825ca482bd3ba31a2dd"
     },
     {
       "id": "community-92",
@@ -462,6 +692,52 @@
       "source_sha256": "4131b8265e0cf289b45b0120cba6e1b7c6162fd0232dc72552aeb5b714f9d084"
     },
     {
+      "id": "community-262",
+      "version": 1,
+      "title": "Around the World",
+      "artist": "Daft Punk",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=K0HSD_i2DvA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 236,
+          "bpm": 121.29
+        },
+        {
+          "name": "NORMAL",
+          "notes": 358,
+          "bpm": 121.29
+        },
+        {
+          "name": "HARD",
+          "notes": 544,
+          "bpm": 121.29
+        },
+        {
+          "name": "EXPERT",
+          "notes": 622,
+          "bpm": 121.29
+        }
+      ],
+      "duration_s": 241.6,
+      "size_bytes": 5739984,
+      "has_video": false,
+      "zip": "songs/community-262-v1.zip",
+      "zip_bytes": 5704126,
+      "sha256": "14819e320edb65b541068f830d221a79f57994e4cf48040ec4b7fb05546bbec9",
+      "thumb": "thumbs/community-262-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 262,
+      "local_id": "daft_punk_around_the_world",
+      "previous_objects": [],
+      "source_sha256": "456d93539b98f15885698c5875298d04b987ceccd5fe08c230d95a2b40f3ccfd"
+    },
+    {
       "id": "community-20",
       "version": 1,
       "title": "Arpanauts",
@@ -508,6 +784,52 @@
       "source_sha256": "021255b50ef6d61773948cfc0823a6e7116c6ca1ad8db74c72ad2287dc95966d"
     },
     {
+      "id": "community-265",
+      "version": 1,
+      "title": "Aruarian Dance",
+      "artist": "Nujabes",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=qYcoJpqCha4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 272,
+          "bpm": 198.49
+        },
+        {
+          "name": "NORMAL",
+          "notes": 345,
+          "bpm": 198.49
+        },
+        {
+          "name": "HARD",
+          "notes": 501,
+          "bpm": 198.49
+        },
+        {
+          "name": "EXPERT",
+          "notes": 619,
+          "bpm": 198.49
+        }
+      ],
+      "duration_s": 250.4,
+      "size_bytes": 5195172,
+      "has_video": false,
+      "zip": "songs/community-265-v1.zip",
+      "zip_bytes": 5166776,
+      "sha256": "59d2181905e2eefcd645a7a01aea4d3262abb19c409d31103a1316e3e8e82d86",
+      "thumb": "thumbs/community-265-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 265,
+      "local_id": "nujabes_aruarian_dance",
+      "previous_objects": [],
+      "source_sha256": "aad8950dd07c722434c9fcdfe0a838745190893fa4716a854a8ca48dca516ce2"
+    },
+    {
       "id": "community-120",
       "version": 1,
       "title": "Ascension to Heaven",
@@ -552,6 +874,52 @@
       "local_id": "popular5_ascension",
       "previous_objects": [],
       "source_sha256": "2ec340450c33f1bd5dea341e2acb04b0388887da016f074e02de7eea0943030d"
+    },
+    {
+      "id": "community-323",
+      "version": 1,
+      "title": "Automatic",
+      "artist": "Hikaru Utada",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=-9DxpPiE458",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 282,
+          "bpm": 189.71
+        },
+        {
+          "name": "NORMAL",
+          "notes": 370,
+          "bpm": 189.71
+        },
+        {
+          "name": "HARD",
+          "notes": 522,
+          "bpm": 189.71
+        },
+        {
+          "name": "EXPERT",
+          "notes": 666,
+          "bpm": 189.71
+        }
+      ],
+      "duration_s": 256.8,
+      "size_bytes": 5376806,
+      "has_video": false,
+      "zip": "songs/community-323-v1.zip",
+      "zip_bytes": 5344744,
+      "sha256": "6ff5aab0da376542f63d08e0aa0ee144c0b517f4e081c73196632a915c9a4a25",
+      "thumb": "thumbs/community-323-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 323,
+      "local_id": "hikaru_utada_automatic",
+      "previous_objects": [],
+      "source_sha256": "9eaff3238523d1f732c48464953bd7236f4b23dc78a3f7f75c5bdd85d19f1022"
     },
     {
       "id": "community-121",
@@ -738,6 +1106,52 @@
       "source_sha256": "df51fbbe936f35018c09379de830f78d6d7216bffdc7dba868ee55d802f14b9c"
     },
     {
+      "id": "community-260",
+      "version": 1,
+      "title": "Battlecry",
+      "artist": "Nujabes feat. Shing02",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=fE3tc9-OWA0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 215,
+          "bpm": 196.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 264,
+          "bpm": 196.0
+        },
+        {
+          "name": "HARD",
+          "notes": 368,
+          "bpm": 196.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 524,
+          "bpm": 196.0
+        }
+      ],
+      "duration_s": 202.1,
+      "size_bytes": 4085622,
+      "has_video": false,
+      "zip": "songs/community-260-v1.zip",
+      "zip_bytes": 4060396,
+      "sha256": "eb54c2d89a3bd2592324371e9fb6f1b5bc80e2b74feb512d6cb07aa2a0c93584",
+      "thumb": "thumbs/community-260-v1.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 260,
+      "local_id": "nujabes_battlecry",
+      "previous_objects": [],
+      "source_sha256": "03046e507ff61d0f3ed9e93700c6a3fdf5e1022e5bf45e5df57ae343029f63bc"
+    },
+    {
       "id": "community-16",
       "version": 1,
       "title": "Beatucada",
@@ -782,6 +1196,98 @@
       "local_id": "launch_beatucada",
       "previous_objects": [],
       "source_sha256": "cc9f2e13184adbbe7c8d766c47bd7a4c92966abc145913e404b349b68245f648"
+    },
+    {
+      "id": "community-305",
+      "version": 1,
+      "title": "Beneath the Mask -rain",
+      "artist": "Lyn",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=U2Qd9TRY1Ro",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 248,
+          "bpm": 148.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 374,
+          "bpm": 148.0
+        },
+        {
+          "name": "HARD",
+          "notes": 547,
+          "bpm": 148.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 641,
+          "bpm": 148.0
+        }
+      ],
+      "duration_s": 278.7,
+      "size_bytes": 5456396,
+      "has_video": false,
+      "zip": "songs/community-305-v1.zip",
+      "zip_bytes": 5407134,
+      "sha256": "178b8e1e6ef03f95c1dee1e8cb6778b916b4d2663fe3bf1feb3f70c6acda8829",
+      "thumb": "thumbs/community-305-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 305,
+      "local_id": "lyn_beneath_the_mask_rain",
+      "previous_objects": [],
+      "source_sha256": "929abf3b2699c3354615951fc8b974897c8c46187d2b9ae51389f0efe5ed381d"
+    },
+    {
+      "id": "community-354",
+      "version": 1,
+      "title": "Betelgeuse",
+      "artist": "Yuuri",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=cbqvxDTLMps",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 278,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 382,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 495,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 632,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 291.4,
+      "size_bytes": 6346947,
+      "has_video": false,
+      "zip": "songs/community-354-v1.zip",
+      "zip_bytes": 6290524,
+      "sha256": "21e301d4967be4e9c5038b07b1f28d8e235ca49e33265e526ed43ec280a845af",
+      "thumb": "thumbs/community-354-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 354,
+      "local_id": "yuuri_betelgeuse",
+      "previous_objects": [],
+      "source_sha256": "bc74170f5f952c3bb3dcdf68ac310ede5b275b075aefb9c9b2c2cc08e9be3d37"
     },
     {
       "id": "community-185",
@@ -1198,6 +1704,98 @@
       "source_sha256": "f5a1bb09f6016218728b68533f279a8149bc350d3b3ddec513b1a2587526feef"
     },
     {
+      "id": "community-277",
+      "version": 1,
+      "title": "Boku wa... (TV Size)",
+      "artist": "Ataraya",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=A0tKGpKOU4Y",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 95,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 127,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 185,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 228,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 100.1,
+      "size_bytes": 10831461,
+      "has_video": true,
+      "zip": "songs/community-277-v1.zip",
+      "zip_bytes": 10777163,
+      "sha256": "8e0cb623be8308a17e472849fa37bcfe19643009ce1e4b6a79513965011f7aae",
+      "thumb": "thumbs/community-277-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 277,
+      "local_id": "ataraya_boku_wa",
+      "previous_objects": [],
+      "source_sha256": "f07734a15fcf9384a30d39e0812621359834a0486c383ee423f01f35ae35f629"
+    },
+    {
+      "id": "community-212",
+      "version": 1,
+      "title": "Bouken Desho Desho? (TV Size)",
+      "artist": "Aya Hirano",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/suzumiya_haruhi_no_yuuutsu/OP2",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 86,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 126,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 196,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 226,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 91.0,
+      "size_bytes": 10221334,
+      "has_video": true,
+      "zip": "songs/community-212-v1.zip",
+      "zip_bytes": 10187249,
+      "sha256": "a56696b778da7425abbb6d8c397d70592c5c663979b4b217472df03a6956bb8c",
+      "thumb": "thumbs/community-212-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 212,
+      "local_id": "aya_hirano_bouken_desho_desho",
+      "previous_objects": [],
+      "source_sha256": "a6092e75d2425a258ac21944067f4ec1784cc9c606c785f1f549c2623b398f49"
+    },
+    {
       "id": "community-18",
       "version": 2,
       "title": "Bounded Quietude",
@@ -1242,6 +1840,52 @@
       "local_id": "launch_bounded_quietude",
       "previous_objects": [],
       "source_sha256": "98ab3d562facc812b784685518ba2d6db13646392bae92e4e4362ebcbd0cecea"
+    },
+    {
+      "id": "community-276",
+      "version": 1,
+      "title": "BOW AND ARROW (TV Size)",
+      "artist": "Kenshi Yonezu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=H3SUAiwfyp0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 92,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 131,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 191,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 231,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 10436008,
+      "has_video": true,
+      "zip": "songs/community-276-v1.zip",
+      "zip_bytes": 10405333,
+      "sha256": "388693339c5efa47858f0b14f3cb405ab358c8d2883a4199a28298c8cf623393",
+      "thumb": "thumbs/community-276-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 276,
+      "local_id": "kenshi_yonezu_bow_and_arrow",
+      "previous_objects": [],
+      "source_sha256": "ce7914926f3c9808849e994aeca255a9df5d2df62b76526e9adbf858fb57721b"
     },
     {
       "id": "community-124",
@@ -1474,6 +2118,52 @@
       "source_sha256": "5be336eebb89e16dc9afc2d7d6beea2fc4019c48fa9195d2170f91c53ec421ed"
     },
     {
+      "id": "community-299",
+      "version": 1,
+      "title": "Burn My Dread -Reload",
+      "artist": "Azumi Takahashi",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=6IsGnEWA8AI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 294,
+          "bpm": 195.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 398,
+          "bpm": 195.0
+        },
+        {
+          "name": "HARD",
+          "notes": 567,
+          "bpm": 195.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 680,
+          "bpm": 195.0
+        }
+      ],
+      "duration_s": 280.3,
+      "size_bytes": 6825773,
+      "has_video": false,
+      "zip": "songs/community-299-v1.zip",
+      "zip_bytes": 6789368,
+      "sha256": "46f59ca1d5d4252b732e7ba5cd6c61043ae4c759dc148822593c1cbfbf2d7279",
+      "thumb": "thumbs/community-299-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 299,
+      "local_id": "azumi_takahashi_burn_my_dread_reload",
+      "previous_objects": [],
+      "source_sha256": "ae1ea3d554e194e3fd9e6da205d4881cd49c0c0f471cd4f9362775be04d15dc6"
+    },
+    {
       "id": "community-61",
       "version": 1,
       "title": "BUTCHER VANITY",
@@ -1564,6 +2254,98 @@
       "local_id": "popular5_butterfly",
       "previous_objects": [],
       "source_sha256": "15bdebfc01fb8c43acb36de04952578c95457c287430474565c91bbb5196ab7d"
+    },
+    {
+      "id": "community-273",
+      "version": 1,
+      "title": "Byoushin wo Kamu",
+      "artist": "ZUTOMAYO",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=GJI4Gv7NbmE",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 253,
+          "bpm": 130.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 368,
+          "bpm": 130.0
+        },
+        {
+          "name": "HARD",
+          "notes": 531,
+          "bpm": 130.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 620,
+          "bpm": 130.0
+        }
+      ],
+      "duration_s": 272.1,
+      "size_bytes": 5964361,
+      "has_video": false,
+      "zip": "songs/community-273-v1.zip",
+      "zip_bytes": 5932064,
+      "sha256": "9b3a3dae684bc1881b0253fd3c89f033fed631de8d897606e7af75c3f6486560",
+      "thumb": "thumbs/community-273-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 273,
+      "local_id": "zutomayo_byoushin_wo_kamu",
+      "previous_objects": [],
+      "source_sha256": "f6f96d56c2939abf68b23a500288539dbca89d1a21816cd90983bf47c4f59762"
+    },
+    {
+      "id": "community-211",
+      "version": 1,
+      "title": "Cagayake! GIRLS (TV Size)",
+      "artist": "Houkago Tea Time",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/k_on/OP1",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 97,
+          "bpm": 170.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 133,
+          "bpm": 170.0
+        },
+        {
+          "name": "HARD",
+          "notes": 208,
+          "bpm": 170.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 246,
+          "bpm": 170.0
+        }
+      ],
+      "duration_s": 89.8,
+      "size_bytes": 10356265,
+      "has_video": true,
+      "zip": "songs/community-211-v1.zip",
+      "zip_bytes": 10334503,
+      "sha256": "a6a2918e6d4c1de36f1ca918b1477652c57a9997ad61069c32a3e4e0d9b02c95",
+      "thumb": "thumbs/community-211-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 211,
+      "local_id": "houkago_tea_time_cagayake_girls",
+      "previous_objects": [],
+      "source_sha256": "ebf9ead022a86085e4ac733b7e162b326a4ceffaf39bc9717c30e6c1e235b3e4"
     },
     {
       "id": "community-107",
@@ -1658,6 +2440,52 @@
       "source_sha256": "dfaf956c32201e8df8ba8331b3db6386c702ac9c1188fae3ea64cc6d40370a6e"
     },
     {
+      "id": "community-224",
+      "version": 1,
+      "title": "chAngE (TV Size)",
+      "artist": "miwa",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/bleach/OP12",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 95,
+          "bpm": 165.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 134,
+          "bpm": 165.0
+        },
+        {
+          "name": "HARD",
+          "notes": 209,
+          "bpm": 165.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 234,
+          "bpm": 165.0
+        }
+      ],
+      "duration_s": 92.9,
+      "size_bytes": 10490503,
+      "has_video": true,
+      "zip": "songs/community-224-v1.zip",
+      "zip_bytes": 10457817,
+      "sha256": "c9c059a47c651594808f7f4f62b9fc3f54d31096399f05fea8dbc46dffa9ce15",
+      "thumb": "thumbs/community-224-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 224,
+      "local_id": "miwa_change",
+      "previous_objects": [],
+      "source_sha256": "528472cc8037b8841fc482ee1800e84721654e8c00685842cc138988f9d8ff0a"
+    },
+    {
       "id": "community-19",
       "version": 1,
       "title": "Chibi Ninja",
@@ -1702,6 +2530,52 @@
       "local_id": "launch_chibi_ninja",
       "previous_objects": [],
       "source_sha256": "6a85766c025733e206a44fd880729565375f363c07b05589a9422727d995b0b6"
+    },
+    {
+      "id": "community-322",
+      "version": 1,
+      "title": "Chocolate Disco",
+      "artist": "Perfume",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=1WTy2yqKI4w",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 204,
+          "bpm": 128.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 318,
+          "bpm": 128.0
+        },
+        {
+          "name": "HARD",
+          "notes": 486,
+          "bpm": 128.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 555,
+          "bpm": 128.0
+        }
+      ],
+      "duration_s": 229.6,
+      "size_bytes": 5420419,
+      "has_video": false,
+      "zip": "songs/community-322-v1.zip",
+      "zip_bytes": 5391653,
+      "sha256": "335cf6e87df725e4953553730ac3a172cefe5275745ce48042ccf872ecc3ccd9",
+      "thumb": "thumbs/community-322-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 322,
+      "local_id": "perfume_chocolate_disco",
+      "previous_objects": [],
+      "source_sha256": "a789aabe9c4c8c2d658ff2a62896773ddc64bd530fa38d4c8a7a0b96b2c06c24"
     },
     {
       "id": "community-17",
@@ -1978,6 +2852,52 @@
       "local_id": "popular2_colors",
       "previous_objects": [],
       "source_sha256": "686ddd70a7747eb3b69ba99c8a05c7d3660433a6bfb542e8629bcb3bad0372ac"
+    },
+    {
+      "id": "community-253",
+      "version": 1,
+      "title": "Comedy (TV Size)",
+      "artist": "Gen Hoshino",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=nRKJBpFFsuI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 84,
+          "bpm": 176.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 121,
+          "bpm": 176.0
+        },
+        {
+          "name": "HARD",
+          "notes": 175,
+          "bpm": 176.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 215,
+          "bpm": 176.0
+        }
+      ],
+      "duration_s": 89.9,
+      "size_bytes": 10239201,
+      "has_video": true,
+      "zip": "songs/community-253-v1.zip",
+      "zip_bytes": 10158891,
+      "sha256": "e271079b46a65285ec47f9ac8b92d89467d79bc754e16ddee182c61827c2e6f6",
+      "thumb": "thumbs/community-253-v1.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 253,
+      "local_id": "gen_hoshino_comedy",
+      "previous_objects": [],
+      "source_sha256": "816d9a4355dc03282a4b26d8dd41c8a54244dd4c2abea271af00cc2c940179b0"
     },
     {
       "id": "community-108",
@@ -2716,6 +3636,52 @@
       "source_sha256": "0b98e76fccba6aafd8a28f561e09b815b17b54b59d3a3bc0cdd1f79ea9245af4"
     },
     {
+      "id": "community-353",
+      "version": 1,
+      "title": "Dry Flower",
+      "artist": "Yuuri",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=kzZ6KXDM1RI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 265,
+          "bpm": 148.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 389,
+          "bpm": 148.0
+        },
+        {
+          "name": "HARD",
+          "notes": 581,
+          "bpm": 148.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 675,
+          "bpm": 148.0
+        }
+      ],
+      "duration_s": 287.7,
+      "size_bytes": 6364987,
+      "has_video": false,
+      "zip": "songs/community-353-v1.zip",
+      "zip_bytes": 6321218,
+      "sha256": "e4601edd3df6dddb63473ba05c3dda87878a48eee20d46cec1bf287fa7660cba",
+      "thumb": "thumbs/community-353-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 353,
+      "local_id": "yuuri_dry_flower",
+      "previous_objects": [],
+      "source_sha256": "8a027db1a1f2d3bdfcf13a2ddf84ce22b44c982ecbbbc9058e9aefa302aa8c25"
+    },
+    {
       "id": "community-131",
       "version": 1,
       "title": "End Time",
@@ -2806,6 +3772,52 @@
       "local_id": "popular8_escape",
       "previous_objects": [],
       "source_sha256": "a4de2ac19926a0175f3b6965f0406aa1acce879f3aa7f672194877221740e054"
+    },
+    {
+      "id": "community-281",
+      "version": 1,
+      "title": "Fatale (TV Size)",
+      "artist": "GEMN",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=PAcf55v6zqQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 84,
+          "bpm": 156.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 128,
+          "bpm": 156.0
+        },
+        {
+          "name": "HARD",
+          "notes": 195,
+          "bpm": 156.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 231,
+          "bpm": 156.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 10664781,
+      "has_video": true,
+      "zip": "songs/community-281-v1.zip",
+      "zip_bytes": 10635095,
+      "sha256": "3b066f03c92b01aee8296c3945180f22f984f8689e00d6601cafedf9f26ed321",
+      "thumb": "thumbs/community-281-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 281,
+      "local_id": "gemn_fatale",
+      "previous_objects": [],
+      "source_sha256": "31789434bff7ac67688e4e59ee29d29fdf65f0aa0cf307e10cbcd98689d32538"
     },
     {
       "id": "community-210",
@@ -2900,6 +3912,52 @@
       "source_sha256": "59b8c4e8fd9a32054556055a1f8abc8e79ddc1dea9b65627c11e48733d1bacea"
     },
     {
+      "id": "community-269",
+      "version": 1,
+      "title": "First Love",
+      "artist": "Hikaru Utada",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=o1sUaVJUeB0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 261,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 339,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 482,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 582,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 257.6,
+      "size_bytes": 5456372,
+      "has_video": false,
+      "zip": "songs/community-269-v1.zip",
+      "zip_bytes": 5424830,
+      "sha256": "9852fbbc296919956395b1571613d2626b325eb4ab751f22157110ed30f7e148",
+      "thumb": "thumbs/community-269-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 269,
+      "local_id": "hikaru_utada_first_love",
+      "previous_objects": [],
+      "source_sha256": "6ec6a6e4da0efe86dbdef7f799c14fb39c19fac7874c1083849f636de03041a3"
+    },
+    {
       "id": "community-132",
       "version": 1,
       "title": "FLY HIGH!! (TV Size)",
@@ -2944,6 +4002,52 @@
       "local_id": "popular5_fly_high",
       "previous_objects": [],
       "source_sha256": "432cf96f2dfcf64613268a47d02ef7c8df1ea40bc72a18ea9fa617a95b14aedf"
+    },
+    {
+      "id": "community-252",
+      "version": 2,
+      "title": "Fly Me to the Moon (TV Size)",
+      "artist": "Claire",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/neon_genesis_evangelion/ED1",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 61,
+          "bpm": 119.36
+        },
+        {
+          "name": "NORMAL",
+          "notes": 93,
+          "bpm": 119.36
+        },
+        {
+          "name": "HARD",
+          "notes": 145,
+          "bpm": 119.36
+        },
+        {
+          "name": "EXPERT",
+          "notes": 164,
+          "bpm": 119.36
+        }
+      ],
+      "duration_s": 65.1,
+      "size_bytes": 7427858,
+      "has_video": true,
+      "zip": "songs/community-252-v2.zip",
+      "zip_bytes": 7419066,
+      "sha256": "2960b18c8638a2558f0e3e776f882a39ad083a93f589413d676ee9a133d4b693",
+      "thumb": "thumbs/community-252-v2.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 252,
+      "local_id": "claire_fly_me_to_the_moon",
+      "previous_objects": [],
+      "source_sha256": "0cc85ecad7d14ebc2acac5833fe98668206f7c55490b6aacbf5600e5ed920fe9"
     },
     {
       "id": "community-42",
@@ -3268,6 +4372,52 @@
       "source_sha256": "92cf624911628ba7d4ad8634cee58b7e9f4d5e0f1dcbf6ed3795a33d2a72234b"
     },
     {
+      "id": "community-247",
+      "version": 2,
+      "title": "Golden Time Lover (TV Size)",
+      "artist": "Sukima Switch",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/fullmetal_alchemist_brotherhood/O",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 89,
+          "bpm": 125.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 138,
+          "bpm": 125.0
+        },
+        {
+          "name": "HARD",
+          "notes": 203,
+          "bpm": 125.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 234,
+          "bpm": 125.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 9969405,
+      "has_video": true,
+      "zip": "songs/community-247-v2.zip",
+      "zip_bytes": 9944787,
+      "sha256": "51619bf4b716e7bf4d7bfc712b3e6dd83b1a18f19a4ec8f045f252444d4cf1a2",
+      "thumb": "thumbs/community-247-v2.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 247,
+      "local_id": "sukima_switch_golden_time_lover",
+      "previous_objects": [],
+      "source_sha256": "1d20907c3c82703949be4d2dca26593373dfd979e3f4f8de7499a0259e3b739a"
+    },
+    {
       "id": "community-174",
       "version": 1,
       "title": "Goodbye Sengen",
@@ -3450,6 +4600,52 @@
       "local_id": "popular7_grievous",
       "previous_objects": [],
       "source_sha256": "b18d8f092ffe5a8580d86bbb1b53f24e98a62008ee3c67984584ba65799a2884"
+    },
+    {
+      "id": "community-320",
+      "version": 1,
+      "title": "Gunjou",
+      "artist": "YOASOBI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Y4nEEZwckuU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 226,
+          "bpm": 135.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 362,
+          "bpm": 135.0
+        },
+        {
+          "name": "HARD",
+          "notes": 543,
+          "bpm": 135.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 628,
+          "bpm": 135.0
+        }
+      ],
+      "duration_s": 262.2,
+      "size_bytes": 5958460,
+      "has_video": false,
+      "zip": "songs/community-320-v1.zip",
+      "zip_bytes": 5929456,
+      "sha256": "3093e3e4fb595a086aa8bafe1cc3ee5e39cf1a48a52d4fb3b78bc11c1aeabb1e",
+      "thumb": "thumbs/community-320-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 320,
+      "local_id": "yoasobi_gunjou",
+      "previous_objects": [],
+      "source_sha256": "b68cca218d48e83967c4b8c7d692db00d5f0ade810c40bbdf958a1105ecba126"
     },
     {
       "id": "community-111",
@@ -3636,6 +4832,98 @@
       "source_sha256": "3d299722882d6a99772a6564d7621f1271d2d7458aa101418502748d2ab6011e"
     },
     {
+      "id": "community-352",
+      "version": 1,
+      "title": "Hadaka no Kokoro",
+      "artist": "Aimyon",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=yOAwvRmVIyo",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 255,
+          "bpm": 148.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 379,
+          "bpm": 148.0
+        },
+        {
+          "name": "HARD",
+          "notes": 531,
+          "bpm": 148.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 641,
+          "bpm": 148.0
+        }
+      ],
+      "duration_s": 317.3,
+      "size_bytes": 6698552,
+      "has_video": false,
+      "zip": "songs/community-352-v1.zip",
+      "zip_bytes": 6641554,
+      "sha256": "f5173d5752eb44126274c2299e78a93997457e94a818ca08874b160476742b40",
+      "thumb": "thumbs/community-352-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 352,
+      "local_id": "aimyon_hadaka_no_kokoro",
+      "previous_objects": [],
+      "source_sha256": "9613aa3a7e688cbe6b9408965c3fff8eb653e5cbc82b979514ff386c00ece9f4"
+    },
+    {
+      "id": "community-316",
+      "version": 1,
+      "title": "Hakujitsu",
+      "artist": "King Gnu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=ony539T074w",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 284,
+          "bpm": 186.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 378,
+          "bpm": 186.0
+        },
+        {
+          "name": "HARD",
+          "notes": 511,
+          "bpm": 186.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 608,
+          "bpm": 186.0
+        }
+      ],
+      "duration_s": 279.5,
+      "size_bytes": 5970310,
+      "has_video": false,
+      "zip": "songs/community-316-v1.zip",
+      "zip_bytes": 5937147,
+      "sha256": "981aae058fd8a9c86240c2d3cf010f56ffdd98b13491a9331f627a86c1849e03",
+      "thumb": "thumbs/community-316-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 316,
+      "local_id": "king_gnu_hakujitsu",
+      "previous_objects": [],
+      "source_sha256": "ee02b426e37405851defdf3c2a4a6f4552caa2c2b4ecab7b88fbd98b7822f99e"
+    },
+    {
       "id": "community-113",
       "version": 1,
       "title": "Halcyon (Game Edit)",
@@ -3728,6 +5016,52 @@
       "source_sha256": "1647b5ca271d0f34bbae9f9e6b116af8bde68f336a133534ca10170b7d037f44"
     },
     {
+      "id": "community-213",
+      "version": 1,
+      "title": "Hare Hare Yukai (TV Size)",
+      "artist": "Aya Hirano, Minori Chihara & Yuuko Gotou",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/suzumiya_haruhi_no_yuuutsu/ED1",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 70,
+          "bpm": 172.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 96,
+          "bpm": 172.0
+        },
+        {
+          "name": "HARD",
+          "notes": 136,
+          "bpm": 172.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 163,
+          "bpm": 172.0
+        }
+      ],
+      "duration_s": 66.0,
+      "size_bytes": 7578533,
+      "has_video": true,
+      "zip": "songs/community-213-v1.zip",
+      "zip_bytes": 7549380,
+      "sha256": "9fc857f5c3d01ff7e9f66ca91aa0951cc1393990c51ee59351810f44667f9bef",
+      "thumb": "thumbs/community-213-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 213,
+      "local_id": "aya_hirano_hare_hare_yukai",
+      "previous_objects": [],
+      "source_sha256": "9fbc5cbd5dcf810581e53e4b6eb7cc1469cbd9273dd2b763fd849c92af91600f"
+    },
+    {
       "id": "community-153",
       "version": 1,
       "title": "Haru (TV Size)",
@@ -3774,6 +5108,52 @@
       "source_sha256": "248c9c1b02704a151bdd0252071063ff02c914039f0f12493ac67666f154bdfb"
     },
     {
+      "id": "community-325",
+      "version": 1,
+      "title": "Haru Dorobou",
+      "artist": "Yorushika",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Sw1Flgub9s8",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 250,
+          "bpm": 125.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 369,
+          "bpm": 125.0
+        },
+        {
+          "name": "HARD",
+          "notes": 505,
+          "bpm": 125.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 595,
+          "bpm": 125.0
+        }
+      ],
+      "duration_s": 299.2,
+      "size_bytes": 6264777,
+      "has_video": false,
+      "zip": "songs/community-325-v1.zip",
+      "zip_bytes": 6224463,
+      "sha256": "87153558d881974a16fe2c41c8784d8b9e7d6f4630467a5808ad6adeb31b6d2e",
+      "thumb": "thumbs/community-325-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 325,
+      "local_id": "yorushika_haru_dorobou",
+      "previous_objects": [],
+      "source_sha256": "fdb93e3172939a27190dfd63ecd7ef9faf4dea0b289505053511c5ad9e23c5b1"
+    },
+    {
       "id": "community-135",
       "version": 1,
       "title": "Haruka Kanata (TV Size)",
@@ -3818,6 +5198,52 @@
       "local_id": "popular5_haruka_kanata",
       "previous_objects": [],
       "source_sha256": "0c0bbd4759163935f8e099ba2e0224f2d31bd772ece622267fadd34c01304a34"
+    },
+    {
+      "id": "community-302",
+      "version": 1,
+      "title": "Heaven",
+      "artist": "Shihoko Hirata",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=0d9Oqm0Dt60",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 158,
+          "bpm": 122.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 241,
+          "bpm": 122.0
+        },
+        {
+          "name": "HARD",
+          "notes": 342,
+          "bpm": 122.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 426,
+          "bpm": 122.0
+        }
+      ],
+      "duration_s": 179.7,
+      "size_bytes": 4388607,
+      "has_video": false,
+      "zip": "songs/community-302-v1.zip",
+      "zip_bytes": 4356031,
+      "sha256": "882d37c438d7b0dc405eeecd151a42ac7b17be412442c96ff0e59c00991d5274",
+      "thumb": "thumbs/community-302-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 302,
+      "local_id": "shihoko_hirata_heaven",
+      "previous_objects": [],
+      "source_sha256": "d5ee95ba2865fc9932dd04f38091dedbc5106b780e499c4b294241c9dd96cf58"
     },
     {
       "id": "community-66",
@@ -4188,6 +5614,52 @@
       "source_sha256": "cc51acdc868d57175874d231f67457d6fac0d08cc01b77bd17e4090a22ccc94b"
     },
     {
+      "id": "community-318",
+      "version": 1,
+      "title": "Homura",
+      "artist": "LiSA",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=4DxL6IKmXx4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 280,
+          "bpm": 152.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 393,
+          "bpm": 152.0
+        },
+        {
+          "name": "HARD",
+          "notes": 571,
+          "bpm": 152.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 662,
+          "bpm": 152.0
+        }
+      ],
+      "duration_s": 301.4,
+      "size_bytes": 6629536,
+      "has_video": false,
+      "zip": "songs/community-318-v1.zip",
+      "zip_bytes": 6588387,
+      "sha256": "1aa99795c6ae5b2bb4161e987cc2b24e31164e49c077accd2420c07632fe8cf7",
+      "thumb": "thumbs/community-318-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 318,
+      "local_id": "lisa_homura",
+      "previous_objects": [],
+      "source_sha256": "04fe947d1a36f57452e2ec67a472da3e5b410c425f2f57cf1c21bd8782b45334"
+    },
+    {
       "id": "community-182",
       "version": 1,
       "title": "Hopes and Dreams",
@@ -4232,6 +5704,52 @@
       "local_id": "popular8_hopes",
       "previous_objects": [],
       "source_sha256": "3b11d0f8b6b8e1189b4458f1bed26e548317444055e25454e0a67354ac49d676"
+    },
+    {
+      "id": "community-356",
+      "version": 1,
+      "title": "Ichizu",
+      "artist": "King Gnu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=hm1na9R2uYA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 174,
+          "bpm": 160.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 261,
+          "bpm": 160.0
+        },
+        {
+          "name": "HARD",
+          "notes": 402,
+          "bpm": 160.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 469,
+          "bpm": 160.0
+        }
+      ],
+      "duration_s": 190.3,
+      "size_bytes": 21910355,
+      "has_video": true,
+      "zip": "songs/community-356-v1.zip",
+      "zip_bytes": 21792185,
+      "sha256": "4a42c8c898e63915d2dd4951f8f51e09f7edc3101cc4c09e9700921558553c4d",
+      "thumb": "thumbs/community-356-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 356,
+      "local_id": "king_gnu_ichizu",
+      "previous_objects": [],
+      "source_sha256": "2a0eb00453a0872431311ed6b3fcbd86d5c3f5ec4b57c91ecdebd21f1f6f2d6d"
     },
     {
       "id": "community-167",
@@ -4464,6 +5982,52 @@
       "source_sha256": "d998f9b2b630e209e114f833465fded373da6834592a03b5f44c70aa045d29c0"
     },
     {
+      "id": "community-257",
+      "version": 1,
+      "title": "Inner Universe (TV Size)",
+      "artist": "Origa",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=xNkmz_sF-tE",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 94,
+          "bpm": 167.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 124,
+          "bpm": 167.0
+        },
+        {
+          "name": "HARD",
+          "notes": 186,
+          "bpm": 167.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 212,
+          "bpm": 167.0
+        }
+      ],
+      "duration_s": 90.0,
+      "size_bytes": 10043921,
+      "has_video": true,
+      "zip": "songs/community-257-v1.zip",
+      "zip_bytes": 9994243,
+      "sha256": "f002c0f7e7a7130260b3494d3f59d29d4690791c9a0d2999bd1a98bf73d0a464",
+      "thumb": "thumbs/community-257-v1.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 257,
+      "local_id": "origa_inner_universe",
+      "previous_objects": [],
+      "source_sha256": "f2457405737bf096ff66362a2c3ebf8e9aa356e0aaa4655ff688bc564524b173"
+    },
+    {
       "id": "community-116",
       "version": 1,
       "title": "INNOCENCE (TV Size)",
@@ -4648,6 +6212,144 @@
       "source_sha256": "62099715c433c406502c122d5d294c8efb4a2d6e2f11134141d9cda49612e445"
     },
     {
+      "id": "community-217",
+      "version": 1,
+      "title": "Just Awake (TV Size)",
+      "artist": "Fear, and Loathing in Las Vegas",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/hunter_x_hunter_2011/ED1",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 92,
+          "bpm": 191.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 124,
+          "bpm": 191.0
+        },
+        {
+          "name": "HARD",
+          "notes": 167,
+          "bpm": 191.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 208,
+          "bpm": 191.0
+        }
+      ],
+      "duration_s": 80.0,
+      "size_bytes": 8594662,
+      "has_video": true,
+      "zip": "songs/community-217-v1.zip",
+      "zip_bytes": 8535452,
+      "sha256": "bd34cbd74946ef63ead14fb8338e0cf4c6a37f71406779ed92928dd8c2f35cb9",
+      "thumb": "thumbs/community-217-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 217,
+      "local_id": "folv_just_awake",
+      "previous_objects": [],
+      "source_sha256": "ed640b1b42819e2eeccf08035da70b11302ac440453418d7294e75222af6df48"
+    },
+    {
+      "id": "community-275",
+      "version": 1,
+      "title": "Kaijuu (TV Size)",
+      "artist": "Sakanaction",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=eZAocot63s8",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 98,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 131,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 184,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 214,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 10270706,
+      "has_video": true,
+      "zip": "songs/community-275-v1.zip",
+      "zip_bytes": 10231955,
+      "sha256": "04ccd76a5e32a791c27972963566bf0055064647c779a07016dcc0c0d4648831",
+      "thumb": "thumbs/community-275-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 275,
+      "local_id": "sakanaction_kaijuu",
+      "previous_objects": [],
+      "source_sha256": "107b8647a0acaf9e4f60f0063cb8dda552a2c4856c7eb1e2389b7c1233d3967d"
+    },
+    {
+      "id": "community-326",
+      "version": 1,
+      "title": "Kaijuu no Hanauta",
+      "artist": "Vaundy",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=UM9XNpgrqVk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 217,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 346,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 478,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 546,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 232.8,
+      "size_bytes": 4975287,
+      "has_video": false,
+      "zip": "songs/community-326-v1.zip",
+      "zip_bytes": 4943760,
+      "sha256": "4b9c149027d8131efe05ff522e53fab9185f5707a27d084a0c1309f90e39d1de",
+      "thumb": "thumbs/community-326-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 326,
+      "local_id": "vaundy_kaijuu_no_hanauta",
+      "previous_objects": [],
+      "source_sha256": "794a4ea8f6ddb03b8634318c50838bb69eeb17368e42f82405611cc05058f781"
+    },
+    {
       "id": "community-70",
       "version": 1,
       "title": "Kaikai Kitan (TV Size)",
@@ -4692,6 +6394,190 @@
       "local_id": "popular3_kaikai_kitan",
       "previous_objects": [],
       "source_sha256": "43857522dc3c532c477634e2872e6671d666469167196e33a8f1420f32cbb1c8"
+    },
+    {
+      "id": "community-327",
+      "version": 1,
+      "title": "Kanashimi ga Tomaranai",
+      "artist": "Anri",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=6q6GtPdVHL4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 248,
+          "bpm": 131.93
+        },
+        {
+          "name": "NORMAL",
+          "notes": 364,
+          "bpm": 131.93
+        },
+        {
+          "name": "HARD",
+          "notes": 555,
+          "bpm": 131.93
+        },
+        {
+          "name": "EXPERT",
+          "notes": 635,
+          "bpm": 131.93
+        }
+      ],
+      "duration_s": 267.0,
+      "size_bytes": 6246885,
+      "has_video": false,
+      "zip": "songs/community-327-v1.zip",
+      "zip_bytes": 6208743,
+      "sha256": "61cfe2471f229464eefc606101a6df1fd8010d3e1945cb593707030bbc516dea",
+      "thumb": "thumbs/community-327-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 327,
+      "local_id": "anri_kanashimi_ga_tomaranai",
+      "previous_objects": [],
+      "source_sha256": "19fbb42c7c29bd83bbd81e62b5e907c865324ccde5019e773663b07ea2d0d8a5"
+    },
+    {
+      "id": "community-328",
+      "version": 1,
+      "title": "Kanden",
+      "artist": "Kenshi Yonezu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=UFQEttrn6CQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 204,
+          "bpm": 103.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 337,
+          "bpm": 103.0
+        },
+        {
+          "name": "HARD",
+          "notes": 506,
+          "bpm": 103.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 658,
+          "bpm": 103.0
+        }
+      ],
+      "duration_s": 292.7,
+      "size_bytes": 6279714,
+      "has_video": false,
+      "zip": "songs/community-328-v1.zip",
+      "zip_bytes": 6248887,
+      "sha256": "eb4f7f877fab60e49cc76caf6b246c8049933c6f69dfd3297a293e37e6177048",
+      "thumb": "thumbs/community-328-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 328,
+      "local_id": "kenshi_yonezu_kanden",
+      "previous_objects": [],
+      "source_sha256": "b0e8fee6f08e3ffe465262b1350ee11529746e65780173149dc0eb1d4b7449c6"
+    },
+    {
+      "id": "community-278",
+      "version": 1,
+      "title": "Karakara (TV Size)",
+      "artist": "Kessoku Band",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=MTPiaDzacSI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 103,
+          "bpm": 190.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 139,
+          "bpm": 190.0
+        },
+        {
+          "name": "HARD",
+          "notes": 193,
+          "bpm": 190.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 235,
+          "bpm": 190.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 10127598,
+      "has_video": true,
+      "zip": "songs/community-278-v1.zip",
+      "zip_bytes": 10061917,
+      "sha256": "ced56303800a4d9764561482cc4860aea9bddf273cabc94175c3353b15ac82ef",
+      "thumb": "thumbs/community-278-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 278,
+      "local_id": "kessoku_band_karakara",
+      "previous_objects": [],
+      "source_sha256": "74f5370f97863440c5380c63179f4e576a58c923b644ee857bef58a67847dc56"
+    },
+    {
+      "id": "community-233",
+      "version": 1,
+      "title": "Kasukana Hana (TV Size)",
+      "artist": "Tatsuya Kitani feat. BABYMETAL",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=gHIA3Mhc618",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 101,
+          "bpm": 184.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 134,
+          "bpm": 184.0
+        },
+        {
+          "name": "HARD",
+          "notes": 186,
+          "bpm": 184.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 229,
+          "bpm": 184.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 10352026,
+      "has_video": true,
+      "zip": "songs/community-233-v1.zip",
+      "zip_bytes": 10305633,
+      "sha256": "560e69a9edf1f3be513bf26f6df3049c435bba0a3e618239f486af40717c775e",
+      "thumb": "thumbs/community-233-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 233,
+      "local_id": "kitani_kasukana_hana",
+      "previous_objects": [],
+      "source_sha256": "e4172964548e116c6fa706bc8cf626d7b7240e10311da84b36434c28ea62ff62"
     },
     {
       "id": "community-51",
@@ -4878,6 +6764,52 @@
       "source_sha256": "8009d9ef7d4a7ba80b0cfbf75ca5778600aa18b4dba9189fcc2066656fd6b1be"
     },
     {
+      "id": "community-319",
+      "version": 1,
+      "title": "Kirari",
+      "artist": "Fujii Kaze",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=TcLLpZBWsck",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 205,
+          "bpm": 117.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 323,
+          "bpm": 117.0
+        },
+        {
+          "name": "HARD",
+          "notes": 489,
+          "bpm": 117.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 563,
+          "bpm": 117.0
+        }
+      ],
+      "duration_s": 240.4,
+      "size_bytes": 5312130,
+      "has_video": false,
+      "zip": "songs/community-319-v1.zip",
+      "zip_bytes": 5283090,
+      "sha256": "9b43cdc941e52320694bd48d5b522abe1ef9765d667c9e49aa7175ea10ecafee",
+      "thumb": "thumbs/community-319-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 319,
+      "local_id": "fujii_kaze_kirari",
+      "previous_objects": [],
+      "source_sha256": "9435df7b8e267fabe647e0bfba441f2ae7e2f980fd9880e4acb36be1e020405e"
+    },
+    {
       "id": "community-202",
       "version": 1,
       "title": "KIZUNA MUSIC (TV Size)",
@@ -5062,6 +6994,144 @@
       "source_sha256": "0b8a7bd3eab11bd25c808784c5ac6bc7b0486ec592d71132cc7e972712126b31"
     },
     {
+      "id": "community-304",
+      "version": 1,
+      "title": "Last Surprise",
+      "artist": "Lyn",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=ZNGqBDRJgvo",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 238,
+          "bpm": 123.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 345,
+          "bpm": 123.0
+        },
+        {
+          "name": "HARD",
+          "notes": 505,
+          "bpm": 123.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 600,
+          "bpm": 123.0
+        }
+      ],
+      "duration_s": 235.6,
+      "size_bytes": 5531166,
+      "has_video": false,
+      "zip": "songs/community-304-v1.zip",
+      "zip_bytes": 5503061,
+      "sha256": "4079e7edd44409015ffad36cbee1f9f9525562ecd0768c5f1fbe4828f740b2f6",
+      "thumb": "thumbs/community-304-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 304,
+      "local_id": "lyn_last_surprise",
+      "previous_objects": [],
+      "source_sha256": "942b101f7c13940f9f30b648fa0df3f64fad92219ed12e48d7957e360908775a"
+    },
+    {
+      "id": "community-270",
+      "version": 1,
+      "title": "Lemon",
+      "artist": "Kenshi Yonezu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=SX_ViT4Ra7k",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 262,
+          "bpm": 174.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 357,
+          "bpm": 174.0
+        },
+        {
+          "name": "HARD",
+          "notes": 503,
+          "bpm": 174.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 625,
+          "bpm": 174.0
+        }
+      ],
+      "duration_s": 274.3,
+      "size_bytes": 5662811,
+      "has_video": false,
+      "zip": "songs/community-270-v1.zip",
+      "zip_bytes": 5625808,
+      "sha256": "b3279f775b591260dea844ca575a854d6885fd89173abb97dc328313dacc1290",
+      "thumb": "thumbs/community-270-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 270,
+      "local_id": "kenshi_yonezu_lemon",
+      "previous_objects": [],
+      "source_sha256": "81255aa6eed11706a38c8cfefefa71814d29c5ad71691dd8407c6a52e8edbdac"
+    },
+    {
+      "id": "community-255",
+      "version": 1,
+      "title": "LEveL (TV Size)",
+      "artist": "SawanoHiroyuki[nZk]:TOMORROW X TOGETHER",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=9KBl_UurkEc",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 75,
+          "bpm": 113.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 111,
+          "bpm": 113.0
+        },
+        {
+          "name": "HARD",
+          "notes": 166,
+          "bpm": 113.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 192,
+          "bpm": 113.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 2127579,
+      "has_video": false,
+      "zip": "songs/community-255-v1.zip",
+      "zip_bytes": 2118324,
+      "sha256": "a552cffd1319c972c95c7a2a8037c08af0d1bbdd4ab1981ff20e36e33b1f77cc",
+      "thumb": "thumbs/community-255-v1.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 255,
+      "local_id": "sawano_txt_level",
+      "previous_objects": [],
+      "source_sha256": "9f45f1330e4a8273ddaa36aff6b0d7f1e1d8354dd7962d7860abc2cc605f9055"
+    },
+    {
       "id": "community-176",
       "version": 1,
       "title": "Libera me from hell",
@@ -5106,6 +7176,144 @@
       "local_id": "popular7_libera",
       "previous_objects": [],
       "source_sha256": "70fced2596ffbb65a10fe0f355f66a4a7992b7e45880aa89dc76b60caf7dbc3c"
+    },
+    {
+      "id": "community-309",
+      "version": 1,
+      "title": "Life Will Change",
+      "artist": "Lyn",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=2AWc3DRmj1U",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 258,
+          "bpm": 132.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 389,
+          "bpm": 132.0
+        },
+        {
+          "name": "HARD",
+          "notes": 584,
+          "bpm": 132.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 667,
+          "bpm": 132.0
+        }
+      ],
+      "duration_s": 261.9,
+      "size_bytes": 6241404,
+      "has_video": false,
+      "zip": "songs/community-309-v1.zip",
+      "zip_bytes": 6210420,
+      "sha256": "40b8ffc1de8153352e06c6372525becdc393a8b45b32e120c4ad9b4f79fba3f0",
+      "thumb": "thumbs/community-309-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 309,
+      "local_id": "lyn_life_will_change",
+      "previous_objects": [],
+      "source_sha256": "f00e6745253c2c6415540602baff757c6b20ff6d73c3516193c0dd250f2e2d27"
+    },
+    {
+      "id": "community-300",
+      "version": 1,
+      "title": "Light the Fire Up in the Night",
+      "artist": "Shoji Meguro",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=iJ8i7UvsmnM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 171,
+          "bpm": 170.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 236,
+          "bpm": 170.0
+        },
+        {
+          "name": "HARD",
+          "notes": 377,
+          "bpm": 170.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 424,
+          "bpm": 170.0
+        }
+      ],
+      "duration_s": 162.3,
+      "size_bytes": 3851926,
+      "has_video": false,
+      "zip": "songs/community-300-v1.zip",
+      "zip_bytes": 3831804,
+      "sha256": "096aeff2ff17ce127f492ccac6f2db57c75b27862a9ca6e0ca46986c15130ad5",
+      "thumb": "thumbs/community-300-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 300,
+      "local_id": "shoji_meguro_light_the_fire_up",
+      "previous_objects": [],
+      "source_sha256": "a71b661bc81c2c30af8d2897fd74655ffddb76e644a54c5bff50d9c837869d64"
+    },
+    {
+      "id": "community-357",
+      "version": 1,
+      "title": "Lilac",
+      "artist": "Mrs. GREEN APPLE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=QjrkrVmC-8M",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 279,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 429,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 625,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 730,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 303.3,
+      "size_bytes": 6899781,
+      "has_video": false,
+      "zip": "songs/community-357-v1.zip",
+      "zip_bytes": 6854302,
+      "sha256": "23fe74bfd39197846ea7038f351a0ae0e8549163a81311be63206b102664b753",
+      "thumb": "thumbs/community-357-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 357,
+      "local_id": "mrs_green_apple_lilac",
+      "previous_objects": [],
+      "source_sha256": "93cc7121d46f25bd7bd5abede882e02c3b0302390afa448a6aec167c2cdcc353"
     },
     {
       "id": "community-199",
@@ -5246,6 +7454,144 @@
       "source_sha256": "3f5cbf653ce1ba682340390b8a5b472af0f85d9582d70d06f23e78b3f015d3ab"
     },
     {
+      "id": "community-216",
+      "version": 1,
+      "title": "Love Dramatic (TV Size)",
+      "artist": "Masayuki Suzuki feat. Rikka Ihara",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/kaguya_sama_wa_kokurasetai_tensai",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 85,
+          "bpm": 129.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 123,
+          "bpm": 129.0
+        },
+        {
+          "name": "HARD",
+          "notes": 193,
+          "bpm": 129.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 227,
+          "bpm": 129.0
+        }
+      ],
+      "duration_s": 93.1,
+      "size_bytes": 11174570,
+      "has_video": true,
+      "zip": "songs/community-216-v1.zip",
+      "zip_bytes": 11151701,
+      "sha256": "09ddbae5a7fde1e3251dd9f481283835ee0282195300a7665cfb08188c5a9fa0",
+      "thumb": "thumbs/community-216-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 216,
+      "local_id": "masayuki_suzuki_love_dramatic",
+      "previous_objects": [],
+      "source_sha256": "4f64fd07ebb846f29f34dd32198b86b8694765bef69c6790451a0c189a1d330f"
+    },
+    {
+      "id": "community-248",
+      "version": 2,
+      "title": "Love is War",
+      "artist": "ryo (supercell) feat. Hatsune Miku",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=jDop41Bxq2A",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 226,
+          "bpm": 175.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 312,
+          "bpm": 175.0
+        },
+        {
+          "name": "HARD",
+          "notes": 456,
+          "bpm": 175.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 557,
+          "bpm": 175.0
+        }
+      ],
+      "duration_s": 236.6,
+      "size_bytes": 5898621,
+      "has_video": false,
+      "zip": "songs/community-248-v2.zip",
+      "zip_bytes": 5861427,
+      "sha256": "3de5c4d5b9655ab6ab648858202a4a730c72289e6f381d3d135ec1912b45511b",
+      "thumb": "thumbs/community-248-v2.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 248,
+      "local_id": "supercell_love_is_war",
+      "previous_objects": [],
+      "source_sha256": "40acff3843c46ac48b9071e865907791fb358a60e92befe5672cb67e7d90d623"
+    },
+    {
+      "id": "community-245",
+      "version": 2,
+      "title": "lulu. (TV Size)",
+      "artist": "Mrs. GREEN APPLE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/sousou_no_frieren_2nd_season/OP1",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 88,
+          "bpm": 175.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 122,
+          "bpm": 175.0
+        },
+        {
+          "name": "HARD",
+          "notes": 185,
+          "bpm": 175.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 223,
+          "bpm": 175.0
+        }
+      ],
+      "duration_s": 90.0,
+      "size_bytes": 10462289,
+      "has_video": true,
+      "zip": "songs/community-245-v2.zip",
+      "zip_bytes": 10440690,
+      "sha256": "7d2213048099c19630af19a829542c5765b23d5167f73edbc8c4e77ec37011f5",
+      "thumb": "thumbs/community-245-v2.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 245,
+      "local_id": "mrs_green_apple_lulu",
+      "previous_objects": [],
+      "source_sha256": "1b90d994ccec0d6969c1b71a119f1ebbfaeca44b2b8ddd85fad13f8b7eebe5d4"
+    },
+    {
       "id": "community-75",
       "version": 1,
       "title": "Machine Love",
@@ -5290,6 +7636,98 @@
       "local_id": "popular3_machine_love",
       "previous_objects": [],
       "source_sha256": "3d8904e114925a3133ff27d82311f1dae009763091f25ef5682368fa504de201"
+    },
+    {
+      "id": "community-256",
+      "version": 1,
+      "title": "Magia (TV Size)",
+      "artist": "Kalafina",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=XF-Rf3hBvFY",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 86,
+          "bpm": 125.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 131,
+          "bpm": 125.0
+        },
+        {
+          "name": "HARD",
+          "notes": 179,
+          "bpm": 125.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 226,
+          "bpm": 125.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 9528231,
+      "has_video": true,
+      "zip": "songs/community-256-v1.zip",
+      "zip_bytes": 9506553,
+      "sha256": "0125a31bc19e354715072577f2f7ab80113f72edde960979f00766a26ae97b07",
+      "thumb": "thumbs/community-256-v1.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 256,
+      "local_id": "kalafina_magia",
+      "previous_objects": [],
+      "source_sha256": "d9e8fd6cacbf73f5db2b6454293000c576df88e6458677205e7d1ffa9a1d37fa"
+    },
+    {
+      "id": "community-351",
+      "version": 1,
+      "title": "Marigold",
+      "artist": "Aimyon",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=0xSiBpUdW4E",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 217,
+          "bpm": 106.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 364,
+          "bpm": 106.0
+        },
+        {
+          "name": "HARD",
+          "notes": 580,
+          "bpm": 106.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 692,
+          "bpm": 106.0
+        }
+      ],
+      "duration_s": 321.6,
+      "size_bytes": 6643901,
+      "has_video": false,
+      "zip": "songs/community-351-v1.zip",
+      "zip_bytes": 6593223,
+      "sha256": "d9ce56ec79b265359beaf465e2f8e36405e023546d78ac2dbb2540e18939667e",
+      "thumb": "thumbs/community-351-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 351,
+      "local_id": "aimyon_marigold",
+      "previous_objects": [],
+      "source_sha256": "9808bcb7d6521b21c7f856e3531be11eafa2f9734a190f9b096de90e545f93e6"
     },
     {
       "id": "community-76",
@@ -5384,6 +7822,144 @@
       "source_sha256": "c8b80811e37868d3e1549ac1803d509ed800ce96083f5cdd7e21e26058994899"
     },
     {
+      "id": "community-239",
+      "version": 1,
+      "title": "Matryoshka",
+      "artist": "Hachi feat. Hatsune Miku & GUMI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=HOz-9FzIDf0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 166,
+          "bpm": 102.5
+        },
+        {
+          "name": "NORMAL",
+          "notes": 278,
+          "bpm": 102.5
+        },
+        {
+          "name": "HARD",
+          "notes": 393,
+          "bpm": 102.5
+        },
+        {
+          "name": "EXPERT",
+          "notes": 415,
+          "bpm": 102.5
+        }
+      ],
+      "duration_s": 200.1,
+      "size_bytes": 4912598,
+      "has_video": false,
+      "zip": "songs/community-239-v1.zip",
+      "zip_bytes": 4887924,
+      "sha256": "fec05795445af5911c33fd6b43aee4edb9a50f32ece65d14e7e5570a2052d851",
+      "thumb": "thumbs/community-239-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 239,
+      "local_id": "hachi_matryoshka",
+      "previous_objects": [],
+      "source_sha256": "1ecc9fc40ff6bb6b764dbfea8346a04d03ee067912fec95904d44888adb290ab"
+    },
+    {
+      "id": "community-355",
+      "version": 1,
+      "title": "Matsuri",
+      "artist": "Fujii Kaze",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=NwOvu-j_WjY",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 237,
+          "bpm": 194.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 326,
+          "bpm": 194.0
+        },
+        {
+          "name": "HARD",
+          "notes": 465,
+          "bpm": 194.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 591,
+          "bpm": 194.0
+        }
+      ],
+      "duration_s": 249.3,
+      "size_bytes": 5436705,
+      "has_video": false,
+      "zip": "songs/community-355-v1.zip",
+      "zip_bytes": 5406452,
+      "sha256": "774be117b52d6f1d34089405ed7a0d078131414b0e6efcb9a1944506026a48ae",
+      "thumb": "thumbs/community-355-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 355,
+      "local_id": "fujii_kaze_matsuri",
+      "previous_objects": [],
+      "source_sha256": "18fc89c181d95b1550e38d1bbc242dd44f8f272687016a9f1779ea121ebdc1d8"
+    },
+    {
+      "id": "community-264",
+      "version": 1,
+      "title": "Mayonaka no Door ~ Stay With Me",
+      "artist": "Miki Matsubara",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=nuU2YHtxMik",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 229,
+          "bpm": 108.27
+        },
+        {
+          "name": "NORMAL",
+          "notes": 391,
+          "bpm": 108.27
+        },
+        {
+          "name": "HARD",
+          "notes": 593,
+          "bpm": 108.27
+        },
+        {
+          "name": "EXPERT",
+          "notes": 738,
+          "bpm": 108.27
+        }
+      ],
+      "duration_s": 310.7,
+      "size_bytes": 7276354,
+      "has_video": false,
+      "zip": "songs/community-264-v1.zip",
+      "zip_bytes": 7238499,
+      "sha256": "5548879691569c0a5ff8bd94016af0cfc97f9483231541790d28a12da66f1630",
+      "thumb": "thumbs/community-264-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 264,
+      "local_id": "miki_matsubara_mayonaka_no_door",
+      "previous_objects": [],
+      "source_sha256": "2dd8b7dcd474a31bb2538d8cd6d394ee6f17cb3c823af4c86b8bf7dda048c85e"
+    },
+    {
       "id": "community-181",
       "version": 1,
       "title": "MEGALOVANIA",
@@ -5428,6 +8004,52 @@
       "local_id": "popular8_megalovania",
       "previous_objects": [],
       "source_sha256": "4b1ed1b408a7cdd8b7f04e4028900cc86320592f4d5891dbe0d0a15a4416342f"
+    },
+    {
+      "id": "community-282",
+      "version": 1,
+      "title": "Mephisto",
+      "artist": "QUEEN BEE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Yo83M-KOc7k",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 217,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 312,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 437,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 508,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 256.1,
+      "size_bytes": 5739248,
+      "has_video": false,
+      "zip": "songs/community-282-v1.zip",
+      "zip_bytes": 5687616,
+      "sha256": "9af4848f76ecef71ef0af5ed0ced069ee715c7d1e9e37b9a83bf1891f4b0b387",
+      "thumb": "thumbs/community-282-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 282,
+      "local_id": "queen_bee_mephisto",
+      "previous_objects": [],
+      "source_sha256": "de1817696983f903489f5ecc306b276028483f33b41b17f342364193765a2051"
     },
     {
       "id": "community-77",
@@ -6028,6 +8650,52 @@
       "source_sha256": "6dc2ab4c369160be00fb172fb251ab7a637b58c4eea9e3c31459e8574857bb53"
     },
     {
+      "id": "community-311",
+      "version": 1,
+      "title": "Odo",
+      "artist": "Ado",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=YnSW8ian29w",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 196,
+          "bpm": 128.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 291,
+          "bpm": 128.0
+        },
+        {
+          "name": "HARD",
+          "notes": 433,
+          "bpm": 128.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 512,
+          "bpm": 128.0
+        }
+      ],
+      "duration_s": 208.9,
+      "size_bytes": 5316161,
+      "has_video": false,
+      "zip": "songs/community-311-v1.zip",
+      "zip_bytes": 5287600,
+      "sha256": "c0e734f2f83d30c7c874cfcd64792a945a0a522159a7e9aabe847fd89f882489",
+      "thumb": "thumbs/community-311-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 311,
+      "local_id": "ado_odo",
+      "previous_objects": [],
+      "source_sha256": "e83ea320af76eda91639f2619b175c7d43eb62c95d469c3a4c915aa360f1e9aa"
+    },
+    {
       "id": "community-80",
       "version": 1,
       "title": "Okuu's Nuclear Fusion Dojo",
@@ -6212,6 +8880,52 @@
       "source_sha256": "7dd056335c510fe1db0efe48ec3cbb346376e4b06254afe0eca8cce23f695cb6"
     },
     {
+      "id": "community-258",
+      "version": 1,
+      "title": "Out of Control (TV Size)",
+      "artist": "Nothing's Carved In Stone",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=SJ-aUXmJM8Q",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 86,
+          "bpm": 140.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 128,
+          "bpm": 140.0
+        },
+        {
+          "name": "HARD",
+          "notes": 185,
+          "bpm": 140.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 203,
+          "bpm": 140.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 10196617,
+      "has_video": true,
+      "zip": "songs/community-258-v1.zip",
+      "zip_bytes": 10178341,
+      "sha256": "156826dce1968adbee0992266e68cb4b3f1ef73efa294c9f9eb07fd8d3f22825",
+      "thumb": "thumbs/community-258-v1.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 258,
+      "local_id": "ncis_out_of_control",
+      "previous_objects": [],
+      "source_sha256": "2877a3a6a8720a4d168700e2c11e25055d0348b94b464e6c6789a16809acdff5"
+    },
+    {
       "id": "community-81",
       "version": 1,
       "title": "Overdrive (PV Edit)",
@@ -6302,6 +9016,52 @@
       "local_id": "popular3_override",
       "previous_objects": [],
       "source_sha256": "34b784114782a69de2a9be73b7573a77c3f4394e684fe7d20c4b49fcb012e013"
+    },
+    {
+      "id": "community-234",
+      "version": 1,
+      "title": "Packaged",
+      "artist": "livetune feat. Hatsune Miku",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=f5kUd72R_tg",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 276,
+          "bpm": 125.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 413,
+          "bpm": 125.0
+        },
+        {
+          "name": "HARD",
+          "notes": 610,
+          "bpm": 125.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 705,
+          "bpm": 125.0
+        }
+      ],
+      "duration_s": 293.3,
+      "size_bytes": 6436814,
+      "has_video": false,
+      "zip": "songs/community-234-v1.zip",
+      "zip_bytes": 6384462,
+      "sha256": "5cec7d714c9d519777e08d8661ec8e1c90fe172dd2c4ca64e0981dc4d3c99de9",
+      "thumb": "thumbs/community-234-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 234,
+      "local_id": "kz_livetune_packaged",
+      "previous_objects": [],
+      "source_sha256": "cfcc0e22513be7a08e85eaa09cc474b0c757ae13769d899c4b1a7d9234c6a15a"
     },
     {
       "id": "community-94",
@@ -6488,6 +9248,236 @@
       "source_sha256": "316db45f16b407cfdf70a58e5a3e39d8f9dafb69c2f2afdfe6af849b010d4e2f"
     },
     {
+      "id": "community-263",
+      "version": 1,
+      "title": "Plastic Love",
+      "artist": "Mariya Takeuchi",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=T_lC2O1oIew",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 214,
+          "bpm": 102.4
+        },
+        {
+          "name": "NORMAL",
+          "notes": 366,
+          "bpm": 102.4
+        },
+        {
+          "name": "HARD",
+          "notes": 538,
+          "bpm": 102.4
+        },
+        {
+          "name": "EXPERT",
+          "notes": 660,
+          "bpm": 102.4
+        }
+      ],
+      "duration_s": 308.6,
+      "size_bytes": 7125476,
+      "has_video": false,
+      "zip": "songs/community-263-v1.zip",
+      "zip_bytes": 7095001,
+      "sha256": "4e533c824ce9b5201821ebde56a4955eab220812f9cff5a34208bc63e9ba9d03",
+      "thumb": "thumbs/community-263-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 263,
+      "local_id": "mariya_takeuchi_plastic_love",
+      "previous_objects": [],
+      "source_sha256": "eb613be82273b33db7feba11424d02bd66d8f01c35b65f828dec453b0eda9260"
+    },
+    {
+      "id": "community-261",
+      "version": 1,
+      "title": "Polyrhythm",
+      "artist": "Perfume",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=KbiSxunJatM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 240,
+          "bpm": 128.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 370,
+          "bpm": 128.0
+        },
+        {
+          "name": "HARD",
+          "notes": 552,
+          "bpm": 128.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 645,
+          "bpm": 128.0
+        }
+      ],
+      "duration_s": 257.8,
+      "size_bytes": 6380921,
+      "has_video": false,
+      "zip": "songs/community-261-v1.zip",
+      "zip_bytes": 6346652,
+      "sha256": "dc31b0bed764517e9019114ecf19063cf1b0613b811986ca73c5fcf512f37700",
+      "thumb": "thumbs/community-261-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 261,
+      "local_id": "perfume_polyrhythm",
+      "previous_objects": [],
+      "source_sha256": "c12203268bf890caa76841f4a425815c7bc07c14c517b18b67691b885165e356"
+    },
+    {
+      "id": "community-214",
+      "version": 1,
+      "title": "Pre-Parade (TV Size)",
+      "artist": "Eri Kitamura, Rie Kugimiya & Yui Horie",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/toradora/OP1",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 88,
+          "bpm": 160.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 133,
+          "bpm": 160.0
+        },
+        {
+          "name": "HARD",
+          "notes": 205,
+          "bpm": 160.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 231,
+          "bpm": 160.0
+        }
+      ],
+      "duration_s": 90.5,
+      "size_bytes": 10314096,
+      "has_video": true,
+      "zip": "songs/community-214-v1.zip",
+      "zip_bytes": 10299710,
+      "sha256": "f83b2c26f5926454e56d347c98852e9d22739e2c3c8761ec9944844223948757",
+      "thumb": "thumbs/community-214-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 214,
+      "local_id": "kitamura_pre_parade",
+      "previous_objects": [],
+      "source_sha256": "fe719bdaa72725bacaad55f0b7ee515562cededaf461b4166636b483f03f23d4"
+    },
+    {
+      "id": "community-271",
+      "version": 1,
+      "title": "Pretender",
+      "artist": "Official HIGE DANdism",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=TQ8WlA2GXbk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 339,
+          "bpm": 184.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 454,
+          "bpm": 184.0
+        },
+        {
+          "name": "HARD",
+          "notes": 647,
+          "bpm": 184.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 816,
+          "bpm": 184.0
+        }
+      ],
+      "duration_s": 335.6,
+      "size_bytes": 7507677,
+      "has_video": false,
+      "zip": "songs/community-271-v1.zip",
+      "zip_bytes": 7460998,
+      "sha256": "05a96a995668d51d1d8502b37c43c638cd0dba298dbc02bc0631e02a509b97f2",
+      "thumb": "thumbs/community-271-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 271,
+      "local_id": "hige_dandism_pretender",
+      "previous_objects": [],
+      "source_sha256": "5b62b80120d9853061dbac3743c593b31ec3acf84070d5fe434a46cf749d189a"
+    },
+    {
+      "id": "community-307",
+      "version": 1,
+      "title": "Price",
+      "artist": "Lyn",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=yG-_Zn648fw",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 118,
+          "bpm": 184.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 160,
+          "bpm": 184.0
+        },
+        {
+          "name": "HARD",
+          "notes": 224,
+          "bpm": 184.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 290,
+          "bpm": 184.0
+        }
+      ],
+      "duration_s": 109.6,
+      "size_bytes": 2686372,
+      "has_video": false,
+      "zip": "songs/community-307-v1.zip",
+      "zip_bytes": 2673605,
+      "sha256": "aa26ee093ee5c5d17573c0de80b35d51057139f7a160d4c7e89d46e474a220e0",
+      "thumb": "thumbs/community-307-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 307,
+      "local_id": "lyn_price",
+      "previous_objects": [],
+      "source_sha256": "091fef34b5761bd8578a80f265490c5dbda84397546df076ef50ee5dac19af81"
+    },
+    {
       "id": "community-180",
       "version": 1,
       "title": "PUPA",
@@ -6532,6 +9522,52 @@
       "local_id": "popular7_pupa",
       "previous_objects": [],
       "source_sha256": "8495d75af5032a9278638e3646314922a5e0cc4f5f4c96623e2ac6623351a796"
+    },
+    {
+      "id": "community-303",
+      "version": 1,
+      "title": "Pursuing My True Self",
+      "artist": "Shoji Meguro",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=0F-XzhAMFAM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 163,
+          "bpm": 119.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 256,
+          "bpm": 119.0
+        },
+        {
+          "name": "HARD",
+          "notes": 397,
+          "bpm": 119.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 449,
+          "bpm": 119.0
+        }
+      ],
+      "duration_s": 185.1,
+      "size_bytes": 4132736,
+      "has_video": false,
+      "zip": "songs/community-303-v1.zip",
+      "zip_bytes": 4099641,
+      "sha256": "d59358823f3e2b4d298b8650ad87919497b36e94c048889bf4a10577d8a23692",
+      "thumb": "thumbs/community-303-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 303,
+      "local_id": "shoji_meguro_pursuing_my_true_self",
+      "previous_objects": [],
+      "source_sha256": "1b187c8bf1236cbdf39afe95968a4ab2e1d76427ba991fa5cd1b58489a145fb0"
     },
     {
       "id": "community-44",
@@ -6624,6 +9660,52 @@
       "local_id": "popular7_rabbit",
       "previous_objects": [],
       "source_sha256": "b27451d079d955c7350cefeee78f4fe7473e82da9d775c45fbca904114e98888"
+    },
+    {
+      "id": "community-219",
+      "version": 1,
+      "title": "Rain (TV Size)",
+      "artist": "SID",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/fullmetal_alchemist_brotherhood/O",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 104,
+          "bpm": 190.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 136,
+          "bpm": 190.0
+        },
+        {
+          "name": "HARD",
+          "notes": 190,
+          "bpm": 190.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 234,
+          "bpm": 190.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 9772598,
+      "has_video": true,
+      "zip": "songs/community-219-v1.zip",
+      "zip_bytes": 9736531,
+      "sha256": "3ee32c59c32ae4be559d6bd074b272e4430e65a5dc93ac5a931059971405ac9d",
+      "thumb": "thumbs/community-219-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 219,
+      "local_id": "sid_rain",
+      "previous_objects": [],
+      "source_sha256": "a7ac3ade73e1efd3507ae8925ea5ed061f16cfba467b16e12014d690b8438506"
     },
     {
       "id": "community-57",
@@ -6764,6 +9846,52 @@
       "source_sha256": "de7c49bc2b0595334464ac785bf3160cead89d70e99db6f9f620b0ac05017765"
     },
     {
+      "id": "community-249",
+      "version": 2,
+      "title": "Recollect (TV Size)",
+      "artist": "Konomi Suzuki feat. Ashnikko",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/rezero_kara_hajimeru_isekai_seika",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 84,
+          "bpm": 145.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 133,
+          "bpm": 145.0
+        },
+        {
+          "name": "HARD",
+          "notes": 192,
+          "bpm": 145.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 218,
+          "bpm": 145.0
+        }
+      ],
+      "duration_s": 90.0,
+      "size_bytes": 9851631,
+      "has_video": true,
+      "zip": "songs/community-249-v2.zip",
+      "zip_bytes": 9820760,
+      "sha256": "5e8b73c40f6f763b2dcbb20b059ac34709cd6ae76f60e22bf703d086494e133a",
+      "thumb": "thumbs/community-249-v2.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 249,
+      "local_id": "suzuki_konomi_recollect",
+      "previous_objects": [],
+      "source_sha256": "775360440dbf8bb6006293e659df0cf3192472b161d0857596f4ad67fdb59a40"
+    },
+    {
       "id": "community-161",
       "version": 1,
       "title": "Red Swan (TV Size)",
@@ -6854,6 +9982,52 @@
       "local_id": "popular4_redo",
       "previous_objects": [],
       "source_sha256": "d822a70c100cc3978f5806bc1bf23b87959f5c6ca7fb83e8632359a2dc787742"
+    },
+    {
+      "id": "community-317",
+      "version": 1,
+      "title": "Ref:rain",
+      "artist": "Aimer",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=mvkbCZfwWzA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 254,
+          "bpm": 156.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 364,
+          "bpm": 156.0
+        },
+        {
+          "name": "HARD",
+          "notes": 513,
+          "bpm": 156.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 615,
+          "bpm": 156.0
+        }
+      ],
+      "duration_s": 269.8,
+      "size_bytes": 5894233,
+      "has_video": false,
+      "zip": "songs/community-317-v1.zip",
+      "zip_bytes": 5860874,
+      "sha256": "096ed3170c4f932515c5552de9b46e88c4e77eb8fa03150d4a8535b2529edc7f",
+      "thumb": "thumbs/community-317-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 317,
+      "local_id": "aimer_ref_rain",
+      "previous_objects": [],
+      "source_sha256": "ee256d88acd351f702f9586b60dca8848d8563e4c1e3ea8c99fd3d6f53cdc025"
     },
     {
       "id": "community-83",
@@ -6994,6 +10168,52 @@
       "source_sha256": "7a79f417b2a140835212eb43c350f86a602c5bb615962dc6b8754be9bfe71010"
     },
     {
+      "id": "community-280",
+      "version": 1,
+      "title": "River (TV Size)",
+      "artist": "Anonymouz",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=ll7Su_BCNCA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 93,
+          "bpm": 176.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 133,
+          "bpm": 176.0
+        },
+        {
+          "name": "HARD",
+          "notes": 183,
+          "bpm": 176.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 234,
+          "bpm": 176.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 10280364,
+      "has_video": true,
+      "zip": "songs/community-280-v1.zip",
+      "zip_bytes": 10247036,
+      "sha256": "8a2f331601cba3f7d8e6df6a60db108be2d9b2e2f91e4dff78f5463f170bd208",
+      "thumb": "thumbs/community-280-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 280,
+      "local_id": "anonymouz_river",
+      "previous_objects": [],
+      "source_sha256": "fad5701fb0c17c56b61c5b53a9d4c936917451f80347231aac1dd4d1db771ea8"
+    },
+    {
       "id": "community-193",
       "version": 1,
       "title": "Rivers In the Desert",
@@ -7084,6 +10304,98 @@
       "local_id": "popular8_roki",
       "previous_objects": [],
       "source_sha256": "a12cd444ce9d146ca1f5cf0928100984ffb5da77aa05511ad664b33e3854e95b"
+    },
+    {
+      "id": "community-230",
+      "version": 1,
+      "title": "Rolling Girl",
+      "artist": "wowaka feat. Hatsune Miku",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=vnw8zURAxkU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 206,
+          "bpm": 195.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 274,
+          "bpm": 195.0
+        },
+        {
+          "name": "HARD",
+          "notes": 398,
+          "bpm": 195.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 488,
+          "bpm": 195.0
+        }
+      ],
+      "duration_s": 196.1,
+      "size_bytes": 4973630,
+      "has_video": false,
+      "zip": "songs/community-230-v1.zip",
+      "zip_bytes": 4935235,
+      "sha256": "400028c30e02f3595e3ec3a325897edc4216f3a3305cef4887ad5cb4cfa54eb8",
+      "thumb": "thumbs/community-230-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 230,
+      "local_id": "wowaka_rolling_girl",
+      "previous_objects": [],
+      "source_sha256": "5a20ccd9f8b3a914e8bd268722456bc66645231b5834f24b4eb396ed905c2844"
+    },
+    {
+      "id": "community-324",
+      "version": 1,
+      "title": "Rydeen",
+      "artist": "Yellow Magic Orchestra",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Yxep-gS-Btg",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 246,
+          "bpm": 142.66
+        },
+        {
+          "name": "NORMAL",
+          "notes": 372,
+          "bpm": 142.66
+        },
+        {
+          "name": "HARD",
+          "notes": 553,
+          "bpm": 142.66
+        },
+        {
+          "name": "EXPERT",
+          "notes": 635,
+          "bpm": 142.66
+        }
+      ],
+      "duration_s": 258.3,
+      "size_bytes": 7558472,
+      "has_video": false,
+      "zip": "songs/community-324-v1.zip",
+      "zip_bytes": 7498699,
+      "sha256": "4e8e55d99f51b833dea99205a9407443e4cbf5ed7d4e1366ddc2747c818ac628",
+      "thumb": "thumbs/community-324-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 324,
+      "local_id": "ymo_rydeen",
+      "previous_objects": [],
+      "source_sha256": "fc62b71b2f237df74e988d29beb461086df3e8407e5e419e9d78f7c674ed0e0c"
     },
     {
       "id": "community-208",
@@ -7224,6 +10536,144 @@
       "source_sha256": "10f7a6acb78d33f36dfbedb1f6303217a833bf8aa0b934cbbe17f4f8488e3e2d"
     },
     {
+      "id": "community-228",
+      "version": 1,
+      "title": "Senbonzakura",
+      "artist": "WhiteFlame feat. Hatsune Miku",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=shs0rAiwsGQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 240,
+          "bpm": 154.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 350,
+          "bpm": 154.0
+        },
+        {
+          "name": "HARD",
+          "notes": 522,
+          "bpm": 154.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 635,
+          "bpm": 154.0
+        }
+      ],
+      "duration_s": 244.1,
+      "size_bytes": 5802684,
+      "has_video": false,
+      "zip": "songs/community-228-v1.zip",
+      "zip_bytes": 5772701,
+      "sha256": "ebf54d1082f03aba95796ed44dcc6290ffb38f00d9a008a6c7766e57dcdba69f",
+      "thumb": "thumbs/community-228-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 228,
+      "local_id": "whiteflame_senbonzakura",
+      "previous_objects": [],
+      "source_sha256": "15995e9ab107de0a5794a1ec7662a3aa41ff02c55027edb4b480e49871acd0c9"
+    },
+    {
+      "id": "community-321",
+      "version": 1,
+      "title": "Shin Takarajima",
+      "artist": "Sakanaction",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=LIlZCmETvsY",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 294,
+          "bpm": 158.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 438,
+          "bpm": 158.0
+        },
+        {
+          "name": "HARD",
+          "notes": 665,
+          "bpm": 158.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 762,
+          "bpm": 158.0
+        }
+      ],
+      "duration_s": 312.9,
+      "size_bytes": 7276824,
+      "has_video": false,
+      "zip": "songs/community-321-v1.zip",
+      "zip_bytes": 7223734,
+      "sha256": "40fb1fde30212e11ac27de07b0611f5e3c7a8c3448c41a6e9493fb0dd777321b",
+      "thumb": "thumbs/community-321-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 321,
+      "local_id": "sakanaction_shin_takarajima",
+      "previous_objects": [],
+      "source_sha256": "2fc3406ca391830bac4c65158de6d0bae0a6a8ab092a0f2cd3eb2bf810d95208"
+    },
+    {
+      "id": "community-272",
+      "version": 1,
+      "title": "Shinunoga E-Wa",
+      "artist": "Fujii Kaze",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=dawrQnvwMTY",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 149,
+          "bpm": 158.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 258,
+          "bpm": 158.0
+        },
+        {
+          "name": "HARD",
+          "notes": 393,
+          "bpm": 158.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 455,
+          "bpm": 158.0
+        }
+      ],
+      "duration_s": 191.4,
+      "size_bytes": 20977610,
+      "has_video": true,
+      "zip": "songs/community-272-v1.zip",
+      "zip_bytes": 20938701,
+      "sha256": "7651db454f561db135325c300d07111543114c211b3260c2a42e9eb57f83a6a6",
+      "thumb": "thumbs/community-272-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 272,
+      "local_id": "fujii_kaze_shinunoga_e_wa",
+      "previous_objects": [],
+      "source_sha256": "5c86f3c10ec386aa7e7ae044a185841f0dba6f64411a25995127c805139d3439"
+    },
+    {
       "id": "community-37",
       "version": 1,
       "title": "Shinzou wo Sasageyo! (TV Size)",
@@ -7268,6 +10718,52 @@
       "local_id": "popular_shinzou",
       "previous_objects": [],
       "source_sha256": "6748fa7a36da1c1cfb874c64a81258f9727fb0e7679d0dc16701d561f9004187"
+    },
+    {
+      "id": "community-223",
+      "version": 1,
+      "title": "Shoujo S (TV Size)",
+      "artist": "SCANDAL",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/bleach/OP10",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 89,
+          "bpm": 136.49
+        },
+        {
+          "name": "NORMAL",
+          "notes": 140,
+          "bpm": 136.49
+        },
+        {
+          "name": "HARD",
+          "notes": 206,
+          "bpm": 136.49
+        },
+        {
+          "name": "EXPERT",
+          "notes": 243,
+          "bpm": 136.49
+        }
+      ],
+      "duration_s": 92.9,
+      "size_bytes": 11048615,
+      "has_video": true,
+      "zip": "songs/community-223-v1.zip",
+      "zip_bytes": 11010273,
+      "sha256": "b13c4d8dda551a4b6681bf9f6c9612112ca09dda6d58632ce633438e199358a9",
+      "thumb": "thumbs/community-223-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 223,
+      "local_id": "scandal_shoujo_s",
+      "previous_objects": [],
+      "source_sha256": "941717473e6f8f2d0686d23631ec4c0059a29199f497221ca299974f44a32ef1"
     },
     {
       "id": "community-162",
@@ -7776,6 +11272,52 @@
       "source_sha256": "4163e7c15189cb4f626ea4025ad3606f410c466ec78c94136d275f6a0329b12b"
     },
     {
+      "id": "community-315",
+      "version": 1,
+      "title": "Subtitle",
+      "artist": "Official HIGE DANdism",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=TPMQmLakizM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 314,
+          "bpm": 195.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 431,
+          "bpm": 195.0
+        },
+        {
+          "name": "HARD",
+          "notes": 581,
+          "bpm": 195.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 748,
+          "bpm": 195.0
+        }
+      ],
+      "duration_s": 305.5,
+      "size_bytes": 6907585,
+      "has_video": false,
+      "zip": "songs/community-315-v1.zip",
+      "zip_bytes": 6864872,
+      "sha256": "2bca6e3e52c5f4e2f922a55dfdbf77dcfe6791d2fe6f30326da41e8315a6d4f4",
+      "thumb": "thumbs/community-315-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 315,
+      "local_id": "hige_dandism_subtitle",
+      "previous_objects": [],
+      "source_sha256": "17610f38c990f7694b9137f1e7d997f87d65aea6a44cd226735a6c5bab5685ff"
+    },
+    {
       "id": "community-13",
       "version": 1,
       "title": "Sweeteners",
@@ -7820,6 +11362,52 @@
       "local_id": "launch_sweeteners",
       "previous_objects": [],
       "source_sha256": "71b56a2343ed9161193d669323998a73f6266393db70d5e5b5915dd0fed08f6d"
+    },
+    {
+      "id": "community-308",
+      "version": 1,
+      "title": "Take Over",
+      "artist": "Lyn",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=lk8BMgl9vp0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 174,
+          "bpm": 125.5
+        },
+        {
+          "name": "NORMAL",
+          "notes": 264,
+          "bpm": 125.5
+        },
+        {
+          "name": "HARD",
+          "notes": 352,
+          "bpm": 125.5
+        },
+        {
+          "name": "EXPERT",
+          "notes": 403,
+          "bpm": 125.5
+        }
+      ],
+      "duration_s": 189.6,
+      "size_bytes": 4643169,
+      "has_video": false,
+      "zip": "songs/community-308-v1.zip",
+      "zip_bytes": 4620769,
+      "sha256": "18f7e885dbc1ab859b734c0a5a3c143dccd3c0662220b49e331f83393244751a",
+      "thumb": "thumbs/community-308-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 308,
+      "local_id": "lyn_take_over",
+      "previous_objects": [],
+      "source_sha256": "1eb0685097b8410d466b296edf48f12d1803aafa23d876b5f1ec30602ebbe43f"
     },
     {
       "id": "community-147",
@@ -8006,6 +11594,144 @@
       "source_sha256": "60ff3ab5f9f06ca605557ad1b2022222a7eb497b01e4990143508fad2484b792"
     },
     {
+      "id": "community-244",
+      "version": 2,
+      "title": "Tell Your World",
+      "artist": "livetune feat. Hatsune Miku",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=PqJNc9KVIZE",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 246,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 359,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 514,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 602,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 272.4,
+      "size_bytes": 7437983,
+      "has_video": false,
+      "zip": "songs/community-244-v2.zip",
+      "zip_bytes": 7380314,
+      "sha256": "feaf20ea8036670e670c5f1c5f8c3d6e73455232bf0d6225c7adecc9ba720c38",
+      "thumb": "thumbs/community-244-v2.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 244,
+      "local_id": "livetune_tell_your_world",
+      "previous_objects": [],
+      "source_sha256": "a9596fd299d818456b445aeb53e0eb2c2f63f9d24d33dd051db7f998d6952063"
+    },
+    {
+      "id": "community-242",
+      "version": 2,
+      "title": "TEST ME (TV Size)",
+      "artist": "CHANMINA",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/oshi_no_ko_3rd_season/OP2",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 88,
+          "bpm": 130.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 133,
+          "bpm": 130.0
+        },
+        {
+          "name": "HARD",
+          "notes": 209,
+          "bpm": 130.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 246,
+          "bpm": 130.0
+        }
+      ],
+      "duration_s": 90.0,
+      "size_bytes": 10365048,
+      "has_video": true,
+      "zip": "songs/community-242-v2.zip",
+      "zip_bytes": 10342359,
+      "sha256": "98507bf96f31c3229f0331dfe2c00e3144874a690c10143b1556d769dec96267",
+      "thumb": "thumbs/community-242-v2.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 242,
+      "local_id": "chanmina_test_me",
+      "previous_objects": [],
+      "source_sha256": "ef608859f41106b24a67e29e2d0742799182de4d15a60b6ba83544f4af1cfc49"
+    },
+    {
+      "id": "community-313",
+      "version": 1,
+      "title": "The Beginning",
+      "artist": "ONE OK ROCK",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Hh9yZWeTmVM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 309,
+          "bpm": 182.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 442,
+          "bpm": 182.0
+        },
+        {
+          "name": "HARD",
+          "notes": 611,
+          "bpm": 182.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 724,
+          "bpm": 182.0
+        }
+      ],
+      "duration_s": 313.8,
+      "size_bytes": 7056311,
+      "has_video": false,
+      "zip": "songs/community-313-v1.zip",
+      "zip_bytes": 6990691,
+      "sha256": "4624d2e29e1b10b67ea5fdae629ba8ee265fd432966ed14dc927dd6d38b4dc7a",
+      "thumb": "thumbs/community-313-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 313,
+      "local_id": "one_ok_rock_the_beginning",
+      "previous_objects": [],
+      "source_sha256": "f6eff5eb66780ad19f482e157b3446986c1f05dd6ae2ec3133fbdbe48451f3ec"
+    },
+    {
       "id": "community-203",
       "version": 1,
       "title": "The Blessing (TV Size)",
@@ -8052,6 +11778,98 @@
       "source_sha256": "afd282c7631f4a4d39912f6a793cb691373333e3df5640b099f9bd555240bc93"
     },
     {
+      "id": "community-215",
+      "version": 1,
+      "title": "The Day (TV Size)",
+      "artist": "Porno Graffitti",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/boku_no_hero_academia/OP1",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 97,
+          "bpm": 186.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 136,
+          "bpm": 186.0
+        },
+        {
+          "name": "HARD",
+          "notes": 193,
+          "bpm": 186.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 245,
+          "bpm": 186.0
+        }
+      ],
+      "duration_s": 92.1,
+      "size_bytes": 11401665,
+      "has_video": true,
+      "zip": "songs/community-215-v1.zip",
+      "zip_bytes": 11371042,
+      "sha256": "bbe05d4018a2f12e374b2bc55ff5d380b6609df2c375d25c2ac9de25336ac4a7",
+      "thumb": "thumbs/community-215-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 215,
+      "local_id": "porno_graffitti_the_day",
+      "previous_objects": [],
+      "source_sha256": "d48cb4acf0b64d69f283013e3e8f05d21ee5188009ff5b6f9644ffa9424e8a1a"
+    },
+    {
+      "id": "community-231",
+      "version": 1,
+      "title": "The Disappearance of Hatsune Miku",
+      "artist": "cosMo@bousouP feat. Hatsune Miku",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=VWVtIg5cdDU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 283,
+          "bpm": 120.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 430,
+          "bpm": 120.0
+        },
+        {
+          "name": "HARD",
+          "notes": 642,
+          "bpm": 120.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 713,
+          "bpm": 120.0
+        }
+      ],
+      "duration_s": 290.1,
+      "size_bytes": 6355969,
+      "has_video": false,
+      "zip": "songs/community-231-v1.zip",
+      "zip_bytes": 6306145,
+      "sha256": "64d39a58dfb4d42fc69928cdcb2bc1eeff704c1db54d63cc78c9c404db47bb97",
+      "thumb": "thumbs/community-231-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 231,
+      "local_id": "cosmo_miku_disappearance",
+      "previous_objects": [],
+      "source_sha256": "0df8cb52318dafb41cb5ae19577730afd3333bb57f25028a13de2f5ff18b41f5"
+    },
+    {
       "id": "community-87",
       "version": 1,
       "title": "THE HERO!! (TV Size)",
@@ -8096,6 +11914,52 @@
       "local_id": "popular3_the_hero",
       "previous_objects": [],
       "source_sha256": "19eed6d58bb051848d1c2cac45f6a25cc7c82d9c510c578df7b4a3061fa2c71f"
+    },
+    {
+      "id": "community-251",
+      "version": 2,
+      "title": "The Real Folk Blues (TV Size)",
+      "artist": "SEATBELTS",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/cowboy_bebop/ED1",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 99,
+          "bpm": 159.99
+        },
+        {
+          "name": "NORMAL",
+          "notes": 136,
+          "bpm": 159.99
+        },
+        {
+          "name": "HARD",
+          "notes": 220,
+          "bpm": 159.99
+        },
+        {
+          "name": "EXPERT",
+          "notes": 259,
+          "bpm": 159.99
+        }
+      ],
+      "duration_s": 94.9,
+      "size_bytes": 11201112,
+      "has_video": true,
+      "zip": "songs/community-251-v2.zip",
+      "zip_bytes": 11086757,
+      "sha256": "a2b3ce2b6979de3eebbb9a1dc2fe2a774f2db31f4751a0a4531c1bf3c19a66a0",
+      "thumb": "thumbs/community-251-v2.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 251,
+      "local_id": "seatbelts_real_folk_blues",
+      "previous_objects": [],
+      "source_sha256": "58a0bcceeb10f7cc3b25c564138d62af36140cef71c6cef64e9fa8557e99e164"
     },
     {
       "id": "community-160",
@@ -8190,6 +12054,98 @@
       "source_sha256": "23385a0ebd217127ab8cc7a5bd270d0ed50847caf8f379c2c11bd64b959c4ec3"
     },
     {
+      "id": "community-246",
+      "version": 2,
+      "title": "THE WORLD (TV Size)",
+      "artist": "Nightmare",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/death_note/OP1",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 91,
+          "bpm": 189.97
+        },
+        {
+          "name": "NORMAL",
+          "notes": 122,
+          "bpm": 189.97
+        },
+        {
+          "name": "HARD",
+          "notes": 167,
+          "bpm": 189.97
+        },
+        {
+          "name": "EXPERT",
+          "notes": 208,
+          "bpm": 189.97
+        }
+      ],
+      "duration_s": 79.5,
+      "size_bytes": 8910479,
+      "has_video": true,
+      "zip": "songs/community-246-v2.zip",
+      "zip_bytes": 8857262,
+      "sha256": "9c8710f9e0b5db8bf0cf3dcc89772f572cd2944cac135f29abd39761ef7e8e61",
+      "thumb": "thumbs/community-246-v2.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 246,
+      "local_id": "nightmare_the_world",
+      "previous_objects": [],
+      "source_sha256": "c011837e5a1a81b45d61a8f768008959aa74c8dfb25345d691431be6df649b99"
+    },
+    {
+      "id": "community-259",
+      "version": 1,
+      "title": "This Fffire",
+      "artist": "Franz Ferdinand",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=mH2wmyeiIpA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 201,
+          "bpm": 148.15
+        },
+        {
+          "name": "NORMAL",
+          "notes": 292,
+          "bpm": 148.15
+        },
+        {
+          "name": "HARD",
+          "notes": 415,
+          "bpm": 148.15
+        },
+        {
+          "name": "EXPERT",
+          "notes": 483,
+          "bpm": 148.15
+        }
+      ],
+      "duration_s": 211.9,
+      "size_bytes": 4449057,
+      "has_video": false,
+      "zip": "songs/community-259-v1.zip",
+      "zip_bytes": 4423175,
+      "sha256": "944efdc230f8c45ce5076cea586ac256a8294a1c1d5a51de3ce896e2827f2397",
+      "thumb": "thumbs/community-259-v1.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 259,
+      "local_id": "franz_ferdinand_this_fffire",
+      "previous_objects": [],
+      "source_sha256": "03d01e8a5d9b31a1e01bd27674804c99e95b880c24a8c19c2ee986c0d482c73e"
+    },
+    {
       "id": "community-99",
       "version": 1,
       "title": "This game (TV Size)",
@@ -8280,6 +12236,52 @@
       "local_id": "popular8_fight",
       "previous_objects": [],
       "source_sha256": "904eea53732a596ffec07ba3bc83804809eb6bc5f72c4c3b33ec7ae2ad726fe3"
+    },
+    {
+      "id": "community-268",
+      "version": 1,
+      "title": "Tokyo Teddy Bear",
+      "artist": "Neru feat. Kagamine Rin",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=eSI7RsjZy1E",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 153,
+          "bpm": 102.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 250,
+          "bpm": 102.0
+        },
+        {
+          "name": "HARD",
+          "notes": 336,
+          "bpm": 102.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 407,
+          "bpm": 102.0
+        }
+      ],
+      "duration_s": 193.0,
+      "size_bytes": 23053823,
+      "has_video": true,
+      "zip": "songs/community-268-v1.zip",
+      "zip_bytes": 22995440,
+      "sha256": "4e06dbece925e7f715b19fcc69c7abfd82fa1d428556df3f9f876324da5e5695",
+      "thumb": "thumbs/community-268-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 268,
+      "local_id": "neru_tokyo_teddy_bear",
+      "previous_objects": [],
+      "source_sha256": "dac5fc02f9e551c3525d74eee6996ade2280d99ef6c0199e7adf2e81a45b3551"
     },
     {
       "id": "community-100",
@@ -8374,6 +12376,52 @@
       "source_sha256": "1ae9f19ad708c03ba72d96a56e1a5f3fa0014531b0a87bf1b47274e6ffc690c9"
     },
     {
+      "id": "community-312",
+      "version": 1,
+      "title": "Uchiage Hanabi",
+      "artist": "DAOKO x Kenshi Yonezu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=-tKVN2mAKRI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 298,
+          "bpm": 192.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 393,
+          "bpm": 192.0
+        },
+        {
+          "name": "HARD",
+          "notes": 543,
+          "bpm": 192.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 638,
+          "bpm": 192.0
+        }
+      ],
+      "duration_s": 292.6,
+      "size_bytes": 6434816,
+      "has_video": false,
+      "zip": "songs/community-312-v1.zip",
+      "zip_bytes": 6391876,
+      "sha256": "197efa6807eb9d547b6403260cde7b2ae83e610c059eadb02846290a371ec726",
+      "thumb": "thumbs/community-312-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 312,
+      "local_id": "daoko_yonezu_uchiage_hanabi",
+      "previous_objects": [],
+      "source_sha256": "778f4baf4dc7252a6cd6a7a8b80c164608b1c97fc2d34373d1302ea5903880df"
+    },
+    {
       "id": "community-12",
       "version": 1,
       "title": "Umi's Secret (Chiptune Mix)",
@@ -8418,6 +12466,52 @@
       "local_id": "launch_umis_secret",
       "previous_objects": [],
       "source_sha256": "a0b8ec19dca6dfbe6dd2edbfe80aed9e8d3267820396e9c85a6d4d1eb6490329"
+    },
+    {
+      "id": "community-232",
+      "version": 1,
+      "title": "Umiyuri Kaiteitan",
+      "artist": "n-buna feat. Hatsune Miku",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=7JANm3jOb2k",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 213,
+          "bpm": 120.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 337,
+          "bpm": 120.0
+        },
+        {
+          "name": "HARD",
+          "notes": 507,
+          "bpm": 120.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 593,
+          "bpm": 120.0
+        }
+      ],
+      "duration_s": 238.7,
+      "size_bytes": 5451186,
+      "has_video": false,
+      "zip": "songs/community-232-v1.zip",
+      "zip_bytes": 5423605,
+      "sha256": "c46acc6aec010a1fc4d3361613933cfda95d4df4a2a35730f0deb4469f3d9da7",
+      "thumb": "thumbs/community-232-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 232,
+      "local_id": "n_buna_umiyuri_kaiteitan",
+      "previous_objects": [],
+      "source_sha256": "fc90a7bccaa874bb213b46c4ec8dd0f7a5173cc69a7ba00ea463c9a4e468cd42"
     },
     {
       "id": "community-59",
@@ -8512,6 +12606,52 @@
       "source_sha256": "9c42bff918132afd31bff1d0031d4e795aae08ff08f3ca0b8408e17cb52ade97"
     },
     {
+      "id": "community-250",
+      "version": 2,
+      "title": "Ura-Omote Lovers",
+      "artist": "wowaka feat. Hatsune Miku",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=b_cuMcDWwsI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 181,
+          "bpm": 159.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 259,
+          "bpm": 159.0
+        },
+        {
+          "name": "HARD",
+          "notes": 416,
+          "bpm": 159.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 493,
+          "bpm": 159.0
+        }
+      ],
+      "duration_s": 189.3,
+      "size_bytes": 4425951,
+      "has_video": false,
+      "zip": "songs/community-250-v2.zip",
+      "zip_bytes": 4387383,
+      "sha256": "b273b34dff9ecb0522c1fd7e36d80bd2caad8f7f8748ba1d8739ccaf0073ecbb",
+      "thumb": "thumbs/community-250-v2.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 250,
+      "local_id": "wowaka_ura_omote_lovers",
+      "previous_objects": [],
+      "source_sha256": "2615fe86ad69c6a07c87838cee7f2b06a73e8f68f3cd70567e374eb78abf66aa"
+    },
+    {
       "id": "community-168",
       "version": 1,
       "title": "Uragirimono no Requiem (TV Size)",
@@ -8556,6 +12696,98 @@
       "local_id": "popular7_gurenge2",
       "previous_objects": [],
       "source_sha256": "49caf90e8f8f7e439a949270ba47ec20196ad0d135b65c4ef012760f1401bcda"
+    },
+    {
+      "id": "community-267",
+      "version": 1,
+      "title": "Usseewa",
+      "artist": "Ado",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Qp3b-RXtz4w",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 211,
+          "bpm": 178.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 301,
+          "bpm": 178.0
+        },
+        {
+          "name": "HARD",
+          "notes": 423,
+          "bpm": 178.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 534,
+          "bpm": 178.0
+        }
+      ],
+      "duration_s": 202.8,
+      "size_bytes": 4778919,
+      "has_video": false,
+      "zip": "songs/community-267-v1.zip",
+      "zip_bytes": 4757270,
+      "sha256": "157338befe5c206c71816dc2eea04b1fc9c92c18ff0bcadb562d45176d9ec5e8",
+      "thumb": "thumbs/community-267-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 267,
+      "local_id": "ado_usseewa",
+      "previous_objects": [],
+      "source_sha256": "5fcc65fa423b39e37074fdc1c2cd50084c671f161864eecbeac09195b744148d"
+    },
+    {
+      "id": "community-241",
+      "version": 2,
+      "title": "Velonica (TV Size)",
+      "artist": "Aqua Timez",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://animethemes.moe/anime/bleach/OP9",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 87,
+          "bpm": 137.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 136,
+          "bpm": 137.0
+        },
+        {
+          "name": "HARD",
+          "notes": 188,
+          "bpm": 137.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 231,
+          "bpm": 137.0
+        }
+      ],
+      "duration_s": 93.0,
+      "size_bytes": 10129761,
+      "has_video": true,
+      "zip": "songs/community-241-v2.zip",
+      "zip_bytes": 10099463,
+      "sha256": "14f9162ee20a734b410d24c11e92f0a8679364ff49bbf4ac2d1f1342465e4e6b",
+      "thumb": "thumbs/community-241-v2.jpg",
+      "added": "2026-11-11",
+      "updated": "2026-11-11",
+      "submitter": "DocteurBob",
+      "issue": 241,
+      "local_id": "aqua_timez_velonica",
+      "previous_objects": [],
+      "source_sha256": "5032a81363ca1da1a33448479975e12bf9f0f5ded435ae77b95e96f03a307861"
     },
     {
       "id": "community-156",
@@ -8648,6 +12880,98 @@
       "local_id": "popular4_voracity",
       "previous_objects": [],
       "source_sha256": "35d73de0b3816ad1a5a476fde3aee87fa0adb98924cb221d6c52cab29c6700a0"
+    },
+    {
+      "id": "community-310",
+      "version": 1,
+      "title": "Wake Up, Get Up, Get Out There",
+      "artist": "Lyn",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=azNG-AU0eGg",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 269,
+          "bpm": 127.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 385,
+          "bpm": 127.0
+        },
+        {
+          "name": "HARD",
+          "notes": 580,
+          "bpm": 127.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 682,
+          "bpm": 127.0
+        }
+      ],
+      "duration_s": 277.8,
+      "size_bytes": 6395894,
+      "has_video": false,
+      "zip": "songs/community-310-v1.zip",
+      "zip_bytes": 6364171,
+      "sha256": "297e481b244a26363ce293411c6e7a11d920d99d4a108575098f96f438b492c2",
+      "thumb": "thumbs/community-310-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 310,
+      "local_id": "lyn_wake_up_get_up_get_out_there",
+      "previous_objects": [],
+      "source_sha256": "d91f3f2c80a798e7893f1eb439719e9a55d3ed5d760fdb7fabed462491c64997"
+    },
+    {
+      "id": "community-301",
+      "version": 1,
+      "title": "Want To Be Close",
+      "artist": "Yumi Kawamura",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=MymBg-mFaos",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 146,
+          "bpm": 121.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 233,
+          "bpm": 121.0
+        },
+        {
+          "name": "HARD",
+          "notes": 343,
+          "bpm": 121.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 401,
+          "bpm": 121.0
+        }
+      ],
+      "duration_s": 152.9,
+      "size_bytes": 3551830,
+      "has_video": false,
+      "zip": "songs/community-301-v1.zip",
+      "zip_bytes": 3535074,
+      "sha256": "a79b44548352c320dd9a12277f573704d3dfd8b2cb877c9a4725f088cb4baade",
+      "thumb": "thumbs/community-301-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 301,
+      "local_id": "yumi_kawamura_want_to_be_close",
+      "previous_objects": [],
+      "source_sha256": "a8d52e58efeaaed87ea465bc950373bcd1e29ff9c3f463d0e6f9b16a94a1ff5a"
     },
     {
       "id": "community-102",
@@ -8788,6 +13112,98 @@
       "source_sha256": "f4b02782a4f3f6c68b6681e5cbd555f81fa0f92f809fb39d9a3576da3d69114d"
     },
     {
+      "id": "community-306",
+      "version": 1,
+      "title": "Will Power",
+      "artist": "Lyn",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Msq4a0d9rCk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 153,
+          "bpm": 144.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 247,
+          "bpm": 144.0
+        },
+        {
+          "name": "HARD",
+          "notes": 373,
+          "bpm": 144.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 432,
+          "bpm": 144.0
+        }
+      ],
+      "duration_s": 165.2,
+      "size_bytes": 3851136,
+      "has_video": false,
+      "zip": "songs/community-306-v1.zip",
+      "zip_bytes": 3830891,
+      "sha256": "7b121c2da9e16936394eb277bacca3ff3f36984b91e63d09cef718223a74ab5f",
+      "thumb": "thumbs/community-306-v1.jpg",
+      "added": "2026-11-30",
+      "updated": "2026-11-30",
+      "submitter": "DocteurBob",
+      "issue": 306,
+      "local_id": "lyn_will_power",
+      "previous_objects": [],
+      "source_sha256": "70c373d991c6b5e55f51c702aca55c5696fb644e61c4e72f6a23e5d76c50c4cd"
+    },
+    {
+      "id": "community-274",
+      "version": 1,
+      "title": "Work (TV Size)",
+      "artist": "millennium parade x SHIINA RINGO",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=RS94j08yIHs",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 73,
+          "bpm": 105.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 119,
+          "bpm": 105.0
+        },
+        {
+          "name": "HARD",
+          "notes": 167,
+          "bpm": 105.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 199,
+          "bpm": 105.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 9647767,
+      "has_video": true,
+      "zip": "songs/community-274-v1.zip",
+      "zip_bytes": 9605437,
+      "sha256": "dd9464a6facafb475ae9453d141716e4d41162d5d668ff88b50d118f3438ff7d",
+      "thumb": "thumbs/community-274-v1.jpg",
+      "added": "2026-11-12",
+      "updated": "2026-11-12",
+      "submitter": "DocteurBob",
+      "issue": 274,
+      "local_id": "millennium_parade_work",
+      "previous_objects": [],
+      "source_sha256": "5d2bc9633d18bfbc55918559ed0ce8dd46c8b236b94a9a306bea918d8f6aac49"
+    },
+    {
       "id": "community-149",
       "version": 1,
       "title": "WORLD END (TV Size)",
@@ -8832,6 +13248,52 @@
       "local_id": "popular5_world_end",
       "previous_objects": [],
       "source_sha256": "7a3615f5e24892cc7cc70e65d628b5ccb8cc4997a3e421476ef84fedd0f24908"
+    },
+    {
+      "id": "community-236",
+      "version": 1,
+      "title": "World is Mine",
+      "artist": "ryo (supercell) feat. Hatsune Miku",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=jhl5afLEKdo",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 173,
+          "bpm": 165.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 248,
+          "bpm": 165.0
+        },
+        {
+          "name": "HARD",
+          "notes": 385,
+          "bpm": 165.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 453,
+          "bpm": 165.0
+        }
+      ],
+      "duration_s": 176.7,
+      "size_bytes": 19400378,
+      "has_video": true,
+      "zip": "songs/community-236-v1.zip",
+      "zip_bytes": 19371283,
+      "sha256": "caa0cb6b3a0ea1a17819718b272e3ca6562c1d8e7c859c98197e5e670966119e",
+      "thumb": "thumbs/community-236-v1.jpg",
+      "added": "2026-11-05",
+      "updated": "2026-11-05",
+      "submitter": "DocteurBob",
+      "issue": 236,
+      "local_id": "supercell_world_is_mine",
+      "previous_objects": [],
+      "source_sha256": "7ee10a842a86593b2e11a0dbcf957fa1792b7b399e781a7e815c83b42767b1da"
     },
     {
       "id": "community-40",

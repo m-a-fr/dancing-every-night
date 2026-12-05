@@ -70,6 +70,90 @@
       "title": "Test Clicks",
       "date": "2026-10-25",
       "reason": "Discord announcement test; remove disposable CC0 fixture"
+    },
+    {
+      "id": "community-222",
+      "version": 1,
+      "title": "Velonica (TV Size)",
+      "date": "2026-11-11",
+      "reason": "Replaced by a corrected version: the beat grid was half a beat off the music"
+    },
+    {
+      "id": "community-226",
+      "version": 1,
+      "title": "TEST ME (TV Size)",
+      "date": "2026-11-11",
+      "reason": "Replaced by a corrected version: the beat grid was half a beat off the music"
+    },
+    {
+      "id": "community-240",
+      "version": 1,
+      "title": "AIZO (TV Size)",
+      "date": "2026-11-11",
+      "reason": "Replaced by a corrected version: the beat grid was half a beat off the music"
+    },
+    {
+      "id": "community-229",
+      "version": 1,
+      "title": "Tell Your World",
+      "date": "2026-11-11",
+      "reason": "Replaced by a corrected version: the beat grid was half a beat off the music"
+    },
+    {
+      "id": "community-225",
+      "version": 1,
+      "title": "lulu. (TV Size)",
+      "date": "2026-11-11",
+      "reason": "Replaced by a corrected version: the beat grid was half a beat off the music"
+    },
+    {
+      "id": "community-235",
+      "version": 1,
+      "title": "THE WORLD (TV Size)",
+      "date": "2026-11-11",
+      "reason": "Replaced by a corrected version: the beat grid was half a beat off the music"
+    },
+    {
+      "id": "community-218",
+      "version": 1,
+      "title": "Golden Time Lover (TV Size)",
+      "date": "2026-11-11",
+      "reason": "Replaced by a corrected version: the beat grid was half a beat off the music"
+    },
+    {
+      "id": "community-238",
+      "version": 1,
+      "title": "Love is War",
+      "date": "2026-11-11",
+      "reason": "Replaced by a corrected version: the beat grid was half a beat off the music"
+    },
+    {
+      "id": "community-227",
+      "version": 1,
+      "title": "Recollect (TV Size)",
+      "date": "2026-11-11",
+      "reason": "Replaced by a corrected version: the beat grid was half a beat off the music"
+    },
+    {
+      "id": "community-237",
+      "version": 1,
+      "title": "Ura-Omote Lovers",
+      "date": "2026-11-11",
+      "reason": "Replaced by a corrected version: the beat grid was half a beat off the music"
+    },
+    {
+      "id": "community-220",
+      "version": 1,
+      "title": "The Real Folk Blues (TV Size)",
+      "date": "2026-11-11",
+      "reason": "Replaced by a corrected version: the beat grid was half a beat off the music"
+    },
+    {
+      "id": "community-221",
+      "version": 1,
+      "title": "Fly Me to the Moon (TV Size)",
+      "date": "2026-11-11",
+      "reason": "Replaced by a corrected version: the beat grid was half a beat off the music"
     }
   ]
 }
