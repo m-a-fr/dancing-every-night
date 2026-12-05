@@ -8420,6 +8420,52 @@
       "source_sha256": "4b1ed1b408a7cdd8b7f04e4028900cc86320592f4d5891dbe0d0a15a4416342f"
     },
     {
+      "id": "community-373",
+      "version": 1,
+      "title": "Mela!",
+      "artist": "Ryokuoushoku Shakai",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=aRDURmIYBZ4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 230,
+          "bpm": 138.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 353,
+          "bpm": 138.0
+        },
+        {
+          "name": "HARD",
+          "notes": 529,
+          "bpm": 138.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 604,
+          "bpm": 138.0
+        }
+      ],
+      "duration_s": 249.9,
+      "size_bytes": 5585236,
+      "has_video": false,
+      "zip": "songs/community-373-v1.zip",
+      "zip_bytes": 5552288,
+      "sha256": "3e97149035273c7085f739e85fe23c4f8a07d2802b82d91663da8204c12d548c",
+      "thumb": "thumbs/community-373-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 373,
+      "local_id": "ryokushaka_mela",
+      "previous_objects": [],
+      "source_sha256": "57caec6dd66d2084be28a13ae01e6d2ba6a55f28b83adbb8c512e8c27a155f81"
+    },
+    {
       "id": "community-282",
       "version": 1,
       "title": "Mephisto",
