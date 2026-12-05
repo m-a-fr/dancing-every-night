@@ -12652,6 +12652,52 @@
       "source_sha256": "71b56a2343ed9161193d669323998a73f6266393db70d5e5b5915dd0fed08f6d"
     },
     {
+      "id": "community-348",
+      "version": 1,
+      "title": "Symbol",
+      "artist": "Luck Life",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 88,
+          "bpm": 154.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 127,
+          "bpm": 154.0
+        },
+        {
+          "name": "HARD",
+          "notes": 203,
+          "bpm": 154.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 237,
+          "bpm": 154.0
+        }
+      ],
+      "duration_s": 89.4,
+      "size_bytes": 10289077,
+      "has_video": true,
+      "zip": "songs/community-348-v1.zip",
+      "zip_bytes": 10260734,
+      "sha256": "48b2fdfaa140e244a9aa98db6225419b0a45a3cfebc9bd256a9d1aa479cffafc",
+      "thumb": "thumbs/community-348-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 348,
+      "local_id": "shokugeki_no_soma_opening_5_symbol_1080p",
+      "previous_objects": [],
+      "source_sha256": "23f7f9c84a93c29f5c9d074031ed5aa657e84fb4264ecf2a61e902229ed64700"
+    },
+    {
       "id": "community-308",
       "version": 1,
       "title": "Take Over",
