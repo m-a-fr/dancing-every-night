@@ -1,10 +1,10 @@
 {
-  "version": "1.1.0",
-  "date": "2026-11-01",
-  "url": "https://github.com/m-a-fr/dancing-every-night/releases/tag/v1.1.0",
-  "notes_en": "Song videos move to H.264 and the hostess joins the results, loading and pause screens.",
-  "notes_fr": "Les vidéos passent en H.264 et l'hôtesse arrive sur les écrans de résultats, de chargement et de pause.",
-  "vpk_url": "https://github.com/m-a-fr/dancing-every-night/releases/download/v1.1.0/DancingEveryNight-1.1.0.vpk",
-  "sha256": "e20b2cbcab5703fe9b72e7c632bc8aa9e7f1b8420d7e67fd6422f93722da0c60",
-  "size": 23215572
+  "version": "1.2.0",
+  "date": "2026-12-05",
+  "url": "https://github.com/m-a-fr/dancing-every-night/releases/tag/v1.2.0",
+  "notes_en": "New After Hours interface, icon and LiveArea, with new menu music and a note style option.",
+  "notes_fr": "Nouvelle interface After Hours, nouvelle icône et LiveArea, nouvelle musique de menu et choix du style des notes.",
+  "vpk_url": "https://github.com/m-a-fr/dancing-every-night/releases/download/v1.2.0/DancingEveryNight-1.2.0.vpk",
+  "sha256": "a3cef0be9107c479abc2442575119261dee29587809c980739423fea22b3df51",
+  "size": 23371480
 }
