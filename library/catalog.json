@@ -11364,6 +11364,52 @@
       "source_sha256": "17610f38c990f7694b9137f1e7d997f87d65aea6a44cd226735a6c5bab5685ff"
     },
     {
+      "id": "community-359",
+      "version": 1,
+      "title": "Sugar Song to Bitter Step",
+      "artist": "UNISON SQUARE GARDEN",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=ERLEeGVWYxg",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 259,
+          "bpm": 132.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 374,
+          "bpm": 132.0
+        },
+        {
+          "name": "HARD",
+          "notes": 546,
+          "bpm": 132.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 635,
+          "bpm": 132.0
+        }
+      ],
+      "duration_s": 263.0,
+      "size_bytes": 5878056,
+      "has_video": false,
+      "zip": "songs/community-359-v1.zip",
+      "zip_bytes": 5844308,
+      "sha256": "ec7cea37ca56621c7aacf9ec18ef41e32ac5f0f0aa0f8d060e6230176383f4a1",
+      "thumb": "thumbs/community-359-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 359,
+      "local_id": "unison_sugar_song",
+      "previous_objects": [],
+      "source_sha256": "8fa0be2ce359f3e8089ef27b016888327aff27907f959ba8aad562ee90ad52ce"
+    },
+    {
       "id": "community-13",
       "version": 1,
       "title": "Sweeteners",
