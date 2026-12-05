@@ -6028,6 +6028,52 @@
       "source_sha256": "3b11d0f8b6b8e1189b4458f1bed26e548317444055e25454e0a67354ac49d676"
     },
     {
+      "id": "community-341",
+      "version": 1,
+      "title": "I Will Be Okay",
+      "artist": "Barrett Wilbert Weed",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 143,
+          "bpm": 120.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 204,
+          "bpm": 120.0
+        },
+        {
+          "name": "HARD",
+          "notes": 305,
+          "bpm": 120.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 356,
+          "bpm": 120.0
+        }
+      ],
+      "duration_s": 163.1,
+      "size_bytes": 17768365,
+      "has_video": true,
+      "zip": "songs/community-341-v1.zip",
+      "zip_bytes": 17703994,
+      "sha256": "d632ead3d5869d7d0d7d89d0d7f81cb2c1061742f9a6bfff0a5343175bbd25ef",
+      "thumb": "thumbs/community-341-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 341,
+      "local_id": "i_will_be_okay_original_song_from_helluv",
+      "previous_objects": [],
+      "source_sha256": "1fc1790c74b26d31b783edb0e84494cc2c39243612dda47b4c58db8f8592318c"
+    },
+    {
       "id": "community-356",
       "version": 1,
       "title": "Ichizu",
