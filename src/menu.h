@@ -87,6 +87,8 @@ typedef struct {
     MenuSort  sort;        /* gardé d'une session à l'autre par le jeu (settings.song_sort) */
     char      want_diff[24];   /* difficulté choisie par le joueur (nom), reprise sur les autres chansons */
     float     hold;        /* durée d'appui haut / bas : répétition */
+    char      letter;      /* lettre atteinte par L / R (tri par titre ou artiste), affichée brièvement */
+    float     letter_t;    /* secondes restantes d'affichage */
     bool      start_requested;
     bool      back_requested;   /* Rond hors d'un pack : retour au menu principal (lu par le jeu) */
     /* Image de fond de la sélection : décodée en arrière-plan (cache + anticipation des voisines), affichée dès
@@ -117,6 +119,8 @@ void menu_reload(Menu *m);
 void menu_set_sort(Menu *m, MenuSort sort);
 /* Sélectionne dans ALL SONGS la chanson d'ID `id` (ou `alt_id`, peut être vide) ; false si elle n'est pas installée */
 bool menu_show_song(Menu *m, const char *id, const char *alt_id);
+/* Chanson et difficulté sélectionnées, à retrouver au prochain lancement ; false si rien à retenir */
+bool menu_selection(const Menu *m, char *id, int id_cap, char *diff, int diff_cap);
 /* Carte de la chanson qui suit celle de `entry` dans la liste affichée, même difficulté si elle l'a ; -1 = aucune */
 int  menu_next_entry(const Menu *m, int entry);
 /* Place la sélection sur la carte `entry` si elle est dans la liste affichée */

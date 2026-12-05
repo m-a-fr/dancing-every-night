@@ -72,6 +72,16 @@ static void go_menu(Game *g) {
     preview_open(&g->menu.preview);   /* porte aussi les bruitages et la musique de fond du menu */
 }
 
+/* La chanson et la difficulté choisies, pour les retrouver au prochain lancement */
+static void remember_selection(Game *g) {
+    char id[CHART_ID_MAX], diff[sizeof g->settings.last_diff];
+    if (!menu_selection(&g->menu, id, sizeof id, diff, sizeof diff)) return;
+    if (!strcmp(id, g->settings.last_song) && !strcmp(diff, g->settings.last_diff)) return;
+    snprintf(g->settings.last_song, sizeof g->settings.last_song, "%s", id);
+    snprintf(g->settings.last_diff, sizeof g->settings.last_diff, "%s", diff);
+    settings_save(&g->settings);
+}
+
 /* Chargement par étapes : la fiche de chargement s'affiche dès l'appui, puis chaque image fait une étape bloquante —
    1. carte et image de fond, 2. piste audio, 3. index de la vidéo (si la chanson en a une). La barre montre les étapes
    réellement terminées ; l'étape en cours (celle qui bloque l'affichage) est nommée sous la barre. La vidéo prend ensuite
@@ -155,6 +165,10 @@ void game_init(Game *g, SDL_Renderer *r, const char *chart_path) {
     splash_show(&splash, r, 0.46f);
     menu_init(&g->menu, r);
     menu_set_sort(&g->menu, (MenuSort)g->settings.song_sort);
+    if (g->settings.last_song[0]) {   /* la liste s'ouvre là où le joueur l'avait laissée */
+        snprintf(g->menu.want_diff, sizeof g->menu.want_diff, "%s", g->settings.last_diff);
+        menu_show_song(&g->menu, g->settings.last_song, "");
+    }
     splash_show(&splash, r, 0.56f);
     title_init(&g->title, r);
     g->city_title = load_city(r, ASSET_PATH("ui/city_title.jpg"));
@@ -180,6 +194,7 @@ void game_init(Game *g, SDL_Renderer *r, const char *chart_path) {
 }
 
 void game_shutdown(Game *g) {
+    remember_selection(g);
     stop_song(g);
     if (g->screen == SCREEN_CALIB) calib_stop(&g->calib);
     library_destroy(g->library);
@@ -613,6 +628,7 @@ void game_update(Game *g, const Input *in, float dt) {
         }
         if (g->menu.back_requested) {
             g->menu.back_requested = false;
+            remember_selection(g);
             g->screen = SCREEN_MAIN;
             sfx_play(&g->sfx, SFX_CANCEL);
             return;
@@ -620,6 +636,7 @@ void game_update(Game *g, const Input *in, float dt) {
         const MenuEntry *e = menu_take_selection(&g->menu);
         if (e) {
             sfx_play(&g->sfx, SFX_START);
+            remember_selection(g);
             start_song(g, e->path, (int)(e - g->menu.entries));
         }
         return;
@@ -831,22 +848,35 @@ static void fit_text(const Font *f, FontFace face, const char *text, int maxw, c
     }
 }
 
+/* Coupe `text` en deux lignes de maxw px au plus, entre deux mots ; la seconde finit par « ... » si besoin */
+static void wrap_two(const Font *f, FontFace face, const char *text, int maxw, char *a, char *b, size_t cap) {
+    snprintf(a, cap, "%s", text);
+    b[0] = '\0';
+    if (font_width(f, face, a) <= maxw) return;
+    for (char *sp = strrchr(a, ' '); sp; sp = strrchr(a, ' ')) {
+        *sp = '\0';
+        if (font_width(f, face, a) <= maxw) break;
+    }
+    size_t n = strlen(a);
+    fit_text(f, face, text[n] == ' ' ? text + n + 1 : text + n, maxw, b, cap);
+}
+
 /* Cartouche « nouvelle version » du menu principal (annonce seulement : la mise à jour se fait par VitaDB ou la page de
    téléchargement). Les nouveautés sont tronquées pour tenir sur une ligne. */
 static void draw_update_banner(const Game *g, SDL_Renderer *r) {
     if (!g->settings.update_check || update_state(g->update) != UPDATE_AVAILABLE) return;
-    const SDL_FRect box = { SCREEN_W - 452.0f, 352.0f, 412.0f, 104.0f };
+    const SDL_FRect box = { SCREEN_W - 452.0f, 348.0f, 412.0f, 130.0f };
     ui_panel(r, box, 4.0f, ui_alpha(AH_PANEL, 236), ui_alpha(AH_LILAC, 200), 0.0f);
     char head[64];
     snprintf(head, sizeof head, "New version  %s", g->update->version);
     font_draw(&g->font, r, FONT_AH_ROW, box.x + 18.0f, box.y + 14.0f, ALIGN_LEFT, AH_LILAC, head);
-    const char *where = g->update->url[0] ? g->update->url : "dancing-every-night.pages.dev";
-    if (!strncmp(where, "https://", 8)) where += 8;
-    char line[sizeof g->update->notes];
-    fit_text(&g->font, FONT_CARD, g->update->notes, (int)box.w - 36, line, sizeof line);
-    font_draw(&g->font, r, FONT_CARD, box.x + 18.0f, box.y + 48.0f, ALIGN_LEFT, AH_IVORY, line);
-    fit_text(&g->font, FONT_CARD, where, (int)box.w - 36, line, sizeof line);
-    font_draw(&g->font, r, FONT_CARD, box.x + 18.0f, box.y + 74.0f, ALIGN_LEFT, AH_MINT, line);
+    char first[sizeof g->update->notes], second[sizeof g->update->notes];
+    wrap_two(&g->font, FONT_CARD, g->update->notes, (int)box.w - 36, first, second, sizeof first);
+    font_draw(&g->font, r, FONT_CARD, box.x + 18.0f, box.y + 46.0f, ALIGN_LEFT, AH_IVORY, first);
+    font_draw(&g->font, r, FONT_CARD, box.x + 18.0f, box.y + 68.0f, ALIGN_LEFT, AH_IVORY, second);
+    /* l'adresse du site, courte et à recopier : celle de la fiche (page de release) est trop longue */
+    font_draw(&g->font, r, FONT_CARD, box.x + 18.0f, box.y + 100.0f, ALIGN_LEFT, AH_MUTED, "Get it at");
+    font_draw(&g->font, r, FONT_CARD_BOLD, box.x + 90.0f, box.y + 101.0f, ALIGN_LEFT, AH_MINT, "dancing-every-night.pages.dev");
 }
 
 /* Chansons déposées dans import/ et refusées au démarrage : combien, et pourquoi pour la dernière */

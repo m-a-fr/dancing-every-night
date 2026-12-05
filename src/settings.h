@@ -5,6 +5,7 @@
    réglage ; les clés inconnues sont ignorées, les absentes gardent leur valeur par défaut). */
 
 #include "input.h"
+#include "chart.h"
 
 #define SETTINGS_OFFSET_MIN  -300
 #define SETTINGS_OFFSET_MAX   300
@@ -16,6 +17,8 @@ typedef struct {
     int song_sort;         /* ordre de la liste des chansons (MenuSort) */
     int tutorial_seen;     /* HOW TO PLAY déjà montré (ou passé) */
     int music_vol, sfx_vol, voice_vol;   /* 0 (coupé) .. 10 */
+    char last_song[CHART_ID_MAX];   /* ID de la chanson choisie en dernier : retrouvée au lancement */
+    char last_diff[24];    /* et la difficulté choisie */
     int button_style;      /* symboles (desktop) : 0 = automatique, 1 = PlayStation, 2 = Xbox, 3 = clavier */
     int keys[KEY_ACTION_COUNT];   /* touches de jeu au clavier (SDL_Scancode) */
 } Settings;

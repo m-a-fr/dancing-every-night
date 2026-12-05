@@ -3,6 +3,7 @@
 #include "chart.h"
 #include "ui.h"
 #include "files.h"
+#include <ctype.h>
 #include <math.h>
 #include <dirent.h>
 #include <limits.h>
@@ -835,6 +836,41 @@ static void toggle_favorite(Menu *m) {
 /* Répétition d'un appui maintenu (mêmes réglages que la bibliothèque) */
 static int hold_steps(float t) { return t < 0.35f ? 0 : 1 + (int)floorf((t - 0.35f) / 0.045f); }
 
+/* L / R sautent de lettre en lettre quand la liste est rangée par titre ou par artiste, d'une page sinon */
+static bool letter_jumps(const Menu *m) {
+    return !packs_level(m) && (m->sort == MENU_SORT_TITLE || m->sort == MENU_SORT_ARTIST);
+}
+
+/* Groupe d'une chanson : son initiale, « # » pour tout ce qui n'est pas une lettre */
+static char song_letter(const Menu *m, int s) {
+    const MenuEntry *e = &m->entries[m->songs[s].first];
+    const unsigned char c = (unsigned char)(m->sort == MENU_SORT_ARTIST ? e->artist[0] : e->title[0]);
+    return c < 128 && isalpha(c) ? (char)toupper(c) : '#';
+}
+
+/* dir > 0 : première chanson du groupe suivant ; dir < 0 : début du groupe courant, ou du précédent si on y est */
+static void jump_letter(Menu *m, int dir) {
+    int s = m->song;
+    if (dir > 0) {
+        while (s < m->song_count - 1 && song_letter(m, s) == song_letter(m, m->song)) s++;
+    } else if (s > 0) {
+        s--;
+        while (s > 0 && song_letter(m, s - 1) == song_letter(m, s)) s--;
+    }
+    if (s != m->song) select_song(m, s);
+    m->letter = song_letter(m, m->song);
+    m->letter_t = 0.8f;
+}
+
+bool menu_selection(const Menu *m, char *id, int id_cap, char *diff, int diff_cap) {
+    if (m->song < 0 || m->song >= m->song_count) return false;
+    const MenuEntry *e = &m->entries[m->songs[m->song].first];
+    if (!e->id[0]) return false;
+    snprintf(id, (size_t)id_cap, "%s", e->id);
+    snprintf(diff, (size_t)diff_cap, "%s", m->want_diff);
+    return true;
+}
+
 void menu_update(Menu *m, const Input *in, float dt) {
     m->time += dt;
     if (m->entry_count == 0 || m->song_count == 0) return;
@@ -851,7 +887,10 @@ void menu_update(Menu *m, const Input *in, float dt) {
         m->hold += dt;
         step += (in->held[BTN_DOWN] ? 1 : -1) * (hold_steps(m->hold) - hold_steps(prev));
     } else m->hold = 0.0f;
-    step += ((in->pressed[BTN_R] ? 1 : 0) - (in->pressed[BTN_L] ? 1 : 0)) * AH_VIS;
+    const int side = (in->pressed[BTN_R] ? 1 : 0) - (in->pressed[BTN_L] ? 1 : 0);
+    m->letter_t = m->letter_t > dt ? m->letter_t - dt : 0.0f;
+    if (letter_jumps(m)) { if (side) jump_letter(m, side); }
+    else step += side * AH_VIS;
     if (step) {   /* la liste ne boucle pas */
         const int n = list_count(m);
         int to = list_sel(m) + step;
@@ -1849,13 +1888,19 @@ void menu_draw(const Menu *m, SDL_Renderer *r, const Font *font, const Sprites *
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_LEFT, BTN_RIGHT}, 2, "DIFFICULTY") + gap;
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CROSS}, 1, "PLAY") + gap;
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CIRCLE}, 1, "BACK") + gap;
-        x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_L, BTN_R}, 2, "PAGE") + gap;
+        x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_L, BTN_R}, 2, letter_jumps(m) ? "LETTER" : "PAGE") + gap;
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_TRIANGLE}, 1, "SORT") + gap;
         if (tabs_shown(m))
             x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_SQUARE}, 1, next_tab_label(m)) + gap;
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_START}, 1, "FAV") + gap;
         if (m->song_count && m->entries[m->songs[m->song].first].imported)
             ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_SELECT}, 1, "DELETE");
+    }
+    if (m->letter_t > 0.0f) {   /* la lettre atteinte, en grand au milieu de la liste */
+        const char text[2] = { m->letter, '\0' };
+        const SDL_FRect box = { 232.0f, 214.0f, 116.0f, 116.0f };
+        ui_panel(r, box, 14.0f, ui_alpha(AH_NIGHT, 235), AH_MINT, 0.0f);
+        font_draw_centered(font, r, FONT_AH_TITLE, box.x + box.w * 0.5f, box.y + box.h * 0.5f, 1.8f, AH_IVORY, text);
     }
     if (m->confirm_delete) draw_delete_confirm(m, r, font, sprites);
 }

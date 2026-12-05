@@ -3,6 +3,7 @@
 #include "files.h"
 #include <stdio.h>
 #include <string.h>
+#include <stdbool.h>
 
 
 #define SETTINGS_FILE SAVE_DIR "settings.txt"
@@ -48,12 +49,18 @@ void settings_load(Settings *s) {
     for (int i = 0; i < KEY_ACTION_COUNT; i++) s->keys[i] = input_default_key((KeyAction)i);
     FILE *f = fopen(SETTINGS_FILE, "r");
     if (!f) return;
-    char line[128];
+    char line[256];
     int v;
     char name[16];
     while (fgets(line, sizeof line, f))
     {
-        if (sscanf(line, "KEY_%15s %d", name, &v) == 2) {
+        const bool song = !strncmp(line, "LAST_SONG ", 10), diff = !strncmp(line, "LAST_DIFF ", 10);
+        if (song || diff) {   /* le reste de la ligne : un nom peut contenir des espaces */
+            line[strcspn(line, "\r\n")] = '\0';
+            if (song) snprintf(s->last_song, sizeof s->last_song, "%s", line + 10);
+            else snprintf(s->last_diff, sizeof s->last_diff, "%s", line + 10);
+        }
+        else if (sscanf(line, "KEY_%15s %d", name, &v) == 2) {
             for (int i = 0; i < KEY_ACTION_COUNT; i++)
                 if (!strcmp(name, KEY_NAMES[i]) && v > 0 && v < 512 && !input_key_reserved(v)) s->keys[i] = v;
         }
@@ -78,6 +85,7 @@ void settings_save(const Settings *s) {
             s->tutorial_seen);
     fprintf(f, "MUSIC_VOL %d\nSFX_VOL %d\nVOICE_VOL %d\n", s->music_vol, s->sfx_vol, s->voice_vol);
     fprintf(f, "BUTTON_STYLE %d\n", s->button_style);
+    if (s->last_song[0]) fprintf(f, "LAST_SONG %s\nLAST_DIFF %s\n", s->last_song, s->last_diff);
     for (int i = 0; i < KEY_ACTION_COUNT; i++) fprintf(f, "KEY_%s %d\n", KEY_NAMES[i], s->keys[i]);
     fclose(f);
 }

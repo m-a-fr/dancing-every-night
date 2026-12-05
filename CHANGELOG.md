@@ -4,6 +4,11 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Back where you were
+- The song list opens on the song and difficulty you last chose, even after restarting the game.
+- When songs are sorted by title or artist, L and R jump from letter to letter.
+- The new version notice shows more of what changed and a short address to get it.
+
 ### Keyboard (PC)
 - New default keys, matching the six targets: E / S / X for up, left and down; I / K / comma (M on QWERTY) for
   Triangle, Circle and Cross; Space to scratch; Escape to pause. Keys follow their position on any keyboard layout.
