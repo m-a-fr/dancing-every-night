@@ -269,15 +269,20 @@ void ui_menu_button(SDL_Renderer *r, const Font *f, const Sprites *s, float cx, 
     else pad_draw(r, f, s, cx - pad_width(f, s, b) * 0.5f, cy, b);
 }
 
-float ui_button_hint_pop(SDL_Renderer *r, const Font *f, const Sprites *s, float x, float y,
-                         const Button *buttons, int n, const char *label) {
+float ui_button_hint_pop_c(SDL_Renderer *r, const Font *f, const Sprites *s, float x, float y,
+                           const Button *buttons, int n, const char *label, SDL_Color label_color) {
     for (int i = 0; i < n; i++) {
         pad_draw(r, f, s, x, y, buttons[i]);
         x += pad_width(f, s, buttons[i]) + 2.0f;
     }
     x += 4.0f;
-    font_draw(f, r, FONT_LABEL, x, y - font_cap_height(f, FONT_LABEL) / 2.0f, ALIGN_LEFT, CH_WHITE, label);
+    font_draw(f, r, FONT_LABEL, x, y - font_cap_height(f, FONT_LABEL) / 2.0f, ALIGN_LEFT, label_color, label);
     return x + (float)font_width(f, FONT_LABEL, label);
+}
+
+float ui_button_hint_pop(SDL_Renderer *r, const Font *f, const Sprites *s, float x, float y,
+                         const Button *buttons, int n, const char *label) {
+    return ui_button_hint_pop_c(r, f, s, x, y, buttons, n, label, CH_WHITE);
 }
 
 void ui_veil_radial(SDL_Renderer *r) {

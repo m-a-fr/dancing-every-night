@@ -4,6 +4,13 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Finishing touches
+- The song list help puts the essentials first and the rest in a lighter tone; DELETE is in red.
+- The pause screen keeps "hold to quit" in the help line instead of over the hostess.
+- A pack shows its first songs. Songs without a picture in LIBRARY show their initial.
+- HOW TO PLAY uses one text colour and the timing page has a picture.
+- The hostess stays more visible behind the rank on the results screen.
+
 ### Tidier screens
 - Every screen title sits at the same place; the small game name above them is gone.
 - OPTIONS has more room, arrows only on rows that open another screen, and a framed note preview.

@@ -96,6 +96,9 @@ void ui_pop_text(SDL_Renderer *r, const Font *f, FontFace face, float cx, float 
                  float angle_deg, float skew_deg, SDL_Color fill, SDL_Color ink, SDL_Color shadow, float sdx, float sdy,
                  const char *text);
 /* Largeur qu'occuperait ui_button_hint_pop (pour aligner une aide à droite) */
+/* Comme ui_button_hint_pop, avec la couleur du libellé : les actions secondaires en AH_MUTED, une action risquée en AH_ERR */
+float ui_button_hint_pop_c(SDL_Renderer *r, const Font *f, const Sprites *s, float x, float y,
+                           const Button *buttons, int n, const char *label, SDL_Color label_color);
 float ui_button_hint_pop_width(const Font *f, const Sprites *s, const Button *buttons, int n, const char *label);
 /* Rectangle arrondi plein, tourné selon rot (tracking et skew ignorés), en un seul dessin */
 void ui_round_rect_rot(SDL_Renderer *r, SDL_FRect rect, float radius, FontRot rot, SDL_Color c);

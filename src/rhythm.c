@@ -884,7 +884,7 @@ static void draw_results(const RhythmState *rh, SDL_Renderer *r, const Font *fon
 
     /* l'hôtesse du rang, à droite : elle arrive la première, puis s'estompe derrière le rang */
     const HostPose pose = rk == 0 ? HOST_RANK_S : rk == 1 ? HOST_RANK_A : rk == 2 ? HOST_RANK_B : HOST_RANK_CD;
-    hostess_draw_alpha(host, r, pose, 771.0f, 500.0f, host_in, host_in * (1.0f - 0.62f * rank_in));
+    hostess_draw_alpha(host, r, pose, 771.0f, 500.0f, host_in, host_in * (1.0f - 0.45f * rank_in));
 
     /* bloc de gauche : score, record, médailles, compteurs */
     font_draw(font, r, FONT_CARD_BOLD, 40.0f, 128.0f, ALIGN_LEFT, ui_alpha(AH_MUTED, ra), "SCORE");

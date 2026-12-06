@@ -714,7 +714,7 @@ static void fmt_size(int bytes, char *out, size_t cap) {
 }
 
 /* Vignette 16:9 recadrée au centre depuis l'image du catalogue (plus large) ; gris-bleu tant qu'elle n'est pas là */
-static void draw_thumb(const Library *l, SDL_Renderer *r, const LibSong *s, SDL_FRect rc) {
+static void draw_thumb(const Library *l, SDL_Renderer *r, const Font *f, const LibSong *s, SDL_FRect rc) {
     const Background *th = NULL;
     if (s->thumb_state == LIBTH_READY) {
         char path[BGCACHE_PATH];
@@ -724,6 +724,10 @@ static void draw_thumb(const Library *l, SDL_Renderer *r, const LibSong *s, SDL_
     if (!th || !th->tex) {
         SDL_SetRenderDrawColor(r, AH_MUTED.r, AH_MUTED.g, AH_MUTED.b, 40);
         SDL_RenderFillRectF(r, &rc);
+        if (s->thumb_state == LIBTH_FAILED || !s->thumb[0]) {   /* pas d'image pour cette chanson : son initiale */
+            char ini[2] = { s->title[0] >= 'a' && s->title[0] <= 'z' ? (char)(s->title[0] - 32) : s->title[0], '\0' };
+            if (ini[0] > ' ') font_draw_centered(f, r, FONT_AH_TITLE, rc.x + rc.w * 0.5f, rc.y + rc.h * 0.5f, rc.h / 90.0f, ui_alpha(AH_MUTED, 150), ini);
+        }
         return;
     }
     SDL_Rect src = { 0, 0, th->tex_w, th->tex_h };
@@ -735,7 +739,7 @@ static void draw_thumb(const Library *l, SDL_Renderer *r, const LibSong *s, SDL_
 
 static void draw_row(const Library *l, SDL_Renderer *r, const Font *f, const LibSong *s, float y, bool sel) {
     ui_panel(r, (SDL_FRect){LIST_X, y, LIST_W, ROW_H - 6.0f}, 4.0f, sel ? AH_MINT : ui_alpha(AH_PANEL, 220), UI_NONE, 0.0f);
-    draw_thumb(l, r, s, (SDL_FRect){LIST_X + 8.0f, y + 7.0f, 80.0f, 45.0f});
+    draw_thumb(l, r, f, s, (SDL_FRect){LIST_X + 8.0f, y + 7.0f, 80.0f, 45.0f});
     /* pastille pour ce que le joueur a déjà (menthe) ou peut mettre à jour (lilas) ; rien quand la chanson n'est pas là */
     const char *tag = s->state == LIB_INSTALLED ? "INSTALLED" : s->state == LIB_UPDATE ? "UPDATE" : "";
     char progress[16];
@@ -774,7 +778,7 @@ static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const S
 
     /* visuel : l'image du catalogue est plus large que 16:9, recadrée au centre */
     const SDL_FRect img = { PANEL_X + 8.0f, PANEL_Y + 8.0f, PANEL_W - 16.0f, 150.0f };
-    draw_thumb(l, r, s, (SDL_FRect){img.x, img.y, img.w, img.w * 9.0f / 16.0f > img.h ? img.h : img.w * 9.0f / 16.0f});
+    draw_thumb(l, r, f, s, (SDL_FRect){img.x, img.y, img.w, img.w * 9.0f / 16.0f > img.h ? img.h : img.w * 9.0f / 16.0f});
 
     /* état dans la bibliothèque du joueur, posé en bas à gauche de l'image */
     const char *label;

@@ -829,11 +829,8 @@ static void draw_pause(const Game *g, SDL_Renderer *r) {
     const float hy = SCREEN_H - 26.0f;
     float hx = ui_button_hint_pop(r, &g->font, &g->sprites, 34.0f, hy, (const Button[]){BTN_UP, BTN_DOWN}, 2, "CHOOSE") + 18.0f;
     hx = ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_CROSS}, 1, "OK") + 18.0f;
-    ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_START}, 1, "RESUME");
-    const Button quit[] = { BTN_SELECT, BTN_START };
-    float qw = ui_button_hint_pop_width(&g->font, &g->sprites, quit, 2, "HOLD TO QUIT");
-    ui_panel(r, (SDL_FRect){SCREEN_W - 44.0f - qw, hy - 17.0f, qw + 20.0f, 34.0f}, 4.0f, ui_alpha(AH_NIGHT, 235), UI_NONE, 0.0f);   /* sur l'hôtesse */
-    ui_button_hint_pop(r, &g->font, &g->sprites, SCREEN_W - 34.0f - qw, hy, quit, 2, "HOLD TO QUIT");
+    hx = ui_button_hint_pop(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_START}, 1, "RESUME") + 18.0f;
+    ui_button_hint_pop_c(r, &g->font, &g->sprites, hx, hy, (const Button[]){BTN_SELECT, BTN_START}, 2, "HOLD TO QUIT", AH_MUTED);
 }
 
 /* Fond du menu principal et des options : la scène du titre (sans l'invitation) sous un voile de nuit, plus dense à

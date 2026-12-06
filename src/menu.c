@@ -1099,24 +1099,39 @@ static void ah_row(const Menu *m, SDL_Renderer *r, const Font *font, int idx, fl
 
 /* Fiche de droite : visuel 16:9 (le fond de la chanson, au format de l'écran), titre, artiste, chiffres, difficultés */
 static void ah_detail(const Menu *m, SDL_Renderer *r, const Font *font) {
-    const float px = 576.0f, py = 112.0f, pw = 352.0f, ph = 364.0f, ix = px + 8.0f, iw = pw - 16.0f, ih = 189.0f;
+    const float px = 576.0f, py = 112.0f, pw = 352.0f, ph = 364.0f, ix = px + 8.0f, iw = pw - 16.0f;
+    float ih = 189.0f;
     ui_panel(r, (SDL_FRect){px, py, pw, ph}, 4.0f, ui_alpha(AH_PANEL, 224), UI_NONE, 0.0f);
-    if (m->bg && m->bg->tex) { SDL_SetTextureAlphaMod(m->bg->tex, 255); SDL_RenderCopyF(r, m->bg->tex, NULL, &(SDL_FRect){ix, py + 8.0f, iw, ih}); }
-    else ah_rect(r, ix, py + 8.0f, iw, ih, ui_alpha(AH_MUTED, 40));
+    if (packs_level(m)) ih = 120.0f;   /* l'image d'un pack est plus basse (recadrée au centre) : sa liste de chansons prend la place */
+    if (m->bg && m->bg->tex) {
+        SDL_Rect src = { 0, 0, m->bg->tex_w, m->bg->tex_h };
+        if (src.w > 0 && src.h * iw > src.w * ih) { src.h = (int)((float)src.w * ih / iw); src.y = (m->bg->tex_h - src.h) / 2; }
+        SDL_SetTextureAlphaMod(m->bg->tex, 255);
+        SDL_RenderCopyF(r, m->bg->tex, &src, &(SDL_FRect){ix, py + 8.0f, iw, ih});
+    } else ah_rect(r, ix, py + 8.0f, iw, ih, ui_alpha(AH_MUTED, 40));
     char line[220], up[96];
     const float tx = px + 16.0f;
     if (packs_level(m)) {
         const MenuPack *pk = &m->packs[m->pack];
-        ah_text(font, r, FONT_BODY_BOLD, tx, py + 220.0f, ALIGN_LEFT, AH_IVORY, 320, pk->name[0] ? pack_season(pk->name) : "SINGLES");
+        ah_text(font, r, FONT_BODY_BOLD, tx, py + 140.0f, ALIGN_LEFT, AH_IVORY, 320, pk->name[0] ? pack_season(pk->name) : "SINGLES");
         int songs[THUMB_COUNT], charts = 0;
         float lo = 0.0f, hi = 0.0f;
         int nights = pack_songs(m, m->pack, songs, THUMB_COUNT, &lo, &hi, &charts);
         const char *songs_word = nights == 1 ? "song" : "songs", *diff_word = charts == 1 ? "difficulty" : "difficulties";
         if (lo == hi) snprintf(line, sizeof line, "%d %s  \xC2\xB7  %.0f BPM  \xC2\xB7  %d %s", nights, songs_word, lo, charts, diff_word);
         else          snprintf(line, sizeof line, "%d %s  \xC2\xB7  %.0f\xE2\x80\x93%.0f BPM  \xC2\xB7  %d %s", nights, songs_word, lo, hi, charts, diff_word);
-        ah_text(font, r, FONT_CARD, tx, py + 256.0f, ALIGN_LEFT, AH_MUTED, 320, line);
-        for (int k = 0; k < nights && k < THUMB_COUNT; k++)
-            ah_thumb(m, r, &m->entries[songs[k]], (SDL_FRect){tx + k * (THUMB_W + 6.0f), py + 290.0f, THUMB_W, THUMB_H});
+        ah_text(font, r, FONT_CARD, tx, py + 176.0f, ALIGN_LEFT, AH_MUTED, 320, line);
+        /* les premières chansons du pack ; la quatrième ligne devient « + N more » quand il y en a davantage */
+        const int shown = nights > THUMB_COUNT ? THUMB_COUNT - 1 : nights;
+        for (int k = 0; k < shown; k++) {
+            const float ry = py + 210.0f + (float)k * 36.0f;
+            ah_thumb(m, r, &m->entries[songs[k]], (SDL_FRect){tx, ry, 56.0f, 31.5f});
+            ah_text(font, r, FONT_CARD, tx + 68.0f, ry + 7.0f, ALIGN_LEFT, AH_IVORY, 236, m->entries[songs[k]].title);
+        }
+        if (nights > shown) {
+            snprintf(line, sizeof line, "+ %d more", nights - shown);
+            ah_text(font, r, FONT_CARD_BOLD, tx + 68.0f, py + 210.0f + (float)shown * 36.0f + 7.0f, ALIGN_LEFT, AH_MUTED, 236, line);
+        }
         return;
     }
     const MenuSong *sg = &m->songs[m->song];
@@ -1293,22 +1308,23 @@ void menu_draw(const Menu *m, SDL_Renderer *r, const Font *font, const Sprites *
 
     const float hy = SCREEN_H - 26.0f, gap = 8.0f;
     float x = 34.0f;
+    /* l'essentiel (choisir, lancer, revenir) en clair, le reste en retrait ; la suppression en couleur d'erreur */
     if (packs_level(m)) {
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CROSS}, 1, "OPEN") + gap;
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CIRCLE}, 1, "BACK") + gap;
-        x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_L, BTN_R}, 2, "PAGE") + gap;
-        ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_SQUARE}, 1, next_tab_label(m));
+        x = ui_button_hint_pop_c(r, font, sprites, x, hy, (const Button[]){BTN_L, BTN_R}, 2, "PAGE", AH_MUTED) + gap;
+        ui_button_hint_pop_c(r, font, sprites, x, hy, (const Button[]){BTN_SQUARE}, 1, next_tab_label(m), AH_MUTED);
     } else {
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_LEFT, BTN_RIGHT}, 2, "DIFFICULTY") + gap;
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CROSS}, 1, "PLAY") + gap;
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CIRCLE}, 1, "BACK") + gap;
-        x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_L, BTN_R}, 2, letter_jumps(m) ? "LETTER" : "PAGE") + gap;
-        x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_TRIANGLE}, 1, "SORT") + gap;
+        x = ui_button_hint_pop_c(r, font, sprites, x, hy, (const Button[]){BTN_L, BTN_R}, 2, letter_jumps(m) ? "LETTER" : "PAGE", AH_MUTED) + gap;
+        x = ui_button_hint_pop_c(r, font, sprites, x, hy, (const Button[]){BTN_TRIANGLE}, 1, "SORT", AH_MUTED) + gap;
         if (tabs_shown(m))
-            x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_SQUARE}, 1, next_tab_label(m)) + gap;
-        x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_START}, 1, "FAV") + gap;
+            x = ui_button_hint_pop_c(r, font, sprites, x, hy, (const Button[]){BTN_SQUARE}, 1, next_tab_label(m), AH_MUTED) + gap;
+        x = ui_button_hint_pop_c(r, font, sprites, x, hy, (const Button[]){BTN_START}, 1, "FAV", AH_MUTED) + gap;
         if (m->song_count && m->entries[m->songs[m->song].first].imported)
-            ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_SELECT}, 1, "DELETE");
+            ui_button_hint_pop_c(r, font, sprites, x, hy, (const Button[]){BTN_SELECT}, 1, "DELETE", AH_ERR);
     }
     if (m->letter_t > 0.0f) {   /* la lettre atteinte, en grand au milieu de la liste */
         const char text[2] = { m->letter, '\0' };
