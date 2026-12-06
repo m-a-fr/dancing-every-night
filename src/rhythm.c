@@ -543,11 +543,12 @@ void rhythm_update(RhythmState *rh, const Input *in, float dt) {
 
 /* Barre d'encre inclinée (skewX -20°), remplissage rose, repère citron ; liseré blanc translucide */
 static void draw_progress_bar(const RhythmState *rh, SDL_Renderer *r) {
-    const float w = 507.0f, h = 8.0f, x = (SCREEN_W - w) / 2.0f, y = SCREEN_H - 30.0f;
+    /* trait fin au bord haut de l'écran : en bas, il passait sur les sous-titres incrustés des vidéos */
+    const float w = SCREEN_W, h = 4.0f, x = 0.0f, y = 0.0f;
     float t = rh->song_end_ms > 0.0f ? rh->song_time_ms / rh->song_end_ms : 0.0f;
     t = t < 0.0f ? 0.0f : t > 1.0f ? 1.0f : t;
-    ui_panel(r, (SDL_FRect){x, y, w, h}, h * 0.5f, ui_alpha(AH_NIGHT, 178), UI_NONE, 0.0f);
-    if (t > 0.0f) ui_panel(r, (SDL_FRect){x, y, fmaxf(h, w * t), h}, h * 0.5f, AH_MINT, UI_NONE, 0.0f);
+    ui_panel(r, (SDL_FRect){x, y, w, h}, 0.0f, ui_alpha(AH_NIGHT, 178), UI_NONE, 0.0f);
+    if (t > 0.0f) ui_panel(r, (SDL_FRect){x, y, w * t, h}, 0.0f, AH_MINT, UI_NONE, 0.0f);
 }
 
 /* Taille de fond (NOTE_START_SIZE .. NOTE_FINAL_SIZE) à la progression p du trajet (0 = départ, 1 = cible) */
@@ -743,9 +744,9 @@ static void draw_note_head(SDL_Renderer *r, const Sprites *sprites, Button lane,
    contour ; jugement incliné en relief au-dessus du centre (PERFECT à double ombre et étincelles) ; combo blanc à
    ombre rose, légèrement tourné, sous le centre. */
 #define HUD_SCORE_CY   55.0f
-#define HUD_JUDGE_CY  236.0f
-#define HUD_COMBO_CY  333.0f
-#define HUD_COMBO_PIVOT_Y 348.0f
+/* jugement et combo hors du trajet des notes (qui partent du centre) : jugement entre le score et le centre, combo en bas */
+#define HUD_JUDGE_CY  150.0f
+#define HUD_COMBO_CY  392.0f
 
 static void draw_score(const RhythmState *rh, SDL_Renderer *r, const Font *font) {
     font_draw(font, r, FONT_CARD_BOLD, SCREEN_W / 2.0f, 12.0f, ALIGN_CENTER, ui_alpha(AH_MUTED, 230), "SCORE");

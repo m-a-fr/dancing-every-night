@@ -4,6 +4,10 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Playing screen
+- The judgment and the combo no longer sit where the notes start: the judgment is higher and the combo lower.
+- The song progress is a thin line along the top edge, so it no longer covers video subtitles.
+
 ### Finishing touches
 - The song list help puts the essentials first and the rest in a lighter tone; DELETE is in red.
 - The pause screen keeps "hold to quit" in the help line instead of over the hostess.
