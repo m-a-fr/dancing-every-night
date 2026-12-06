@@ -57,10 +57,10 @@ void keys_draw_map(const Settings *s, SDL_Renderer *r, const Font *f, const Spri
         cap(r, f, icon ? cx + side * 36.0f : cx, cy, 30.0f, s->keys[i]);
     }
     const float by = y + KEYS_MAP_H - 14.0f;
-    font_draw(f, r, FONT_CARD, x + 6.0f, by - (float)font_cap_height(f, FONT_CARD) * 0.5f, ALIGN_LEFT, AH_MUTED, "SCRATCH");
-    cap(r, f, x + 127.0f, by, 60.0f, s->keys[KEY_SCRATCH]);
-    font_draw(f, r, FONT_CARD, x + 166.0f, by - (float)font_cap_height(f, FONT_CARD) * 0.5f, ALIGN_LEFT, AH_MUTED, "PAUSE");
-    cap(r, f, x + 250.0f, by, 40.0f, SDL_SCANCODE_ESCAPE);
+    font_draw(f, r, FONT_CARD, x, by - (float)font_cap_height(f, FONT_CARD) * 0.5f, ALIGN_LEFT, AH_MUTED, "SCRATCH");
+    cap(r, f, x + 130.0f, by, 60.0f, s->keys[KEY_SCRATCH]);
+    font_draw(f, r, FONT_CARD, x + 168.0f, by - (float)font_cap_height(f, FONT_CARD) * 0.5f, ALIGN_LEFT, AH_MUTED, "PAUSE");
+    cap(r, f, x + 258.0f, by, 40.0f, SDL_SCANCODE_ESCAPE);
 }
 
 void keys_draw(const KeyConfig *k, const Settings *s, SDL_Renderer *r, const Font *f, const Sprites *sp) {
@@ -79,9 +79,9 @@ void keys_draw(const KeyConfig *k, const Settings *s, SDL_Renderer *r, const Fon
         else cap(r, f, x + w - 70.0f, cy, 60.0f, s->keys[i]);
     }
     keys_draw_map(s, r, f, sp, 600.0f, 160.0f);
-    const char *help = k->refused ? "ESC, ENTER AND BACKSPACE ARE KEPT FOR THE MENUS"
-                     : k->waiting ? "PRESS THE NEW KEY  \xC2\xB7  ESC TO CANCEL"
-                                  : "A KEY ALREADY IN USE IS SWAPPED";
+    const char *help = k->refused ? "Esc, Enter and Backspace are kept for the menus."
+                     : k->waiting ? "Press the new key.  \xC2\xB7  Esc to cancel."
+                                  : "A key already in use is swapped.";
     font_draw(f, r, FONT_CARD, 42.0f, 440.0f, ALIGN_LEFT, k->refused ? AH_ERR : AH_MUTED, help);
     const float hy = SCREEN_H - 26.0f;
     float hx = ui_button_hint_pop(r, f, sp, 34.0f, hy, (const Button[]){BTN_UP, BTN_DOWN}, 2, "CHOOSE") + 18.0f;

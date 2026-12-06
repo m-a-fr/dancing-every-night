@@ -1145,7 +1145,7 @@ static void ah_detail(const Menu *m, SDL_Renderer *r, const Font *font) {
     char best[32] = "\xE2\x80\x94";
     if (en->best_score > 0) ui_format_score(en->best_score, best, sizeof best);
     static const char *const labels[5] = { "BPM", "NOTES", "TIME", "LEVEL", "BEST" };
-    static const float cols[5] = { 0.0f, 54.0f, 118.0f, 178.0f, 236.0f };
+    static const float cols[5] = { 0.0f, 50.0f, 118.0f, 178.0f, 252.0f };
     char vals[5][32];
     snprintf(vals[0], sizeof vals[0], "%.0f", en->bpm);
     snprintf(vals[1], sizeof vals[1], "%d", en->notes);
@@ -1275,7 +1275,7 @@ void menu_draw(const Menu *m, SDL_Renderer *r, const Font *font, const Sprites *
     SDL_SetRenderDrawColor(r, AH_NIGHT.r, AH_NIGHT.g, AH_NIGHT.b, 255);
     SDL_RenderClear(r);
     if (m->bg) background_draw(m->bg, r);   /* image du morceau en couleurs d'origine, sous un voile de nuit */
-    ah_rect(r, 0.0f, 0.0f, SCREEN_W, SCREEN_H, ui_alpha(AH_NIGHT, 158));
+    ah_rect(r, 0.0f, 0.0f, SCREEN_W, SCREEN_H, ui_alpha(AH_NIGHT, 196));
     ah_rect(r, 0.0f, 0.0f, 560.0f, SCREEN_H, ui_alpha(AH_NIGHT, 100));
 
     if (m->entry_count == 0) {   /* aucune chanson : dire comment en obtenir */
@@ -1290,7 +1290,7 @@ void menu_draw(const Menu *m, SDL_Renderer *r, const Font *font, const Sprites *
     }
     draw_ah(m, r, font);
 
-    const float hy = SCREEN_H - 26.0f, gap = 12.0f;
+    const float hy = SCREEN_H - 26.0f, gap = 8.0f;
     float x = 34.0f;
     if (packs_level(m)) {
         x = ui_button_hint_pop(r, font, sprites, x, hy, (const Button[]){BTN_CROSS}, 1, "OPEN") + gap;

@@ -624,13 +624,13 @@ bool library_summary(const Library *l, char *out, size_t size, bool *failed) {
     if (l->queue_len) {
         char more[24] = "";
         if (l->queue_len > 1) snprintf(more, sizeof more, "  \xC2\xB7  %d more", l->queue_len - 1);
-        if (job_state(l) == LIBJ_DOWNLOAD) snprintf(out, size, "Downloading  %d%%%s", job_percent(l), more);
-        else snprintf(out, size, "Installing%s", more);
+        if (job_state(l) == LIBJ_DOWNLOAD) snprintf(out, size, "DOWNLOADING  %d%%%s", job_percent(l), more);
+        else snprintf(out, size, "INSTALLING%s", more);
         return true;
     }
     if (!l->fail_id[0]) return false;
     *failed = true;
-    snprintf(out, size, "Download failed: %s", l->fail_title);
+    snprintf(out, size, "DOWNLOAD FAILED: %s", l->fail_title);
     return true;
 }
 
@@ -734,26 +734,34 @@ static void draw_thumb(const Library *l, SDL_Renderer *r, const LibSong *s, SDL_
 }
 
 static void draw_row(const Library *l, SDL_Renderer *r, const Font *f, const LibSong *s, float y, bool sel) {
-    const bool dim = s->state == LIB_INSTALLED && !sel;   /* déjà dans la bibliothèque : en retrait */
     ui_panel(r, (SDL_FRect){LIST_X, y, LIST_W, ROW_H - 6.0f}, 4.0f, sel ? AH_MINT : ui_alpha(AH_PANEL, 220), UI_NONE, 0.0f);
     draw_thumb(l, r, s, (SDL_FRect){LIST_X + 8.0f, y + 7.0f, 80.0f, 45.0f});
-    const char *tag = s->state == LIB_INSTALLED ? "Installed" : s->state == LIB_UPDATE ? "Update" : "Not installed";
+    /* pastille pour ce que le joueur a déjà (menthe) ou peut mettre à jour (lilas) ; rien quand la chanson n'est pas là */
+    const char *tag = s->state == LIB_INSTALLED ? "INSTALLED" : s->state == LIB_UPDATE ? "UPDATE" : "";
     char progress[16];
     const int q = queue_find(l, s->id);
     if (q == 0 && job_state(l) == LIBJ_DOWNLOAD) { snprintf(progress, sizeof progress, "%d%%", job_percent(l)); tag = progress; }
-    else if (q == 0 && library_busy(l)) tag = "Installing";
-    else if (q >= 0) tag = "Queued";
+    else if (q == 0 && library_busy(l)) tag = "INSTALLING";
+    else if (q >= 0) tag = "QUEUED";
     const float tw = (float)font_width(f, FONT_CARD_BOLD, tag), tx = LIST_X + 102.0f;
-    const int max_w = (int)(LIST_W - 102.0f - tw - 28.0f);
+    const int max_w = (int)(LIST_W - 102.0f - tw - 48.0f);
     char title[160], fit[160];
     const char *feat = strstr(s->title, " feat. ");
     snprintf(title, sizeof title, "%.*s", feat ? (int)(feat - s->title) : (int)strlen(s->title), s->title);
     ui_fit_text(f, FONT_AH_ROW, title, max_w, fit, sizeof fit);
-    font_draw(f, r, FONT_AH_ROW, tx, y + 11.0f, ALIGN_LEFT, sel ? AH_NIGHT : dim ? ui_alpha(AH_IVORY, 150) : AH_IVORY, fit);
+    font_draw(f, r, FONT_AH_ROW, tx, y + 11.0f, ALIGN_LEFT, sel ? AH_NIGHT : AH_IVORY, fit);
     ui_fit_text(f, FONT_CARD, s->artist[0] ? s->artist : "Unknown artist", max_w, fit, sizeof fit);
-    font_draw(f, r, FONT_CARD, tx, y + 36.0f, ALIGN_LEFT, sel ? ui_alpha(AH_NIGHT, 220) : dim ? ui_alpha(AH_MUTED, 150) : AH_MUTED, fit);
-    SDL_Color tc = sel ? AH_NIGHT : q >= 0 ? AH_MINT : s->state == LIB_UPDATE ? AH_LILAC : ui_alpha(AH_MUTED, dim ? 150 : 255);
-    font_draw(f, r, FONT_CARD_BOLD, LIST_X + LIST_W - 14.0f, y + (ROW_H - 6.0f - (float)font_cap_height(f, FONT_CARD_BOLD)) * 0.5f, ALIGN_RIGHT, tc, tag);
+    font_draw(f, r, FONT_CARD, tx, y + 36.0f, ALIGN_LEFT, sel ? ui_alpha(AH_NIGHT, 220) : AH_MUTED, fit);
+    if (!tag[0]) return;
+    const float cy = y + (ROW_H - 6.0f) * 0.5f, right = LIST_X + LIST_W - 14.0f;
+    const float ty = cy - (float)font_cap_height(f, FONT_CARD_BOLD) * 0.5f;
+    if (q >= 0) {   /* en file ou en cours : texte seul, il change */
+        font_draw(f, r, FONT_CARD_BOLD, right, ty, ALIGN_RIGHT, sel ? AH_NIGHT : AH_MINT, tag);
+        return;
+    }
+    const SDL_Color accent = s->state == LIB_UPDATE ? AH_LILAC : AH_MINT;
+    ui_panel(r, (SDL_FRect){right - tw - 20.0f, cy - 13.0f, tw + 20.0f, 26.0f}, 13.0f, sel ? AH_NIGHT : accent, UI_NONE, 0.0f);
+    font_draw(f, r, FONT_CARD_BOLD, right - 10.0f, ty, ALIGN_RIGHT, sel ? accent : AH_NIGHT, tag);
 }
 
 static const char *FILTER_NAMES[LIBF_COUNT] = { "ALL SONGS", "NOT INSTALLED", "INSTALLED", "UPDATES" };
@@ -771,12 +779,12 @@ static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const S
     /* état dans la bibliothèque du joueur, posé en bas à gauche de l'image */
     const char *label;
     SDL_Color pc;
-    if (s->state == LIB_INSTALLED) { label = "In your library"; pc = AH_MINT; }
+    if (s->state == LIB_INSTALLED) { label = "INSTALLED"; pc = AH_MINT; }
     else if (s->state == LIB_UPDATE) {
-        if (s->installed_version > 0) snprintf(line, sizeof line, "Update  v%d to v%d", s->installed_version, s->version);
-        else snprintf(line, sizeof line, "Update  v%d", s->version);
+        if (s->installed_version > 0) snprintf(line, sizeof line, "UPDATE  v%d TO v%d", s->installed_version, s->version);
+        else snprintf(line, sizeof line, "UPDATE  v%d", s->version);
         label = line; pc = AH_LILAC;
-    } else { label = "Not in your library"; pc = AH_IVORY; }
+    } else { label = "NOT INSTALLED"; pc = AH_IVORY; }
     const float lw = (float)font_width(f, FONT_CARD_BOLD, label), ph = 24.0f, py = img.y + 150.0f - ph - 8.0f;
     ui_panel(r, (SDL_FRect){img.x + 8.0f, py, lw + 24.0f, ph}, 4.0f, ui_alpha(AH_NIGHT, 215), UI_NONE, 0.0f);
     font_draw(f, r, FONT_CARD_BOLD, img.x + 20.0f, py + (ph - (float)font_cap_height(f, FONT_CARD_BOLD)) * 0.5f, ALIGN_LEFT, pc, label);
@@ -800,12 +808,19 @@ static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const S
     font_draw(f, r, FONT_CARD, x, y, ALIGN_LEFT, AH_MUTED, fit);
     y += 22.0f;
 
-    line[0] = '\0';
-    for (int i = 0; i < s->diff_count; i++) {
-        char nm[32];
+    line[0] = '\0';   /* nombre de notes par difficulté, à la ligne quand la fiche est pleine (deux lignes au plus) */
+    for (int i = 0, rows = 0; i < s->diff_count; i++) {
+        char nm[32], item[64], joined[sizeof line + sizeof item + 8];
         snprintf(nm, sizeof nm, "%s", s->diffs[i].name);
         for (char *c = nm + 1; *c; c++) if (*c >= 'A' && *c <= 'Z') *c = (char)(*c + 32);
-        snprintf(line + strlen(line), sizeof line - strlen(line), "%s%s %d", i ? "  \xC2\xB7  " : "", nm, s->diffs[i].notes);
+        snprintf(item, sizeof item, "%s %d", nm, s->diffs[i].notes);
+        snprintf(joined, sizeof joined, "%s%s%s", line, line[0] ? "  \xC2\xB7  " : "", item);
+        if (line[0] && rows == 0 && font_width(f, FONT_CARD_BOLD, joined) > (int)w) {
+            font_draw(f, r, FONT_CARD_BOLD, x, y, ALIGN_LEFT, AH_IVORY, line);
+            y += 22.0f;
+            rows = 1;
+            snprintf(line, sizeof line, "%s", item);
+        } else snprintf(line, sizeof line, "%.*s", (int)sizeof line - 1, joined);
     }
     ui_fit_text(f, FONT_CARD_BOLD, line, (int)w, fit, sizeof fit);
     font_draw(f, r, FONT_CARD_BOLD, x, y, ALIGN_LEFT, AH_IVORY, fit);
@@ -818,7 +833,7 @@ static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const S
         const float frac = job == LIBJ_DOWNLOAD ? (float)job_percent(l) / 100.0f : 1.0f;
         ui_round_rect_rot(r, (SDL_FRect){x, ay - 16.0f, w, 10.0f}, 5.0f, FLAT, ui_alpha(AH_IVORY, 36));
         if (frac > 0.0f) ui_round_rect_rot(r, (SDL_FRect){x, ay - 16.0f, fmaxf(10.0f, w * frac), 10.0f}, 5.0f, FLAT, AH_MINT);
-        snprintf(line, sizeof line, job == LIBJ_DOWNLOAD ? "Downloading  %d%%" : job == LIBJ_VERIFY ? "Checking the file" : "Installing",
+        snprintf(line, sizeof line, job == LIBJ_DOWNLOAD ? "DOWNLOADING  %d%%" : job == LIBJ_VERIFY ? "CHECKING THE FILE" : "INSTALLING",
                  (int)(frac * 100.0f));
         font_draw(f, r, FONT_CARD_BOLD, x, ay + 4.0f, ALIGN_LEFT, AH_IVORY, line);
         if (job == LIBJ_DOWNLOAD) {
@@ -826,8 +841,8 @@ static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const S
             ui_button_hint_pop(r, f, sprites, x + w - ui_button_hint_pop_width(f, sprites, cancel, 1, "CANCEL"), ay + 10.0f, cancel, 1, "CANCEL");
         }
     } else if (q >= 0) {
-        if (q == 0) snprintf(line, sizeof line, "Starting");
-        else snprintf(line, sizeof line, q == 1 ? "Next in the queue" : "In the queue  \xC2\xB7  %d before it", q);
+        if (q == 0) snprintf(line, sizeof line, "STARTING");
+        else snprintf(line, sizeof line, q == 1 ? "NEXT IN THE QUEUE" : "IN THE QUEUE  \xC2\xB7  %d BEFORE IT", q);
         font_draw(f, r, FONT_CARD_BOLD, x, ay + 4.0f, ALIGN_LEFT, AH_IVORY, line);
         const Button remove[] = { BTN_CROSS };
         ui_button_hint_pop(r, f, sprites, x + w - ui_button_hint_pop_width(f, sprites, remove, 1, "REMOVE"), ay + 10.0f, remove, 1, "REMOVE");
@@ -844,18 +859,18 @@ static void draw_panel(const Library *l, SDL_Renderer *r, const Font *f, const S
             }
             if (cut == 0) cut = n;
             snprintf(seg, sizeof seg, "%.*s", (int)cut, p);
-            font_draw(f, r, FONT_CARD, x, ay - 24.0f + 17.0f * (float)row, ALIGN_LEFT, AH_ERR, seg);
+            font_draw(f, r, FONT_CARD, x, ay - 24.0f + 19.0f * (float)row, ALIGN_LEFT, AH_ERR, seg);
             p += cut;
             while (*p == ' ') p++;
         }
         ui_button_hint_pop(r, f, sprites, x, ay + 24.0f, (const Button[]){BTN_CROSS}, 1, "TRY AGAIN");
     } else {
-        /* bouton menthe : Croix + « Play » / « Install » / « Update » */
+        /* bouton menthe : Croix + PLAY / INSTALL / UPDATE */
         const float bh = 36.0f, by = PANEL_Y + PANEL_H - 8.0f - bh;
         ui_panel(r, (SDL_FRect){x - 8.0f, by, w + 16.0f, bh}, 4.0f, AH_MINT, UI_NONE, 0.0f);
         ui_menu_button(r, f, sprites, x + (sprites->glyphs == GLYPH_KEYS ? 22.0f : 10.0f), by + bh * 0.5f, BTN_CROSS, 26.0f);
         font_draw(f, r, FONT_AH_ROW, x + (sprites->glyphs == GLYPH_KEYS ? 62.0f : 40.0f), by + (bh - (float)font_cap_height(f, FONT_AH_ROW)) * 0.5f, ALIGN_LEFT, AH_NIGHT,
-                  s->state == LIB_INSTALLED ? "Play" : s->state == LIB_UPDATE ? "Update" : "Install");
+                  s->state == LIB_INSTALLED ? "PLAY" : s->state == LIB_UPDATE ? "UPDATE" : "INSTALL");
     }
 }
 
@@ -877,13 +892,13 @@ void library_draw(const Library *l, SDL_Renderer *r, const Font *f, const Sprite
     if (st != LIBST_READY || !l->order) {
         if (st == LIBST_UNSUPPORTED)
 #ifdef __linux__
-            draw_message(r, f, "NETWORK UNAVAILABLE", "THE LIBRARY NEEDS THE CURL LIBRARY (LIBCURL4). INSTALL IT, THEN RESTART THE GAME.", l->time, false);
+            draw_message(r, f, "NETWORK UNAVAILABLE", "Install the curl library (libcurl4), then restart the game.", l->time, false);
 #else
-            draw_message(r, f, "NOT AVAILABLE IN THIS VERSION", "THIS VERSION OF THE GAME CANNOT USE THE INTERNET.", l->time, false);
+            draw_message(r, f, "NOT AVAILABLE IN THIS VERSION", "This version of the game cannot use the internet.", l->time, false);
 #endif
-        else if (st == LIBST_OFFLINE) draw_message(r, f, "CONNECTION REQUIRED", "THE LIBRARY NEEDS THE INTERNET. CONNECT THE CONSOLE TO WI-FI, THEN TRY AGAIN.", l->time, false);
-        else if (st == LIBST_FAILED) draw_message(r, f, "LIBRARY UNAVAILABLE", "THE CATALOGUE COULD NOT BE READ. TRY AGAIN IN A MOMENT.", l->time, false);
-        else draw_message(r, f, "CONTACTING THE LIBRARY", "ONE MOMENT", l->time, true);
+        else if (st == LIBST_OFFLINE) draw_message(r, f, "CONNECTION REQUIRED", "Connect the console to Wi-Fi, then try again.", l->time, false);
+        else if (st == LIBST_FAILED) draw_message(r, f, "LIBRARY UNAVAILABLE", "The catalogue could not be read. Try again in a moment.", l->time, false);
+        else draw_message(r, f, "CONTACTING THE LIBRARY", "One moment", l->time, true);
         if (st == LIBST_OFFLINE || st == LIBST_FAILED)
             hx = ui_button_hint_pop(r, f, sprites, hx, hy, (const Button[]){BTN_CROSS}, 1, "RETRY") + 18.0f;
         ui_button_hint_pop(r, f, sprites, hx, hy, (const Button[]){BTN_CIRCLE}, 1, "BACK");
@@ -903,7 +918,7 @@ void library_draw(const Library *l, SDL_Renderer *r, const Font *f, const Sprite
     SDL_RenderFillRectF(r, &(SDL_FRect){32.0f, 488.0f, 896.0f, 1.0f});
 
     if (l->shown == 0) {
-        draw_message(r, f, "NOTHING HERE", l->filter == LIBF_UPDATE ? "ALL YOUR SONGS ARE UP TO DATE." : "NO SONG MATCHES THIS FILTER.", l->time, false);
+        draw_message(r, f, "NOTHING HERE", l->filter == LIBF_UPDATE ? "All your songs are up to date." : "No song matches this filter.", l->time, false);
     } else {
         const SDL_Rect clip = { (int)LIST_X, (int)LIST_TOP, (int)LIST_W, (int)(ROWS * ROW_H + 18.0f) };
         SDL_RenderSetClipRect(r, &clip);

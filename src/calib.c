@@ -121,7 +121,7 @@ static void draw_scale(const Calib *c, SDL_Renderer *r, const Font *font) {
 /* Le fond (ville sombre) et l'en-tête sont dessinés par l'appelant (game.c) */
 void calib_draw(const Calib *c, SDL_Renderer *r, const Font *font, const Sprites *sprites, int current_ms) {
     SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
-    label(font, r, FONT_CARD, 42.0f, 112.0f, ALIGN_LEFT, AH_MUTED, "TAP ON EACH CLICK  \xC2\xB7  LISTEN, DON'T WATCH");
+    label(font, r, FONT_CARD, 42.0f, 112.0f, ALIGN_LEFT, AH_MUTED, "Tap on each click.  \xC2\xB7  Listen, don't watch.");
 
     char buf[48];
     const float cx = SCREEN_W * 0.5f, cy = 238.0f;

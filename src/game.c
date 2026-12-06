@@ -869,7 +869,7 @@ static void draw_update_banner(const Game *g, SDL_Renderer *r) {
     const SDL_FRect box = { SCREEN_W - 452.0f, 348.0f, 412.0f, 130.0f };
     ui_panel(r, box, 4.0f, ui_alpha(AH_PANEL, 236), ui_alpha(AH_LILAC, 200), 0.0f);
     char head[64];
-    snprintf(head, sizeof head, "New version  %s", g->update->version);
+    snprintf(head, sizeof head, "NEW VERSION  %s", g->update->version);
     font_draw(&g->font, r, FONT_AH_ROW, box.x + 18.0f, box.y + 14.0f, ALIGN_LEFT, AH_LILAC, head);
     char first[sizeof g->update->notes], second[sizeof g->update->notes];
     wrap_two(&g->font, FONT_CARD, g->update->notes, (int)box.w - 36, first, second, sizeof first);
@@ -877,7 +877,7 @@ static void draw_update_banner(const Game *g, SDL_Renderer *r) {
     font_draw(&g->font, r, FONT_CARD, box.x + 18.0f, box.y + 68.0f, ALIGN_LEFT, AH_IVORY, second);
     /* l'adresse du site, courte et à recopier : celle de la fiche (page de release) est trop longue */
     font_draw(&g->font, r, FONT_CARD, box.x + 18.0f, box.y + 100.0f, ALIGN_LEFT, AH_MUTED, "Get it at");
-    font_draw(&g->font, r, FONT_CARD_BOLD, box.x + 90.0f, box.y + 101.0f, ALIGN_LEFT, AH_MINT, "dancing-every-night.pages.dev");
+    font_draw(&g->font, r, FONT_CARD_BOLD, box.x + 18.0f + (float)font_width(&g->font, FONT_CARD, "Get it at") + 10.0f, box.y + 101.0f, ALIGN_LEFT, AH_MINT, "dancing-every-night.pages.dev");
 }
 
 /* Chansons déposées dans import/ et refusées au démarrage : combien, et pourquoi pour la dernière */
@@ -886,7 +886,7 @@ static void draw_import_banner(const Game *g, SDL_Renderer *r) {
     const SDL_FRect box = { SCREEN_W - 452.0f, 236.0f, 412.0f, 104.0f };
     ui_panel(r, box, 4.0f, ui_alpha(AH_PANEL, 236), ui_alpha(AH_ERR, 200), 0.0f);
     char head[64], line[sizeof g->import_error];
-    snprintf(head, sizeof head, g->import_failed == 1 ? "%d song not installed" : "%d songs not installed", g->import_failed);
+    snprintf(head, sizeof head, g->import_failed == 1 ? "%d SONG NOT INSTALLED" : "%d SONGS NOT INSTALLED", g->import_failed);
     font_draw(&g->font, r, FONT_AH_ROW, box.x + 18.0f, box.y + 14.0f, ALIGN_LEFT, AH_ERR, head);
     fit_text(&g->font, FONT_CARD, g->import_error, (int)box.w - 36, line, sizeof line);
     font_draw(&g->font, r, FONT_CARD, box.x + 18.0f, box.y + 48.0f, ALIGN_LEFT, AH_IVORY, line);
@@ -960,16 +960,16 @@ static void draw_options(const Game *g, SDL_Renderer *r) {
         for (int k = 0; k < 6; k++)
             rhythm_draw_note_sample(r, &g->sprites, LANES6[k], 630.0f + 76.0f * (float)(k % 3), 220.0f + 74.0f * (float)(k / 3), 0.8f);
     }
-    const char *help = g->opt_sel >= OPT_MUSIC && g->opt_sel <= OPT_VOICE ? "LEFT / RIGHT TO CHANGE. 0 TURNS IT OFF"
-                     : g->opt_sel == OPT_OFFSET ? "HITS JUDGED LATE? LOWER IT  \xC2\xB7  JUDGED EARLY? RAISE IT"
-                     : g->opt_sel == OPT_UPDATES ? "ON: ASKS THE WEBSITE AT START IF A NEW VERSION EXISTS. NOTHING ELSE IS SENT."
-                     : g->opt_sel == OPT_NOTES ? "ALL FOUR LOOKS PLAY THE SAME. LEFT / RIGHT TO CHANGE"
-                                                 : g->opt_sel == OPT_HOWTO ? "TAP, HOLD, DOUBLE AND SCRATCH NOTES"
+    const char *help = g->opt_sel >= OPT_MUSIC && g->opt_sel <= OPT_VOICE ? "Left / Right to change. 0 turns it off."
+                     : g->opt_sel == OPT_OFFSET ? "Hits judged late? Lower it.  \xC2\xB7  Judged early? Raise it."
+                     : g->opt_sel == OPT_UPDATES ? "On: asks the website at start if a new version exists. Nothing else is sent."
+                     : g->opt_sel == OPT_NOTES ? "All four looks play the same. Left / Right to change."
+                                                 : g->opt_sel == OPT_HOWTO ? "Tap, hold, double and scratch notes."
 #ifndef __vita__
-                     : g->opt_sel == OPT_BUTTONS ? "AUTO FOLLOWS THE LAST DEVICE USED. LEFT / RIGHT TO CHANGE"
-                     : g->opt_sel == OPT_KEYBOARD ? "SEE AND CHANGE THE KEYS USED IN GAME"
+                     : g->opt_sel == OPT_BUTTONS ? "Auto follows the last device used. Left / Right to change."
+                     : g->opt_sel == OPT_KEYBOARD ? "See and change the keys used in game."
 #endif
-                                                 : "TAP ALONG A CLICK TO MEASURE YOUR OFFSET";
+                                                 : "Tap along a click to measure your offset.";
     font_draw(&g->font, r, FONT_CARD, 42.0f, 440.0f, ALIGN_LEFT, AH_MUTED, help);
 
     const float hy = SCREEN_H - 26.0f;

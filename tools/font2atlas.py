@@ -60,9 +60,9 @@ FACES = [
     ("FONT_POP_XL",      ANTON,                   None,    66, False, UPPER, 6),
     ("FONT_POP",         ANTON,                   None,    38, False, FULL, 3),
     ("FONT_CARD_NAME",   BRICO,                   [28, 800, 100], 28, False, FULL, 0),
-    ("FONT_CARD",        BRICO,                   [16, 600, 100], 16, False, FULL, 0),
-    ("FONT_CARD_BOLD",   BRICO,                   [16, 800, 100], 15, False, FULL, 0),
-    ("FONT_LABEL",       ROUND,                   None,    14, False, FULL, 0),
+    ("FONT_CARD",        BRICO,                   [16, 600, 100], 18, False, FULL, 0),
+    ("FONT_CARD_BOLD",   BRICO,                   [16, 800, 100], 17, False, FULL, 0),
+    ("FONT_LABEL",       ROUND,                   None,    16, False, FULL, 0),
     ("FONT_POP_S",       ANTON,                   None,    16, False, FULL, 0),
     ("FONT_POP_HUGE",    ANTON,                   None,   148, False, " 0123456789SABCD?", 7),
     # Direction « After Hours » (branche ui-after-hours) : Rajdhani gras, sans contour ni halo

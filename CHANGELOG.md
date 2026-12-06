@@ -4,6 +4,12 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Easier to read
+- Small text is larger everywhere.
+- In LIBRARY, installed songs are no longer greyed out: they carry an INSTALLED badge.
+- Capitals for titles, buttons and states; normal sentences for explanations.
+- The song list dims the artwork behind it more.
+
 ### Visual fixes
 - The delete confirmation matches the rest of the game and marks the delete button as destructive.
 - Resuming from pause no longer draws the countdown over the combo.
