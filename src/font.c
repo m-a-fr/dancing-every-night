@@ -379,3 +379,7 @@ float font_draw_on_ellipse(const Font *f, SDL_Renderer *r, FontFace face, float 
     }
     return a;
 }
+
+void font_draw_centered_v(const Font *f, SDL_Renderer *r, FontFace face, float x, float cy, SDL_Color c, const char *text) {
+    font_draw(f, r, face, x, cy - (float)font_cap_height(f, face) * 0.5f, ALIGN_LEFT, c, text);
+}

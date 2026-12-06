@@ -88,9 +88,10 @@ static void label(const Font *f, SDL_Renderer *r, FontFace face, float x, float 
     font_draw(f, r, face, x, cy - font_cap_height(f, face) * 0.5f, al, c, text);
 }
 
-/* Grand texte centré (FONT_AH_TITLE agrandie : capitales, chiffres, « + » et « - ») */
+/* Grand texte centré, dans une police dessinée à 96 px (nette) : sc = taille relative à l'ancien titre agrandi (1 = 46 px) */
 static void big(const Font *f, SDL_Renderer *r, float x, float cy, float sc, SDL_Color c, const char *text) {
-    font_draw_ex(f, r, FONT_AH_TITLE, x, cy - font_cap_height(f, FONT_AH_TITLE) * sc * 0.5f, ALIGN_CENTER, sc, c, UI_NONE, text);
+    sc *= 46.0f / 96.0f;
+    font_draw_ex(f, r, FONT_AH_BIG, x, cy - font_cap_height(f, FONT_AH_BIG) * sc * 0.5f, ALIGN_CENTER, sc, c, UI_NONE, text);
 }
 
 /* Échelle des frappes : EARLY (menthe) à gauche, LATE (lilas) à droite, 0 au milieu ; un trait par frappe, la dernière en ivoire */
@@ -121,7 +122,7 @@ static void draw_scale(const Calib *c, SDL_Renderer *r, const Font *font) {
 /* Le fond (ville sombre) et l'en-tête sont dessinés par l'appelant (game.c) */
 void calib_draw(const Calib *c, SDL_Renderer *r, const Font *font, const Sprites *sprites, int current_ms) {
     SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
-    label(font, r, FONT_CARD, 42.0f, 112.0f, ALIGN_LEFT, AH_MUTED, "Tap on each click.  \xC2\xB7  Listen, don't watch.");
+    label(font, r, FONT_CARD, 34.0f, 84.0f, ALIGN_LEFT, AH_MUTED, "Tap on each click.  \xC2\xB7  Listen, don't watch.");
 
     char buf[48];
     const float cx = SCREEN_W * 0.5f, cy = 238.0f;

@@ -21,7 +21,7 @@ KeysEvent keys_update(KeyConfig *k, Settings *s, const Input *in);
 void keys_draw(const KeyConfig *k, const Settings *s, SDL_Renderer *r, const Font *f, const Sprites *sp);
 /* Les six cibles avec leur touche, disposées comme à l'écran de jeu, puis scratch et pause.
    Occupe KEYS_MAP_W x KEYS_MAP_H à partir de (x, y). */
-#define KEYS_MAP_W 270.0f
+#define KEYS_MAP_W 298.0f
 #define KEYS_MAP_H 136.0f
 void keys_draw_map(const Settings *s, SDL_Renderer *r, const Font *f, const Sprites *sp, float x, float y);
 

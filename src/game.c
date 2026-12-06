@@ -31,11 +31,11 @@ static const char *OPT_LABELS[OPT_COUNT] = { "AUDIO OFFSET", "CALIBRATE", "MUSIC
 #endif
     "HOW TO PLAY" };
 #ifdef __vita__
-#define OPT_STEP 35.0f
-#define OPT_Y0  150.0f
+#define OPT_STEP 38.0f
+#define OPT_Y0  122.0f
 #else
-#define OPT_STEP 30.0f   /* deux rangées de plus */
-#define OPT_Y0  138.0f
+#define OPT_STEP 32.0f   /* deux rangées de plus */
+#define OPT_Y0  116.0f
 static const char *BUTTON_STYLE_NAMES[4] = { "AUTO", "PLAYSTATION", "XBOX", "KEYBOARD" };
 #endif
 static const char *NOTE_STYLE_NAMES[4] = { "CLASSIC", "ORB", "ORB + SYMBOL", "GLASS" };
@@ -715,8 +715,7 @@ static void draw_menu_backdrop(const Game *g, SDL_Renderer *r) {
 
 /* En-tête : nom du jeu en petit, titre de l'écran en grand ; filet sous l'en-tête et au-dessus de l'aide */
 static void draw_header(const Game *g, SDL_Renderer *r, const char *text) {
-    font_draw(&g->font, r, FONT_CARD_BOLD, 40.0f, 34.0f, ALIGN_LEFT, AH_MUTED, "DANCING EVERY NIGHT");
-    font_draw(&g->font, r, FONT_AH_TITLE, 40.0f, 58.0f, ALIGN_LEFT, AH_IVORY, text);
+    font_draw(&g->font, r, FONT_AH_TITLE, 32.0f, 20.0f, ALIGN_LEFT, AH_IVORY, text);   /* même place que SONGS, LIBRARY, RESULTS */
     ah_fill(r, 32.0f, 488.0f, 896.0f, 1.0f, ui_alpha(AH_IVORY, 46));
 }
 
@@ -776,8 +775,9 @@ static void draw_loading(const Game *g, SDL_Renderer *r) {
 
 /* Choix (pause, menu principal, options) : une rangée de nuit par choix, la sélection en menthe (elle glisse d'une rangée à
    l'autre, `cursor` fractionnaire), chevron à droite. Rangées de 48 px tous les `step` px, la première centrée en y0. */
+/* open_mask : bit i = la rangée i ouvre un autre écran (chevron) ; les autres agissent sur place */
 static void draw_cascade(const Game *g, SDL_Renderer *r, const char *const *labels, int n, float cursor, float y0, float step,
-                         float width) {
+                         float width, unsigned open_mask) {
     const float rh = step - 6.0f > 48.0f ? 48.0f : step - 6.0f;   /* hauteur d'une rangée */
     const float x = 40.0f;
     for (int i = 0; i < n; i++)
@@ -786,10 +786,11 @@ static void draw_cascade(const Game *g, SDL_Renderer *r, const char *const *labe
     for (int i = 0; i < n; i++) {
         const float k = 1.0f - fabsf((float)i - cursor), cy = y0 + (float)i * step;
         const SDL_Color tc = k > 0.5f ? AH_NIGHT : AH_IVORY, cc = k > 0.5f ? AH_NIGHT : AH_MUTED;
-        font_draw_ex(&g->font, r, FONT_BODY_BOLD, x + 16.0f, cy - (float)font_cap_height(&g->font, FONT_BODY_BOLD) * 0.76f * 0.5f,
-                     ALIGN_LEFT, 0.76f, tc, UI_NONE, labels[i]);
-        font_draw(&g->font, r, FONT_BODY_BOLD, x + width - 20.0f, cy - (float)font_cap_height(&g->font, FONT_BODY_BOLD) * 0.5f,
-                  ALIGN_RIGHT, cc, ">");
+        font_draw_centered_v(&g->font, r, FONT_AH_MENU, x + 16.0f, cy, tc, labels[i]);
+        if (open_mask & (1u << i)) {
+            const float ax = x + width - 22.0f;
+            ui_poly(r, (const SDL_FPoint[]){{ax - 4.0f, cy - 6.0f}, {ax + 4.0f, cy}, {ax - 4.0f, cy + 6.0f}, {ax - 1.0f, cy}}, 4, cc);
+        }
     }
 }
 
@@ -807,9 +808,9 @@ static void draw_pause(const Game *g, SDL_Renderer *r) {
     if (c->difficulty[0]) snprintf(line, sizeof line, "%s  \xC2\xB7  %s", c->title, c->difficulty);
     else                  snprintf(line, sizeof line, "%s", c->title);
     ui_fit_text(&g->font, FONT_CARD, line, 520, fit, sizeof fit);
-    font_draw(&g->font, r, FONT_CARD, 42.0f, 114.0f, ALIGN_LEFT, AH_MUTED, fit);
+    font_draw(&g->font, r, FONT_CARD, 34.0f, 78.0f, ALIGN_LEFT, AH_MUTED, fit);
 
-    draw_cascade(g, r, PAUSE_LABELS, PAUSE_OPTIONS, g->pause_cursor, 212.0f, 64.0f, 300.0f);
+    draw_cascade(g, r, PAUSE_LABELS, PAUSE_OPTIONS, g->pause_cursor, 212.0f, 64.0f, 300.0f, 0);
 
     if (g->keyboard) keys_draw_map(&g->settings, r, &g->font, &g->sprites, 372.0f, 182.0f);
 
@@ -907,7 +908,7 @@ static void draw_hold(const Game *g, SDL_Renderer *r) {
 static void draw_main(const Game *g, SDL_Renderer *r) {
     draw_menu_backdrop(g, r);
     draw_header(g, r, "MAIN MENU");
-    draw_cascade(g, r, MAIN_LABELS, MAIN_COUNT, g->main_cursor, 200.0f, 64.0f, 300.0f);
+    draw_cascade(g, r, MAIN_LABELS, MAIN_COUNT, g->main_cursor, 200.0f, 64.0f, 300.0f, (1u << MAIN_BEATMAPS) | (1u << MAIN_LIBRARY) | (1u << MAIN_OPTIONS));
     draw_update_banner(g, r);
     draw_import_banner(g, r);
     const float hy = SCREEN_H - 26.0f;
@@ -927,20 +928,24 @@ static void draw_options(const Game *g, SDL_Renderer *r) {
     draw_menu_backdrop(g, r);
     draw_header(g, r, "OPTIONS");
     const float y0 = OPT_Y0, step = OPT_STEP;   /* toutes les rangées au-dessus de l'aide */
-    draw_cascade(g, r, OPT_LABELS, OPT_COUNT, g->opt_cursor, y0, step, 520.0f);
+    unsigned opens = (1u << OPT_CALIBRATE) | (1u << OPT_HOWTO);
+#ifndef __vita__
+    opens |= 1u << OPT_KEYBOARD;
+#endif
+    draw_cascade(g, r, OPT_LABELS, OPT_COUNT, g->opt_cursor, y0, step, 520.0f, opens);
 
     /* valeurs, à droite de leur rangée (en encre sur la rangée menthe, en ivoire sinon) */
     {
-        const float vx = 40.0f + 520.0f - 20.0f;
+        const float vx = 40.0f + 520.0f - 20.0f;   /* bord droit des valeurs : plus de chevron sur ces rangées */
         char val[40];
         snprintf(val, sizeof val, g->opt_sel == OPT_OFFSET ? "<  %+d MS  >" : "%+d MS", g->settings.audio_offset_ms);
-        font_draw(&g->font, r, FONT_AH_ROW, vx - 30.0f, y0 - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f, ALIGN_RIGHT,
+        font_draw(&g->font, r, FONT_AH_ROW, vx, y0 - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f, ALIGN_RIGHT,
                   g->opt_sel == OPT_OFFSET ? AH_NIGHT : AH_IVORY, val);
-        font_draw(&g->font, r, FONT_AH_ROW, vx - 30.0f, y0 + (float)OPT_UPDATES * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
+        font_draw(&g->font, r, FONT_AH_ROW, vx, y0 + (float)OPT_UPDATES * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
                   ALIGN_RIGHT, g->opt_sel == OPT_UPDATES ? AH_NIGHT : g->settings.update_check ? AH_MINT : AH_MUTED,
                   g->settings.update_check ? "ON" : "OFF");
     }
-    font_draw(&g->font, r, FONT_AH_ROW, 40.0f + 520.0f - 50.0f, y0 + (float)OPT_NOTES * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
+    font_draw(&g->font, r, FONT_AH_ROW, 40.0f + 520.0f - 20.0f, y0 + (float)OPT_NOTES * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
               ALIGN_RIGHT, g->opt_sel == OPT_NOTES ? AH_NIGHT : AH_MINT, NOTE_STYLE_NAMES[g->settings.note_style]);
     for (int i = OPT_MUSIC; i <= OPT_VOICE; i++) {
         const int vol = i == OPT_MUSIC ? g->settings.music_vol : i == OPT_EFFECTS ? g->settings.sfx_vol : g->settings.voice_vol;
@@ -948,17 +953,19 @@ static void draw_options(const Game *g, SDL_Renderer *r) {
         if (g->opt_sel == i) snprintf(val, sizeof val, "<  %d  >", vol);
         else if (vol == 0) snprintf(val, sizeof val, "OFF");
         else snprintf(val, sizeof val, "%d", vol);
-        font_draw(&g->font, r, FONT_AH_ROW, 40.0f + 520.0f - 50.0f, y0 + (float)i * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
+        font_draw(&g->font, r, FONT_AH_ROW, 40.0f + 520.0f - 20.0f, y0 + (float)i * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
                   ALIGN_RIGHT, g->opt_sel == i ? AH_NIGHT : vol ? AH_IVORY : AH_MUTED, val);
     }
 #ifndef __vita__
-    font_draw(&g->font, r, FONT_AH_ROW, 40.0f + 520.0f - 50.0f, y0 + (float)OPT_BUTTONS * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
+    font_draw(&g->font, r, FONT_AH_ROW, 40.0f + 520.0f - 20.0f, y0 + (float)OPT_BUTTONS * step - (float)font_cap_height(&g->font, FONT_AH_ROW) * 0.5f,
               ALIGN_RIGHT, g->opt_sel == OPT_BUTTONS ? AH_NIGHT : AH_MINT, BUTTON_STYLE_NAMES[g->settings.button_style]);
 #endif
-    {   /* aperçu : les six notes dans le style choisi */
+    {   /* aperçu : les six notes dans le style choisi, dans un cadre légendé */
         static const Button LANES6[6] = { BTN_UP, BTN_LEFT, BTN_DOWN, BTN_TRIANGLE, BTN_CIRCLE, BTN_CROSS };
+        ui_panel(r, (SDL_FRect){ 592.0f, 112.0f, 280.0f, 232.0f }, 4.0f, ui_alpha(AH_PANEL, 200), UI_NONE, 0.0f);
+        font_draw(&g->font, r, FONT_CARD_BOLD, 610.0f, 128.0f, ALIGN_LEFT, AH_MUTED, "NOTE PREVIEW");
         for (int k = 0; k < 6; k++)
-            rhythm_draw_note_sample(r, &g->sprites, LANES6[k], 630.0f + 76.0f * (float)(k % 3), 220.0f + 74.0f * (float)(k / 3), 0.8f);
+            rhythm_draw_note_sample(r, &g->sprites, LANES6[k], 642.0f + 76.0f * (float)(k % 3), 210.0f + 78.0f * (float)(k / 3), 0.8f);
     }
     const char *help = g->opt_sel >= OPT_MUSIC && g->opt_sel <= OPT_VOICE ? "Left / Right to change. 0 turns it off."
                      : g->opt_sel == OPT_OFFSET ? "Hits judged late? Lower it.  \xC2\xB7  Judged early? Raise it."

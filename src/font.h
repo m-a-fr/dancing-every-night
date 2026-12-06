@@ -33,6 +33,8 @@ typedef enum {
     FONT_AH_RANK,      /* 300, « SABCD » : rang des résultats */
     FONT_AH_LOGO1,     /* 78, « DANCING » : titre de l'accueil */
     FONT_AH_LOGO2,     /* 52, « EVERY NIGHT » : titre de l'accueil */
+    FONT_AH_BIG,       /* 96, chiffres et quelques capitales : grand texte de la calibration */
+    FONT_AH_MENU,      /* 27 : rangées des menus */
     FONT_FACE_COUNT
 } FontFace;
 
@@ -64,6 +66,8 @@ int  font_cap_height(const Font *f, FontFace face);
    false si rien n'est visible */
 bool font_ink_box(const Font *f, FontFace face, const char *text, SDL_FRect *box);
 /* Centre le dessin des lettres (et non la hauteur des majuscules) sur (cx, cy) : pour un caractère dans une pastille */
+/* Texte à gauche en x, capitales centrées sur cy */
+void font_draw_centered_v(const Font *f, SDL_Renderer *r, FontFace face, float x, float cy, SDL_Color c, const char *text);
 void font_draw_centered(const Font *f, SDL_Renderer *r, FontFace face, float cx, float cy, float scale, SDL_Color color,
                         const char *text);
 /* y = haut des majuscules ; x selon align (bord gauche, centre ou bord droit) */

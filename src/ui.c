@@ -392,3 +392,14 @@ void ui_tags(SDL_Renderer *r, const Font *f, float x, float y, const char *const
         x += w;
     }
 }
+
+void ui_fade_down(SDL_Renderer *r, SDL_FRect rc, SDL_Color c) {
+    const SDL_Color top = ui_alpha(c, 0);
+    const SDL_Vertex v[4] = {
+        { {rc.x, rc.y}, top, {0, 0} }, { {rc.x + rc.w, rc.y}, top, {0, 0} },
+        { {rc.x + rc.w, rc.y + rc.h}, c, {0, 0} }, { {rc.x, rc.y + rc.h}, c, {0, 0} },
+    };
+    static const int idx[6] = { 0, 1, 2, 0, 2, 3 };
+    SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_BLEND);
+    SDL_RenderGeometry(r, NULL, v, 4, idx, 6);
+}

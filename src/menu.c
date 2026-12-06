@@ -1248,6 +1248,7 @@ static void draw_ah(const Menu *m, SDL_Renderer *r, const Font *font) {
         ah_row(m, r, font, idx, AH_LIST_Y + ((float)idx - scroll) * AH_ROW_H, idx == sel);
     }
     SDL_RenderSetClipRect(r, NULL);
+    ui_fade_down(r, (SDL_FRect){AH_LIST_X, AH_LIST_Y + AH_VIS * AH_ROW_H - 24.0f, AH_LIST_W, 42.0f}, ui_alpha(AH_NIGHT, 225));
 
     /* ascenseur */
     const float th_h = AH_VIS * AH_ROW_H;

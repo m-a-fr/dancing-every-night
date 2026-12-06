@@ -59,8 +59,8 @@ void keys_draw_map(const Settings *s, SDL_Renderer *r, const Font *f, const Spri
     const float by = y + KEYS_MAP_H - 14.0f;
     font_draw(f, r, FONT_CARD, x, by - (float)font_cap_height(f, FONT_CARD) * 0.5f, ALIGN_LEFT, AH_MUTED, "SCRATCH");
     cap(r, f, x + 130.0f, by, 60.0f, s->keys[KEY_SCRATCH]);
-    font_draw(f, r, FONT_CARD, x + 168.0f, by - (float)font_cap_height(f, FONT_CARD) * 0.5f, ALIGN_LEFT, AH_MUTED, "PAUSE");
-    cap(r, f, x + 258.0f, by, 40.0f, SDL_SCANCODE_ESCAPE);
+    font_draw(f, r, FONT_CARD, x + 178.0f, by - (float)font_cap_height(f, FONT_CARD) * 0.5f, ALIGN_LEFT, AH_MUTED, "PAUSE");
+    cap(r, f, x + 278.0f, by, 40.0f, SDL_SCANCODE_ESCAPE);
 }
 
 void keys_draw(const KeyConfig *k, const Settings *s, SDL_Renderer *r, const Font *f, const Sprites *sp) {

@@ -33,7 +33,7 @@ void howto_draw(int page, SDL_Renderer *r, const Font *font, const Sprites *spri
     char num[16];
     if (page < HOWTO_CALIB) {
         snprintf(num, sizeof num, "%d / %d", page + 1, HOWTO_CALIB);
-        font_draw(font, r, FONT_CARD, SCREEN_W - 40.0f, 70.0f, ALIGN_RIGHT, AH_MUTED, num);
+        font_draw(font, r, FONT_CARD, SCREEN_W - 32.0f, 36.0f, ALIGN_RIGHT, AH_MUTED, num);
         ui_panel(r, (SDL_FRect){ILLU_X - 16.0f, 130.0f, ILLU_W + 16.0f, 330.0f}, 4.0f, ui_alpha(AH_PANEL, 224), UI_NONE, 0.0f);
     }
     if (page == 0) {

@@ -927,9 +927,10 @@ static void draw_results(const RhythmState *rh, SDL_Renderer *r, const Font *fon
         for (int i = 0; i < 4; i++) {
             const float y = 290.0f + (float)i * 44.0f;
             res_rect(r, 40.0f, y + 38.0f, 440.0f, 1.0f, ui_alpha(AH_IVORY, (Uint8)(46.0f * rank_in)));
-            font_draw_ex(font, r, FONT_CARD_NAME, 42.0f, y + 12.0f, ALIGN_LEFT, 0.72f, ui_alpha(rows[i].color, ra), UI_NONE, rows[i].label);
+            const float mid = y + 20.0f;   /* les capitales du libellé et du chiffre sont centrées sur la même ligne */
+            font_draw(font, r, FONT_AH_ROW, 42.0f, mid - (float)font_cap_height(font, FONT_AH_ROW) * 0.5f, ALIGN_LEFT, ui_alpha(rows[i].color, ra), rows[i].label);
             snprintf(num, sizeof num, "%d", (int)(rows[i].value * count + 0.5f));
-            font_draw_ex(font, r, FONT_AH_HUD, 480.0f, y + 6.0f, ALIGN_RIGHT, 0.78f,
+            font_draw_ex(font, r, FONT_AH_HUD, 480.0f, mid - (float)font_cap_height(font, FONT_AH_HUD) * 0.78f * 0.5f, ALIGN_RIGHT, 0.78f,
                          ui_alpha(rows[i].color.r == AH_ERR.r ? AH_ERR : AH_IVORY, ra), UI_NONE, num);
         }
     }

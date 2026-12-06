@@ -75,6 +75,8 @@ FACES = [
     ("FONT_AH_RANK",     "Rajdhani-Bold.ttf",     None,   300, False, "SABCD", 0),
     ("FONT_AH_LOGO1",    "Rajdhani-Bold.ttf",     None,    78, False, " DANCING", 0),
     ("FONT_AH_LOGO2",    "Rajdhani-Bold.ttf",     None,    52, False, " EVRYNIGHT", 0),
+    ("FONT_AH_BIG",      "Rajdhani-Bold.ttf",     None,    96, False, " 0123456789+-/MSREADYNOTUGHP", 0),   # calibration
+    ("FONT_AH_MENU",     "Rajdhani-Bold.ttf",     None,    27, False, FULL, 0),   # rangées des menus (nette, sans agrandissement)
 ]
 HOLLOW = {"FONT_POP"}   # faces avec la couche creuse (rangée à la place du halo)
 ATLAS_W = 2048

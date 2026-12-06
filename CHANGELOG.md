@@ -4,6 +4,12 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Tidier screens
+- Every screen title sits at the same place; the small game name above them is gone.
+- OPTIONS has more room, arrows only on rows that open another screen, and a framed note preview.
+- Menu labels and result rows are aligned on the same line; the calibration numbers are sharp.
+- The half row at the bottom of song lists fades out.
+
 ### Easier to read
 - Small text is larger everywhere.
 - In LIBRARY, installed songs are no longer greyed out: they carry an INSTALLED badge.

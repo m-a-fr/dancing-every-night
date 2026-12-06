@@ -60,6 +60,8 @@ bool ui_poly_append(SDL_Vertex *v, int *nv, int vmax, int *idx, int *ni, int ima
                     SDL_Color c);
 /* Dessine le polygone p[0..n-1] (n <= 48) lissé, en un seul appel */
 void ui_poly(SDL_Renderer *r, const SDL_FPoint *p, int n, SDL_Color c);
+/* Rectangle qui passe de transparent (haut) à `c` (bas) : estompe la ligne qui dépasse en bas d'une liste */
+void ui_fade_down(SDL_Renderer *r, SDL_FRect rc, SDL_Color c);
 /* Voile d'encre radial de l'écran de jeu (maquette validée) : léger au centre (25 %), plus dense vers les bords
    (62 % aux trois quarts du rayon, puis constant). Remplace l'assombrissement uniforme ; les couleurs de la vidéo
    ou de l'image restent d'origine (pas de bichromie en jeu, décision du 2026-10-15). */

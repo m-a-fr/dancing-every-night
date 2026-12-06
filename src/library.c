@@ -928,6 +928,7 @@ void library_draw(const Library *l, SDL_Renderer *r, const Font *f, const Sprite
             draw_row(l, r, f, &l->songs[l->order[i]], LIST_TOP + ((float)i - l->scroll) * ROW_H, i == l->sel);
         }
         SDL_RenderSetClipRect(r, NULL);
+        ui_fade_down(r, (SDL_FRect){LIST_X, LIST_TOP + ROWS * ROW_H - 24.0f, LIST_W, 42.0f}, ui_alpha(AH_NIGHT, 225));
 
         if (l->shown > ROWS) {   /* barre de défilement */
             const float tx = LIST_X + LIST_W + 12.0f, th = ROWS * ROW_H;
