@@ -6810,6 +6810,52 @@
       "source_sha256": "ed640b1b42819e2eeccf08035da70b11302ac440453418d7294e75222af6df48"
     },
     {
+      "id": "community-387",
+      "version": 1,
+      "title": "Kaibutsu",
+      "artist": "YOASOBI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=dy90tA3TT1c",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 210,
+          "bpm": 170.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 302,
+          "bpm": 170.0
+        },
+        {
+          "name": "HARD",
+          "notes": 470,
+          "bpm": 170.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 541,
+          "bpm": 170.0
+        }
+      ],
+      "duration_s": 208.2,
+      "size_bytes": 4727623,
+      "has_video": false,
+      "zip": "songs/community-387-v1.zip",
+      "zip_bytes": 4692976,
+      "sha256": "40c69b9ad1ba98c9f9b2e063f2e0fa7aa28bf55e2cf04af247c7d49357433a23",
+      "thumb": "thumbs/community-387-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 387,
+      "local_id": "yoasobi_kaibutsu",
+      "previous_objects": [],
+      "source_sha256": "9416d4b4a063198ebf69dd3780542d99224edbbaf605d8e5f7fcec9f6a221477"
+    },
+    {
       "id": "community-275",
       "version": 1,
       "title": "Kaijuu (TV Size)",
