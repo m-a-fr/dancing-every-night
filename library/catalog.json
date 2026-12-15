@@ -7500,6 +7500,52 @@
       "source_sha256": "e4172964548e116c6fa706bc8cf626d7b7240e10311da84b36434c28ea62ff62"
     },
     {
+      "id": "community-408",
+      "version": 1,
+      "title": "Kataomoi",
+      "artist": "Aimer",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=kxs9Su_mbpU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 224,
+          "bpm": 194.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 311,
+          "bpm": 194.0
+        },
+        {
+          "name": "HARD",
+          "notes": 444,
+          "bpm": 194.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 526,
+          "bpm": 194.0
+        }
+      ],
+      "duration_s": 221.1,
+      "size_bytes": 4589607,
+      "has_video": false,
+      "zip": "songs/community-408-v1.zip",
+      "zip_bytes": 4545641,
+      "sha256": "6ff76a5e425337188b4625c5939dfc2512216756e21efe4e47213b577da3b0a4",
+      "thumb": "thumbs/community-408-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 408,
+      "local_id": "aimer_kataomoi",
+      "previous_objects": [],
+      "source_sha256": "2fed4ad7863da3db1fcc6612b29860a501352b2d63dcf1466d0ddde31ba8db55"
+    },
+    {
       "id": "community-363",
       "version": 1,
       "title": "Kawaii Dake ja Dame desu ka?",
