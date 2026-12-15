@@ -15366,6 +15366,52 @@
       "source_sha256": "41c1f8a2b01934732da3ae78777af71f118b019bac797ce5282c026f506a0f4e"
     },
     {
+      "id": "community-395",
+      "version": 1,
+      "title": "Yoiyoi Kokon",
+      "artist": "Reol",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=8IK6eLTNV1k",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 252,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 374,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 555,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 635,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 271.1,
+      "size_bytes": 6977199,
+      "has_video": false,
+      "zip": "songs/community-395-v1.zip",
+      "zip_bytes": 6942217,
+      "sha256": "de18fe15033ed938066d4866d3d0cecfdffc1c9fd4222ce6ab3156be595ea570",
+      "thumb": "thumbs/community-395-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 395,
+      "local_id": "reol_yoiyoi_kokon",
+      "previous_objects": [],
+      "source_sha256": "5a8fa29f025f7b7a28cde0133bc8a2990132dc4e11f3ecf6859292c7f6a02f2e"
+    },
+    {
       "id": "community-40",
       "version": 1,
       "title": "Yoru ni Kakeru",
