@@ -6258,6 +6258,52 @@
       "source_sha256": "23dfce111664540d533410821f99f02496cdbf80940ba9383d31d0e123bea54c"
     },
     {
+      "id": "community-412",
+      "version": 1,
+      "title": "Hikari",
+      "artist": "Utada Hikaru",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=AlMdDpUWFFI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 254,
+          "bpm": 176.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 353,
+          "bpm": 176.0
+        },
+        {
+          "name": "HARD",
+          "notes": 495,
+          "bpm": 176.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 617,
+          "bpm": 176.0
+        }
+      ],
+      "duration_s": 262.3,
+      "size_bytes": 5623071,
+      "has_video": false,
+      "zip": "songs/community-412-v1.zip",
+      "zip_bytes": 5589598,
+      "sha256": "16aa307d1a869a7c3bfffb312fc4eb6d29bbec2c3c609e74a4343566d2423572",
+      "thumb": "thumbs/community-412-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 412,
+      "local_id": "utada_hikaru_hikari",
+      "previous_objects": [],
+      "source_sha256": "456c526282acb2c5755241b42c9a606cad1982d0a2a8ff498611ed2cfbc5bce6"
+    },
+    {
       "id": "community-68",
       "version": 1,
       "title": "Hikaru Nara (TV Size)",
