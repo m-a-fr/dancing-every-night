@@ -3958,6 +3958,52 @@
       "source_sha256": "3af5aeb6325360a38fab650f8a9d0201e9c4056dcdba1af7224698aa8d63f35c"
     },
     {
+      "id": "community-399",
+      "version": 1,
+      "title": "Dragon Night",
+      "artist": "SEKAI NO OWARI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=gsVGf1T2Hfs",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 237,
+          "bpm": 124.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 361,
+          "bpm": 124.0
+        },
+        {
+          "name": "HARD",
+          "notes": 518,
+          "bpm": 124.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 594,
+          "bpm": 124.0
+        }
+      ],
+      "duration_s": 295.5,
+      "size_bytes": 5819852,
+      "has_video": false,
+      "zip": "songs/community-399-v1.zip",
+      "zip_bytes": 5749131,
+      "sha256": "60d8b5189941050a75553f78e453a27091ba501f4f96d5408c1cc49a683304b2",
+      "thumb": "thumbs/community-399-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 399,
+      "local_id": "sekai_no_owari_dragon_night",
+      "previous_objects": [],
+      "source_sha256": "cd946c310d82deb1f48ec9893db80b12b911ab22aa95b408ffe1ce011774c102"
+    },
+    {
       "id": "community-207",
       "version": 1,
       "title": "Dramaturgy",
