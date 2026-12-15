@@ -12652,6 +12652,52 @@
       "source_sha256": "48bcfc8fbd2a18d07771f0d549137d99ada37fd26ec608d78137ba5d0e9c4b68"
     },
     {
+      "id": "community-390",
+      "version": 1,
+      "title": "Spice",
+      "artist": "Perfume",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=biMO46z_VSY",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 207,
+          "bpm": 110.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 335,
+          "bpm": 110.0
+        },
+        {
+          "name": "HARD",
+          "notes": 492,
+          "bpm": 110.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 570,
+          "bpm": 110.0
+        }
+      ],
+      "duration_s": 231.5,
+      "size_bytes": 5616746,
+      "has_video": false,
+      "zip": "songs/community-390-v1.zip",
+      "zip_bytes": 5588035,
+      "sha256": "dfbd1f16d0bc18220af2ccbe1efbcfc90f385ef13451e9955030e9039fe398fe",
+      "thumb": "thumbs/community-390-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 390,
+      "local_id": "perfume_spice",
+      "previous_objects": [],
+      "source_sha256": "7843bbfdc7bc0f4481246e1418db4d6174f56527a8563a062b2a9f8912b81cc1"
+    },
+    {
       "id": "community-184",
       "version": 1,
       "title": "Spider Dance",
