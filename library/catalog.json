@@ -14308,6 +14308,52 @@
       "source_sha256": "778f4baf4dc7252a6cd6a7a8b80c164608b1c97fc2d34373d1302ea5903880df"
     },
     {
+      "id": "community-394",
+      "version": 1,
+      "title": "Uma to Shika",
+      "artist": "Kenshi Yonezu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=ptnYBctoexk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 276,
+          "bpm": 182.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 381,
+          "bpm": 182.0
+        },
+        {
+          "name": "HARD",
+          "notes": 531,
+          "bpm": 182.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 645,
+          "bpm": 182.0
+        }
+      ],
+      "duration_s": 284.3,
+      "size_bytes": 6142515,
+      "has_video": false,
+      "zip": "songs/community-394-v1.zip",
+      "zip_bytes": 6107829,
+      "sha256": "da65ff90bc2a35c9f4ce2ac9a0a9be5a1c23427120743386900186ab36bdaef7",
+      "thumb": "thumbs/community-394-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 394,
+      "local_id": "kenshi_yonezu_uma_to_shika",
+      "previous_objects": [],
+      "source_sha256": "d2b7dfc28f5ce556f780df2c93a8ce0e8c55402bdc6e01718ab20eb675797d10"
+    },
+    {
       "id": "community-12",
       "version": 1,
       "title": "Umi's Secret (Chiptune Mix)",
