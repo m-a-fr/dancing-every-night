@@ -9432,6 +9432,52 @@
       "source_sha256": "85bb04b0e80efe1d73daabb734d77d4bdfe1d9ad385501599e957b22897a89cb"
     },
     {
+      "id": "community-401",
+      "version": 1,
+      "title": "Midnight Pretenders",
+      "artist": "Tomoko Aran",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=7pPb5fmumNo",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 337,
+          "bpm": 162.51
+        },
+        {
+          "name": "NORMAL",
+          "notes": 484,
+          "bpm": 162.51
+        },
+        {
+          "name": "HARD",
+          "notes": 720,
+          "bpm": 162.51
+        },
+        {
+          "name": "EXPERT",
+          "notes": 832,
+          "bpm": 162.51
+        }
+      ],
+      "duration_s": 345.3,
+      "size_bytes": 7977773,
+      "has_video": false,
+      "zip": "songs/community-401-v1.zip",
+      "zip_bytes": 7935250,
+      "sha256": "359191fcf8fdb4e38e252a0c8929e925721f9cbbe8e861ec99973d4029fbbfdb",
+      "thumb": "thumbs/community-401-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 401,
+      "local_id": "tomoko_aran_midnight_pretenders",
+      "previous_objects": [],
+      "source_sha256": "7d4613d3bcf2027a13dded55ca6d464e27c2e1a53e61dfe8f89b79062b8ce7ea"
+    },
+    {
       "id": "community-118",
       "version": 1,
       "title": "Mixed Nuts (TV Size)",
