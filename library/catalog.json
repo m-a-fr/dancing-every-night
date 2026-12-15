@@ -4648,6 +4648,52 @@
       "source_sha256": "e4e418b44a8d5848720d7b0a5105513d7c736c1bb34523ec11ba94dacee05a67"
     },
     {
+      "id": "community-392",
+      "version": 1,
+      "title": "Furisodation",
+      "artist": "Kyary Pamyu Pamyu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=9Y6H-YjsE9Q",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 178,
+          "bpm": 100.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 298,
+          "bpm": 100.0
+        },
+        {
+          "name": "HARD",
+          "notes": 434,
+          "bpm": 100.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 583,
+          "bpm": 100.0
+        }
+      ],
+      "duration_s": 254.0,
+      "size_bytes": 5590246,
+      "has_video": false,
+      "zip": "songs/community-392-v1.zip",
+      "zip_bytes": 5558340,
+      "sha256": "c4d468a2b28765256569c1d0e1ba9eb55b72963152e9142a5cc3c908026a265c",
+      "thumb": "thumbs/community-392-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 392,
+      "local_id": "kyary_furisodation",
+      "previous_objects": [],
+      "source_sha256": "f3176e42ba6dc010856dfcd62a8d906ccd6d9a51ef4a9cb0b068102351a2e84f"
+    },
+    {
       "id": "community-177",
       "version": 1,
       "title": "Garakuta Doll Play",
