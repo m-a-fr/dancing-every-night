@@ -12376,6 +12376,52 @@
       "source_sha256": "fc62b71b2f237df74e988d29beb461086df3e8407e5e419e9d78f7c674ed0e0c"
     },
     {
+      "id": "community-407",
+      "version": 1,
+      "title": "SAKURA",
+      "artist": "Ikimonogakari",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=61z-cqg28R8",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 336,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 489,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 726,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 846,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 359.1,
+      "size_bytes": 7641170,
+      "has_video": false,
+      "zip": "songs/community-407-v1.zip",
+      "zip_bytes": 7585357,
+      "sha256": "50590f0dd158a71a3b7eef06c2a2cf0e7445c8c43f3543daa5a17b782c931b56",
+      "thumb": "thumbs/community-407-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 407,
+      "local_id": "ikimonogakari_sakura",
+      "previous_objects": [],
+      "source_sha256": "a317943c5f4697a186c5abf5c012874f6aa20d5d0053e7a7e5e128525ec8a546"
+    },
+    {
       "id": "community-208",
       "version": 1,
       "title": "Sayonara Planet Wars (Full Version)",
