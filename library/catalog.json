@@ -13848,6 +13848,52 @@
       "source_sha256": "8fa0be2ce359f3e8089ef27b016888327aff27907f959ba8aad562ee90ad52ce"
     },
     {
+      "id": "community-416",
+      "version": 1,
+      "title": "SUN",
+      "artist": "Gen Hoshino",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=7gcCRAl58u4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 226,
+          "bpm": 108.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 387,
+          "bpm": 108.0
+        },
+        {
+          "name": "HARD",
+          "notes": 579,
+          "bpm": 108.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 685,
+          "bpm": 108.0
+        }
+      ],
+      "duration_s": 282.3,
+      "size_bytes": 5893281,
+      "has_video": false,
+      "zip": "songs/community-416-v1.zip",
+      "zip_bytes": 5856325,
+      "sha256": "c61f4ac4fcc733dc94c7bd599213851798d916154a7b0472c6779d00732906fc",
+      "thumb": "thumbs/community-416-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 416,
+      "local_id": "hoshino_gen_sun",
+      "previous_objects": [],
+      "source_sha256": "b357ea964df197f846640e2f84aaa32286a444ca3c52e17e7edea31477f75cf9"
+    },
+    {
       "id": "community-13",
       "version": 1,
       "title": "Sweeteners",
