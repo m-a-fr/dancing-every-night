@@ -9386,6 +9386,52 @@
       "source_sha256": "de1817696983f903489f5ecc306b276028483f33b41b17f342364193765a2051"
     },
     {
+      "id": "community-405",
+      "version": 1,
+      "title": "Merry-Go-Round of Life",
+      "artist": "Joe Hisaishi",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=f7SS57LFPco",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 243,
+          "bpm": 142.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 398,
+          "bpm": 142.0
+        },
+        {
+          "name": "HARD",
+          "notes": 578,
+          "bpm": 142.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 679,
+          "bpm": 142.0
+        }
+      ],
+      "duration_s": 311.2,
+      "size_bytes": 7176037,
+      "has_video": false,
+      "zip": "songs/community-405-v1.zip",
+      "zip_bytes": 7109478,
+      "sha256": "a4d000858825930b1578d77855945b76c62ad2176ff3012f47cea89803ab3359",
+      "thumb": "thumbs/community-405-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 405,
+      "local_id": "hisaishi_merry_go_round_of_life",
+      "previous_objects": [],
+      "source_sha256": "a29e00fd958581d76994cb975a19161348f0a27a13d671aa7083d316dd336663"
+    },
+    {
       "id": "community-77",
       "version": 1,
       "title": "Mesmerizer",
