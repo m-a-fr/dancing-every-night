@@ -15274,6 +15274,52 @@
       "source_sha256": "7ee10a842a86593b2e11a0dbcf957fa1792b7b399e781a7e815c83b42767b1da"
     },
     {
+      "id": "community-393",
+      "version": 1,
+      "title": "Yasashii Suisei",
+      "artist": "YOASOBI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=VyvhvlYvRnc",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 238,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 310,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 444,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 556,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 219.2,
+      "size_bytes": 4862983,
+      "has_video": false,
+      "zip": "songs/community-393-v1.zip",
+      "zip_bytes": 4834143,
+      "sha256": "822e17a7abc81b49a580f185c57cc3af646a839b86857394dc484221f58959a3",
+      "thumb": "thumbs/community-393-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 393,
+      "local_id": "yoasobi_yasashii_suisei",
+      "previous_objects": [],
+      "source_sha256": "41c1f8a2b01934732da3ae78777af71f118b019bac797ce5282c026f506a0f4e"
+    },
+    {
       "id": "community-40",
       "version": 1,
       "title": "Yoru ni Kakeru",
