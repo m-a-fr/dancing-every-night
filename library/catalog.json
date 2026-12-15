@@ -6764,6 +6764,52 @@
       "source_sha256": "3753baa848c847e8b80c7eded4f9e87c006e4707cd726fcaf55892ce2b9212f4"
     },
     {
+      "id": "community-388",
+      "version": 1,
+      "title": "Jumper",
+      "artist": "CAPSULE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=-q9h7SjIchM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 396,
+          "bpm": 130.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 606,
+          "bpm": 130.0
+        },
+        {
+          "name": "HARD",
+          "notes": 911,
+          "bpm": 130.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 1057,
+          "bpm": 130.0
+        }
+      ],
+      "duration_s": 416.2,
+      "size_bytes": 9796561,
+      "has_video": false,
+      "zip": "songs/community-388-v1.zip",
+      "zip_bytes": 9741255,
+      "sha256": "f68e3af91438f01779c347c64e4328d249d494b58e1e28db71195fe52f7a6d2b",
+      "thumb": "thumbs/community-388-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 388,
+      "local_id": "capsule_jumper",
+      "previous_objects": [],
+      "source_sha256": "c1385391a5355f272f72409c900b09bc281c0b142f03adc278230b36b054787e"
+    },
+    {
       "id": "community-217",
       "version": 1,
       "title": "Just Awake (TV Size)",
