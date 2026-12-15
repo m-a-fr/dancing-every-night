@@ -7638,6 +7638,52 @@
       "source_sha256": "b0e8fee6f08e3ffe465262b1350ee11529746e65780173149dc0eb1d4b7449c6"
     },
     {
+      "id": "community-415",
+      "version": 1,
+      "title": "Kansaete Kuyashiiwa",
+      "artist": "ZUTOMAYO",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=4QePrv24TBU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 230,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 359,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 541,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 632,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 243.3,
+      "size_bytes": 5480442,
+      "has_video": false,
+      "zip": "songs/community-415-v1.zip",
+      "zip_bytes": 5449120,
+      "sha256": "d05e500d5d740fdeda49694034b9e0654d21138c5b46485bc42b8b3ac21a4310",
+      "thumb": "thumbs/community-415-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 415,
+      "local_id": "zutomayo_kansaete_kuyashiiwa",
+      "previous_objects": [],
+      "source_sha256": "c8cba4166f56cec6e4f68982ed2e9c19db524bfe69d1826629ce0553aed5fd2b"
+    },
+    {
       "id": "community-278",
       "version": 1,
       "title": "Karakara (TV Size)",
