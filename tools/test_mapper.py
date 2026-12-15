@@ -208,6 +208,117 @@ class ArrangerTests(unittest.TestCase):
         out=mapper.physical_pass([(0,'UP','TAP',None),(.5,'TRIANGLE','DOUBLE','UP')],'EASY',120)
         self.assertEqual(len(out),1);self.assertNotEqual(out[0][2],'DOUBLE')
 
+    def test_soft_copy_keeps_buttons_where_notes_return(self):
+        src=[('L',0),('R',1),('L',2)]
+        seq,hit=mapper.soft_copy([0,4,8],src,[0,4,6,8])
+        self.assertEqual(seq[0],src[0]);self.assertEqual(seq[1],src[1]);self.assertEqual(seq[3],src[2])
+        self.assertIn(seq[2],src);self.assertAlmostEqual(hit,0.75)
+        self.assertAlmostEqual(mapper.rhythm_overlap([0,4,8],[0,4,12]),0.5)
+
+    def test_phrase_returns_follow_harmony_and_melody(self):
+        import numpy as np
+        rng=np.random.default_rng(3);W=4;nb=96
+        verse=rng.random((16,12));chorus=rng.random((16,12))
+        chroma=np.vstack([verse,chorus,rng.random((16,12)),verse,chorus,rng.random((16,12))])
+        slot=lambda b:{'P':60+int(b)%7}
+        song=SimpleNamespace(meter=W,bar0=0,chroma=chroma,slot=slot)
+        r=mapper.phrase_returns(song,0,nb)
+        self.assertEqual(r.get(48),0);self.assertEqual(r.get(60),12);self.assertEqual(r.get(64),16)
+        self.assertNotIn(32,r)                                              # une phrase nouvelle ne revient pas
+        song.slot=lambda b:{'P':60+(int(b)*5 if b>=48 else int(b))%12}      # même harmonie, autre mélodie
+        self.assertNotIn(48,mapper.phrase_returns(song,0,nb))
+
+    def test_a_musical_return_replays_the_first_buttons(self):
+        a=self.arranger(0.0);a.song.returns={8:0}
+        notes=[(b,'CROSS','TAP',None) for b in (0,1,2,3)]+[(b,'CROSS','TAP',None) for b in (8,9,10,11)]
+        a.arrange(notes,0,12,False)
+        first=[n[1] for n in notes if n[0]<4];again=[n[1] for n in notes if n[0]>=8]
+        self.assertEqual(first,again);self.assertEqual(a.forms['reprise de la musique'],1)
+
+    def test_shared_notes_keep_the_easier_level_hands(self):
+        a=self.arranger(0.0);a.below={0:('R',2),2:('L',0)}
+        notes=[(b,'UP','TAP',None) for b in (0,1,2,3)]
+        a.arrange(notes,0,4,False)
+        got={n[0]:n[1] for n in notes}
+        self.assertEqual(got[0],'CROSS');self.assertEqual(got[2],'UP')
+        self.assertEqual(a.shared['gardées'],2)
+
+    def test_kit_gives_each_instrument_its_own_button(self):
+        kick=dict(inst='kick',voice=False,pitch=0,loud=1.);snare=dict(inst='snare',voice=False,pitch=0,loud=1.)
+        hat=dict(inst='hat',voice=False,pitch=0,loud=1.)
+        info=[kick,hat,snare,hat]
+        self.assertEqual(mapper.kit_seq(info),[('L',2),('R',0),('R',1),('R',0)])
+        self.assertTrue(mapper.kit_ok(info,[0,1,2,3],.5,.5))
+        self.assertFalse(mapper.kit_ok([kick,snare],[0,1],.5,.5))                     # deux notes : trop mince
+        self.assertFalse(mapper.kit_ok([kick,kick,kick],[0,1,2],.5,.5))              # un seul instrument : pas de batterie
+        self.assertFalse(mapper.kit_ok([hat,hat],[0,.25],.5,.5))                     # même bouton trop serré
+        self.assertEqual(mapper.attack_info({'K':.9,'S':.1,'H':.2,'E':3.,'V':False,'P':0})['inst'],'kick')
+        self.assertIsNone(mapper.attack_info({'K':.1,'S':.1,'H':.1})['inst'])
+
+    def test_two_voices_split_the_hands_by_sound_source(self):
+        v=lambda p:dict(inst=None,voice=True,pitch=p,loud=1.);d=lambda i:dict(inst=i,voice=False,pitch=0,loud=1.)
+        info=[d('kick'),v(60),d('snare'),v(72)]
+        seq=mapper.voices_seq(info)
+        self.assertEqual([h for h,_ in seq],['L','R','L','R']);self.assertEqual(seq[0],('L',2));self.assertEqual(seq[2],('L',1))
+        self.assertGreater(seq[1][1],seq[3][1])                                         # la voix aiguë est plus haut
+        self.assertTrue(mapper.voices_ok(info,[0,1,2,3],.5,.5));self.assertFalse(mapper.voices_ok(info[:2],[0,1],.5,.5))
+
+    def test_weight_follows_loudness_and_needs_a_contrast(self):
+        mk=lambda e:dict(inst=None,voice=False,pitch=0,loud=e)
+        self.assertEqual(mapper.weight_rows([mk(9),mk(1),mk(5),mk(9)]),[2,0,1,2])
+        self.assertIsNone(mapper.weight_rows([mk(5),mk(5.5),mk(5)]))                    # trop plat
+
+    def test_piano_keeps_the_same_button_for_the_same_note_all_song(self):
+        terc=(60,67)
+        self.assertEqual(mapper.piano_rows([55,64,72],terc),[2,1,0])
+        self.assertEqual(mapper.piano_rows([72,0,55],terc),[0,0,2])                      # sans hauteur : on garde la précédente
+        a=mapper.feel_template('clavier',3,'L',0,random.Random(1),None,4,[55,64,72],0.5,dict(terc=terc))
+        self.assertEqual(a,[('R',2),('R',1),('R',0)])
+
+    def test_canon_needs_a_repeating_melodic_figure(self):
+        self.assertEqual(mapper.canon_period([60,62,60,62,60,62]),2);self.assertEqual(mapper.canon_period([60,62,64,62,64,66]),3)
+        self.assertIsNone(mapper.canon_period([60,67,61,72,59]));self.assertIsNone(mapper.canon_period([60,62,0,62,64,66]))
+        seq=mapper.feel_template('canon',6,'L',0,random.Random(1),None,4,[60,62,60,62,60,62])
+        self.assertEqual({h for h,_ in seq[0::2]},{'L'});self.assertEqual({h for h,_ in seq[1::2]},{'R'})
+
+    def test_hemiola_plays_two_pulses_in_waltz_time(self):
+        self.assertTrue(mapper.hemiola_ok([0,1,1.5,2],3));self.assertFalse(mapper.hemiola_ok([0,1,1.5,2],4))
+        self.assertFalse(mapper.hemiola_ok([0,1,2],3))
+        self.assertEqual(mapper.hemiola_seq([0,1,1.5,2]),[('R',0),('L',2),('R',1),('L',2)])
+
+    def test_bounce_follows_shrinking_gaps(self):
+        self.assertEqual(mapper.bounce_run([0,1,1.5,1.75,1.875],.1),(0,5))
+        self.assertIsNone(mapper.bounce_run([0,1,2,3,4],.1));self.assertIsNone(mapper.bounce_run([0,1,1.5,1.75],.5))
+        seq=mapper.feel_template('rebond',5,'L',0,random.Random(1),[0,1,1.5,1.75,1.875],4,None,.5,dict(gap_b=.1))
+        self.assertEqual([p for _,p in seq],[0,2,0,1,1])                                 # l'amplitude se resserre vers le milieu
+
+    def test_scissors_move_in_opposite_directions(self):
+        seq=mapper.feel_template('ciseaux',6,'L',0,random.Random(1))
+        left=[p for h,p in seq if h=='L'];right=[p for h,p in seq if h=='R']
+        self.assertEqual(left,[2,1,0]);self.assertEqual(right,[0,1,2])
+
+    def test_drop_sweeps_from_the_top_without_crossing(self):
+        seq=mapper.feel_template('chute',6,'L',0,random.Random(1))
+        self.assertEqual([p for _,p in seq],[0,0,1,1,2,2]);self.assertEqual(mapper.level_switches(seq,[i*.5 for i in range(6)]),seq)
+
+    def test_opening_walks_the_arc_from_the_double(self):
+        self.assertEqual(mapper.opening_after([0,1,2,3],(0.0,0),.5),[1,2,3])
+        self.assertEqual(mapper.opening_after([0,.25,.5],(0.0,0),.5),[])                 # trop serré pour une seule main
+        self.assertEqual(mapper.opening_after([0,1],None,.5),[])
+        seq=mapper.feel_template('ouverture',4,'L',1,random.Random(1),[0,1,2,3],4,None,.5,dict(dbl=(0.0,0),same_b=.5))
+        self.assertEqual([p for _,p in seq[1:]],[1,2,2])
+
+    def test_step_repeats_one_rung_of_the_arc(self):
+        self.assertEqual(mapper.step_variant([0,1,2,3],.5,.5),'A');self.assertEqual(mapper.step_variant([0,.5,1.5,2.5],.5,1),'B')
+        self.assertIsNone(mapper.step_variant([0,.5,1,1.5],.5,1))
+        seq=mapper.feel_template('palier',4,'L',0,random.Random(1),[0,1,2,3],4,None,.5,dict(same_b=.5))
+        self.assertEqual([p for _,p in seq],[0,0,1,2])
+
+    def test_energy_trend_needs_a_steady_climb_or_fall(self):
+        self.assertEqual(mapper.energy_trend([-9,-7,-5,-3]),1);self.assertEqual(mapper.energy_trend([-3,-5,-7,-9]),-1)
+        self.assertEqual(mapper.energy_trend([-9,-3,-9,-3]),0);self.assertEqual(mapper.energy_trend([-9,-8,-8,-7]),0)
+        self.assertEqual(mapper.energy_trend([-9,None,-5,-3]),0)
+
     def test_physical_pass_never_leaves_two_hands_in_conflict(self):
         P=mapper.physical_pass
         # la main qui tient ne joue rien d'autre ; une double pendant la tenue devient l'appui de l'autre main

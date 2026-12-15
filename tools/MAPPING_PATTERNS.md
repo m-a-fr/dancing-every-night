@@ -4,9 +4,13 @@ What `mapper.py` can put in a difficulty, and when. [`MAPPING_GUIDE.md`](MAPPING
 
 ## How a bar is built
 
+0. **Form.** The song is read in phrases of four bars. A phrase returns when its harmony, with the song's key removed,
+   follows an earlier phrase and, where the voice sings in both, its melody returns at least half the time.
 1. **Rhythm.** The audio decides which attacks become notes, within the limits of the difficulty.
 2. **Doubles, holds, scratches.** Placed from accents, sustained voice and section starts.
-3. **Gesture.** For each bar, the arranger picks who plays which button among the patterns below. It never adds an attack.
+3. **Gesture.** For each bar, the arranger picks who plays which button: a musical return first, then a phrase plan,
+   then one of the patterns below. It never adds an attack. Notes already played on the easier difficulty keep their hand
+   and button.
 4. **Constraints.** A button that cannot be played is moved, or the note is dropped.
 5. **Extra doubles and scratches.** Accented, isolated taps are turned into them, up to a share per level.
 6. **Cleanup.** A last physical pass removes what cannot be played.
@@ -46,6 +50,19 @@ Each example starts with the left hand on the top button. The real starting hand
 | `tresillo` | The three 3-3-2 accents walk down or up the arc; passing notes are played at the same height and the hand changes after them | ↑ △ ○ ← ↓ ✕ | NORMAL and up | 4/4, attacks on beats 1, 2½ and 4 |
 | `runup` | The other hand waits at the bottom, then one hand climbs into the next bar | ✕ ✕ ↓ ← ↑ | NORMAL and up | two or more attacks in the last 1½ beats, one on the last beat, at most ½ beat apart |
 | `breath` | A group, a silence, then the other hand answers with the same shape | ↑ ← △ ○ | all | a silence of 1½ beats or more with two attacks on each side |
+| `batterie` | Each instrument has its own button for the whole song: kick ↓, snare ○, hi-hat △ | ↓ △ ○ △ ↓ ↓ ○ △ | NORMAL and up | two different percussion instruments heard in the bar, at least 60 % of its attacks recognised, and the same-button gap respected |
+| `deuxvoix` | The left hand plays the rhythm section (kick ↓, other drums ←); the right hand plays the voice, which follows its melody | ↓ ✕ ← △ ↓ ○ | NORMAL and up | at least two voice attacks and two drum attacks in the bar |
+| `poids` | Height follows how hard each note is hit: loud at the bottom, soft at the top; hands alternate | ↓ △ ← ✕ ↑ ○ | all | 3 notes whose loudness differs by at least 35 % of the loudest |
+| `clavier` | The right hand plays the melody on fixed keys: low notes at the bottom, high notes at the top, with thresholds set once for the whole song, so a note always lands on the same button | ✕ ✕ ○ △ △ ✕ | all | 3 pitched notes spanning at least two of the song's pitch thirds |
+| `canon` | One hand plays a figure, the other repeats it one note later | ↓ ✕ ↑ ✕ ↑ △ | NORMAL and up | a sequence in the melody: the same interval pattern repeating every 2 or 3 notes, 5 notes or more |
+| `hemiole` | Two pulses at once in 3/4: the left hand keeps the three beats, the right hand accents every 1½ beats | △ ↓ ○ ↓ | all, 3/4 songs only | an attack at 1½ beats and one on beat 2 or 3 |
+| `rebond` | Gaps get shorter and shorter, and the leap gets smaller, like a bouncing ball: extremes first, then settling in the middle | ↑ ✕ ↑ ○ ← ○ | NORMAL and up | at least 4 notes with gaps shrinking by a quarter each time, never below the difficulty's minimum gap |
+| `ciseaux` | The hands move in opposite directions, one up while the other goes down | ↓ △ ← ○ ↑ ✕ | NORMAL and up | 4 notes or more |
+| `ouverture` | After a double, one hand walks the arc from the double's height | (double) ← ↓ ↓ | NORMAL and up | a double in the bar followed by 2 or more notes at least a same-hand gap apart, each within 1.2 beats of the last |
+| `palier` | One hand walks the arc, repeating one rung at the start or at the end, then the other hand continues at the same height | ↑ ↑ ← ↓ ✕ ↓ | NORMAL and up | 4 notes whose gaps allow it, with the repeated pair far enough apart for the same button |
+| `chute` | At a drop: a sweep from the top, hands crossing at each height | ↑ △ ○ ← ↓ ✕ | chosen by the music, not by the palette | the bar is at least 6 dB louder than the one before and has 3 notes or more |
+| `decompte` | Just before a drop: a few regular hits at one height | ← ○ ← ○ | chosen by the music | the next bar is at least 6 dB louder, this one has 2 to 5 notes |
+| `mono` | One button, one hand: the first step of a rising phrase (or the last of a falling one) | ↑ ↑ ↑ ↑ | chosen by the music | see the phrase energy rule below |
 | `contour` | Buttons follow the melody: higher pitch, higher button, with one hand | ↓ ← ← ↑ ← ↓ | all | 3 pitched notes spanning at least 4 semitones |
 | `orbit` | A walk around the six buttons, one neighbour at a time | △ ○ ✕ ↓ ← ↑ | NORMAL and up | 4 notes, spaced by at least the same-hand gap |
 
@@ -53,7 +70,7 @@ Strong beats are beat 1, plus beat 3 in 4/4. The `contour` example is for the pi
 
 ## Level side switch
 
-When the line passes to the other hand within one beat, the next note keeps **the same height**; heights change while one hand plays. This applies to every bar, including repeats, and again when the constraints move a note. `anchor`, `oompah` and `push_land` are exempt, since crossing heights is what they are. Notes forced elsewhere by the limits can still cross.
+When the line passes to the other hand within one beat, the next note keeps **the same height**; heights change while one hand plays. This applies to every bar, including repeats, and again when the constraints move a note. `anchor`, `oompah`, `push_land`, `batterie`, `deuxvoix`, `poids`, `canon`, `hemiole`, `rebond` and `ciseaux` are exempt, since a height or a hand imposed by the sound, or a crossing, is what they are. Notes forced elsewhere by the limits can still cross.
 
 ## How a gesture is chosen
 
@@ -68,6 +85,8 @@ Every song gets its own **palette**. Base weights per level (`FEEL_SETS`) are ad
 | is in 3/4 | `oompah` |
 | is slow (under 125 BPM) | `jack3`, `handtrill` |
 
+The gestures taken from the sound (`batterie`, `deuxvoix`, `poids`, `clavier`), from music theory (`canon`, `hemiole`) and from geometry or physics (`rebond`, `ciseaux`, `ouverture`, `palier`) enter every palette with a weight comparable to the older gestures (0.9 to 1.4 against about 1). Their rarity comes from how rarely a bar has what they need, never from a boosted weight.
+
 Then, bar by bar:
 
 - A melody stuck on one note raises `jack`, `jack3`, `jackpair` and `anchor`; a rising or falling line raises `roll` and `sweep`.
@@ -78,17 +97,26 @@ Then, bar by bar:
 - `alternate` and the repeated-button gestures are capped as a share of the difficulty.
 - Bars with one or two notes do not use `roll`, `sweep`, `handtrill` or `jump`.
 
-## Form: repeats and answers
+## Form: phrases, returns and continuity
 
-Applied before a new gesture is picked.
+Applied before a new gesture is picked, in this order.
 
 | Pattern | When | Effect |
 |---|---|---|
+| Musical return | The bar belongs to a phrase that returns in the music (see step 0 above) | The buttons of the first time come back. A note at the same place takes the same button; a note in a new place takes the button of the nearest note. Needs at least 40 % of the notes at the same place |
+| Variation of a return | Every third use of the same original bar | Hands swapped, height inverted, or both |
 | Repeat | Same rhythm and harmony as an earlier bar | Same hands and buttons come back |
-| Variation | Every third use of that bar | Hands swapped, height inverted, or both |
-| Mirrored answer | Second bar of a pair with the same rhythm (about one time in two) | Previous bar with hands swapped, sometimes height inverted too |
-| Section copy | A whole section returns | Notes mirrored left-right, scratch direction reversed |
-| Cadence | Every fourth bar, on a new gesture | The last note repeats the one before |
+| Phrase plan | Four bars without a return: statement (bar 1), answer (bar 2), contrast (bar 3), return (bar 4) | Bar 2 answers bar 1 with swapped hands when their rhythms share 60 % of their attacks, otherwise uses the same gesture. Bar 3 picks another gesture. Bar 4 replays bar 1 (or answers bar 3) when the rhythm allows, otherwise uses the gesture of bar 1 |
+| Phrase energy | Four bars whose volume climbs (or falls) steadily by 4.5 dB or more, never receding by more than 1 dB between two bars | Bars use `mono`, `handtrill`, `alternate`, `sweep` in turn (reverse when falling): the hands' complexity follows the energy |
+| Drop | A bar 6 dB louder than the one before | That bar plays `chute`; the bar before plays `decompte` |
+| Cadence | Last bar of the phrase | The last note repeats the one before |
+| Section copy | A whole block of 16 beats or more returns identically | Notes mirrored left-right, scratch direction reversed |
+| Continuity between difficulties | A note at the same beat exists in the easier difficulty (EASY for NORMAL, NORMAL for HARD, HARD for EXPERT) | It keeps that hand and button, so moving up a level keeps the song's shape |
+
+The level side switch and the limits below still apply afterwards: they can change a button the form asked for.
+
+The generator report shows, for each difficulty, how many bars return in the music and how many are played as a return,
+how many shared notes kept their hand and button, and the share of each gesture.
 
 ## Doubles, holds and scratches
 
@@ -151,6 +179,10 @@ Patterns identified while studying charts and not applied today. Move each one t
 | Visible link between the two notes of a double tap | A chart marker and its drawing in the game |
 | Eighth-note double taps on fast songs | The 270 ms same-button limit forbids them above about 110 BPM |
 | Denser doubles and off-beat scratches | The free-time limits leave less room than the charts studied use |
+| Scratch in the phrase | A tap just before or after the scratch, often on the same button or its neighbour (`a a S b`, `a S a'`). The charts studied leave a median 250–390 ms around a scratch; the scratch free time (300–450 ms) forbids it |
+| Scratch launch | A scratch, then one hand walks the arc (`S a0 a1 a2`). Same limit |
+| Impact block | Doubles and a scratch in a row on a climax (`D D S`, `D S D`). Same limit, plus the free time around doubles |
+| Relay after a scratch | After a scratch, the other hand takes over at the same height and repeats or walks (`a S b b`, `a S b0 b1 b2`). Same limit |
 
 ## Adding a pattern
 

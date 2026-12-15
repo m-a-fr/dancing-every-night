@@ -545,6 +545,62 @@ def find_sections(song):
     return out, first, last
 
 
+# Reprises de phrase (2026-12-08) : une phrase de 4 mesures revient si son harmonie, une fois retirée la tonalité commune
+# de la chanson, suit celle d'une phrase antérieure (mesuré sur trois chansons : au-dessus de ce seuil la mélodie chantée
+# est identique une fois sur deux ou plus, contre une sur quatre pour les phrases nouvelles) et, quand la voix chante
+# dans les deux, si sa mélodie revient aussi au moins une fois sur deux.
+RETURN_HARMONY = 0.65
+RETURN_MELODY = 0.5
+
+
+def phrase_returns(song, first, last):
+    """{début de mesure : début de la mesure dont elle est la reprise}, d'après des phrases de 4 mesures."""
+    W = song.meter
+    L = 4 * W
+    if last - first < 3 * L or not hasattr(song, "chroma"):
+        return {}
+    C = song.chroma - song.chroma[first:last].mean(0)
+    C = C / (np.linalg.norm(C, axis=1, keepdims=True) + 1e-9)
+    starts = list(range(first - (first - song.bar0) % W, last - L + 1, W))
+    starts = [a for a in starts if a >= 0]
+    mel = {a: [(song.slot(a + q / 4.0) or {}).get("P", 0) or 0 for q in range(L * 4)] for a in starts}
+    best = {}
+    for a in starts:
+        cands = []
+        for b in starts:
+            if b > a - L: break
+            h = float(np.mean([C[a + k] @ C[b + k] for k in range(L)]))
+            if h >= RETURN_HARMONY: cands.append((h, b))
+        for h, b in sorted(cands, reverse=True):
+            both = [(p, q) for p, q in zip(mel[a], mel[b]) if p and q]
+            if len(both) >= 8 and np.mean([abs(p - q) <= 1 for p, q in both]) < RETURN_MELODY:
+                continue
+            for k in range(4):
+                if h > best.get(a + k * W, (0.0, None))[0]:
+                    best[a + k * W] = (h, b + k * W)
+            break
+    return {bar: src for bar, (h, src) in best.items()}
+
+
+def rhythm_overlap(a, b):
+    """Part des attaques communes entre deux mesures (décalages en quarts de temps)."""
+    sa, sb = set(a), set(b)
+    return len(sa & sb) / max(1, len(sa | sb))
+
+
+def soft_copy(src_offs, src_seq, offs):
+    """Reprend les boutons d'une mesure antérieure : même place = même bouton, sinon le bouton de la note la plus proche.
+    Renvoie (séquence, part des notes retrouvées à la même place)."""
+    where = dict(zip(src_offs, src_seq))
+    seq, hit = [], 0
+    for o in offs:
+        if o in where:
+            seq.append(where[o]); hit += 1
+        else:
+            seq.append(src_seq[min(range(len(src_offs)), key=lambda i: (abs(src_offs[i] - o), src_offs[i]))])
+    return seq, hit / max(1, len(offs))
+
+
 def split_repeats(song, s, e, first, focus, inten):
     """Découpe [s, e) en morceaux [(début, fin, focus, intensité, décalage de reprise ou 0)]."""
     W = song.meter
@@ -619,6 +675,19 @@ FEELS = {
     "turnaround": "détour croisé puis retour au point de départ",
     "oompah":    "basse sur le temps fort, accord de l'autre main entre les temps",
     "push_land": "une note à contretemps pousse, l'autre main retombe sur le temps",
+    "batterie":  "chaque instrument a son bouton : grosse caisse en bas à gauche, caisse claire au milieu à droite, charleston en haut à droite",
+    "deuxvoix":  "main gauche : la section rythmique ; main droite : la voix, qui suit sa mélodie",
+    "poids":     "la hauteur suit la force du coup : fort en bas, léger en haut",
+    "clavier":   "la main droite joue la mélodie sur des touches fixes : une même note tombe toujours sur le même bouton",
+    "canon":     "une main joue une figure, l'autre la reprend une note plus tard",
+    "hemiole":   "deux pulsations en même temps : trois temps à gauche, un accent toutes les 1,5 temps à droite",
+    "rebond":    "écarts de plus en plus courts et amplitude de plus en plus faible, comme une balle qui rebondit",
+    "ciseaux":   "les mains vont en sens contraire : l'une monte pendant que l'autre descend",
+    "ouverture": "une double, puis une main descend l'arc à partir de sa hauteur",
+    "palier":    "une main parcourt l'arc en répétant une marche, au début ou à la fin",
+    "chute":     "au drop : un balayage depuis le haut, les deux mains en alternance",
+    "decompte":  "avant un drop : quelques frappes régulières sur un seul bouton",
+    "mono":      "un seul bouton, une main (début d'un crescendo de phrase)",
     "doubletap": "deux appuis sur le même bouton, puis le voisin ; l'autre main reprend à la même hauteur",
     "tresillo":  "les trois accents 3-3-2 descendent ou montent l'arc, la main change après chacun",
     "runup":     "la série qui mène à la mesure suivante grimpe vers le haut",
@@ -641,6 +710,14 @@ for _level in FEEL_SETS:
     if _level != "EASY":                                              # figures du lot du 2026-12-05
         FEEL_SETS[_level]["tresillo"] = 2.6                           # rare : prioritaire quand la mesure l'a
         FEEL_SETS[_level]["runup"] = 1.2
+    # gestes tirés du son et de la théorie (2026-12-15) : poids comparables aux anciens, jamais surélevés pour se voir
+    FEEL_SETS[_level]["poids"] = 1.0
+    FEEL_SETS[_level]["clavier"] = 1.2
+    FEEL_SETS[_level]["hemiole"] = 1.4
+    if _level != "EASY":
+        for _k, _w in (("batterie", 1.2), ("deuxvoix", 1.2), ("canon", 1.0), ("rebond", 1.0), ("ciseaux", 0.9),
+                       ("ouverture", 1.4), ("palier", 1.0)):
+            FEEL_SETS[_level][_k] = _w
     FEEL_SETS[_level]["doubletap"] = 2.6                              # double appui lié, tous niveaux
     FEEL_SETS[_level]["anchor"] *= 0.5                               # croise les hauteurs : moins fréquent
     if _level != "EASY":
@@ -660,7 +737,7 @@ ALT_CAP = {"EASY": 0.22, "NORMAL": 0.22, "HARD": 0.25, "EXPERT": 0.28}   # part 
 JACK_CAP = {"EASY": 0.45, "NORMAL": 0.42, "HARD": 0.38, "EXPERT": 0.34}
 JACK_FEELS = ("jack", "jack3", "jackpair", "anchor", "relay_pair", "oompah", "doubletap")
 # Gestes dont l'identité est un croisement de hauteur : ils ne suivent pas la règle « changer de main à hauteur égale »
-LEVEL_EXEMPT = ("anchor", "oompah", "push_land")
+LEVEL_EXEMPT = ("anchor", "oompah", "push_land", "batterie", "deuxvoix", "poids", "canon", "hemiole", "rebond", "ciseaux")
 
 
 # Les six boutons forment un anneau à l'écran : arc gauche (haut, milieu, bas) et arc droit. Ordre horaire depuis le haut gauche.
@@ -703,6 +780,150 @@ def tap_pairs(offs, lo=0.5, hi=1.0):
         else:
             i += 1
     return out
+
+
+# --- Gestes tirés du son, de la théorie et de la forme (2026-12-15)
+KIT = {"kick": ("L", 2), "snare": ("R", 1), "hat": ("R", 0)}      # un instrument, un bouton, toute la chanson
+
+
+def attack_info(slot):
+    """Ce qu'on entend à une attaque : instrument percussif dominant, voix, hauteur, force."""
+    s = slot or {}
+    k, sn, h = s.get("K", 0.0), s.get("S", 0.0), s.get("H", 0.0)
+    inst = None
+    if max(k, sn, h) >= 0.3:
+        inst = "kick" if k >= max(sn, h) else "snare" if sn >= h else "hat"
+    return dict(inst=inst, voice=bool(s.get("V")), pitch=int(s.get("P", 0) or 0), loud=float(s.get("E", 0.0)))
+
+
+def gaps_ok(seq, offs, same_b, jack_b):
+    """Les écarts d'une même main (boutons différents) et d'un même bouton respectent les limites."""
+    last = {}
+    for (h, p), o in zip(seq, offs):
+        if h in last:
+            lo, lp = last[h]
+            if o - lo < (jack_b if p == lp else same_b) - 1e-6:
+                return False
+        last[h] = (o, p)
+    return True
+
+
+def kit_seq(info):
+    return [KIT.get(a["inst"], ("L", 1)) for a in info]
+
+
+def kit_ok(info, offs, same_b, jack_b):
+    kinds = {a["inst"] for a in info if a["inst"]}
+    if len(info) < 3 or len(kinds) < 2 or sum(1 for a in info if a["inst"]) < 0.6 * len(info):
+        return False
+    return gaps_ok(kit_seq(info), offs, same_b, jack_b)
+
+
+def voices_seq(info):
+    voice_pitches = [a["pitch"] for a in info if a["voice"]]
+    rows = iter(contour_positions(voice_pitches))
+    return [("R", next(rows)) if a["voice"] else ("L", 2 if a["inst"] == "kick" else 1) for a in info]
+
+
+def voices_ok(info, offs, same_b, jack_b):
+    nv = sum(1 for a in info if a["voice"])
+    nr = sum(1 for a in info if not a["voice"] and a["inst"])
+    return nv >= 2 and nr >= 2 and gaps_ok(voices_seq(info), offs, same_b, jack_b)
+
+
+def weight_rows(info):
+    """Hauteur par force du coup, relative à la mesure : fort en bas (2), léger en haut (0)."""
+    loud = [a["loud"] for a in info]
+    lo, hi = min(loud), max(loud)
+    if hi <= 0 or (hi - lo) / hi < 0.35:
+        return None
+    t1, t2 = lo + (hi - lo) / 3.0, lo + 2.0 * (hi - lo) / 3.0
+    return [2 if v >= t2 else 0 if v < t1 else 1 for v in loud]
+
+
+def piano_rows(pitches, terc):
+    """Rangée par hauteur, avec des seuils valables pour toute la chanson : aigu en haut (0), grave en bas (2)."""
+    out, last = [], 1
+    for p in pitches:
+        if p:
+            last = 2 if p <= terc[0] else 0 if p >= terc[1] else 1
+        out.append(last)
+    return out
+
+
+def canon_period(pitches):
+    """Période (2 ou 3 notes) d'une séquence mélodique qui se répète, ou None."""
+    if len(pitches) < 5 or not all(pitches):
+        return None
+    iv = [b - a for a, b in zip(pitches, pitches[1:])]
+    for per in (2, 3):
+        if len(iv) - per >= 2 and all(iv[i] == iv[i + per] for i in range(len(iv) - per)) and any(iv):
+            return per
+    return None
+
+
+DROP_AUDIBLE = -30.0        # un drop suit un passage audible : le départ de la musique depuis le silence n'en est pas un
+
+
+def energy_trend(es, step=1.0, total=4.5):
+    """+1 si le volume de 4 mesures monte régulièrement (au moins total dB, sans recul de plus de step), -1 s'il baisse, 0 sinon."""
+    if len(es) < 4 or any(v is None for v in es):
+        return 0
+    d = [b - a for a, b in zip(es, es[1:])]
+    if es[3] - es[0] >= total and all(x >= -step for x in d):
+        return 1
+    if es[0] - es[3] >= total and all(x <= step for x in d):
+        return -1
+    return 0
+
+
+def hemiola_ok(offs, meter):
+    if meter != 3:
+        return False
+    return (any(abs(x - 1.5) < 1e-6 for x in offs) and any(abs(x - 1) < 1e-6 or abs(x - 2) < 1e-6 for x in offs))
+
+
+def hemiola_seq(offs):
+    return [("L", 2) if abs(x - 1) < 1e-6 or abs(x - 2) < 1e-6 else ("R", 0 if abs(x) < 1e-6 else 1) for x in offs]
+
+
+def bounce_run(offs, min_gap):
+    """(début, fin) de la plus longue suite d'au moins 4 notes aux écarts de plus en plus courts, ou None."""
+    g = [b - a for a, b in zip(offs, offs[1:])]
+    best, i = None, 0
+    while i < len(g):
+        j = i
+        while j + 1 < len(g) and g[j + 1] <= 0.75 * g[j] + 1e-6:
+            j += 1
+        if j - i >= 2 and min(g[i:j + 1]) >= min_gap - 1e-6 and (best is None or j - i > best[1] - best[0] - 2):
+            best = (i, j + 2)
+        i = j + 1
+    return best
+
+
+def opening_after(offs, dbl, same_b):
+    """Indices des notes qui suivent la double (à au plus 1,2 temps l'une de l'autre) et dont l'écart permet une seule main."""
+    if dbl is None:
+        return []
+    idx, last = [], dbl[0]
+    for i, o in enumerate(offs):
+        if o > dbl[0] + 1e-6 and o - last <= 1.2 + 1e-6:
+            idx.append(i); last = o
+        elif o > dbl[0] + 1e-6:
+            break
+    ok = all(b - a >= same_b - 1e-6 for a, b in zip([dbl[0]] + [offs[i] for i in idx], [offs[i] for i in idx]))
+    return idx if len(idx) >= 2 and ok else []
+
+
+def step_variant(offs, same_b, jack_b):
+    """'A' (la marche répétée au début), 'B' (à la fin) ou None selon les écarts de la mesure."""
+    if len(offs) < 4 or any(b - a < same_b - 1e-6 for a, b in zip(offs[:4], offs[1:4])):
+        return None
+    if offs[1] - offs[0] >= jack_b - 1e-6:
+        return "A"
+    if offs[3] - offs[2] >= jack_b - 1e-6:
+        return "B"
+    return None
 
 
 def tresillo_accents(offs, meter):
@@ -750,7 +971,7 @@ def level_switches(seq, offs, prev=None):
     return out
 
 
-def feel_template(feel, n, h, s, rng, offs=None, meter=4, pitches=None, pair_min=0.5):
+def feel_template(feel, n, h, s, rng, offs=None, meter=4, pitches=None, pair_min=0.5, ctx=None):
     """Suite de (main, position) pour n notes selon la sensation ; h = main menante, s = position de départ.
     offs / meter : place rythmique des notes dans la mesure (décalages en temps), pour les gestes qui en dépendent."""
     o = "L" if h == "R" else "R"
@@ -758,6 +979,60 @@ def feel_template(feel, n, h, s, rng, offs=None, meter=4, pitches=None, pair_min
     adj = 1 if s != 1 else rng.choice([0, 2])        # position voisine
     seq = []
     orbit_start, orbit_dir = 0, 1
+    ctx = ctx or {}
+    info = ctx.get("info") or []
+    special = None
+    if feel == "batterie" and info:
+        special = kit_seq(info)
+    elif feel == "deuxvoix" and info:
+        special = voices_seq(info)
+    elif feel == "poids" and info and weight_rows(info):
+        rows = weight_rows(info)
+        special = [(h if i % 2 == 0 else o, r) for i, r in enumerate(rows)]
+    elif feel == "clavier" and pitches and ctx.get("terc"):
+        special = [("R", r) for r in piano_rows(pitches, ctx["terc"])]
+    elif feel == "canon" and pitches:
+        pos = contour_positions(pitches)
+        special = [((h if i % 2 == 0 else o), pos[i] if i % 2 == 0 else pos[max(0, i - 3)]) for i in range(n)]
+    elif feel == "hemiole" and offs:
+        special = hemiola_seq(offs)
+    elif feel == "ciseaux":
+        special = [("L", 2 - min(2, i // 2)) if i % 2 == 0 else ("R", min(2, i // 2)) for i in range(n)]
+        if h == "R":
+            special = [(("R" if x == "L" else "L"), p) for x, p in special]
+    elif feel == "rebond" and offs:
+        run = bounce_run(offs, ctx.get("gap_b", 0.25)) or (0, n)
+        ext = [0, 2] if s != 2 else [2, 0]
+        seq_ = []
+        for i in range(n):
+            if i < run[0]: seq_.append((h if i % 2 == 0 else o, s))
+            else:
+                k = i - run[0]
+                seq_.append((h if i % 2 == 0 else o, ext[k % 2] if k < 3 else 1))
+        special = seq_
+    elif feel == "ouverture" and offs and ctx.get("dbl") is not None:
+        dpos = ctx["dbl"][1]
+        after = opening_after(offs, ctx["dbl"], ctx.get("same_b", 0.5))
+        direction = 1 if dpos == 0 else -1 if dpos == 2 else rng.choice([1, -1])
+        seq_ = [(h if i % 2 == 0 else o, s) for i in range(n)]
+        for k, i in enumerate(after):
+            seq_[i] = (h, max(0, min(2, dpos + direction * (k + 1))))
+        special = seq_
+    elif feel == "palier":
+        var = step_variant(offs, ctx.get("same_b", 0.5), pair_min) if offs else "A"
+        step = 1 if s == 0 else -1 if s == 2 else rng.choice([1, -1])
+        c = lambda x: max(0, min(2, x))
+        path = [s, s, c(s + step), c(s + 2 * step)] if var != "B" else [s, c(s + step), c(s + 2 * step), c(s + 2 * step)]
+        seq_ = [(h, path[i]) for i in range(min(n, 4))]
+        for i in range(4, n):
+            seq_.append((o if (i - 4) % 2 == 0 else h, path[-1]))
+        special = seq_
+    elif feel == "chute":
+        special = [(h if i % 4 in (0, 3) else o, min(2, i // 2)) for i in range(n)]       # balayage depuis le haut, à hauteur égale
+    elif feel in ("decompte", "mono"):
+        special = [(h if i % 2 == 0 or feel == "mono" else o, 1 if feel == "decompte" else s) for i in range(n)]
+    if special is not None and len(special) == n:
+        return special
     for i in range(n):
         if feel == "jack":       seq.append((h, s) if i % 3 < 2 else (o, t))
         elif feel == "jack3":    seq.append((h, s) if i % 4 < 3 else (o, adj))
@@ -865,7 +1140,12 @@ class Arranger:
                  # mélodie mobile -> les boutons la suivent ; tour de l'écran : fioriture, un peu plus avec une mélodie mobile
                  "contour": 1 + 2 * character["motion"], "orbit": 1 + character["motion"],
                  "doubletap": 1 + character["repeat"], "tresillo": 1 + character["motion"],
-                 "runup": 1 + character["motion"], "breath": 1 + character["dialog"]}
+                 "runup": 1 + character["motion"], "breath": 1 + character["dialog"],
+                 # le caractère de la chanson appelle ces gestes : batterie régulière -> un bouton par instrument ;
+                 # dialogue voix / batterie -> une main par source ; mélodie mobile -> touches fixes, mouvement contraire
+                 "batterie": 1.8 if character["steady"] else 1.0, "deuxvoix": 1 + character["dialog"],
+                 "poids": 1 + 0.5 * character["dialog"], "clavier": 1 + character["motion"],
+                 "canon": 1 + character["repeat"], "ciseaux": 1 + 0.5 * character["motion"]}
         for k in base:
             base[k] *= boost.get(k, 1.0)
         keys = list(base)
@@ -876,6 +1156,11 @@ class Arranger:
         self.used = collections.Counter()
         self.forms = collections.Counter()   # répétition, variation, réponse, nouveau motif, pont, cadence
         self.realization = collections.defaultdict(collections.Counter)
+        self.bar_seq = {}         # début de mesure -> (décalages en quarts de temps, séquence (main, pos), geste)
+        self.bar_how = {}
+        self.src_uses = collections.Counter()
+        self.below = {}           # notes de la difficulté précédente : instant -> (main, pos)
+        self.shared = collections.Counter()
 
     # -- analyse musicale d'une mesure
     def bar_sim(self, a, b):
@@ -890,7 +1175,13 @@ class Arranger:
         tot = sum(steps)
         return "up" if tot >= 3 else "down" if tot <= -3 else "flat"
 
-    def choose_feel(self, b0, b1, n, next_rises, offs=None, pitches=None):
+    def choose_feel(self, b0, b1, n, next_rises, offs=None, pitches=None, avoid=(), ctx=None):
+        w, shape = self.feel_weights(b0, b1, n, next_rises, offs, pitches, ctx)
+        if len(w) > len([k for k in avoid if k in w]):
+            for k in avoid: w.pop(k, None)              # contraste voulu dans la phrase
+        return weighted(self.rng, w), shape
+
+    def feel_weights(self, b0, b1, n, next_rises, offs=None, pitches=None, ctx=None):
         w = dict(self.palette)
         shape = self.pitch_shape(b0, b1)
         if shape == "repeat":                         # la voix répète une note : note répétée
@@ -932,6 +1223,21 @@ class Arranger:
             w.pop("breath", None)
         if not offs or not tap_pairs(offs, self.jack_beats()):
             w.pop("doubletap", None)
+        # gestes tirés du son, de la théorie et de la forme : offerts seulement si la mesure en a la matière
+        ctx = ctx or {}
+        info, same_b, jack_b = ctx.get("info"), self.cfg["same"], self.jack_beats()
+        if not (info and offs and kit_ok(info, offs, same_b, jack_b)): w.pop("batterie", None)
+        if not (info and offs and voices_ok(info, offs, same_b, jack_b)): w.pop("deuxvoix", None)
+        if not (info and weight_rows(info) and len(set(weight_rows(info))) >= 2 and n >= 3): w.pop("poids", None)
+        terc = ctx.get("terc")
+        known = [p for p in (pitches or []) if p]
+        if not (terc and len(known) >= 3 and len(set(piano_rows(pitches, terc))) >= 2): w.pop("clavier", None)
+        if not (pitches and canon_period(pitches)): w.pop("canon", None)
+        if not (offs and hemiola_ok(offs, M)): w.pop("hemiole", None)
+        if not (offs and n >= 4 and bounce_run(offs, ctx.get("gap_b", 0.25))): w.pop("rebond", None)
+        if n < 4: w.pop("ciseaux", None)
+        if not (offs and opening_after(offs, ctx.get("dbl"), same_b)): w.pop("ouverture", None)
+        if not (offs and step_variant(offs, same_b, jack_b)): w.pop("palier", None)
         # contour : au moins trois notes avec une hauteur et une vraie étendue (4 demi-tons) ; sinon il n'y a pas de ligne à suivre
         known = [p for p in (pitches or []) if p]
         if n < 3 or len(known) < 3 or max(known) - min(known) < 4:
@@ -939,7 +1245,21 @@ class Arranger:
         # orbit : au moins 4 notes, assez espacées pour que la même main enchaîne ses boutons (écart d'une même main de la difficulté)
         if n < 4 or not offs or min(b - a for a, b in zip(offs, offs[1:])) < self.cfg["same"] - 1e-6 or self.name == "EASY":
             w.pop("orbit", None)
-        return weighted(self.rng, w), shape
+        return w, shape
+
+    def bar_energy(self, b):
+        """Volume moyen (dB, relatif au 95e centile de la chanson) de la mesure qui commence au temps b."""
+        db = getattr(self.song, "db", None)
+        if db is None or b < 0 or int(b) >= len(db):
+            return None
+        return float(np.mean(db[int(b):int(b) + self.song.meter]))
+
+    def pitch_terciles(self):
+        """Seuils grave / aigu valables pour toute la chanson (tiers des hauteurs chantées)."""
+        if getattr(self, "_terc", None) is None:
+            ps = [p for p in ((self.song.slot(x / 4.0) or {}).get("P", 0) for x in range(0, int(getattr(self.song, 'nb', 0)) * 4, 2)) if p]
+            self._terc = (float(np.percentile(ps, 33)), float(np.percentile(ps, 66))) if len(ps) >= 12 else False
+        return self._terc or None
 
     def jack_beats(self):
         """Écart minimal (temps) entre deux appuis sur le même bouton."""
@@ -947,7 +1267,7 @@ class Arranger:
                    same_lane_beats(self.song.bpm, self.cfg.get("approach_ms")))
 
     # -- réalisation sous contraintes
-    def realize(self, items, seq, holds_busy, level=False):
+    def realize(self, items, seq, holds_busy, level=False, pinned=()):
         """items : notes (b, lane, typ, extra) de la mesure, seq : (main, pos) voulus. Respecte : tenue en cours,
         écart d'une même main (boutons différents), écart d'une note répétée, limite visuelle d'une même lane."""
         same_b = self.cfg["same"]
@@ -964,7 +1284,7 @@ class Arranger:
             # repli : l'autre main à la même hauteur, puis la même main sur un autre bouton ; croiser en dernier
             cand = [(hnd, pos), (other, pos), (hnd, (pos + 1) % 3 if pos != 1 else 0), (hnd, 2 - pos),
                     (other, 1), (other, 2 - pos)]
-            if level and self.prev_note and b - self.prev_note[2] <= 1.0 + 1e-6:
+            if level and b not in pinned and self.prev_note and b - self.prev_note[2] <= 1.0 + 1e-6:
                 ph, pp0 = self.prev_note[:2]                  # les contraintes ont pu changer la main précédente :
                 if hnd != ph and pos != pp0:                  # on vise de nouveau la même hauteur, sinon on croise
                     cand.insert(0, (hnd, pp0))
@@ -993,6 +1313,7 @@ class Arranger:
                 self.last[h] = (b + (extra if typ == "HOLD" else 0.0), POS_OF[lane])
         holds_busy = {}
         self.prev_note, prev_feel = None, None
+        phrase, phrase_start = {}, None
         out, prev_seq, prev_sig, prev_bs = [], None, None, None
         bar_starts = sorted({bar0 + M * math.floor((n[0] - bar0) / M) for n in sec})
         for k, bs in enumerate(bar_starts):
@@ -1007,42 +1328,114 @@ class Arranger:
             if not playable:
                 out += items; continue
             sig = tuple(round((n[0] - bs) * 4) for n in playable) + tuple(n[2] for n in playable)
-            # la musique se répète ? (même rythme et même harmonie qu'une mesure déjà arrangée)
-            rep = next((m for m in self.memory if m[0] == sig and self.bar_sim(bs, m[1]) >= 0.92), None)
+            q = [round((x[0] - bs) * 4) for x in playable]
+            offs = [x[0] - bs for x in playable]
             n = len(playable)
-            if rep:
-                rep[3] += 1
-                how = None if rep[3] % 3 != 0 else self.rng.choice(["hands", "invert", "both"])
-                seq = vary(rep[2], how) if how else list(rep[2])     # répétition, et variation de temps en temps
-                feel = "repeat" if not how else "variation"
-                self.forms["répétition" if not how else "variation"] += 1
-            elif (phrase_i % 2 == 1 and prev_seq and sig == prev_sig
-                  and prev_bs == bs - M and self.rng.random() < 0.55):
-                seq = vary(prev_seq, self.rng.choice(["hands", "hands", "both"]))   # réponse en miroir
-                feel = "answer"
-                self.forms["réponse en miroir"] += 1
-            else:
+            pk = phrase_i % 4                               # place dans la phrase de 4 mesures
+            if phrase_start is None or phrase_i - pk != phrase_start:
+                phrase, phrase_start = {}, phrase_i - pk                   # nouvelle phrase de 4 mesures
+                es = [self.bar_energy(bs - pk * M + j * M) for j in range(4)]    # courbe d'énergie de la phrase
+                phrase["trend"] = energy_trend(es)
+            rep, seq, feel = None, None, None
+            # 1. la musique revient (harmonie et mélodie d'une phrase antérieure) : on reprend ses boutons
+            src = getattr(self.song, "returns", {}).get(bs)
+            if src is not None and src in self.bar_seq:
+                s_q, s_seq, s_feel = self.bar_seq[src]
+                cand, hit = soft_copy(s_q, s_seq, q)
+                if hit >= 0.4:
+                    self.src_uses[src] += 1
+                    how = None if self.src_uses[src] % 3 != 0 else self.rng.choice(["hands", "invert", "both"])
+                    seq, feel, base = (vary(cand, how) if how else cand), ("repeat" if not how else "variation"), s_feel
+                    self.forms["reprise de la musique" if not how else "variation d'une reprise"] += 1
+            # 2. même rythme et même harmonie qu'une mesure déjà arrangée
+            if seq is None:
+                rep = next((m for m in self.memory if m[0] == sig and self.bar_sim(bs, m[1]) >= 0.92), None)
+                if rep:
+                    rep[3] += 1
+                    how = None if rep[3] % 3 != 0 else self.rng.choice(["hands", "invert", "both"])
+                    seq = vary(rep[2], how) if how else list(rep[2])
+                    feel, base = ("repeat" if not how else "variation"), rep[4]
+                    self.forms["répétition" if not how else "variation"] += 1
+            # 3. plan de phrase : énoncé (A), reprise ou même famille (A'), contraste (B), retour (A) et cadence
+            if seq is None:
                 last_bar = k == len(bar_starts) - 1
-                offs = [x[0] - bs for x in playable]
                 pitches = [int((self.song.slot(x[0]) or {}).get("P", 0) or 0) for x in playable]
-                feel, shape = self.choose_feel(bs, be, n, next_rises and last_bar, offs, pitches)
-                self.forms["pont" if next_rises and last_bar else "nouveau motif"] += 1
-                h = self.rng.choice("LR")
-                s0 = self.rng.choice([0, 1, 2])
-                seq = feel_template(feel, n, h, s0, self.rng, offs, M, pitches, self.jack_beats())
-                if phrase_i % 4 == 3 and n >= 2:            # cadence en fin de phrase : on se pose (note répétée)
+                a0 = phrase.get(0)
+                dbl = next(((x[0] - bs, POS_OF[x[1]]) for x in items if x[2] == "DOUBLE"), None)
+                ctx = dict(info=[attack_info(self.song.slot(x[0])) for x in playable], terc=self.pitch_terciles(),
+                           gap_b=self.cfg["gap"], same_b=self.cfg["same"], dbl=dbl)
+                e0, e1, ep = self.bar_energy(bs), self.bar_energy(bs + M), self.bar_energy(bs - M)
+                if e1 is not None and e0 is not None and e1 - e0 >= 6.0 and e0 > DROP_AUDIBLE and 2 <= n <= 5:
+                    feel = "decompte"                                           # juste avant un drop
+                    self.forms["décompte avant un drop"] += 1
+                elif e0 is not None and ep is not None and e0 - ep >= 6.0 and ep > DROP_AUDIBLE and n >= 3:
+                    feel = "chute"                                              # le drop lui-même
+                    self.forms["chute"] += 1
+                elif phrase.get("trend"):
+                    ladder = ["mono", "handtrill", "alternate", "sweep"]
+                    ladder = ladder if phrase["trend"] > 0 else ladder[::-1]
+                    want = ladder[pk]
+                    if want == "mono" or want in self.feel_weights(bs, be, n, next_rises and last_bar, offs, pitches, ctx)[0]:
+                        feel = want
+                        self.forms["montée de phrase" if phrase["trend"] > 0 else "relâche de phrase"] += 1
+                    else:
+                        feel = None
+                else:
+                    feel = None
+                if feel is not None:
+                    h = self.rng.choice("LR")
+                    s0 = 0 if feel == "chute" else self.rng.choice([0, 1, 2])
+                    seq = feel_template(feel, n, h, s0, self.rng, offs, M, pitches, self.jack_beats(), ctx)
+                    base = feel
+                    self.last_feels.append(feel); self.used[feel] += 1
+                elif pk in (1, 3) and a0 and rhythm_overlap(a0[0], q) >= 0.6:
+                    seq, _ = soft_copy(a0[0], a0[1], q)
+                    if pk == 1: seq = vary(seq, self.rng.choice(["hands", "hands", "both"]))
+                    feel, base = "answer", a0[2]
+                    self.forms["réponse dans la phrase" if pk == 1 else "retour du début de phrase"] += 1
+                elif pk == 3 and phrase.get(2) and rhythm_overlap(phrase[2][0], q) >= 0.6:
+                    seq, _ = soft_copy(phrase[2][0], phrase[2][1], q)
+                    seq = vary(seq, "hands")
+                    feel, base = "answer", phrase[2][2]
+                    self.forms["réponse dans la phrase"] += 1
+                else:
+                    w, shape = self.feel_weights(bs, be, n, next_rises and last_bar, offs, pitches, ctx)
+                    if pk in (1, 3) and a0 and a0[2] in w and a0[2] not in ("answer", "repeat", "variation"):
+                        feel = a0[2]                                    # même famille que l'énoncé
+                        self.forms["même geste que l'énoncé"] += 1
+                    else:
+                        feel, shape = self.choose_feel(bs, be, n, next_rises and last_bar, offs, pitches,
+                                                       avoid=(a0[2],) if pk == 2 and a0 else (), ctx=ctx)
+                        self.forms["pont" if next_rises and last_bar else "nouveau motif"] += 1
+                    h = self.rng.choice("LR")
+                    s0 = self.rng.choice([0, 1, 2])
+                    seq = feel_template(feel, n, h, s0, self.rng, offs, M, pitches, self.jack_beats(), ctx)
+                    base = feel
+                    self.last_feels.append(feel); self.used[feel] += 1
+                if pk == 3 and n >= 2 and feel not in ("chute", "decompte"):                      # cadence en fin de phrase : on se pose (note répétée)
                     seq[-1] = (seq[-2][0], seq[-2][1])
                     self.forms["cadence"] += 1
-                self.last_feels.append(feel); self.used[feel] += 1
-            source = rep[4] if rep else prev_feel if feel == "answer" else feel
+            phrase[pk] = (q, None, base)
+            source = base
             if source not in LEVEL_EXEMPT:
                 prev = self.prev_note and (self.prev_note[0], self.prev_note[1], self.prev_note[2] - bs)
                 seq = level_switches(seq, [x[0] - bs for x in playable], prev)
+            # 4. d'une difficulté à l'autre : une note déjà jouée à la difficulté précédente garde sa main et son bouton
+            if self.below:
+                for i, x in enumerate(playable):
+                    if x[0] in self.below:
+                        seq[i] = self.below[x[0]]; self.shared["demandées"] += 1
+            phrase[pk] = (q, list(seq), base)
+            self.bar_seq[bs] = (q, list(seq), base)
+            self.bar_how[bs] = feel                                    # comment la mesure a été décidée (choix, reprise, réponse…)
             prev_feel = source
             self.bars += 1
             if all(seq[i][0] != seq[i + 1][0] for i in range(len(seq) - 1)) and n >= 3:
                 self.alt_bars += 1
-            placed = self.realize(playable, seq, holds_busy, source not in LEVEL_EXEMPT)
+            placed = self.realize(playable, seq, holds_busy, source not in LEVEL_EXEMPT, set(self.below))
+            if self.below:
+                self.shared["gardées"] += sum(1 for b, lane, typ, extra in placed
+                                              if self.below.get(b) == ("L" if lane in LEFT else "R", POS_OF[lane]))
             intended = {note[0]: gesture for note, gesture in zip(playable, seq)}
             detail = self.realization[feel]
             detail["requested"] += n
@@ -1052,7 +1445,7 @@ class Arranger:
             out += placed + [x for x in items if x[2] not in ("TAP", "HOLD")]
             # Une reprise conserve son noyau initial : ne pas mémoriser sa variation
             # comme un nouveau modèle, et compter réellement ses occurrences.
-            if not rep:
+            if not rep and feel not in ("repeat", "variation"):
                 self.memory.append([sig, bs, list(seq), 1, source])
             prev_seq, prev_sig, prev_bs = seq, sig, bs
         notes[:] = sorted(rest + out, key=lambda x: (x[0], x[1]))
@@ -1113,6 +1506,8 @@ class Composer:
         self.anchors = {first} | {s[0] for s in sections if s[4] >= 2}
         self.arrangers = {}
         self.carry, self.enrichment = {}, {}
+        self.level_notes = {}                  # difficultés déjà composées : la suivante garde leurs mains
+        song.returns = phrase_returns(song, first, last)
 
     def cfg(self, name):
         c = dict(DIFF[name])
@@ -1266,11 +1661,13 @@ class Composer:
             lim = VALIDATED[name]
             excess = max(0.0, change - lim["change"]) + max(0.0, same - lim["same_hand"])
             if best is None or excess < best[0]:
-                best = (excess, notes, comments, self.physical_fixes.get(name))
+                best = (excess, notes, comments, self.physical_fixes.get(name), self.arrangers.get(name))
             if excess == 0.0:
                 break
         self.attempt, self.tighten = 0, 0.0
         if best[3] is not None: self.physical_fixes[name] = best[3]      # corrections de la version gardée
+        self.arrangers[name] = best[4]
+        self.level_notes[name] = best[1]
         return best[1], best[2]
 
     def add_scratches(self, notes, name, start, end, inten):
@@ -1432,6 +1829,10 @@ class Composer:
         pl.tighten = self.tighten
         arr = Arranger(self.song, cfg, name, seed=zlib.crc32((self.song_name + name).encode()) + self.attempt,
                        character=self.character()) if "repeat" in cfg else None
+        if arr:
+            below = list(DIFF)[list(DIFF).index(name) - 1] if name != list(DIFF)[0] else None
+            arr.below = {n[0]: ("L" if n[1] in LEFT else "R", POS_OF[n[1]])
+                         for n in self.level_notes.get(below, []) if n[2] in ("TAP", "HOLD")}
         self.arrangers[name] = arr
         sec_list = [x for x in self.sections]
         last_dbl = -99.0
@@ -2262,7 +2663,16 @@ def run(args, log=print):
         if arr:
             report.append("         personnalité : " + ", ".join(FEELS[k] for k in arr.favorites[:3]))
             report.append("         forme : " + ", ".join(f"{v} {k}" for k, v in arr.forms.most_common()))
-            for feel in ("pedal_return", "relay_pair", "turnaround", "oompah", "push_land", "doubletap", "tresillo", "runup", "breath", "contour", "orbit"):
+            back = sum(1 for b in arr.bar_seq if b in getattr(comp.song, "returns", {}))
+            report.append(f"         reprises : {back} mesures reviennent dans la musique, "
+                          f"{arr.forms['reprise de la musique'] + arr.forms['variation d\'une reprise']} jouées comme reprise")
+            if arr.shared["demandées"]:
+                report.append(f"         continuité : {arr.shared['gardées']}/{arr.shared['demandées']} notes de la difficulté "
+                              f"précédente gardent leur main et leur bouton")
+            tot = sum(arr.used.values()) or 1
+            report.append("         gestes : " + ", ".join(f"{k} {100 * v / tot:.0f} %" for k, v in arr.used.most_common(8)))
+            for feel in ("pedal_return", "relay_pair", "turnaround", "oompah", "push_land", "doubletap", "tresillo", "runup", "breath", "contour", "orbit", "batterie", "deuxvoix", "poids", "clavier",
+                         "canon", "hemiole", "rebond", "ciseaux", "ouverture", "palier", "chute", "decompte", "mono"):
                 detail = arr.realization.get(feel)
                 if detail:
                     report.append(f"         {FEELS[feel]} : {detail['preserved']}/{detail['requested']} gestes préservés, "

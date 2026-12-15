@@ -54,6 +54,10 @@ Every pattern with an example, its levels and the placement rules: [`MAPPING_PAT
 | `tresillo` | 3-3-2 accents walk the arc; passing notes stay level | Syncopated hooks | NORMAL/HARD/EXPERT, 4/4 bar with attacks on beats 1, 2½ and 4 |
 | `runup` | One hand climbs into the next bar while the other has waited low | Pickups and fills | NORMAL/HARD/EXPERT, a tight tail ending on the last beat |
 | `breath` | Same shape on the other hand after a silence | Question and answer split by a rest | All levels, two attacks on each side of a 1½-beat silence |
+| `batterie`, `deuxvoix`, `poids`, `clavier` | The button follows what is heard: instrument, source (drums or voice), loudness, absolute pitch | Drum-driven bars, voice over rhythm section, accented bars, melodies that return | NORMAL/HARD/EXPERT for the first two, all levels for the others; each needs the audio to contain what it assumes |
+| `canon`, `hemiole`, `rebond`, `ciseaux` | Imitation one note later, two pulses in 3/4, a bouncing ball, hands in opposite directions | A melodic sequence, a waltz, a fill that accelerates, a contrary-motion line | See `MAPPING_PATTERNS.md` |
+| `ouverture`, `palier` | A run after a double; a run with a repeated rung | Impacts followed by a line | NORMAL/HARD/EXPERT |
+| `chute`, `decompte`, `mono` | Drop and its countdown; the first step of a rising phrase | Energy jumps and climbs | Chosen by the music, never by the palette |
 | `contour` | One hand follows the melody: higher pitch, higher button | Singing line with a real range | All levels, at least three pitched attacks spanning 4 semitones or more |
 | `orbit` | Walk around the six buttons, neighbour by neighbour | A fill or flourish | NORMAL/HARD/EXPERT, at least four attacks spaced by the same-hand gap or more |
 
@@ -66,6 +70,9 @@ Two placement rules apply across gestures (details in `MAPPING_PATTERNS.md`): a 
 ## Form and difficulty
 
 - Preserve a recognizable core when the music returns. Variation is subordinate to the musical return, not obligatory every time.
+- Think in phrases of four bars (statement, answer, contrast, return) rather than in isolated bars; the generator does (`MAPPING_PATTERNS.md`, Form).
+- A harder difficulty develops the easier one: notes they share keep their hands and buttons.
+- Check the report's `reprises`, `continuité` and `gestes` lines: a song whose returns are not played as returns, or whose gesture shares are dominated by one recent gesture, needs a look.
 - Mirrored answers require matching rhythms in adjacent bars. The same number of notes alone does not establish a response.
 - Keep silent bars in the phrase count. Do not bridge every empty space with extra taps.
 - Choose holds from sustained lines, doubles from meaningful impacts and scratches from clear accents with free space around them.

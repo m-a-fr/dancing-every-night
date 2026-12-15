@@ -307,6 +307,21 @@ def audit(folder, ref_bpm=None):
     return rep
 
 
+def suggest_corrections(rep):
+    """(bpm, offset_ms, raisons) si l'audit demande une régénération de tempo, de décalage ou de phase, sinon None."""
+    t, p = rep["tempo"], rep["phase"]
+    bpm, off = t["bpm"], t["offset_ms"]
+    new_bpm, new_off, why = bpm, off, []
+    if abs(t["d_bpm"]) > TEMPO_BPM_ERR or abs(t["drift_ms"]) > TEMPO_DRIFT_MS or abs(t["offset_corr_ms"]) > OFFSET_ERR_MS:
+        new_bpm, new_off = round(t["fit_bpm"], 3), off + t["offset_corr_ms"]
+        why.append(f"régression {new_bpm} BPM, décalage {t['offset_corr_ms']:+} ms")
+    if p["verdict"] == "CONTRETEMPS PROBABLE":
+        L = 60000.0 / new_bpm
+        new_off = (new_off + L / 2) % L
+        why.append("phase décalée d'une demi-pulsation")
+    return (new_bpm, int(round(new_off)), why) if why else None
+
+
 def render(rep):
     t, p = rep["tempo"], rep["phase"]
     lines = [f"== {rep['id']}  ({rep['duration_s']} s)",
