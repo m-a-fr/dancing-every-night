@@ -6948,6 +6948,52 @@
       "source_sha256": "07262915a37c46e47485646ca77a670bf6eb143b2e30dc60eebad286394dd56e"
     },
     {
+      "id": "community-411",
+      "version": 1,
+      "title": "innocent world",
+      "artist": "Mr.Children",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=rfVhsgCqG0I",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 308,
+          "bpm": 120.02
+        },
+        {
+          "name": "NORMAL",
+          "notes": 479,
+          "bpm": 120.02
+        },
+        {
+          "name": "HARD",
+          "notes": 700,
+          "bpm": 120.02
+        },
+        {
+          "name": "EXPERT",
+          "notes": 839,
+          "bpm": 120.02
+        }
+      ],
+      "duration_s": 353.4,
+      "size_bytes": 7932485,
+      "has_video": false,
+      "zip": "songs/community-411-v1.zip",
+      "zip_bytes": 7869250,
+      "sha256": "2f267fb159ef27c08469c62494e0f2b155e5789bd154b3bf98cc39bb53f520b6",
+      "thumb": "thumbs/community-411-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 411,
+      "local_id": "mr_children_innocent_world",
+      "previous_objects": [],
+      "source_sha256": "90d8c08a31aced90b959f7f26cf47eb94cbbd3bd4c651149e294159ca2ab32a7"
+    },
+    {
       "id": "community-69",
       "version": 1,
       "title": "Internet Survivor",
