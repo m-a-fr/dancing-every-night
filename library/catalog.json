@@ -12330,6 +12330,52 @@
       "source_sha256": "a46d546fe60ede4651833bb44107c6d40d42312060131d5b9f1b9e02aacfaab0"
     },
     {
+      "id": "community-403",
+      "version": 1,
+      "title": "SEA LINE",
+      "artist": "Toshiki Kadomatsu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Gik_d0i0sp0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 241,
+          "bpm": 100.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 433,
+          "bpm": 100.0
+        },
+        {
+          "name": "HARD",
+          "notes": 627,
+          "bpm": 100.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 812,
+          "bpm": 100.0
+        }
+      ],
+      "duration_s": 328.3,
+      "size_bytes": 7331587,
+      "has_video": false,
+      "zip": "songs/community-403-v1.zip",
+      "zip_bytes": 7294027,
+      "sha256": "5cb9db2770e6ea790717fc8ec8117741e0ba0f8f63e13c23ea7d5cedf42f4e15",
+      "thumb": "thumbs/community-403-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 403,
+      "local_id": "kadomatsu_sea_line",
+      "previous_objects": [],
+      "source_sha256": "01a93e1d194cdcf7a9814877f9879ed7745dfff16c186b58096f42cd705b6a2b"
+    },
+    {
       "id": "community-171",
       "version": 1,
       "title": "Seishun Complex (TV Size)",
