@@ -11502,6 +11502,52 @@
       "source_sha256": "e8f807ad98358f6a07d810b9ebbe9cb5230418e0ec90ef601485a11cff0302cb"
     },
     {
+      "id": "community-397",
+      "version": 1,
+      "title": "Rewrite",
+      "artist": "ASIAN KUNG-FU GENERATION",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=ZmeudwRMrsU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 248,
+          "bpm": 179.06
+        },
+        {
+          "name": "NORMAL",
+          "notes": 349,
+          "bpm": 179.06
+        },
+        {
+          "name": "HARD",
+          "notes": 487,
+          "bpm": 179.06
+        },
+        {
+          "name": "EXPERT",
+          "notes": 582,
+          "bpm": 179.06
+        }
+      ],
+      "duration_s": 227.3,
+      "size_bytes": 5201709,
+      "has_video": false,
+      "zip": "songs/community-397-v1.zip",
+      "zip_bytes": 5163893,
+      "sha256": "7cafe0ff923d3cfb0dc51af2e049915ca406cfdbb2de9c84f82ede4beae9b631",
+      "thumb": "thumbs/community-397-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 397,
+      "local_id": "akg_rewrite",
+      "previous_objects": [],
+      "source_sha256": "62535bff3f43bb998a569b2dfcb1c316defeed3a914c6af8bd6e73573238e12e"
+    },
+    {
       "id": "community-98",
       "version": 1,
       "title": "Rising Hope (TV Size)",
