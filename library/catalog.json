@@ -2624,6 +2624,52 @@
       "source_sha256": "3dfbfd952b6b2955e4de3d2cf3f438ad69f86eed863d51a88f587c0f5bafe5e5"
     },
     {
+      "id": "community-409",
+      "version": 1,
+      "title": "Cherry",
+      "artist": "Spitz",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Eze6-eHmtJg",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 289,
+          "bpm": 194.03
+        },
+        {
+          "name": "NORMAL",
+          "notes": 367,
+          "bpm": 194.03
+        },
+        {
+          "name": "HARD",
+          "notes": 535,
+          "bpm": 194.03
+        },
+        {
+          "name": "EXPERT",
+          "notes": 621,
+          "bpm": 194.03
+        }
+      ],
+      "duration_s": 263.2,
+      "size_bytes": 5780713,
+      "has_video": false,
+      "zip": "songs/community-409-v1.zip",
+      "zip_bytes": 5748657,
+      "sha256": "f9f9f00f0346e299d6b8980fbe86bae1cab86f2ec5f7599190273d803e9c480b",
+      "thumb": "thumbs/community-409-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 409,
+      "local_id": "spitz_cherry",
+      "previous_objects": [],
+      "source_sha256": "10dc658e6d2c7c8342daad4f149dbf1b3c4d75edfbf6e0cb0ea34dae80a31b66"
+    },
+    {
       "id": "community-19",
       "version": 1,
       "title": "Chibi Ninja",
