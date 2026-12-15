@@ -5614,6 +5614,52 @@
       "source_sha256": "1647b5ca271d0f34bbae9f9e6b116af8bde68f336a133534ca10170b7d037f44"
     },
     {
+      "id": "community-398",
+      "version": 1,
+      "title": "Happy End",
+      "artist": "back number",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=T8y_RsF4TSw",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 305,
+          "bpm": 154.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 427,
+          "bpm": 154.0
+        },
+        {
+          "name": "HARD",
+          "notes": 660,
+          "bpm": 154.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 753,
+          "bpm": 154.0
+        }
+      ],
+      "duration_s": 318.7,
+      "size_bytes": 6787386,
+      "has_video": false,
+      "zip": "songs/community-398-v1.zip",
+      "zip_bytes": 6743750,
+      "sha256": "ccf79f7efc5c8ea4820bd556dfff04e264eca371d414fb4cff6f9ca23c90cc6d",
+      "thumb": "thumbs/community-398-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 398,
+      "local_id": "back_number_happy_end",
+      "previous_objects": [],
+      "source_sha256": "ea77e2bb1606c91870c564d4db27bccfc0da1a2f2595d6a78fb5cbb21818944a"
+    },
+    {
       "id": "community-213",
       "version": 1,
       "title": "Hare Hare Yukai (TV Size)",
