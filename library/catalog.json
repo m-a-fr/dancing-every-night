@@ -10812,6 +10812,52 @@
       "source_sha256": "2877a3a6a8720a4d168700e2c11e25055d0348b94b464e6c6789a16809acdff5"
     },
     {
+      "id": "community-413",
+      "version": 1,
+      "title": "Overdose",
+      "artist": "natori",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=H08YWE4CIFQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 179,
+          "bpm": 118.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 276,
+          "bpm": 118.0
+        },
+        {
+          "name": "HARD",
+          "notes": 429,
+          "bpm": 118.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 501,
+          "bpm": 118.0
+        }
+      ],
+      "duration_s": 193.1,
+      "size_bytes": 22629499,
+      "has_video": true,
+      "zip": "songs/community-413-v1.zip",
+      "zip_bytes": 22488103,
+      "sha256": "aa4c5a28d3cf131b7dcaacdfe75407a634c9fc3d4d8cc58d5dc21b977df447f3",
+      "thumb": "thumbs/community-413-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 413,
+      "local_id": "natori_overdose",
+      "previous_objects": [],
+      "source_sha256": "ca879ef26b2511714f389d941ab0ce44cea07a8c453e4543fba440995b254b48"
+    },
+    {
       "id": "community-81",
       "version": 1,
       "title": "Overdrive (PV Edit)",
