@@ -11594,6 +11594,52 @@
       "source_sha256": "ee256d88acd351f702f9586b60dca8848d8563e4c1e3ea8c99fd3d6f53cdc025"
     },
     {
+      "id": "community-404",
+      "version": 1,
+      "title": "Remember Summer Days",
+      "artist": "Anri",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=AZlnBW-MJh0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 310,
+          "bpm": 193.52
+        },
+        {
+          "name": "NORMAL",
+          "notes": 423,
+          "bpm": 193.52
+        },
+        {
+          "name": "HARD",
+          "notes": 624,
+          "bpm": 193.52
+        },
+        {
+          "name": "EXPERT",
+          "notes": 757,
+          "bpm": 193.52
+        }
+      ],
+      "duration_s": 299.0,
+      "size_bytes": 6767326,
+      "has_video": false,
+      "zip": "songs/community-404-v1.zip",
+      "zip_bytes": 6725155,
+      "sha256": "b7f8c6aa40b93da4248f52ca4ab26063e10c20ab830fa5e37087a664c5a42a28",
+      "thumb": "thumbs/community-404-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 404,
+      "local_id": "anri_remember_summer_days",
+      "previous_objects": [],
+      "source_sha256": "e3131cc3771abc5a3ac39f3c2ddcfcd0580f4fe578536779ac25e8fa43384da5"
+    },
+    {
       "id": "community-83",
       "version": 1,
       "title": "Renai Circulation (TV Size)",
