@@ -3958,6 +3958,52 @@
       "source_sha256": "0b98e76fccba6aafd8a28f561e09b815b17b54b59d3a3bc0cdd1f79ea9245af4"
     },
     {
+      "id": "community-389",
+      "version": 1,
+      "title": "Dream Fighter",
+      "artist": "Perfume",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=rBX5YGPNDbs",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 271,
+          "bpm": 135.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 437,
+          "bpm": 135.0
+        },
+        {
+          "name": "HARD",
+          "notes": 648,
+          "bpm": 135.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 749,
+          "bpm": 135.0
+        }
+      ],
+      "duration_s": 303.8,
+      "size_bytes": 7395066,
+      "has_video": false,
+      "zip": "songs/community-389-v1.zip",
+      "zip_bytes": 7351187,
+      "sha256": "fe79db30ad645cd79f1bd47768e281f53af015a7ae3082df98ef3a6f5906b0e0",
+      "thumb": "thumbs/community-389-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 389,
+      "local_id": "perfume_dream_fighter",
+      "previous_objects": [],
+      "source_sha256": "6af9f4be17b463e6ac3bf14f56e23bcabd6ca7dedf9568df9256c4280ebf0323"
+    },
+    {
       "id": "community-353",
       "version": 1,
       "title": "Dry Flower",
