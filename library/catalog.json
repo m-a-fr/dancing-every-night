@@ -10352,6 +10352,52 @@
       "source_sha256": "b24f02fa122894049257d00c03e930ccd2b1c04bcf823cf815a13d34926c8038"
     },
     {
+      "id": "community-406",
+      "version": 1,
+      "title": "One Summer's Day",
+      "artist": "Joe Hisaishi",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=TK1Ij_-mank",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 167,
+          "bpm": 107.9
+        },
+        {
+          "name": "NORMAL",
+          "notes": 247,
+          "bpm": 107.9
+        },
+        {
+          "name": "HARD",
+          "notes": 344,
+          "bpm": 107.9
+        },
+        {
+          "name": "EXPERT",
+          "notes": 420,
+          "bpm": 107.9
+        }
+      ],
+      "duration_s": 245.2,
+      "size_bytes": 5215964,
+      "has_video": false,
+      "zip": "songs/community-406-v1.zip",
+      "zip_bytes": 5174015,
+      "sha256": "d29cb1a3142fc5d2b8267ae96024aeeaa776bc900fe6ab0f23e5bc57d2b049af",
+      "thumb": "thumbs/community-406-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 406,
+      "local_id": "hisaishi_one_summers_day",
+      "previous_objects": [],
+      "source_sha256": "0b05baa3a8001d13536099ef6463259e03af39e512d833bb5a5048b588b08bef"
+    },
+    {
       "id": "community-56",
       "version": 1,
       "title": "only my railgun (TV Size)",
