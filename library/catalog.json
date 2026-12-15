@@ -3958,6 +3958,52 @@
       "source_sha256": "3af5aeb6325360a38fab650f8a9d0201e9c4056dcdba1af7224698aa8d63f35c"
     },
     {
+      "id": "community-400",
+      "version": 1,
+      "title": "Dracula La",
+      "artist": "[Alexandros]",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=adVh-YdZUbk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 290,
+          "bpm": 179.09
+        },
+        {
+          "name": "NORMAL",
+          "notes": 418,
+          "bpm": 179.09
+        },
+        {
+          "name": "HARD",
+          "notes": 512,
+          "bpm": 179.09
+        },
+        {
+          "name": "EXPERT",
+          "notes": 670,
+          "bpm": 179.09
+        }
+      ],
+      "duration_s": 288.7,
+      "size_bytes": 5910616,
+      "has_video": false,
+      "zip": "songs/community-400-v1.zip",
+      "zip_bytes": 5839980,
+      "sha256": "497737820240f012484b404c2a71733233a88647316471298da95b7f536484c7",
+      "thumb": "thumbs/community-400-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 400,
+      "local_id": "alexandros_dracula_la",
+      "previous_objects": [],
+      "source_sha256": "b7edb87c9bd198f4dc75e9bd755aa89f28ff15790ca1264009c776494d765d19"
+    },
+    {
       "id": "community-399",
       "version": 1,
       "title": "Dragon Night",
