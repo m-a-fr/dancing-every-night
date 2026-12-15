@@ -13572,6 +13572,52 @@
       "source_sha256": "60ff3ab5f9f06ca605557ad1b2022222a7eb497b01e4990143508fad2484b792"
     },
     {
+      "id": "community-402",
+      "version": 1,
+      "title": "Telephone Number",
+      "artist": "Junko Ohashi",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=XJWqHmY-g9U",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 194,
+          "bpm": 140.72
+        },
+        {
+          "name": "NORMAL",
+          "notes": 322,
+          "bpm": 140.72
+        },
+        {
+          "name": "HARD",
+          "notes": 491,
+          "bpm": 140.72
+        },
+        {
+          "name": "EXPERT",
+          "notes": 558,
+          "bpm": 140.72
+        }
+      ],
+      "duration_s": 239.1,
+      "size_bytes": 5679008,
+      "has_video": false,
+      "zip": "songs/community-402-v1.zip",
+      "zip_bytes": 5643135,
+      "sha256": "c1042ca602ef61a8b1599604d6f4139ee3434fea5364c75909bcb82cbd418201",
+      "thumb": "thumbs/community-402-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 402,
+      "local_id": "junko_ohashi_telephone_number",
+      "previous_objects": [],
+      "source_sha256": "b62cce3b52722e202c2391f189f125fb885a856a8e8db8a8911340c7ba362b6f"
+    },
+    {
       "id": "community-244",
       "version": 2,
       "title": "Tell Your World",
