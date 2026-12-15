@@ -5936,6 +5936,52 @@
       "source_sha256": "fdb93e3172939a27190dfd63ecd7ef9faf4dea0b289505053511c5ad9e23c5b1"
     },
     {
+      "id": "community-410",
+      "version": 1,
+      "title": "Haru no Uta",
+      "artist": "Spitz",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=94uxNQqmknk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 235,
+          "bpm": 116.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 387,
+          "bpm": 116.0
+        },
+        {
+          "name": "HARD",
+          "notes": 586,
+          "bpm": 116.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 677,
+          "bpm": 116.0
+        }
+      ],
+      "duration_s": 281.4,
+      "size_bytes": 6572531,
+      "has_video": false,
+      "zip": "songs/community-410-v1.zip",
+      "zip_bytes": 6525182,
+      "sha256": "95084ce636c7797f86a829cf3050c7a0f057ea58f3e52f1eb22be89cb8752f3d",
+      "thumb": "thumbs/community-410-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 410,
+      "local_id": "spitz_haru_no_uta",
+      "previous_objects": [],
+      "source_sha256": "b73de59972f6113d2b310b4747a3c4abe84da21db18d3b20360fa9f8699caac9"
+    },
+    {
       "id": "community-135",
       "version": 1,
       "title": "Haruka Kanata (TV Size)",
