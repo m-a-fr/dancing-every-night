@@ -6028,6 +6028,52 @@
       "source_sha256": "0c0bbd4759163935f8e099ba2e0224f2d31bd772ece622267fadd34c01304a34"
     },
     {
+      "id": "community-414",
+      "version": 1,
+      "title": "Haze Haseru Haterumade",
+      "artist": "ZUTOMAYO",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=ElnxZtiBDvs",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 217,
+          "bpm": 136.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 355,
+          "bpm": 136.0
+        },
+        {
+          "name": "HARD",
+          "notes": 542,
+          "bpm": 136.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 610,
+          "bpm": 136.0
+        }
+      ],
+      "duration_s": 245.9,
+      "size_bytes": 5924345,
+      "has_video": false,
+      "zip": "songs/community-414-v1.zip",
+      "zip_bytes": 5892372,
+      "sha256": "c37e1e09b7ee5c701dc4f0fe6fba2d241301fc3994ff4cf24b543c99f29c504d",
+      "thumb": "thumbs/community-414-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 414,
+      "local_id": "zutomayo_haze_haseru_haterumade",
+      "previous_objects": [],
+      "source_sha256": "0558a8cf0fbbe38dd1340dffd79a398d64795cfae2a0c3b8d0356c7ed8dbb5dd"
+    },
+    {
       "id": "community-302",
       "version": 1,
       "title": "Heaven",
