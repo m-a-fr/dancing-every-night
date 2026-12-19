@@ -9,6 +9,8 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
   even if the rhythm changes a little. New phrases follow a statement, answer, contrast and return plan.
 - Moving up a difficulty keeps the song's shape: notes shared with the easier difficulty keep their hands and buttons.
 - Twelve more gestures: the button follows what is heard (a button per drum instrument, drums on the left hand and voice on the right, height by loudness, fixed keys for the melody), imitation one note later, two pulses in 3/4, a bouncing ball, hands in opposite directions, a run after a double, a run with a repeated rung, and a rising or falling phrase. Drops get a countdown and a sweep from the top.
+- Swung and triplet songs are now charted on their thirds of a beat instead of straight eighths.
+- New patterns: triplet runs, a melody figure repeated a row higher or lower, echoes, bass holds under the melody, a hit on a hold's release, holds passed from hand to hand, wider or narrower playing with the section's energy, flipped heights when a theme returns upside down, and an approach note before a phrase.
 
 
 ### Playing screen

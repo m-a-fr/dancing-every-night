@@ -213,10 +213,13 @@ def physical_report(head, notes, diff):
             P.append(f"tenue @{hn['b']:g} : la main qui tient joue autre chose")
         oth = sorted(n["b"] for n in inside if n["t"] in ("TAP", "HOLD") and hand(n["lanes"][0]) != hd)
         if "hold_others" in sp:
-            if len(oth) > sp["hold_others"]:
-                P.append(f"tenue @{hn['b']:g} : {len(oth)} notes de l'autre main (max {sp['hold_others']})")
+            bass = hn["lanes"][0] in ("DOWN", "CROSS") and hn["dur"] >= 2.5          # tenue de basse : la mélodie continue à l'autre main
+            cap = max(sp["hold_others"], int(2 * hn["dur"])) if bass else sp["hold_others"]
+            space = min(sp.get("hold_spacing", 1.0), 0.5) if bass else sp.get("hold_spacing", 1.0)
+            if len(oth) > cap:
+                P.append(f"tenue @{hn['b']:g} : {len(oth)} notes de l'autre main (max {cap})")
             sps = [b - a for a, b in zip(oth, oth[1:])]
-            if sps and min(sps) < sp.get("hold_spacing", 1.0) - 1e-6:
+            if sps and min(sps) < space - 1e-6:
                 P.append(f"tenue @{hn['b']:g} : autre main espacée de {min(sps):.2f} temps")
     info["holds"] = len(holds)
     clr = M.SCRATCH_CLEAR_MS[diff] / beat

@@ -429,4 +429,91 @@ class PhaseTests(unittest.TestCase):
         b=mapper.phase_score(mapper.phase_cues(on,low,on,fps,bpm,0.5+L/2))
         self.assertGreater(a,0);self.assertLess(b,0)
 
+class NineAdditionsTests(unittest.TestCase):
+    def song(self, **kw):
+        d = dict(tslots=[], slots=[], bar0=0, meter=4, bpm=120)
+        d.update(kw)
+        return SimpleNamespace(**d)
+
+    def test_swing_is_told_from_straight_eighths(self):
+        import numpy as np
+        L = 0.5
+        beats = np.arange(300) * L
+        straight = np.sort(np.concatenate([beats, beats + L / 2]))
+        swung = np.sort(np.concatenate([beats, beats + L * 2 / 3]))
+        full = np.sort(np.concatenate([beats, beats + L / 3, beats + L * 2 / 3]))
+        self.assertEqual(mapper.swing_feel(straight, 0.0, L), "straight")
+        self.assertEqual(mapper.swing_feel(swung, 0.0, L), "swing")
+        self.assertEqual(mapper.swing_feel(full, 0.0, L), "triplet")
+        self.assertEqual(mapper.swing_feel(beats[:20], 0.0, L), "straight")
+
+    def test_a_third_of_a_beat_reads_its_own_slot_only_on_swung_songs(self):
+        song = self.song(slots=[{"n": i} for i in range(16)], tslots=[{"t": i} for i in range(12)])
+        self.assertEqual(mapper.Song.slot(song, 1 + 2 / 3), {"t": 5})
+        self.assertEqual(mapper.Song.slot(song, 1.5), {"n": 6})
+        song.tslots = []
+        self.assertEqual(mapper.Song.slot(song, 1 + 2 / 3), {"n": 7})
+        self.assertEqual(mapper.metric(2 / 3), 0.5)
+
+    def test_triplets_alternate_hands_across_the_three_heights(self):
+        offs = [0, 1 / 3, 2 / 3, 1, 4 / 3, 5 / 3]
+        self.assertEqual(mapper.triplet_runs(offs), [(0, 6)])
+        self.assertEqual(mapper.triplet_runs([0, .5, 1, 1.5]), [])
+        seq = mapper.triplet_seq(offs, "L", 0)
+        self.assertEqual([h for h, _ in seq], list("LRLRLR"))
+        self.assertEqual([p for _, p in seq], [0, 1, 2, 0, 1, 2])
+
+    def test_a_repeated_figure_one_step_higher_moves_up_one_row(self):
+        self.assertEqual(mapper.sequence_parts([60, 64, 62, 66]), (2, 1))
+        self.assertEqual(mapper.sequence_parts([64, 60, 62, 58]), (2, -1))
+        self.assertIsNone(mapper.sequence_parts([60, 64, 60, 64]))
+        self.assertIsNone(mapper.sequence_parts([60, 64, 62, 59]))
+        seq = mapper.sequence_seq([60, 64, 62, 66], [0, 1, 2, 3], "L", .5, .5)
+        self.assertEqual([p for _, p in seq[2:]], [p - 1 for _, p in seq[:2]])
+
+    def test_an_echo_keeps_its_button_then_moves_next_door(self):
+        hit = lambda e: dict(loud=e)
+        info, offs, ps = [hit(1.0), hit(.6), hit(.3)], [0, .5, 1], [60, 60, 60]
+        self.assertEqual(mapper.echo_groups(info, offs, ps, .5), [0])
+        self.assertEqual(mapper.echo_groups([hit(1.0), hit(.9), hit(.8)], offs, ps, .5), [])
+        self.assertEqual(mapper.echo_groups(info, offs, [60, 64, 60], .5), [])
+        seq = mapper.echo_seq(info, offs, ps, "R", 1, 0, .5)
+        self.assertEqual(seq, [("R", 1), ("R", 1), ("R", 0)])
+
+    def test_melody_direction_ignores_small_moves(self):
+        self.assertEqual(mapper.melody_slope([60, 0, 64]), 1)
+        self.assertEqual(mapper.melody_slope([64, 62, 60]), -1)
+        self.assertEqual(mapper.melody_slope([60, 61]), 0)
+
+    def test_a_pickup_comes_next_to_the_button_it_leads_to(self):
+        arr = SimpleNamespace(song=self.song(), cfg=dict(same=.5), below={}, forms=__import__("collections").Counter(),
+                              jack_beats=lambda: .5)
+        out = [(3.0, "UP", "TAP", None), (4.0, "DOWN", "TAP", None)]
+        mapper.Arranger.approach(arr, out, [4.0])
+        self.assertEqual(out[0][1], "LEFT")
+        out = [(1.0, "UP", "TAP", None), (4.0, "DOWN", "TAP", None)]
+        mapper.Arranger.approach(arr, out, [4.0])
+        self.assertEqual(out[0][1], "UP")
+
+    def test_release_hit_and_relay(self):
+        hits = {4.0: dict(K=1.0, S=0.0, V=False, P=0), 0.0: dict(P=60), 2.0: dict(P=64, K=0, S=0, V=False)}
+        comp = SimpleNamespace(song=SimpleNamespace(slot=hits.get))
+        notes = [(2.0, "UP", "HOLD", 2.0)]
+        stats = __import__("collections").Counter()
+        mapper.Composer.add_release_hits(comp, notes, "HARD", 0, 16, stats)
+        self.assertEqual(notes[-1], (4.0, mapper.MIRROR["UP"], "TAP", None))
+        notes = [(0.0, "UP", "HOLD", 2.0), (2.0, "UP", "HOLD", 2.0)]
+        mapper.Composer.relay_holds(comp, notes, dict(same=.5), stats)
+        self.assertEqual(notes[1][1], mapper.MIRROR["UP"])
+
+    def test_bass_hold_needs_a_still_harmony_under_a_moving_melody(self):
+        import numpy as np
+        sung = {x / 4: dict(V=x % 4 == 0, P=60 + (x // 4) * 4) for x in range(16)}
+        song = SimpleNamespace(D=np.ones((8, 8)), nb=8, slot=sung.get)
+        comp = SimpleNamespace(song=song)
+        self.assertEqual(mapper.Composer.pad_len(comp, 0.0), 4)
+        song.D = np.eye(8)
+        self.assertEqual(mapper.Composer.pad_len(comp, 0.0), 0)
+
+
 if __name__=='__main__':unittest.main()

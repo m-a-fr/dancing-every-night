@@ -65,8 +65,15 @@ Each example starts with the left hand on the top button. The real starting hand
 | `mono` | One button, one hand: the first step of a rising phrase (or the last of a falling one) | ↑ ↑ ↑ ↑ | chosen by the music | see the phrase energy rule below |
 | `contour` | Buttons follow the melody: higher pitch, higher button, with one hand | ↓ ← ← ↑ ← ↓ | all | 3 pitched notes spanning at least 4 semitones |
 | `orbit` | A walk around the six buttons, one neighbour at a time | △ ○ ✕ ↓ ← ↑ | NORMAL and up | 4 notes, spaced by at least the same-hand gap |
+| `triolet` | Three notes per beat: hands alternate and the shape crosses the three heights | ↑ ○ ↓ △ ← ✕ | NORMAL and up | 3 notes a third of a beat apart (swung songs only) |
+| `sequence` | A figure of the melody comes back one step higher or lower, and the buttons move one row with it | ← ↓ ↑ ← | NORMAL and up | an even number of pitched notes whose second half repeats the first, 1 to 7 semitones away |
+| `echo` | A sound and its echoes: twice the same button, then its neighbour | ← ← ↑ | NORMAL and up | three attacks of one pitch, at most ¾ beat apart, each at least 30 % quieter than the one before |
 
 Strong beats are beat 1, plus beat 3 in 4/4. The `contour` example is for the pitches C, E, G, high C, G, C. The `oompah` and `push_land` examples are for eight eighth notes, the `doubletap` one for eight quarter notes. The `tresillo`, `runup` and `breath` examples use their own typical rhythms. The game draws no link between the two notes of a double tap.
+
+## Swung and triplet songs
+
+The generator listens for where attacks fall inside the beat. When they fall at two thirds rather than halfway (swing), or at both thirds (triplets), off-beat notes are placed on those thirds instead of halves and quarters. Straight songs are unaffected.
 
 ## Level side switch
 
@@ -109,6 +116,9 @@ Applied before a new gesture is picked, in this order.
 | Phrase plan | Four bars without a return: statement (bar 1), answer (bar 2), contrast (bar 3), return (bar 4) | Bar 2 answers bar 1 with swapped hands when their rhythms share 60 % of their attacks, otherwise uses the same gesture. Bar 3 picks another gesture. Bar 4 replays bar 1 (or answers bar 3) when the rhythm allows, otherwise uses the gesture of bar 1 |
 | Phrase energy | Four bars whose volume climbs (or falls) steadily by 4.5 dB or more, never receding by more than 1 dB between two bars | Bars use `mono`, `handtrill`, `alternate`, `sweep` in turn (reverse when falling): the hands' complexity follows the energy |
 | Drop | A bar 6 dB louder than the one before | That bar plays `chute`; the bar before plays `decompte` |
+| Section width | Every section, from its volume compared with the rest of the song | Quiet sections lean on one-hand gestures (`jack`, `roll`, `handtrill`, `anchor`, `mono`…), loud ones on two-hand gestures (`alternate`, `callresp`, `ciseaux`…) |
+| Melodic inversion | A return or repeat whose melody now goes the other way | Its heights are flipped |
+| Approach note | The pickup just before a phrase (its last beat) | It moves to the button next to the arrival note, same hand, when the gap allows |
 | Cadence | Last bar of the phrase | The last note repeats the one before |
 | Section copy | A whole block of 16 beats or more returns identically | Notes mirrored left-right, scratch direction reversed |
 | Continuity between difficulties | A note at the same beat exists in the easier difficulty (EASY for NORMAL, NORMAL for HARD, HARD for EXPERT) | It keeps that hand and button, so moving up a level keeps the song's shape |
@@ -134,6 +144,12 @@ First come the section doubles (start of an intense section, then every two bars
 **Double ladder** (HARD, EXPERT): once per intense section, three accented hits at most one beat apart become three doubles that go down, up, or move one row.
 
 **Holds** come from sustained singing (at least 2 beats on EASY, 1.5 above). On HARD and EXPERT the free hand keeps playing: at most 2 notes (HARD, one beat apart) or 3 (EXPERT, half a beat apart), otherwise the hold is shortened.
+
+**Bass hold** (HARD, EXPERT): at a bar start of a lively section, when the harmony stays still for 3 or 4 beats while the melody moves, the left hand holds the bottom button and the right hand plays the melody over it (more notes allowed than during a sung hold). At most one every four bars.
+
+**Release hit** (HARD, EXPERT): when a hold ends on a drum hit or a sung attack and nothing else is near, the other hand taps at the instant of the release, at the same height.
+
+**Hold relay** (all levels): two holds that follow each other while the sung pitch changes go to alternate hands.
 
 **Scratches** need free time on both sides. They land on section accents, then accented taps are turned into scratches.
 

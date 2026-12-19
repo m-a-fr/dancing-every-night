@@ -67,6 +67,9 @@ The report compares exact requested hands and positions at the arrangement stage
 
 Two placement rules apply across gestures (details in `MAPPING_PATTERNS.md`): a hand change within a beat keeps the same height (`anchor`, `oompah`, `push_land` excepted), and after arrangement some accented, isolated taps become level doubles or extra scratches, up to a share per level (`DOUBLE_SHARE`, `SCRATCH_SHARE`).
 
+- **Swing and triplets** are detected from the audio; if a song that swings comes out on straight eighths (or the reverse), say so: check by ear before shipping.
+- **Bass holds, release hits and hold relays** only appear when the audio supports them; the report line "ajouts" counts them.
+
 ## Form and difficulty
 
 - Preserve a recognizable core when the music returns. Variation is subordinate to the musical return, not obligatory every time.
