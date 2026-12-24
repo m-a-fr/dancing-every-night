@@ -4326,6 +4326,52 @@
       "source_sha256": "a4de2ac19926a0175f3b6965f0406aa1acce879f3aa7f672194877221740e054"
     },
     {
+      "id": "community-421",
+      "version": 1,
+      "title": "Fantasy",
+      "artist": "Meiko Nakahara",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=CMZRJb1jxzE",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 242,
+          "bpm": 128.36
+        },
+        {
+          "name": "NORMAL",
+          "notes": 369,
+          "bpm": 128.36
+        },
+        {
+          "name": "HARD",
+          "notes": 549,
+          "bpm": 128.36
+        },
+        {
+          "name": "EXPERT",
+          "notes": 640,
+          "bpm": 128.36
+        }
+      ],
+      "duration_s": 263.8,
+      "size_bytes": 6350752,
+      "has_video": false,
+      "zip": "songs/community-421-v1.zip",
+      "zip_bytes": 6315671,
+      "sha256": "5c1a5f7e0a3380af68b923e34ed56a191fe6c7d97bb38d130edfbe1b8fb379d2",
+      "thumb": "thumbs/community-421-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 421,
+      "local_id": "meiko_nakahara_fantasy",
+      "previous_objects": [],
+      "source_sha256": "3a237f303942e1152a4fe0ce859f90d2e8756ab582f6f7f4531f4605e57d0efa"
+    },
+    {
       "id": "community-281",
       "version": 1,
       "title": "Fatale (TV Size)",
