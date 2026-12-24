@@ -15090,6 +15090,52 @@
       "source_sha256": "8fa0be2ce359f3e8089ef27b016888327aff27907f959ba8aad562ee90ad52ce"
     },
     {
+      "id": "community-450",
+      "version": 1,
+      "title": "Summer Jam 95",
+      "artist": "Scha Dara Parr",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=XIRNUkQEa1Q",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 387,
+          "bpm": 190.51
+        },
+        {
+          "name": "NORMAL",
+          "notes": 539,
+          "bpm": 190.51
+        },
+        {
+          "name": "HARD",
+          "notes": 770,
+          "bpm": 190.51
+        },
+        {
+          "name": "EXPERT",
+          "notes": 927,
+          "bpm": 190.51
+        }
+      ],
+      "duration_s": 362.9,
+      "size_bytes": 8068625,
+      "has_video": false,
+      "zip": "songs/community-450-v1.zip",
+      "zip_bytes": 8023127,
+      "sha256": "a25745b010b09fb81f5fa827c54c9a599e3fb7402f25e1685dc9f67d0e8a22c0",
+      "thumb": "thumbs/community-450-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 450,
+      "local_id": "scha_dara_parr_summer",
+      "previous_objects": [],
+      "source_sha256": "ba1792c7efde13a3e0314e9ada3c74ea4aabbe41c80d0b41732b81a4eca1446c"
+    },
+    {
       "id": "community-416",
       "version": 1,
       "title": "SUN",
