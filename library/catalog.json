@@ -10536,6 +10536,52 @@
       "source_sha256": "014e703fcedf382f785ad958fd6b5cb6a4ece16b77b2ab50c1aefcf38a04f1b2"
     },
     {
+      "id": "community-428",
+      "version": 1,
+      "title": "NEW ERA",
+      "artist": "Nulbarich",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=5pkBqmX2ymc",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 338,
+          "bpm": 195.96
+        },
+        {
+          "name": "NORMAL",
+          "notes": 461,
+          "bpm": 195.96
+        },
+        {
+          "name": "HARD",
+          "notes": 639,
+          "bpm": 195.96
+        },
+        {
+          "name": "EXPERT",
+          "notes": 778,
+          "bpm": 195.96
+        }
+      ],
+      "duration_s": 331.7,
+      "size_bytes": 6579488,
+      "has_video": false,
+      "zip": "songs/community-428-v1.zip",
+      "zip_bytes": 6485701,
+      "sha256": "c516894eb9270f4b7f41606df91c70ed177f8e9abd4d02898ead3c9221b8b943",
+      "thumb": "thumbs/community-428-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 428,
+      "local_id": "nulbarich_new_era",
+      "previous_objects": [],
+      "source_sha256": "a56a402165b35c5d49b1beeda7138bea48d382c516f3cae03935ff4b255e6a31"
+    },
+    {
       "id": "community-366",
       "version": 1,
       "title": "New Genesis",
