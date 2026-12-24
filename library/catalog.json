@@ -16194,6 +16194,52 @@
       "source_sha256": "a8d52e58efeaaed87ea465bc950373bcd1e29ff9c3f463d0e6f9b16a94a1ff5a"
     },
     {
+      "id": "community-426",
+      "version": 1,
+      "title": "Wasurena",
+      "artist": "Awesome City Club",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=zkZARKFuzNQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 230,
+          "bpm": 158.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 307,
+          "bpm": 158.0
+        },
+        {
+          "name": "HARD",
+          "notes": 494,
+          "bpm": 158.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 561,
+          "bpm": 158.0
+        }
+      ],
+      "duration_s": 272.3,
+      "size_bytes": 5390135,
+      "has_video": false,
+      "zip": "songs/community-426-v1.zip",
+      "zip_bytes": 5342526,
+      "sha256": "eaf3f3021c423e7e29297c4e5c4fd80ff80929ca533829384a69bfe4cd38ac61",
+      "thumb": "thumbs/community-426-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 426,
+      "local_id": "awesome_city_club_wasurena",
+      "previous_objects": [],
+      "source_sha256": "14da2e9837077bc2c28443d79d75845ff89fba3adf003229c73bde2728986831"
+    },
+    {
       "id": "community-102",
       "version": 1,
       "title": "We Are! (TV Size)",
