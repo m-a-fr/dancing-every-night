@@ -10490,6 +10490,52 @@
       "source_sha256": "d5182c27d9baa9df5832b2cd54a84b012038fb32c98b1889fa376930fa557ddb"
     },
     {
+      "id": "community-438",
+      "version": 1,
+      "title": "more than words",
+      "artist": "Hitsujibungaku",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=kGY6N9DL4Jw",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 275,
+          "bpm": 130.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 416,
+          "bpm": 130.0
+        },
+        {
+          "name": "HARD",
+          "notes": 595,
+          "bpm": 130.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 701,
+          "bpm": 130.0
+        }
+      ],
+      "duration_s": 298.6,
+      "size_bytes": 6682404,
+      "has_video": false,
+      "zip": "songs/community-438-v1.zip",
+      "zip_bytes": 6643770,
+      "sha256": "9ff613c3ad69607e22eea34644d03ee022f26460947f802cdf3f3dd2a412ca8a",
+      "thumb": "thumbs/community-438-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 438,
+      "local_id": "hitsujibungaku_more_than_words",
+      "previous_objects": [],
+      "source_sha256": "a4a2f5023f12dc7da302d6452c2a5f09982f56d268252af375efa1d1396b0216"
+    },
+    {
       "id": "community-141",
       "version": 1,
       "title": "MUKANJYO (TV Size)",
