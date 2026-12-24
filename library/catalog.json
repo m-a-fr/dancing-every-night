@@ -9386,6 +9386,52 @@
       "source_sha256": "d9e8fd6cacbf73f5db2b6454293000c576df88e6458677205e7d1ffa9a1d37fa"
     },
     {
+      "id": "community-423",
+      "version": 1,
+      "title": "Manatsu no Kajitsu",
+      "artist": "Southern All Stars",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=0P1FloeKyF0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 198,
+          "bpm": 100.64
+        },
+        {
+          "name": "NORMAL",
+          "notes": 336,
+          "bpm": 100.64
+        },
+        {
+          "name": "HARD",
+          "notes": 484,
+          "bpm": 100.64
+        },
+        {
+          "name": "EXPERT",
+          "notes": 590,
+          "bpm": 100.64
+        }
+      ],
+      "duration_s": 280.0,
+      "size_bytes": 6672009,
+      "has_video": false,
+      "zip": "songs/community-423-v1.zip",
+      "zip_bytes": 6623991,
+      "sha256": "2edcaab6b0d523e7de21b5e758c4e6d85a876814187b26ef6212a30a61286cb7",
+      "thumb": "thumbs/community-423-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 423,
+      "local_id": "southern_all_stars_manatsu",
+      "previous_objects": [],
+      "source_sha256": "c0267bf77f914316e501ce313181b13b39363e3add710a20997cd3d36a75c1d7"
+    },
+    {
       "id": "community-351",
       "version": 1,
       "title": "Marigold",
