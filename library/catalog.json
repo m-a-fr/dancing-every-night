@@ -10950,6 +10950,52 @@
       "source_sha256": "ba77ec932027f5a5c734779a6cb203256c6cc82a5857f34d1a7e0138b3d0bd68"
     },
     {
+      "id": "community-448",
+      "version": 1,
+      "title": "Natsuyo no Magic",
+      "artist": "indigo la End",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=IMU0ctb7E60",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 312,
+          "bpm": 160.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 438,
+          "bpm": 160.0
+        },
+        {
+          "name": "HARD",
+          "notes": 666,
+          "bpm": 160.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 779,
+          "bpm": 160.0
+        }
+      ],
+      "duration_s": 329.4,
+      "size_bytes": 5723678,
+      "has_video": false,
+      "zip": "songs/community-448-v1.zip",
+      "zip_bytes": 5637377,
+      "sha256": "04b33a9bde3cfb1b602bd399b61580a1e895e5eaba446e4791d0f9e6ab822962",
+      "thumb": "thumbs/community-448-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 448,
+      "local_id": "indigo_la_end_natsuyo",
+      "previous_objects": [],
+      "source_sha256": "214d45ad5221903f921a8cece1d16fd97457629621c053ab5e67d6be3ac1fd7b"
+    },
+    {
       "id": "community-78",
       "version": 1,
       "title": "Necromantic",
