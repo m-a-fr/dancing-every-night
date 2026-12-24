@@ -18,7 +18,7 @@
 // d'un mainteneur, et le fichier reste vérifié par le jeu lui-même (job sans secret).
 export const MAX_BYTES = 25 * 1024 * 1024;
 export const POW_BITS = 18;
-export const LIMIT_PER_IP_PER_HOUR = 30;
+export const LIMIT_PER_IP_PER_HOUR = 4;
 export const LIMIT_PER_DAY = 40;
 const CHALLENGE_TTL_S = 600;
 const NAME = /^[\p{L}\p{N} ._'’-]{2,40}$/u;
