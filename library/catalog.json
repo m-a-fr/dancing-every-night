@@ -10214,6 +10214,52 @@
       "source_sha256": "51bc10f45f6460c4f8be0149d5b6563163a53353cedd578d0559331042f43600"
     },
     {
+      "id": "community-420",
+      "version": 1,
+      "title": "Nan-Nan",
+      "artist": "Fujii Kaze",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Nt6ZwuVzOS4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 243,
+          "bpm": 135.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 434,
+          "bpm": 135.0
+        },
+        {
+          "name": "HARD",
+          "notes": 638,
+          "bpm": 135.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 758,
+          "bpm": 135.0
+        }
+      ],
+      "duration_s": 327.3,
+      "size_bytes": 7576729,
+      "has_video": false,
+      "zip": "songs/community-420-v1.zip",
+      "zip_bytes": 7539716,
+      "sha256": "711d65270ddeea26015b2fbcba7a5925cc9460976726a4c66d23eea14f332e06",
+      "thumb": "thumbs/community-420-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 420,
+      "local_id": "fujii_kaze_nanna",
+      "previous_objects": [],
+      "source_sha256": "671f7f8d2ef079ac920b8e01fb04f22ee9092450d06d108a92d92eeb67ae0974"
+    },
+    {
       "id": "community-371",
       "version": 1,
       "title": "Nandemonaiya",
