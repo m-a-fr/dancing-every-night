@@ -6442,6 +6442,52 @@
       "source_sha256": "537bdb44c54aa2400b863c1c2cad1694c6e6ee5ecd0860fa159488244c850190"
     },
     {
+      "id": "community-418",
+      "version": 1,
+      "title": "Hitchcock",
+      "artist": "Yorushika",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=t7MBzMP4OzY",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 213,
+          "bpm": 170.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 309,
+          "bpm": 170.0
+        },
+        {
+          "name": "HARD",
+          "notes": 481,
+          "bpm": 170.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 553,
+          "bpm": 170.0
+        }
+      ],
+      "duration_s": 228.6,
+      "size_bytes": 4842203,
+      "has_video": false,
+      "zip": "songs/community-418-v1.zip",
+      "zip_bytes": 4807536,
+      "sha256": "33bba5acc80577410883a94b730282b39bccc7e412c3f9929bb5d5507d1b2e43",
+      "thumb": "thumbs/community-418-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 418,
+      "local_id": "yorushika_hitchcock",
+      "previous_objects": [],
+      "source_sha256": "f28fecad1f7f022339d15cedff623c2b3bbc4131cb8edbefc28d71114ff14c6b"
+    },
+    {
       "id": "community-34",
       "version": 1,
       "title": "Hitorigoto",
