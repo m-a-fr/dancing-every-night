@@ -16286,6 +16286,52 @@
       "source_sha256": "5fcc65fa423b39e37074fdc1c2cd50084c671f161864eecbeac09195b744148d"
     },
     {
+      "id": "community-434",
+      "version": 1,
+      "title": "Utsukushiku Moeru Mori",
+      "artist": "Tokyo Ska Paradise Orchestra",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=yxYRJEeN6Gg",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 272,
+          "bpm": 140.04
+        },
+        {
+          "name": "NORMAL",
+          "notes": 439,
+          "bpm": 140.04
+        },
+        {
+          "name": "HARD",
+          "notes": 663,
+          "bpm": 140.04
+        },
+        {
+          "name": "EXPERT",
+          "notes": 757,
+          "bpm": 140.04
+        }
+      ],
+      "duration_s": 307.8,
+      "size_bytes": 6345851,
+      "has_video": false,
+      "zip": "songs/community-434-v1.zip",
+      "zip_bytes": 6275996,
+      "sha256": "ecab3b5fdc4de8d43b27c44d699c679b83ca674f5c837fb5754deb4c556ebdd3",
+      "thumb": "thumbs/community-434-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 434,
+      "local_id": "tokyo_ska_utsukushiku",
+      "previous_objects": [],
+      "source_sha256": "29396d9252ec68550f3ef4279319666dd05face67750828e8649d5655468067a"
+    },
+    {
       "id": "community-241",
       "version": 2,
       "title": "Velonica (TV Size)",
