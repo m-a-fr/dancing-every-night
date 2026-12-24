@@ -8512,6 +8512,52 @@
       "source_sha256": "28cb76d41e6bf5646a0fee82b788199df5e91393c5d06d2e3605c920062b3f98"
     },
     {
+      "id": "community-429",
+      "version": 1,
+      "title": "Kuchibashi ni Cherry",
+      "artist": "EGO-WRAPPIN",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=f2w9JwQaT4U",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 260,
+          "bpm": 186.3
+        },
+        {
+          "name": "NORMAL",
+          "notes": 371,
+          "bpm": 186.3
+        },
+        {
+          "name": "HARD",
+          "notes": 536,
+          "bpm": 186.3
+        },
+        {
+          "name": "EXPERT",
+          "notes": 627,
+          "bpm": 186.3
+        }
+      ],
+      "duration_s": 272.4,
+      "size_bytes": 6327176,
+      "has_video": false,
+      "zip": "songs/community-429-v1.zip",
+      "zip_bytes": 6278172,
+      "sha256": "97acba786cd7e09b4e910ff04891ce8c7d12146f414b8ebf21c104726d5536c9",
+      "thumb": "thumbs/community-429-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 429,
+      "local_id": "ego_wrappin_kuchibashi",
+      "previous_objects": [],
+      "source_sha256": "82e55e497a08a478db3b4ac0b7acfd9267d05acd1a428f8e47793b9a1a3c5af8"
+    },
+    {
       "id": "community-365",
       "version": 1,
       "title": "Kura Kura",
