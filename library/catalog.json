@@ -13895,7 +13895,7 @@
     },
     {
       "id": "community-337",
-      "version": 1,
+      "version": 2,
       "title": "Run It",
       "artist": "Jelly Roll",
       "pack": "",
@@ -13927,17 +13927,20 @@
       "duration_s": 159.4,
       "size_bytes": 18958450,
       "has_video": true,
-      "zip": "songs/community-337-v1.zip",
-      "zip_bytes": 18806473,
-      "sha256": "18e7e488049e3c636565064dc6225e42e741b1439d8b9964f2d754eb2ac2b39f",
-      "thumb": "thumbs/community-337-v1.jpg",
+      "zip": "songs/community-337-v2.zip",
+      "zip_bytes": 18806476,
+      "sha256": "5e7ecb78f48f53c09802a4b32ad1679096cca3c0e900b74a1ef2920b45471ebc",
+      "thumb": "thumbs/community-337-v2.jpg",
       "added": "2026-12-05",
-      "updated": "2026-12-05",
+      "updated": "2026-12-24",
       "submitter": "SilverFoxx796",
       "issue": 337,
       "local_id": "run_it_jelly_roll_sonic_the_hedgehog_3_l",
-      "previous_objects": [],
-      "source_sha256": "35bdbd90de5f5873dddf7997eb532d3d37e109737df4d8b6b33e4c85fd847f56"
+      "previous_objects": [
+        "songs/community-337-v1.zip",
+        "thumbs/community-337-v1.jpg"
+      ],
+      "source_sha256": "edb86ab7305b3f59c565558eafebeb62f5f46c461933c47fd3addc8034362b12"
     },
     {
       "id": "community-324",
