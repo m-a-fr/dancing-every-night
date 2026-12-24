@@ -15504,6 +15504,52 @@
       "source_sha256": "9b3e3b8af44d9d14d256126834de8ef4eb1077618f8bce38c831563e120bfef4"
     },
     {
+      "id": "community-427",
+      "version": 1,
+      "title": "Touch!",
+      "artist": "LUCKY TAPES",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=12o6Sr1MfYE",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 213,
+          "bpm": 104.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 346,
+          "bpm": 104.0
+        },
+        {
+          "name": "HARD",
+          "notes": 531,
+          "bpm": 104.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 671,
+          "bpm": 104.0
+        }
+      ],
+      "duration_s": 283.0,
+      "size_bytes": 5544625,
+      "has_video": false,
+      "zip": "songs/community-427-v1.zip",
+      "zip_bytes": 5490308,
+      "sha256": "b52596269acc7ee70ac286e500049e74f2310f8f4aa8d6aba3c89a8061f770f7",
+      "thumb": "thumbs/community-427-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 427,
+      "local_id": "lucky_tapes_touch",
+      "previous_objects": [],
+      "source_sha256": "823e2887e8adcefc90e51bfaaa7c515be6db881106a1049a4ec4e04d476680ad"
+    },
+    {
       "id": "community-58",
       "version": 1,
       "title": "Tower of Heaven (You Are Slaves)",
