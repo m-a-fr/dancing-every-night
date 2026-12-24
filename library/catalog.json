@@ -5016,6 +5016,52 @@
       "source_sha256": "4cb2fb4b29cb547e1c6b6f34b62ae17d0885f1687a1f4333e1d3fd2d7f224813"
     },
     {
+      "id": "community-436",
+      "version": 1,
+      "title": "Funny Bunny",
+      "artist": "the pillows",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=TiycWq1YOAA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 203,
+          "bpm": 117.99
+        },
+        {
+          "name": "NORMAL",
+          "notes": 313,
+          "bpm": 117.99
+        },
+        {
+          "name": "HARD",
+          "notes": 470,
+          "bpm": 117.99
+        },
+        {
+          "name": "EXPERT",
+          "notes": 503,
+          "bpm": 117.99
+        }
+      ],
+      "duration_s": 219.6,
+      "size_bytes": 4789896,
+      "has_video": false,
+      "zip": "songs/community-436-v1.zip",
+      "zip_bytes": 4758745,
+      "sha256": "a078dc8ef0248bc9efd594ac2f11c99adc6a89f314c193125982a23371ffab80",
+      "thumb": "thumbs/community-436-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 436,
+      "local_id": "the_pillows_funny_bunny",
+      "previous_objects": [],
+      "source_sha256": "ebb6bf80a2519eb1bc96567ce43576d774a1d37d172b8192e7d9fd20893b8039"
+    },
+    {
       "id": "community-392",
       "version": 1,
       "title": "Furisodation",
