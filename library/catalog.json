@@ -12790,6 +12790,52 @@
       "source_sha256": "8241dd38858567adc10178a01f975c83763516f3031e2834c4e944e4ffe8926c"
     },
     {
+      "id": "community-451",
+      "version": 1,
+      "title": "Rakuen Baby",
+      "artist": "RIP SLYME",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=mq9dl6hw_yk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 242,
+          "bpm": 112.94
+        },
+        {
+          "name": "NORMAL",
+          "notes": 392,
+          "bpm": 112.94
+        },
+        {
+          "name": "HARD",
+          "notes": 578,
+          "bpm": 112.94
+        },
+        {
+          "name": "EXPERT",
+          "notes": 651,
+          "bpm": 112.94
+        }
+      ],
+      "duration_s": 322.3,
+      "size_bytes": 6237107,
+      "has_video": false,
+      "zip": "songs/community-451-v1.zip",
+      "zip_bytes": 6195274,
+      "sha256": "1732236ad5ef6f6a74622c33008799b540cb61f5cde656b53c2cd8cf9bc21645",
+      "thumb": "thumbs/community-451-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 451,
+      "local_id": "rip_slyme_rakuen",
+      "previous_objects": [],
+      "source_sha256": "6cfb9bcc03468fa8c2f1c78e0fcc548730db7cd30937bdbadb22c59a6588a83d"
+    },
+    {
       "id": "community-192",
       "version": 1,
       "title": "Reach Out To The Truth",
