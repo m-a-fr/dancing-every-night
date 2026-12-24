@@ -8650,6 +8650,52 @@
       "source_sha256": "9082511bb48d92c67a6d265b257e90c329e44b322be93e5306f5ca5aeb998805"
     },
     {
+      "id": "community-437",
+      "version": 1,
+      "title": "Konayuki",
+      "artist": "Remioromen",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=1wxTksLZ1Mw",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 324,
+          "bpm": 164.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 450,
+          "bpm": 164.0
+        },
+        {
+          "name": "HARD",
+          "notes": 681,
+          "bpm": 164.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 804,
+          "bpm": 164.0
+        }
+      ],
+      "duration_s": 332.4,
+      "size_bytes": 6531347,
+      "has_video": false,
+      "zip": "songs/community-437-v1.zip",
+      "zip_bytes": 6478208,
+      "sha256": "dafb1f19756cb558812c9b56013a7465f9f15fecd6e4df8ce49304d274443dc1",
+      "thumb": "thumbs/community-437-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 437,
+      "local_id": "remioromen_konayuki",
+      "previous_objects": [],
+      "source_sha256": "7da3f66fbeb72e822006e97a26e1641019062e2ffc475c183f86d6ad61c1d2a5"
+    },
+    {
       "id": "community-72",
       "version": 1,
       "title": "Konton Boogie",
