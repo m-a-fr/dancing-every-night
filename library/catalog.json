@@ -4602,6 +4602,52 @@
       "source_sha256": "ac50f78c75f1d95d678aa532ffa6bde74250484c47a85b90079784539c2fb703"
     },
     {
+      "id": "community-439",
+      "version": 1,
+      "title": "Fire Brain",
+      "artist": "Kroi",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=q87rn2-opJY",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 185,
+          "bpm": 115.98
+        },
+        {
+          "name": "NORMAL",
+          "notes": 272,
+          "bpm": 115.98
+        },
+        {
+          "name": "HARD",
+          "notes": 373,
+          "bpm": 115.98
+        },
+        {
+          "name": "EXPERT",
+          "notes": 453,
+          "bpm": 115.98
+        }
+      ],
+      "duration_s": 221.1,
+      "size_bytes": 5111663,
+      "has_video": false,
+      "zip": "songs/community-439-v1.zip",
+      "zip_bytes": 5091329,
+      "sha256": "85ea94aa404a295dca750fa6d06cfa0809342e64cbc3e09724aea1ed0cf9c213",
+      "thumb": "thumbs/community-439-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 439,
+      "local_id": "kroi_fire_brain",
+      "previous_objects": [],
+      "source_sha256": "0e49f1554a7d20bb8efb86d7b0e77684e56387a4872d0bc391a74accf48c4bcc"
+    },
+    {
       "id": "community-7",
       "version": 1,
       "title": "Firestarter",
