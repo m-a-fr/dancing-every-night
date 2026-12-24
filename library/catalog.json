@@ -7316,6 +7316,52 @@
       "source_sha256": "fdecb2cf274fe09bf12dc7e2a5435d970c68c33f705b417c94df2077e82ccedf"
     },
     {
+      "id": "community-445",
+      "version": 1,
+      "title": "Ikuoku Konen",
+      "artist": "Omoinotake",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=P7bVX6fJfCg",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 312,
+          "bpm": 191.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 448,
+          "bpm": 191.0
+        },
+        {
+          "name": "HARD",
+          "notes": 616,
+          "bpm": 191.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 781,
+          "bpm": 191.0
+        }
+      ],
+      "duration_s": 315.3,
+      "size_bytes": 7029754,
+      "has_video": false,
+      "zip": "songs/community-445-v1.zip",
+      "zip_bytes": 6985264,
+      "sha256": "e52fb7d4c99955326518c7e329cdcd4d888732dd9746e1e58e18de96dc3700e4",
+      "thumb": "thumbs/community-445-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 445,
+      "local_id": "omoinotake_ikuoku_konen",
+      "previous_objects": [],
+      "source_sha256": "b13c3a9d8c27351e9dccf4b5698cf7b5c59f1fbdb29043f4b40793da9bcbd5bc"
+    },
+    {
       "id": "community-138",
       "version": 1,
       "title": "Imagination (TV Size)",
