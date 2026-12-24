@@ -1198,6 +1198,52 @@
       "source_sha256": "95a5be621fc8552efe73c75e73592a6d925fb862f78fef2845fbc94f8d70a2b7"
     },
     {
+      "id": "community-444",
+      "version": 1,
+      "title": "Bansanka",
+      "artist": "tuki.",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=oZpYEEcvu5I",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 158,
+          "bpm": 103.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 256,
+          "bpm": 103.0
+        },
+        {
+          "name": "HARD",
+          "notes": 383,
+          "bpm": 103.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 475,
+          "bpm": 103.0
+        }
+      ],
+      "duration_s": 220.0,
+      "size_bytes": 4860782,
+      "has_video": false,
+      "zip": "songs/community-444-v1.zip",
+      "zip_bytes": 4817000,
+      "sha256": "2381b859c59780ea9ef6c18b413916392a08335b25c4e41702094ffce23a868e",
+      "thumb": "thumbs/community-444-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 444,
+      "local_id": "tuki_bansanka",
+      "previous_objects": [],
+      "source_sha256": "96988a7a7f173c37e44e71a87841948de1b54132c13d1a363c10963ab804df85"
+    },
+    {
       "id": "community-435",
       "version": 1,
       "title": "Bara no Hana",
