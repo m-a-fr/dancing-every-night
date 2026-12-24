@@ -15136,6 +15136,52 @@
       "source_sha256": "b357ea964df197f846640e2f84aaa32286a444ca3c52e17e7edea31477f75cf9"
     },
     {
+      "id": "community-449",
+      "version": 1,
+      "title": "Sunshine Girl",
+      "artist": "moumoon",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=r3mIpbGD-xw",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 150,
+          "bpm": 103.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 270,
+          "bpm": 103.0
+        },
+        {
+          "name": "HARD",
+          "notes": 420,
+          "bpm": 103.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 524,
+          "bpm": 103.0
+        }
+      ],
+      "duration_s": 220.5,
+      "size_bytes": 4892348,
+      "has_video": false,
+      "zip": "songs/community-449-v1.zip",
+      "zip_bytes": 4867781,
+      "sha256": "9aa3591ab5fc4a14da2e0a8b1067c84f827fa0e0fe9ff7ed997eb800a57ce49a",
+      "thumb": "thumbs/community-449-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 449,
+      "local_id": "moumoon_sunshine_girl",
+      "previous_objects": [],
+      "source_sha256": "6bf03ef4d6cc46930524db3fd390ceafdad877526c0193f3ff55429e31a60b5f"
+    },
+    {
       "id": "community-13",
       "version": 1,
       "title": "Sweeteners",
