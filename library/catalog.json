@@ -876,6 +876,52 @@
       "source_sha256": "456d93539b98f15885698c5875298d04b987ceccd5fe08c230d95a2b40f3ccfd"
     },
     {
+      "id": "community-453",
+      "version": 1,
+      "title": "Around The World",
+      "artist": "MONKEY MAJIK",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=1RnBDQJyQdI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 257,
+          "bpm": 194.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 359,
+          "bpm": 194.0
+        },
+        {
+          "name": "HARD",
+          "notes": 497,
+          "bpm": 194.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 620,
+          "bpm": 194.0
+        }
+      ],
+      "duration_s": 249.3,
+      "size_bytes": 5447770,
+      "has_video": false,
+      "zip": "songs/community-453-v1.zip",
+      "zip_bytes": 5412258,
+      "sha256": "0b22820738f83084e7753b8e0271fe3a3948c04e8995d1d4ff54a44786cbb7ff",
+      "thumb": "thumbs/community-453-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 453,
+      "local_id": "monkey_majik_around_the_world",
+      "previous_objects": [],
+      "source_sha256": "f477ef88ca05385908ce650de1e581b8e482ee30bc21b6da961e9bb6e1b0acff"
+    },
+    {
       "id": "community-20",
       "version": 1,
       "title": "Arpanauts",
