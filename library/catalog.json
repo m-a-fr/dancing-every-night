@@ -13572,6 +13572,52 @@
       "source_sha256": "6952d2938fa13205c8170bf3751db65282e97e0b76b2eb8264cc9f13042ff02d"
     },
     {
+      "id": "community-440",
+      "version": 1,
+      "title": "School",
+      "artist": "Chilli Beans",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=diHNcFpxt24",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 193,
+          "bpm": 115.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 311,
+          "bpm": 115.0
+        },
+        {
+          "name": "HARD",
+          "notes": 500,
+          "bpm": 115.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 565,
+          "bpm": 115.0
+        }
+      ],
+      "duration_s": 244.2,
+      "size_bytes": 5000572,
+      "has_video": false,
+      "zip": "songs/community-440-v1.zip",
+      "zip_bytes": 4974104,
+      "sha256": "b8c44b02729b9ce1442bfcf13ecaac5d958fffa0d52707b00f09ae22b359c2fb",
+      "thumb": "thumbs/community-440-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 440,
+      "local_id": "chilli_beans_school",
+      "previous_objects": [],
+      "source_sha256": "59a0354a65b8bbf73feb05b277a419ecaa3e259a67af3b1d637b13a17db1b8ea"
+    },
+    {
       "id": "community-85",
       "version": 1,
       "title": "Scream out!",
