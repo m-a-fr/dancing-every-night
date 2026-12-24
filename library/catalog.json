@@ -554,6 +554,52 @@
       "source_sha256": "826d544b1b7a5521b0bab8a9dea2801c06dfa5bc9241f14f73c35830dccb3c43"
     },
     {
+      "id": "community-433",
+      "version": 1,
+      "title": "Aliens",
+      "artist": "KIRINJI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=w05Q_aZKkFw",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 348,
+          "bpm": 170.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 497,
+          "bpm": 170.0
+        },
+        {
+          "name": "HARD",
+          "notes": 798,
+          "bpm": 170.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 867,
+          "bpm": 170.0
+        }
+      ],
+      "duration_s": 367.7,
+      "size_bytes": 8243083,
+      "has_video": false,
+      "zip": "songs/community-433-v1.zip",
+      "zip_bytes": 8193844,
+      "sha256": "01e184048b62dc415c8522f0f49eed6109b92ea31a144bbe18d16f68ae749b49",
+      "thumb": "thumbs/community-433-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 433,
+      "local_id": "kirinji_aliens",
+      "previous_objects": [],
+      "source_sha256": "4d05de052c5cb82c3605e66edbf1a3284ac93dd8d00eff2bb4e2c3e419be825a"
+    },
+    {
       "id": "community-164",
       "version": 1,
       "title": "ambiguous",
