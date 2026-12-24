@@ -16654,6 +16654,37 @@
       "source_sha256": "1ae9f19ad708c03ba72d96a56e1a5f3fa0014531b0a87bf1b47274e6ffc690c9"
     },
     {
+      "id": "community-452",
+      "version": 1,
+      "title": "Tuk tuk love (E)",
+      "artist": "RISING",
+      "pack": "Heartlock - Chapter 1",
+      "mapper": "Rising-Dreams Studio",
+      "source": "Heartlock - Chapter 1",
+      "license": "accord de l'artiste",
+      "difficulties": [
+        {
+          "name": "NORMAL",
+          "notes": 236,
+          "bpm": 120.0
+        }
+      ],
+      "duration_s": 169.2,
+      "size_bytes": 3744571,
+      "has_video": false,
+      "zip": "songs/community-452-v1.zip",
+      "zip_bytes": 3739586,
+      "sha256": "c99aeca0b56e2aa17fee44a9d846241f1408b79e2fef7ee6512d1a01ec223416",
+      "thumb": "thumbs/community-452-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "RISING",
+      "issue": 452,
+      "local_id": "07_tuk_tuk_love_e",
+      "previous_objects": [],
+      "source_sha256": "a7a42f8de584402bcb36f843a1f61d510dab26e42fb2094d695aa0fd1393728e"
+    },
+    {
       "id": "community-312",
       "version": 1,
       "title": "Uchiage Hanabi",
