@@ -14676,6 +14676,52 @@
       "source_sha256": "91dd71d81c835c8dd1c06e447e7678ed7e82112be9e7052706bc7cd6698ab1f9"
     },
     {
+      "id": "community-443",
+      "version": 1,
+      "title": "Stellar Stellar",
+      "artist": "Hoshimachi Suisei",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=a51VH9BYzZA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 322,
+          "bpm": 178.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 437,
+          "bpm": 178.0
+        },
+        {
+          "name": "HARD",
+          "notes": 593,
+          "bpm": 178.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 713,
+          "bpm": 178.0
+        }
+      ],
+      "duration_s": 305.0,
+      "size_bytes": 7054670,
+      "has_video": false,
+      "zip": "songs/community-443-v1.zip",
+      "zip_bytes": 7007497,
+      "sha256": "19fe0917be5e36d2bacbd16c6517ef22587f4b895d32b0d3aefa2e96e25fabcb",
+      "thumb": "thumbs/community-443-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 443,
+      "local_id": "suisei_stellar_stellar",
+      "previous_objects": [],
+      "source_sha256": "2d538f903af8b9910b2511b0b8367d3ef88c7d67be41a57a241c9eaf1e2345ab"
+    },
+    {
       "id": "community-186",
       "version": 1,
       "title": "Stickerbush Symphony",
