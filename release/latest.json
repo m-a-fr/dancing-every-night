@@ -1,10 +1,10 @@
 {
-  "version": "1.2.0",
-  "date": "2026-12-05",
-  "url": "https://github.com/m-a-fr/dancing-every-night/releases/tag/v1.2.0",
-  "notes_en": "New After Hours interface, icon and LiveArea, with new menu music and a note style option.",
-  "notes_fr": "Nouvelle interface After Hours, nouvelle icône et LiveArea, nouvelle musique de menu et choix du style des notes.",
-  "vpk_url": "https://github.com/m-a-fr/dancing-every-night/releases/download/v1.2.0/DancingEveryNight-1.2.0.vpk",
-  "sha256": "a3cef0be9107c479abc2442575119261dee29587809c980739423fea22b3df51",
-  "size": 23371480
+  "version": "1.3.0",
+  "date": "2026-12-24",
+  "url": "https://github.com/m-a-fr/dancing-every-night/releases/tag/v1.3.0",
+  "notes_en": "Playable tutorial, faster song list, ranks and favourites, background downloads and full PC keyboard support.",
+  "notes_fr": "Tutoriel jouable, liste de chansons plus rapide, rangs et favoris, téléchargements en arrière-plan et clavier complet sur PC.",
+  "vpk_url": "https://github.com/m-a-fr/dancing-every-night/releases/download/v1.3.0/DancingEveryNight-1.3.0.vpk",
+  "sha256": "602b8668fceb7b678c2f32c63c9c04c545d3a8fe082328688311894576e1298b",
+  "size": 23445337
 }
