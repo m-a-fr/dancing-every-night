@@ -4,6 +4,15 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+## [1.3.0] — 2026-12-24
+
+A playable tutorial, a smoother song list and library, ranks and favourites, full keyboard support on PC and a
+more musical song generator.
+
+### macOS
+- The download now has a README next to the app that explains how to open it the first time (macOS blocks apps that
+  are not notarised).
+
 ### Song generation
 - The automatic draft reads songs in phrases: when a verse or chorus comes back in the music, its buttons come back too,
   even if the rhythm changes a little. New phrases follow a statement, answer, contrast and return plan.
@@ -12,6 +21,8 @@ All notable changes to Dancing Every Night. Versions follow `MAJOR.MINOR.PATCH`.
 - Swung and triplet songs are now charted on their thirds of a beat instead of straight eighths.
 - New patterns: triplet runs, a melody figure repeated a row higher or lower, echoes, bass holds under the melody, a hit on a hold's release, holds passed from hand to hand, wider or narrower playing with the section's energy, flipped heights when a theme returns upside down, and an approach note before a phrase.
 
+### How to play
+- HOW TO PLAY is now a short tutorial you play: taps, holds, doubles and scratches on the real playing screen. Each note first waits for you on its target, then a short try in rhythm repeats until it has no MISS. Start skips it at any time. The audio timing offer only follows it the first time.
 
 ### Playing screen
 - The judgment and the combo no longer sit where the notes start: the judgment is higher and the combo lower.

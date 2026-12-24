@@ -1,42 +1,62 @@
-# Dancing Every Night 1.2.0
+# Dancing Every Night 1.3.0
 
 *[Version française plus bas](#version-française)*
 
 A community rhythm game for the **PS Vita** (and your computer). Notes fly in towards two arcs of
 targets; hit the right button on the beat, keep your combo, chase the S rank.
 
-**1.2 gives the game a new look, After Hours, and teaches the song generator many new patterns.**
+**1.3 is about playing comfort: a playable tutorial, a smoother song list and library, ranks and favourites,
+full keyboard support on PC, and a smarter song generator.**
 
-## What's new since 1.1.0
+## What's new since 1.2.0
 
-### A new interface
-- Every screen is redrawn on a night city: title, menus, song list, library, options, calibration, gameplay, pause,
-  loading and results. Flat panels, ivory lettering, mint for the selection, lilac for accents.
-- New icon and LiveArea, new menu music and new interface sounds.
-- **OPTIONS > NOTE STYLE**: CLASSIC, ORB (default), ORB + SYMBOL or GLASS.
-- On the results screen the hostess speaks first, with Japanese subtitles, then your rank appears.
+### First night
+- HOW TO PLAY is now a short tutorial you play on the real playing screen: taps, holds, doubles and scratches. Each
+  note first waits on its target, then a short try in rhythm repeats until it has no MISS. Start skips it.
+- Audio calibration is offered at its end, the first time. Results show how many GOOD hits were early or late.
+
+### Songs and library
+- The song list opens on the song and difficulty you last chose. Hold Up / Down to scroll faster, L / R jump a page
+  (or a letter when sorted by title or artist). Triangle changes the sort: title, artist, ADDED or PLAYED.
+- Best rank, Full Combo and All Perfect are kept per difficulty. Favourites: Start in the song list, Square opens them.
+- The song card shows all four difficulties, the chart length and a level from 1 to 15.
+- LIBRARY downloads in the background: keep browsing and queue up to 16 songs. Nothing downloads while you play.
+
+### Fewer accidents
+- Restarting a song needs Select held for one second; quitting the game, Select + Start held for one second.
+- Results ignore buttons for a second and a half. Cross retries, Triangle plays the next song, Circle goes back.
+
+### PC
+- New default keys that match the six targets (E / S / X, I / K / comma, Space to scratch), by position on any layout.
+  OPTIONS > KEYBOARD changes them.
+- Buttons are drawn for what you play with: PlayStation, Xbox or keyboard (OPTIONS > BUTTON STYLE).
+- The macOS download has a README that explains how to open the app the first time.
+
+### Screens and sound
+- Separate volumes for music, effects and the hostess voice.
+- The judgment and combo no longer cover the notes; the song progress is a thin line along the top edge.
+- Larger small text, aligned titles and rows, a roomier OPTIONS screen and many visual fixes.
 
 ### Song creation
-- The automatic draft (online editor and `make song`) finds the beat more reliably and uses many new patterns: level
-  doubles and runs of doubles, double taps, 3-3-2 accents, climbs into the next bar, answers after a rest, more
-  scratches. All of them are described in the [pattern catalogue](tools/MAPPING_PATTERNS.md).
-- The song library has many new songs; they work with 1.1.0 as well.
+- The automatic draft reads songs in phrases: a returning verse or chorus brings its buttons back. Harder difficulties
+  keep the easier ones' shape. Swung and triplet songs are charted on thirds of a beat. Many new gestures and
+  patterns (bass holds, release hits, echoes, triplet runs…), listed in the [pattern catalogue](tools/MAPPING_PATTERNS.md).
 
 ## Download
 
 | System | File |
 |---|---|
-| PS Vita | `DancingEveryNight-1.2.0.vpk` |
-| Windows | `DancingEveryNight-1.2.0-windows.zip` |
-| macOS (11+, Intel and Apple Silicon) | `DancingEveryNight-1.2.0-macos.zip` |
-| Linux | `DancingEveryNight-1.2.0-linux.tar.gz` |
+| PS Vita | `DancingEveryNight-1.3.0.vpk` |
+| Windows | `DancingEveryNight-1.3.0-windows.zip` |
+| macOS (11+, Intel and Apple Silicon) | `DancingEveryNight-1.3.0-macos.zip` |
+| Linux | `DancingEveryNight-1.3.0-linux.tar.gz` |
 
 **Vita**: you need a console with custom firmware and VitaShell ([guide](https://vita.hacks.guide)). Copy the
 `.vpk` to the console, open it in VitaShell and press Cross to install. Updating from an earlier version keeps your songs
 and scores.
 
-**Computer**: nothing to install. Windows is not signed (SmartScreen: *More info → Run anyway*); on macOS, right-click
-the app → *Open* the first time. On Linux the LIBRARY needs the `libcurl` package (`libcurl4` on Debian and
+**Computer**: nothing to install. Windows is not signed (SmartScreen: *More info → Run anyway*); macOS blocks the app the first
+time because it is not notarised: the `README.txt` in the zip shows how to open it (*Open Anyway* in Privacy & Security). On Linux the LIBRARY needs the `libcurl` package (`libcurl4` on Debian and
 Ubuntu); the game itself runs without it.
 
 ## Good to know
@@ -71,40 +91,63 @@ Full list of changes: [CHANGELOG.md](CHANGELOG.md).
 Un jeu de rythme communautaire pour la **PS Vita** (et ton ordinateur). Les notes arrivent vers deux arcs de
 cibles ; appuie sur le bon bouton en rythme, garde ton combo, vise le rang S.
 
-**La 1.2 donne au jeu une nouvelle allure, After Hours, et apprend au générateur de chansons beaucoup de nouveaux patterns.**
+**La 1.3 rend le jeu plus confortable : un tutoriel jouable, une liste de chansons et une bibliothèque plus fluides,
+des rangs et des favoris, le clavier complet sur PC et un générateur de chansons plus musical.**
 
-## Nouveautés depuis la 1.1.0
+## Nouveautés depuis la 1.2.0
 
-### Une nouvelle interface
-- Tous les écrans sont redessinés sur une ville de nuit : titre, menus, liste des chansons, bibliothèque, options,
-  calibration, jeu, pause, chargement et résultats. Panneaux à plat, lettrage ivoire, menthe pour la sélection, lilas
-  en accent.
-- Nouvelle icône et nouvelle LiveArea, nouvelle musique de menu et nouveaux bruitages.
-- **OPTIONS > NOTE STYLE** : CLASSIC, ORB (par défaut), ORB + SYMBOL ou GLASS.
-- Sur l'écran de résultats, l'hôtesse parle d'abord, avec des sous-titres japonais, puis le rang apparaît.
+### Premiers pas
+- HOW TO PLAY est maintenant un court tutoriel à jouer sur le vrai écran de jeu : appuis, notes tenues, doubles et
+  scratchs. Chaque note attend d'abord sur sa cible, puis un court essai en rythme recommence jusqu'à zéro MISS.
+  Start le passe.
+- La calibration audio est proposée à la fin, la première fois. Les résultats indiquent les GOOD en avance et en retard.
+
+### Chansons et bibliothèque
+- La liste s'ouvre sur la dernière chanson et la dernière difficulté choisies. Haut / Bas maintenus font défiler plus
+  vite, L / R sautent d'une page (ou d'une lettre en tri par titre ou artiste). Triangle change le tri : titre,
+  artiste, ADDED ou PLAYED.
+- Meilleur rang, Full Combo et All Perfect sont gardés par difficulté. Favoris : Start dans la liste, Carré les ouvre.
+- La fiche montre les quatre difficultés, la durée et un niveau de 1 à 15.
+- La LIBRARY télécharge en arrière-plan : continue à naviguer et mets jusqu'à 16 chansons en file. Rien ne se
+  télécharge pendant une partie.
+
+### Moins d'accidents
+- Relancer une chanson demande Select maintenu une seconde ; quitter le jeu, Select + Start maintenus une seconde.
+- Les résultats ignorent les boutons une seconde et demie. Croix rejoue, Triangle lance la chanson suivante, Rond revient.
+
+### PC
+- Nouvelles touches par défaut, calquées sur les six cibles (E / S / X, I / K / virgule, Espace pour le scratch),
+  repérées par position sur tous les claviers. OPTIONS > KEYBOARD les change.
+- Les boutons affichés suivent ce que tu utilises : PlayStation, Xbox ou clavier (OPTIONS > BUTTON STYLE).
+- Le téléchargement macOS contient un README qui explique comment ouvrir l'app la première fois.
+
+### Écrans et son
+- Volumes séparés pour la musique, les effets et la voix de l'hôtesse.
+- Le jugement et le combo ne cachent plus les notes ; la progression est une fine ligne en haut de l'écran.
+- Petits textes plus grands, titres et lignes alignés, OPTIONS plus aéré et beaucoup de corrections visuelles.
 
 ### Création de chansons
-- Le brouillon automatique (éditeur en ligne et `make song`) trouve la pulsation plus sûrement et utilise beaucoup de
-  nouveaux patterns : doubles à hauteur égale et enchaînées, double appui, accents 3-3-2, montées vers la mesure
-  suivante, réponses après un silence, scratchs plus nombreux. Ils sont décrits dans le
-  [catalogue des patterns](tools/MAPPING_PATTERNS.md).
-- La bibliothèque compte beaucoup de nouvelles chansons ; elles marchent aussi avec la 1.1.0.
+- Le brouillon automatique lit les chansons par phrases : un couplet ou un refrain qui revient ramène ses boutons. Les
+  difficultés plus dures gardent la forme des plus faciles. Les chansons swing et ternaires sont mappées sur des tiers
+  de temps. Beaucoup de nouveaux gestes et patterns (basses tenues, frappes au relâchement, échos, triolets…),
+  décrits dans le [catalogue des patterns](tools/MAPPING_PATTERNS.md).
 
 ## Téléchargement
 
 | Système | Fichier |
 |---|---|
-| PS Vita | `DancingEveryNight-1.2.0.vpk` |
-| Windows | `DancingEveryNight-1.2.0-windows.zip` |
-| macOS (11+, Intel et Apple Silicon) | `DancingEveryNight-1.2.0-macos.zip` |
-| Linux | `DancingEveryNight-1.2.0-linux.tar.gz` |
+| PS Vita | `DancingEveryNight-1.3.0.vpk` |
+| Windows | `DancingEveryNight-1.3.0-windows.zip` |
+| macOS (11+, Intel et Apple Silicon) | `DancingEveryNight-1.3.0-macos.zip` |
+| Linux | `DancingEveryNight-1.3.0-linux.tar.gz` |
 
 **Vita** : il faut une console avec firmware personnalisé et VitaShell ([guide](https://vita.hacks.guide)). Copie le
 `.vpk` sur la console, ouvre-le dans VitaShell et appuie sur Croix pour l'installer. Depuis une version précédente, tes chansons
 et tes scores sont conservés.
 
 **Ordinateur** : rien à installer. Windows n'est pas signé (SmartScreen : *Informations complémentaires →
-Exécuter quand même*) ; sur macOS, clic droit sur l'app → *Ouvrir* la première fois. Sous Linux, la LIBRARY demande
+Exécuter quand même*) ; macOS bloque l'app la première fois car elle
+n'est pas notariée : le `README.txt` du zip explique comment l'ouvrir (*Ouvrir quand même* dans Confidentialité et sécurité). Sous Linux, la LIBRARY demande
 le paquet `libcurl` (`libcurl4` sous Debian et Ubuntu) ; le jeu lui-même démarre sans.
 
 ## Bon à savoir
