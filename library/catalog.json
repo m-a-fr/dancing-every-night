@@ -15642,6 +15642,52 @@
       "source_sha256": "dac5fc02f9e551c3525d74eee6996ade2280d99ef6c0199e7adf2e81a45b3551"
     },
     {
+      "id": "community-432",
+      "version": 1,
+      "title": "Tokyo wa Yoru no Shichiji",
+      "artist": "Pizzicato Five",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=3d0ejbGvwJ4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 327,
+          "bpm": 131.36
+        },
+        {
+          "name": "NORMAL",
+          "notes": 482,
+          "bpm": 131.36
+        },
+        {
+          "name": "HARD",
+          "notes": 731,
+          "bpm": 131.36
+        },
+        {
+          "name": "EXPERT",
+          "notes": 822,
+          "bpm": 131.36
+        }
+      ],
+      "duration_s": 361.4,
+      "size_bytes": 7483767,
+      "has_video": false,
+      "zip": "songs/community-432-v1.zip",
+      "zip_bytes": 7419212,
+      "sha256": "23921badd267dcf74a8336e45e720d78d6056b4317df73f975b1b9767bb04901",
+      "thumb": "thumbs/community-432-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 432,
+      "local_id": "pizzicato_five_tokyo",
+      "previous_objects": [],
+      "source_sha256": "659f128e521a4033987037d084c0192e25a4480dae06c343f0343d28aea9ceb0"
+    },
+    {
       "id": "community-100",
       "version": 1,
       "title": "Touch off (TV Size)",
