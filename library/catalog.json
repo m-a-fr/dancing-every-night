@@ -9846,6 +9846,52 @@
       "source_sha256": "40acff3843c46ac48b9071e865907791fb358a60e92befe5672cb67e7d90d623"
     },
     {
+      "id": "community-457",
+      "version": 1,
+      "title": "Love Story wa Totsuzen ni",
+      "artist": "Kazumasa Oda",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=sZxzPcT1Meg",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 249,
+          "bpm": 113.54
+        },
+        {
+          "name": "NORMAL",
+          "notes": 404,
+          "bpm": 113.54
+        },
+        {
+          "name": "HARD",
+          "notes": 614,
+          "bpm": 113.54
+        },
+        {
+          "name": "EXPERT",
+          "notes": 711,
+          "bpm": 113.54
+        }
+      ],
+      "duration_s": 297.7,
+      "size_bytes": 6542257,
+      "has_video": false,
+      "zip": "songs/community-457-v1.zip",
+      "zip_bytes": 6501068,
+      "sha256": "b947ce0c7da6449fdea2c98702eeef919685791549ceea42987ede323e51a1bd",
+      "thumb": "thumbs/community-457-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 457,
+      "local_id": "kazumasa_oda_love_story",
+      "previous_objects": [],
+      "source_sha256": "ce871d53c0f6dfa634481a345d6c8dbf270105ccddc5cb3eeabd396034e5f54f"
+    },
+    {
       "id": "community-245",
       "version": 2,
       "title": "lulu. (TV Size)",
