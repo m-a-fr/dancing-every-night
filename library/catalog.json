@@ -5430,6 +5430,52 @@
       "source_sha256": "b18d8f092ffe5a8580d86bbb1b53f24e98a62008ee3c67984584ba65799a2884"
     },
     {
+      "id": "community-430",
+      "version": 1,
+      "title": "Gunjo Biyori",
+      "artist": "Tokyo Jihen",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=gD2mhJ3ByGQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 199,
+          "bpm": 121.5
+        },
+        {
+          "name": "NORMAL",
+          "notes": 315,
+          "bpm": 121.5
+        },
+        {
+          "name": "HARD",
+          "notes": 407,
+          "bpm": 121.5
+        },
+        {
+          "name": "EXPERT",
+          "notes": 464,
+          "bpm": 121.5
+        }
+      ],
+      "duration_s": 222.8,
+      "size_bytes": 4779371,
+      "has_video": false,
+      "zip": "songs/community-430-v1.zip",
+      "zip_bytes": 4744559,
+      "sha256": "4d3ff183c2b2730edd18cd04c079f4036b15139cf2bb3841082edfdbbb516b6c",
+      "thumb": "thumbs/community-430-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 430,
+      "local_id": "tokyo_jihen_gunjo",
+      "previous_objects": [],
+      "source_sha256": "3b01d9ac57bfdf74e45e7692718726d0aea3c505720fdd2deee664c1e312b53a"
+    },
+    {
       "id": "community-320",
       "version": 1,
       "title": "Gunjou",
