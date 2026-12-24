@@ -462,6 +462,52 @@
       "source_sha256": "863ebcaaee2c619a54da3b498e33c31dd5945c5d009ab7ca8ab2aab21edb0c3f"
     },
     {
+      "id": "community-455",
+      "version": 1,
+      "title": "Ai wo Komete Hanataba wo",
+      "artist": "Superfly",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=gU5oN0KVofU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 283,
+          "bpm": 162.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 422,
+          "bpm": 162.0
+        },
+        {
+          "name": "HARD",
+          "notes": 655,
+          "bpm": 162.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 768,
+          "bpm": 162.0
+        }
+      ],
+      "duration_s": 300.2,
+      "size_bytes": 6291408,
+      "has_video": false,
+      "zip": "songs/community-455-v1.zip",
+      "zip_bytes": 6249368,
+      "sha256": "0a27b2e51940ee6617e7bcfc97acc3869cdd4d7201c0697b4d31b91604c9091b",
+      "thumb": "thumbs/community-455-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 455,
+      "local_id": "superfly_ai_wo",
+      "previous_objects": [],
+      "source_sha256": "6da9b6faeaf846462e385fae57b578831793c0c601f41b602dee1fa89b8deabd"
+    },
+    {
       "id": "community-243",
       "version": 2,
       "title": "AIZO (TV Size)",
