@@ -14216,6 +14216,52 @@
       "source_sha256": "15995e9ab107de0a5794a1ec7662a3aa41ff02c55027edb4b480e49871acd0c9"
     },
     {
+      "id": "community-454",
+      "version": 1,
+      "title": "Shanghai Honey",
+      "artist": "ORANGE RANGE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=aK-Ry-SAx_I",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 174,
+          "bpm": 130.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 265,
+          "bpm": 130.0
+        },
+        {
+          "name": "HARD",
+          "notes": 405,
+          "bpm": 130.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 481,
+          "bpm": 130.0
+        }
+      ],
+      "duration_s": 186.4,
+      "size_bytes": 20699804,
+      "has_video": true,
+      "zip": "songs/community-454-v1.zip",
+      "zip_bytes": 20661475,
+      "sha256": "d7d23387e54b0555685070c529f896b3985fd00762182c935d7f022fa5c79016",
+      "thumb": "thumbs/community-454-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 454,
+      "local_id": "orange_range_shanghai_honey",
+      "previous_objects": [],
+      "source_sha256": "070cbe518ac1a8d23be64305a9466a9a4b5e2eb0226583b3d1b87c0d83973505"
+    },
+    {
       "id": "community-321",
       "version": 1,
       "title": "Shin Takarajima",
