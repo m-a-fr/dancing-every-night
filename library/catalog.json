@@ -4326,6 +4326,52 @@
       "source_sha256": "a4de2ac19926a0175f3b6965f0406aa1acce879f3aa7f672194877221740e054"
     },
     {
+      "id": "community-421",
+      "version": 1,
+      "title": "Fantasy",
+      "artist": "Meiko Nakahara",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=CMZRJb1jxzE",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 242,
+          "bpm": 128.36
+        },
+        {
+          "name": "NORMAL",
+          "notes": 369,
+          "bpm": 128.36
+        },
+        {
+          "name": "HARD",
+          "notes": 549,
+          "bpm": 128.36
+        },
+        {
+          "name": "EXPERT",
+          "notes": 640,
+          "bpm": 128.36
+        }
+      ],
+      "duration_s": 263.8,
+      "size_bytes": 6350752,
+      "has_video": false,
+      "zip": "songs/community-421-v1.zip",
+      "zip_bytes": 6315671,
+      "sha256": "5c1a5f7e0a3380af68b923e34ed56a191fe6c7d97bb38d130edfbe1b8fb379d2",
+      "thumb": "thumbs/community-421-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 421,
+      "local_id": "meiko_nakahara_fantasy",
+      "previous_objects": [],
+      "source_sha256": "3a237f303942e1152a4fe0ce859f90d2e8756ab582f6f7f4531f4605e57d0efa"
+    },
+    {
       "id": "community-281",
       "version": 1,
       "title": "Fatale (TV Size)",
@@ -4784,6 +4830,52 @@
       "local_id": "popular8_frog",
       "previous_objects": [],
       "source_sha256": "e4e418b44a8d5848720d7b0a5105513d7c736c1bb34523ec11ba94dacee05a67"
+    },
+    {
+      "id": "community-419",
+      "version": 1,
+      "title": "Fukakoryoku",
+      "artist": "Vaundy",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Gbz2C2gQREI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 221,
+          "bpm": 188.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 269,
+          "bpm": 188.0
+        },
+        {
+          "name": "HARD",
+          "notes": 392,
+          "bpm": 188.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 498,
+          "bpm": 188.0
+        }
+      ],
+      "duration_s": 201.0,
+      "size_bytes": 4409579,
+      "has_video": false,
+      "zip": "songs/community-419-v1.zip",
+      "zip_bytes": 4385698,
+      "sha256": "7c5d6a74e19a34e8e3d51159aecfadf1c6b4bce6e12071f291fcb8864d30f900",
+      "thumb": "thumbs/community-419-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 419,
+      "local_id": "vaundy_fukakouryoku",
+      "previous_objects": [],
+      "source_sha256": "4cb2fb4b29cb547e1c6b6f34b62ae17d0885f1687a1f4333e1d3fd2d7f224813"
     },
     {
       "id": "community-392",
@@ -6440,6 +6532,52 @@
       "local_id": "popular5_hishoku",
       "previous_objects": [],
       "source_sha256": "537bdb44c54aa2400b863c1c2cad1694c6e6ee5ecd0860fa159488244c850190"
+    },
+    {
+      "id": "community-418",
+      "version": 1,
+      "title": "Hitchcock",
+      "artist": "Yorushika",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=t7MBzMP4OzY",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 213,
+          "bpm": 170.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 309,
+          "bpm": 170.0
+        },
+        {
+          "name": "HARD",
+          "notes": 481,
+          "bpm": 170.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 553,
+          "bpm": 170.0
+        }
+      ],
+      "duration_s": 228.6,
+      "size_bytes": 4842203,
+      "has_video": false,
+      "zip": "songs/community-418-v1.zip",
+      "zip_bytes": 4807536,
+      "sha256": "33bba5acc80577410883a94b730282b39bccc7e412c3f9929bb5d5507d1b2e43",
+      "thumb": "thumbs/community-418-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 418,
+      "local_id": "yorushika_hitchcock",
+      "previous_objects": [],
+      "source_sha256": "f28fecad1f7f022339d15cedff623c2b3bbc4131cb8edbefc28d71114ff14c6b"
     },
     {
       "id": "community-34",
@@ -10074,6 +10212,52 @@
       "local_id": "popular2_my_love",
       "previous_objects": [],
       "source_sha256": "51bc10f45f6460c4f8be0149d5b6563163a53353cedd578d0559331042f43600"
+    },
+    {
+      "id": "community-420",
+      "version": 1,
+      "title": "Nan-Nan",
+      "artist": "Fujii Kaze",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Nt6ZwuVzOS4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 243,
+          "bpm": 135.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 434,
+          "bpm": 135.0
+        },
+        {
+          "name": "HARD",
+          "notes": 638,
+          "bpm": 135.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 758,
+          "bpm": 135.0
+        }
+      ],
+      "duration_s": 327.3,
+      "size_bytes": 7576729,
+      "has_video": false,
+      "zip": "songs/community-420-v1.zip",
+      "zip_bytes": 7539716,
+      "sha256": "711d65270ddeea26015b2fbcba7a5925cc9460976726a4c66d23eea14f332e06",
+      "thumb": "thumbs/community-420-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 420,
+      "local_id": "fujii_kaze_nanna",
+      "previous_objects": [],
+      "source_sha256": "671f7f8d2ef079ac920b8e01fb04f22ee9092450d06d108a92d92eeb67ae0974"
     },
     {
       "id": "community-371",
