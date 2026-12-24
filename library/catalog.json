@@ -13572,6 +13572,52 @@
       "source_sha256": "34a0b9396dd6917d6b1cc94ac6721046922f87b7d7e595d4e6e78b09d9c41712"
     },
     {
+      "id": "community-422",
+      "version": 1,
+      "title": "Slow Motion",
+      "artist": "Akina Nakamori",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Ofp_EXCWI6E",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 217,
+          "bpm": 129.89
+        },
+        {
+          "name": "NORMAL",
+          "notes": 328,
+          "bpm": 129.89
+        },
+        {
+          "name": "HARD",
+          "notes": 459,
+          "bpm": 129.89
+        },
+        {
+          "name": "EXPERT",
+          "notes": 534,
+          "bpm": 129.89
+        }
+      ],
+      "duration_s": 246.4,
+      "size_bytes": 6110870,
+      "has_video": false,
+      "zip": "songs/community-422-v1.zip",
+      "zip_bytes": 6074234,
+      "sha256": "ba2ed9c6ef08d33fbc280ff57405a93c355919286175820fa3ecb5987a74d3fc",
+      "thumb": "thumbs/community-422-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 422,
+      "local_id": "akina_nakamori_slow_motion",
+      "previous_objects": [],
+      "source_sha256": "b8cc00752b684b1582f93db9c58b11b8bb478bc18c84ff722d67f2c98930c925"
+    },
+    {
       "id": "community-15",
       "version": 1,
       "title": "Some Things Must (OutFox Edit)",
