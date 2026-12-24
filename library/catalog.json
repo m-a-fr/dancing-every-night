@@ -11548,6 +11548,52 @@
       "source_sha256": "c940d658ac96b83c93e6692ce5ff29ef725102625640cf711dafcd275bb46f9e"
     },
     {
+      "id": "community-441",
+      "version": 1,
+      "title": "Otona Blue",
+      "artist": "ATARASHII GAKKO",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=l446hUqQ7GY",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 183,
+          "bpm": 130.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 270,
+          "bpm": 130.0
+        },
+        {
+          "name": "HARD",
+          "notes": 380,
+          "bpm": 130.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 462,
+          "bpm": 130.0
+        }
+      ],
+      "duration_s": 190.3,
+      "size_bytes": 21698288,
+      "has_video": true,
+      "zip": "songs/community-441-v1.zip",
+      "zip_bytes": 21636130,
+      "sha256": "d98fd6c8fca6ced8fc2a0c7a5f73ab67a361375740ee452187ce27d4535daa81",
+      "thumb": "thumbs/community-441-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 441,
+      "local_id": "atarashii_gakko_otonablue",
+      "previous_objects": [],
+      "source_sha256": "b65fc8e0f0e77cf378c95fb6dfa6c2e0872b5e840da20bb5edec4ddcc6c144fb"
+    },
+    {
       "id": "community-151",
       "version": 1,
       "title": "Otonoke (TV Size)",
