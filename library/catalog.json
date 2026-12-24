@@ -13986,6 +13986,52 @@
       "source_sha256": "a317943c5f4697a186c5abf5c012874f6aa20d5d0053e7a7e5e128525ec8a546"
     },
     {
+      "id": "community-456",
+      "version": 1,
+      "title": "SAY YES",
+      "artist": "CHAGE and ASKA",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Q9qAyt0G-jM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 282,
+          "bpm": 167.85
+        },
+        {
+          "name": "NORMAL",
+          "notes": 392,
+          "bpm": 167.85
+        },
+        {
+          "name": "HARD",
+          "notes": 609,
+          "bpm": 167.85
+        },
+        {
+          "name": "EXPERT",
+          "notes": 692,
+          "bpm": 167.85
+        }
+      ],
+      "duration_s": 281.2,
+      "size_bytes": 5914396,
+      "has_video": false,
+      "zip": "songs/community-456-v1.zip",
+      "zip_bytes": 5876722,
+      "sha256": "d9fc99754fa722af37bb0ccf25a2e3d3beab99c4cc641688cd2a76df06d3ee5d",
+      "thumb": "thumbs/community-456-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 456,
+      "local_id": "chage_and_aska_say_yes",
+      "previous_objects": [],
+      "source_sha256": "b21e04e811c776056bb73108f396b29c89fb1a8be8aa69c4b10879b75047c846"
+    },
+    {
       "id": "community-208",
       "version": 1,
       "title": "Sayonara Planet Wars (Full Version)",
