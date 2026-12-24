@@ -14400,6 +14400,52 @@
       "source_sha256": "5cc4f6207319803724a25495d917aaa242a376002f2765b32bc9b0b6d3218803"
     },
     {
+      "id": "community-442",
+      "version": 1,
+      "title": "Soranji",
+      "artist": "Mrs. GREEN APPLE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=44cICMd3jW4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 325,
+          "bpm": 156.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 439,
+          "bpm": 156.0
+        },
+        {
+          "name": "HARD",
+          "notes": 654,
+          "bpm": 156.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 758,
+          "bpm": 156.0
+        }
+      ],
+      "duration_s": 353.4,
+      "size_bytes": 7363192,
+      "has_video": false,
+      "zip": "songs/community-442-v1.zip",
+      "zip_bytes": 7323332,
+      "sha256": "67e97b347055766e7526a85df9b1cf507d6606578d4976afdc032c79fd5b7e17",
+      "thumb": "thumbs/community-442-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 442,
+      "local_id": "mrs_green_apple_soranji",
+      "previous_objects": [],
+      "source_sha256": "5800ccd1fe143d37b0bf611e0b3b476901fb739eb556be735b781b30abfd4c8a"
+    },
+    {
       "id": "community-154",
       "version": 1,
       "title": "SPECIALZ (TV Size)",
