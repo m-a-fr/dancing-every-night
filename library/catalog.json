@@ -13986,6 +13986,52 @@
       "source_sha256": "e86f727f66e2d77a8c252f48df67357857f58cded73da35829d761c095334ef1"
     },
     {
+      "id": "community-424",
+      "version": 1,
+      "title": "STAY TUNE",
+      "artist": "Suchmos",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=PLgYflfgq0M",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 268,
+          "bpm": 123.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 419,
+          "bpm": 123.0
+        },
+        {
+          "name": "HARD",
+          "notes": 613,
+          "bpm": 123.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 723,
+          "bpm": 123.0
+        }
+      ],
+      "duration_s": 301.9,
+      "size_bytes": 6586597,
+      "has_video": false,
+      "zip": "songs/community-424-v1.zip",
+      "zip_bytes": 6550214,
+      "sha256": "992a6b6efed4ce03fc5fcdaa4b0a291f6ca360b92646c8cbd47b71aea588ddc0",
+      "thumb": "thumbs/community-424-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 424,
+      "local_id": "suchmos_stay_tune",
+      "previous_objects": [],
+      "source_sha256": "91dd71d81c835c8dd1c06e447e7678ed7e82112be9e7052706bc7cd6698ab1f9"
+    },
+    {
       "id": "community-186",
       "version": 1,
       "title": "Stickerbush Symphony",
