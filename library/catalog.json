@@ -11226,6 +11226,52 @@
       "source_sha256": "72ec42b53b6fde1027ecf8d6989e8ece570b912ac28bc358fbe2d1b137e5a96c"
     },
     {
+      "id": "community-446",
+      "version": 1,
+      "title": "NIGHT DANCER",
+      "artist": "imase",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=kagoEGKHZvU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 193,
+          "bpm": 117.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 291,
+          "bpm": 117.0
+        },
+        {
+          "name": "HARD",
+          "notes": 450,
+          "bpm": 117.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 519,
+          "bpm": 117.0
+        }
+      ],
+      "duration_s": 211.0,
+      "size_bytes": 4635707,
+      "has_video": false,
+      "zip": "songs/community-446-v1.zip",
+      "zip_bytes": 4603773,
+      "sha256": "6dd17d14c89cdd7951149a565ad58dab61ca5437f1fc461ce5b6f1f7eb118730",
+      "thumb": "thumbs/community-446-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 446,
+      "local_id": "imase_night_dancer",
+      "previous_objects": [],
+      "source_sha256": "a45137d98c0b35c61adf303223073109b1b7a68392ed0a7363f8068ca9284c0a"
+    },
+    {
       "id": "community-41",
       "version": 1,
       "title": "No title",
