@@ -2072,6 +2072,52 @@
       "source_sha256": "367de7aec7e85377bdcbba4d8b64dab1ec1f8aaf15f0f2f7fe10f946b5449899"
     },
     {
+      "id": "community-347",
+      "version": 1,
+      "title": "Braver",
+      "artist": "ZAQ",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 98,
+          "bpm": 188.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 135,
+          "bpm": 188.0
+        },
+        {
+          "name": "HARD",
+          "notes": 183,
+          "bpm": 188.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 228,
+          "bpm": 188.0
+        }
+      ],
+      "duration_s": 95.5,
+      "size_bytes": 10305507,
+      "has_video": true,
+      "zip": "songs/community-347-v1.zip",
+      "zip_bytes": 10268708,
+      "sha256": "8ae731541921da03448c818cca70598fb667531acac302d476b896986fac5e8c",
+      "thumb": "thumbs/community-347-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 347,
+      "local_id": "shokugeki_no_souma_op_4_braver_4k_24fps_",
+      "previous_objects": [],
+      "source_sha256": "26d5417fd266c5b17ca4fe424a81680fc4efdfba9af8a7a2a04f70fa85b7300b"
+    },
+    {
       "id": "community-84",
       "version": 1,
       "title": "BRING IT ON",
@@ -2532,6 +2578,98 @@
       "source_sha256": "528472cc8037b8841fc482ee1800e84721654e8c00685842cc138988f9d8ff0a"
     },
     {
+      "id": "community-364",
+      "version": 1,
+      "title": "Charles",
+      "artist": "Balloon",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=VUIEJu4ZSUo",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 222,
+          "bpm": 145.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 322,
+          "bpm": 145.0
+        },
+        {
+          "name": "HARD",
+          "notes": 462,
+          "bpm": 145.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 554,
+          "bpm": 145.0
+        }
+      ],
+      "duration_s": 228.4,
+      "size_bytes": 5472965,
+      "has_video": false,
+      "zip": "songs/community-364-v1.zip",
+      "zip_bytes": 5437638,
+      "sha256": "794ad475669afd855d03886537d580291d1102f6999e6dca1494181824b9ec4b",
+      "thumb": "thumbs/community-364-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 364,
+      "local_id": "balloon_charles",
+      "previous_objects": [],
+      "source_sha256": "3dfbfd952b6b2955e4de3d2cf3f438ad69f86eed863d51a88f587c0f5bafe5e5"
+    },
+    {
+      "id": "community-409",
+      "version": 1,
+      "title": "Cherry",
+      "artist": "Spitz",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Eze6-eHmtJg",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 289,
+          "bpm": 194.03
+        },
+        {
+          "name": "NORMAL",
+          "notes": 367,
+          "bpm": 194.03
+        },
+        {
+          "name": "HARD",
+          "notes": 535,
+          "bpm": 194.03
+        },
+        {
+          "name": "EXPERT",
+          "notes": 621,
+          "bpm": 194.03
+        }
+      ],
+      "duration_s": 263.2,
+      "size_bytes": 5780713,
+      "has_video": false,
+      "zip": "songs/community-409-v1.zip",
+      "zip_bytes": 5748657,
+      "sha256": "f9f9f00f0346e299d6b8980fbe86bae1cab86f2ec5f7599190273d803e9c480b",
+      "thumb": "thumbs/community-409-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 409,
+      "local_id": "spitz_cherry",
+      "previous_objects": [],
+      "source_sha256": "10dc658e6d2c7c8342daad4f149dbf1b3c4d75edfbf6e0cb0ea34dae80a31b66"
+    },
+    {
       "id": "community-19",
       "version": 1,
       "title": "Chibi Ninja",
@@ -2668,6 +2806,52 @@
       "local_id": "launch_chop_chop",
       "previous_objects": [],
       "source_sha256": "369d1c60d24e4af3321897d3ed6f19640f50787d70519431b2410316d993a26f"
+    },
+    {
+      "id": "community-349",
+      "version": 1,
+      "title": "Chronos",
+      "artist": "Stereo Dive Foundation",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 71,
+          "bpm": 100.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 123,
+          "bpm": 100.0
+        },
+        {
+          "name": "HARD",
+          "notes": 186,
+          "bpm": 100.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 226,
+          "bpm": 100.0
+        }
+      ],
+      "duration_s": 89.3,
+      "size_bytes": 9649632,
+      "has_video": true,
+      "zip": "songs/community-349-v1.zip",
+      "zip_bytes": 9615504,
+      "sha256": "567f438d1c9b172996ad1c7be7bf228fbea8f5ec6e17eb4b41bd7c4a3c35bbcf",
+      "thumb": "thumbs/community-349-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 349,
+      "local_id": "shokugeki_no_s_ma_opening_6_tv_60fps",
+      "previous_objects": [],
+      "source_sha256": "8a14f186698074d376b3f5dab898c486c77e8c413ad044d5c81e884f2bfea61d"
     },
     {
       "id": "community-62",
@@ -2900,6 +3084,52 @@
       "source_sha256": "686ddd70a7747eb3b69ba99c8a05c7d3660433a6bfb542e8629bcb3bad0372ac"
     },
     {
+      "id": "community-391",
+      "version": 1,
+      "title": "come again",
+      "artist": "m-flo",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=RNBiaZbFGII",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 327,
+          "bpm": 129.99
+        },
+        {
+          "name": "NORMAL",
+          "notes": 479,
+          "bpm": 129.99
+        },
+        {
+          "name": "HARD",
+          "notes": 704,
+          "bpm": 129.99
+        },
+        {
+          "name": "EXPERT",
+          "notes": 824,
+          "bpm": 129.99
+        }
+      ],
+      "duration_s": 330.6,
+      "size_bytes": 7560016,
+      "has_video": false,
+      "zip": "songs/community-391-v1.zip",
+      "zip_bytes": 7513419,
+      "sha256": "3a1145ee81026cf68e825e5e6140b92c7c20eb2dcd28a72b96d150189a8dd1c5",
+      "thumb": "thumbs/community-391-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 391,
+      "local_id": "mflo_come_again",
+      "previous_objects": [],
+      "source_sha256": "8e357e8cf7dcb6d7fec76d3b4cce951d042ff11317e971e784a07ffa56884a94"
+    },
+    {
       "id": "community-253",
       "version": 1,
       "title": "Comedy (TV Size)",
@@ -3036,6 +3266,52 @@
       "local_id": "popular3_connect",
       "previous_objects": [],
       "source_sha256": "354ebdc9fc082428feb4f56ee0998c8614c19b7cad02cd92426e2b012a99f9ab"
+    },
+    {
+      "id": "community-287",
+      "version": 1,
+      "title": "Crimson Sky",
+      "artist": "Harvey Guillén, Bryce Pinkham",
+      "pack": "Helluva Boss",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 175,
+          "bpm": 140.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 263,
+          "bpm": 140.0
+        },
+        {
+          "name": "HARD",
+          "notes": 392,
+          "bpm": 140.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 452,
+          "bpm": 140.0
+        }
+      ],
+      "duration_s": 183.0,
+      "size_bytes": 18002403,
+      "has_video": true,
+      "zip": "songs/community-287-v1.zip",
+      "zip_bytes": 17875883,
+      "sha256": "b707a90366fba2d2fb710377f166cb0ebde92b407d27cdc321c65e5707be8725",
+      "thumb": "thumbs/community-287-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "Foxx",
+      "issue": 287,
+      "local_id": "crimson_sky",
+      "previous_objects": [],
+      "source_sha256": "b509559435240d1da0a406994c64bce0beb6925aa367f87e199a1e93d2c905f8"
     },
     {
       "id": "community-64",
@@ -3312,6 +3588,98 @@
       "local_id": "popular5_dtecnolife",
       "previous_objects": [],
       "source_sha256": "c91dbc7de8920764f82e9ca15e5c862aa19086c302cba9a2ec543bfbe5770096"
+    },
+    {
+      "id": "community-378",
+      "version": 1,
+      "title": "Dakara Boku wa Ongaku wo Yameta",
+      "artist": "Yorushika",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=KTZ-y85Erus",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 219,
+          "bpm": 125.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 334,
+          "bpm": 125.0
+        },
+        {
+          "name": "HARD",
+          "notes": 506,
+          "bpm": 125.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 585,
+          "bpm": 125.0
+        }
+      ],
+      "duration_s": 246.1,
+      "size_bytes": 5348589,
+      "has_video": false,
+      "zip": "songs/community-378-v1.zip",
+      "zip_bytes": 5319755,
+      "sha256": "7746c107c9583e6e9c63b53c2e5adb64f86067ba90185ba5ad13b55352d26e64",
+      "thumb": "thumbs/community-378-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 378,
+      "local_id": "yorushika_dakara_boku_wa",
+      "previous_objects": [],
+      "source_sha256": "c3e527f1ae4746ac6008ecc2ae2a19cffe5bd736e4f624499fac52ee19910a8b"
+    },
+    {
+      "id": "community-370",
+      "version": 1,
+      "title": "Dance Hall",
+      "artist": "Mrs. GREEN APPLE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=x2rvSf0STBM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 158,
+          "bpm": 110.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 265,
+          "bpm": 110.0
+        },
+        {
+          "name": "HARD",
+          "notes": 405,
+          "bpm": 110.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 490,
+          "bpm": 110.0
+        }
+      ],
+      "duration_s": 210.9,
+      "size_bytes": 4677021,
+      "has_video": false,
+      "zip": "songs/community-370-v1.zip",
+      "zip_bytes": 4647934,
+      "sha256": "c3273da97414d5efa3a990f6593587784b1113e692dde4321c98e71905c52505",
+      "thumb": "thumbs/community-370-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 370,
+      "local_id": "mrs_green_apple_dance_hall",
+      "previous_objects": [],
+      "source_sha256": "1040fa5e18c09340a858ef17d13809bdc6c913c6234c4e87f3e91ad3ef1c4df2"
     },
     {
       "id": "community-127",
@@ -3636,6 +4004,98 @@
       "source_sha256": "3af5aeb6325360a38fab650f8a9d0201e9c4056dcdba1af7224698aa8d63f35c"
     },
     {
+      "id": "community-400",
+      "version": 1,
+      "title": "Dracula La",
+      "artist": "[Alexandros]",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=adVh-YdZUbk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 290,
+          "bpm": 179.09
+        },
+        {
+          "name": "NORMAL",
+          "notes": 418,
+          "bpm": 179.09
+        },
+        {
+          "name": "HARD",
+          "notes": 512,
+          "bpm": 179.09
+        },
+        {
+          "name": "EXPERT",
+          "notes": 670,
+          "bpm": 179.09
+        }
+      ],
+      "duration_s": 288.7,
+      "size_bytes": 5910616,
+      "has_video": false,
+      "zip": "songs/community-400-v1.zip",
+      "zip_bytes": 5839980,
+      "sha256": "497737820240f012484b404c2a71733233a88647316471298da95b7f536484c7",
+      "thumb": "thumbs/community-400-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 400,
+      "local_id": "alexandros_dracula_la",
+      "previous_objects": [],
+      "source_sha256": "b7edb87c9bd198f4dc75e9bd755aa89f28ff15790ca1264009c776494d765d19"
+    },
+    {
+      "id": "community-399",
+      "version": 1,
+      "title": "Dragon Night",
+      "artist": "SEKAI NO OWARI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=gsVGf1T2Hfs",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 237,
+          "bpm": 124.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 361,
+          "bpm": 124.0
+        },
+        {
+          "name": "HARD",
+          "notes": 518,
+          "bpm": 124.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 594,
+          "bpm": 124.0
+        }
+      ],
+      "duration_s": 295.5,
+      "size_bytes": 5819852,
+      "has_video": false,
+      "zip": "songs/community-399-v1.zip",
+      "zip_bytes": 5749131,
+      "sha256": "60d8b5189941050a75553f78e453a27091ba501f4f96d5408c1cc49a683304b2",
+      "thumb": "thumbs/community-399-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 399,
+      "local_id": "sekai_no_owari_dragon_night",
+      "previous_objects": [],
+      "source_sha256": "cd946c310d82deb1f48ec9893db80b12b911ab22aa95b408ffe1ce011774c102"
+    },
+    {
       "id": "community-207",
       "version": 1,
       "title": "Dramaturgy",
@@ -3680,6 +4140,52 @@
       "local_id": "popular8_dramaturgy",
       "previous_objects": [],
       "source_sha256": "0b98e76fccba6aafd8a28f561e09b815b17b54b59d3a3bc0cdd1f79ea9245af4"
+    },
+    {
+      "id": "community-389",
+      "version": 1,
+      "title": "Dream Fighter",
+      "artist": "Perfume",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=rBX5YGPNDbs",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 271,
+          "bpm": 135.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 437,
+          "bpm": 135.0
+        },
+        {
+          "name": "HARD",
+          "notes": 648,
+          "bpm": 135.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 749,
+          "bpm": 135.0
+        }
+      ],
+      "duration_s": 303.8,
+      "size_bytes": 7395066,
+      "has_video": false,
+      "zip": "songs/community-389-v1.zip",
+      "zip_bytes": 7351187,
+      "sha256": "fe79db30ad645cd79f1bd47768e281f53af015a7ae3082df98ef3a6f5906b0e0",
+      "thumb": "thumbs/community-389-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 389,
+      "local_id": "perfume_dream_fighter",
+      "previous_objects": [],
+      "source_sha256": "6af9f4be17b463e6ac3bf14f56e23bcabd6ca7dedf9568df9256c4280ebf0323"
     },
     {
       "id": "community-353",
@@ -4004,6 +4510,52 @@
       "source_sha256": "6ec6a6e4da0efe86dbdef7f799c14fb39c19fac7874c1083849f636de03041a3"
     },
     {
+      "id": "community-379",
+      "version": 1,
+      "title": "FLY AGAIN",
+      "artist": "MAN WITH A MISSION",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=1QEKNvw4DPU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 242,
+          "bpm": 141.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 379,
+          "bpm": 141.0
+        },
+        {
+          "name": "HARD",
+          "notes": 532,
+          "bpm": 141.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 596,
+          "bpm": 141.0
+        }
+      ],
+      "duration_s": 267.0,
+      "size_bytes": 5793424,
+      "has_video": false,
+      "zip": "songs/community-379-v1.zip",
+      "zip_bytes": 5762578,
+      "sha256": "c70febe85eb773194ae2254e3d55e2c2ef06eca6f002eaf027baed9f9597dffa",
+      "thumb": "thumbs/community-379-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 379,
+      "local_id": "mwam_fly_again",
+      "previous_objects": [],
+      "source_sha256": "e0541244f19a006f0a7d807cd9f629c44aa665209c9320f6f69bac0c338385ea"
+    },
+    {
       "id": "community-132",
       "version": 1,
       "title": "FLY HIGH!! (TV Size)",
@@ -4096,6 +4648,52 @@
       "source_sha256": "0cc85ecad7d14ebc2acac5833fe98668206f7c55490b6aacbf5600e5ed920fe9"
     },
     {
+      "id": "community-369",
+      "version": 1,
+      "title": "Flyday Chinatown",
+      "artist": "Yasuha",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=g0p_jI6T2WQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 184,
+          "bpm": 123.16
+        },
+        {
+          "name": "NORMAL",
+          "notes": 283,
+          "bpm": 123.16
+        },
+        {
+          "name": "HARD",
+          "notes": 413,
+          "bpm": 123.16
+        },
+        {
+          "name": "EXPERT",
+          "notes": 498,
+          "bpm": 123.16
+        }
+      ],
+      "duration_s": 209.9,
+      "size_bytes": 5185318,
+      "has_video": false,
+      "zip": "songs/community-369-v1.zip",
+      "zip_bytes": 5157562,
+      "sha256": "a4a711aed4612de7e4b221f47528b8cc983ded29cdc1ca946983edbc63a4e990",
+      "thumb": "thumbs/community-369-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 369,
+      "local_id": "yasuha_flyday_chinatown",
+      "previous_objects": [],
+      "source_sha256": "dbae61fc84963e766c96907f9978b5ea3281befa3d2a0bd6727af2fa50ac4397"
+    },
+    {
       "id": "community-42",
       "version": 1,
       "title": "FREEDOM DiVE",
@@ -4186,6 +4784,52 @@
       "local_id": "popular8_frog",
       "previous_objects": [],
       "source_sha256": "e4e418b44a8d5848720d7b0a5105513d7c736c1bb34523ec11ba94dacee05a67"
+    },
+    {
+      "id": "community-392",
+      "version": 1,
+      "title": "Furisodation",
+      "artist": "Kyary Pamyu Pamyu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=9Y6H-YjsE9Q",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 178,
+          "bpm": 100.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 298,
+          "bpm": 100.0
+        },
+        {
+          "name": "HARD",
+          "notes": 434,
+          "bpm": 100.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 583,
+          "bpm": 100.0
+        }
+      ],
+      "duration_s": 254.0,
+      "size_bytes": 5590246,
+      "has_video": false,
+      "zip": "songs/community-392-v1.zip",
+      "zip_bytes": 5558340,
+      "sha256": "c4d468a2b28765256569c1d0e1ba9eb55b72963152e9142a5cc3c908026a265c",
+      "thumb": "thumbs/community-392-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 392,
+      "local_id": "kyary_furisodation",
+      "previous_objects": [],
+      "source_sha256": "f3176e42ba6dc010856dfcd62a8d906ccd6d9a51ef4a9cb0b068102351a2e84f"
     },
     {
       "id": "community-177",
@@ -5016,6 +5660,52 @@
       "source_sha256": "ec77e06b10255703c177613df3a5d2a35fec239a30d9e1c7a2f0829e1060458b"
     },
     {
+      "id": "community-362",
+      "version": 1,
+      "title": "Hana ni Bourei",
+      "artist": "Yorushika",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=9lVPAWLWtWc",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 238,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 302,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 415,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 518,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 242.3,
+      "size_bytes": 5244733,
+      "has_video": false,
+      "zip": "songs/community-362-v1.zip",
+      "zip_bytes": 5208913,
+      "sha256": "ef5c4443d54342f768142332572beb7b37469d5ec7928e8e3baaa62314c13018",
+      "thumb": "thumbs/community-362-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 362,
+      "local_id": "yorushika_hana_ni_bourei",
+      "previous_objects": [],
+      "source_sha256": "ff0b2a7abce2cc856df8f49eebbcb9481cc66196b12700b072c1e5c5866d199a"
+    },
+    {
       "id": "community-67",
       "version": 1,
       "title": "HANIPAGANDA",
@@ -5060,6 +5750,52 @@
       "local_id": "popular3_hanipaganda",
       "previous_objects": [],
       "source_sha256": "1647b5ca271d0f34bbae9f9e6b116af8bde68f336a133534ca10170b7d037f44"
+    },
+    {
+      "id": "community-398",
+      "version": 1,
+      "title": "Happy End",
+      "artist": "back number",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=T8y_RsF4TSw",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 305,
+          "bpm": 154.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 427,
+          "bpm": 154.0
+        },
+        {
+          "name": "HARD",
+          "notes": 660,
+          "bpm": 154.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 753,
+          "bpm": 154.0
+        }
+      ],
+      "duration_s": 318.7,
+      "size_bytes": 6787386,
+      "has_video": false,
+      "zip": "songs/community-398-v1.zip",
+      "zip_bytes": 6743750,
+      "sha256": "ccf79f7efc5c8ea4820bd556dfff04e264eca371d414fb4cff6f9ca23c90cc6d",
+      "thumb": "thumbs/community-398-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 398,
+      "local_id": "back_number_happy_end",
+      "previous_objects": [],
+      "source_sha256": "ea77e2bb1606c91870c564d4db27bccfc0da1a2f2595d6a78fb5cbb21818944a"
     },
     {
       "id": "community-213",
@@ -5200,6 +5936,52 @@
       "source_sha256": "fdb93e3172939a27190dfd63ecd7ef9faf4dea0b289505053511c5ad9e23c5b1"
     },
     {
+      "id": "community-410",
+      "version": 1,
+      "title": "Haru no Uta",
+      "artist": "Spitz",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=94uxNQqmknk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 235,
+          "bpm": 116.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 387,
+          "bpm": 116.0
+        },
+        {
+          "name": "HARD",
+          "notes": 586,
+          "bpm": 116.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 677,
+          "bpm": 116.0
+        }
+      ],
+      "duration_s": 281.4,
+      "size_bytes": 6572531,
+      "has_video": false,
+      "zip": "songs/community-410-v1.zip",
+      "zip_bytes": 6525182,
+      "sha256": "95084ce636c7797f86a829cf3050c7a0f057ea58f3e52f1eb22be89cb8752f3d",
+      "thumb": "thumbs/community-410-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 410,
+      "local_id": "spitz_haru_no_uta",
+      "previous_objects": [],
+      "source_sha256": "b73de59972f6113d2b310b4747a3c4abe84da21db18d3b20360fa9f8699caac9"
+    },
+    {
       "id": "community-135",
       "version": 1,
       "title": "Haruka Kanata (TV Size)",
@@ -5244,6 +6026,52 @@
       "local_id": "popular5_haruka_kanata",
       "previous_objects": [],
       "source_sha256": "0c0bbd4759163935f8e099ba2e0224f2d31bd772ece622267fadd34c01304a34"
+    },
+    {
+      "id": "community-414",
+      "version": 1,
+      "title": "Haze Haseru Haterumade",
+      "artist": "ZUTOMAYO",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=ElnxZtiBDvs",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 217,
+          "bpm": 136.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 355,
+          "bpm": 136.0
+        },
+        {
+          "name": "HARD",
+          "notes": 542,
+          "bpm": 136.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 610,
+          "bpm": 136.0
+        }
+      ],
+      "duration_s": 245.9,
+      "size_bytes": 5924345,
+      "has_video": false,
+      "zip": "songs/community-414-v1.zip",
+      "zip_bytes": 5892372,
+      "sha256": "c37e1e09b7ee5c701dc4f0fe6fba2d241301fc3994ff4cf24b543c99f29c504d",
+      "thumb": "thumbs/community-414-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 414,
+      "local_id": "zutomayo_haze_haseru_haterumade",
+      "previous_objects": [],
+      "source_sha256": "0558a8cf0fbbe38dd1340dffd79a398d64795cfae2a0c3b8d0356c7ed8dbb5dd"
     },
     {
       "id": "community-302",
@@ -5474,6 +6302,52 @@
       "local_id": "popular2_highscore",
       "previous_objects": [],
       "source_sha256": "23dfce111664540d533410821f99f02496cdbf80940ba9383d31d0e123bea54c"
+    },
+    {
+      "id": "community-412",
+      "version": 1,
+      "title": "Hikari",
+      "artist": "Utada Hikaru",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=AlMdDpUWFFI",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 254,
+          "bpm": 176.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 353,
+          "bpm": 176.0
+        },
+        {
+          "name": "HARD",
+          "notes": 495,
+          "bpm": 176.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 617,
+          "bpm": 176.0
+        }
+      ],
+      "duration_s": 262.3,
+      "size_bytes": 5623071,
+      "has_video": false,
+      "zip": "songs/community-412-v1.zip",
+      "zip_bytes": 5589598,
+      "sha256": "16aa307d1a869a7c3bfffb312fc4eb6d29bbec2c3c609e74a4343566d2423572",
+      "thumb": "thumbs/community-412-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 412,
+      "local_id": "utada_hikaru_hikari",
+      "previous_objects": [],
+      "source_sha256": "456c526282acb2c5755241b42c9a606cad1982d0a2a8ff498611ed2cfbc5bce6"
     },
     {
       "id": "community-68",
@@ -5750,6 +6624,52 @@
       "local_id": "popular8_hopes",
       "previous_objects": [],
       "source_sha256": "3b11d0f8b6b8e1189b4458f1bed26e548317444055e25454e0a67354ac49d676"
+    },
+    {
+      "id": "community-341",
+      "version": 1,
+      "title": "I Will Be Okay",
+      "artist": "Barrett Wilbert Weed",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 143,
+          "bpm": 120.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 204,
+          "bpm": 120.0
+        },
+        {
+          "name": "HARD",
+          "notes": 305,
+          "bpm": 120.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 356,
+          "bpm": 120.0
+        }
+      ],
+      "duration_s": 163.1,
+      "size_bytes": 17768365,
+      "has_video": true,
+      "zip": "songs/community-341-v1.zip",
+      "zip_bytes": 17703994,
+      "sha256": "d632ead3d5869d7d0d7d89d0d7f81cb2c1061742f9a6bfff0a5343175bbd25ef",
+      "thumb": "thumbs/community-341-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 341,
+      "local_id": "i_will_be_okay_original_song_from_helluv",
+      "previous_objects": [],
+      "source_sha256": "1fc1790c74b26d31b783edb0e84494cc2c39243612dda47b4c58db8f8592318c"
     },
     {
       "id": "community-356",
@@ -6120,6 +7040,52 @@
       "source_sha256": "07262915a37c46e47485646ca77a670bf6eb143b2e30dc60eebad286394dd56e"
     },
     {
+      "id": "community-411",
+      "version": 1,
+      "title": "innocent world",
+      "artist": "Mr.Children",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=rfVhsgCqG0I",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 308,
+          "bpm": 120.02
+        },
+        {
+          "name": "NORMAL",
+          "notes": 479,
+          "bpm": 120.02
+        },
+        {
+          "name": "HARD",
+          "notes": 700,
+          "bpm": 120.02
+        },
+        {
+          "name": "EXPERT",
+          "notes": 839,
+          "bpm": 120.02
+        }
+      ],
+      "duration_s": 353.4,
+      "size_bytes": 7932485,
+      "has_video": false,
+      "zip": "songs/community-411-v1.zip",
+      "zip_bytes": 7869250,
+      "sha256": "2f267fb159ef27c08469c62494e0f2b155e5789bd154b3bf98cc39bb53f520b6",
+      "thumb": "thumbs/community-411-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 411,
+      "local_id": "mr_children_innocent_world",
+      "previous_objects": [],
+      "source_sha256": "90d8c08a31aced90b959f7f26cf47eb94cbbd3bd4c651149e294159ca2ab32a7"
+    },
+    {
       "id": "community-69",
       "version": 1,
       "title": "Internet Survivor",
@@ -6258,6 +7224,98 @@
       "source_sha256": "62099715c433c406502c122d5d294c8efb4a2d6e2f11134141d9cda49612e445"
     },
     {
+      "id": "community-340",
+      "version": 1,
+      "title": "Judgement",
+      "artist": "ASH DA HERO",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 104,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 146,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 209,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 253,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 10142640,
+      "has_video": true,
+      "zip": "songs/community-340-v1.zip",
+      "zip_bytes": 10111392,
+      "sha256": "98f1ff4d3d9c67939802938dfa1e297f9b2c021d9fbfeeb9bde7e32d21446c25",
+      "thumb": "thumbs/community-340-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 340,
+      "local_id": "20261114_184128_0000",
+      "previous_objects": [],
+      "source_sha256": "3753baa848c847e8b80c7eded4f9e87c006e4707cd726fcaf55892ce2b9212f4"
+    },
+    {
+      "id": "community-388",
+      "version": 1,
+      "title": "Jumper",
+      "artist": "CAPSULE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=-q9h7SjIchM",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 396,
+          "bpm": 130.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 606,
+          "bpm": 130.0
+        },
+        {
+          "name": "HARD",
+          "notes": 911,
+          "bpm": 130.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 1057,
+          "bpm": 130.0
+        }
+      ],
+      "duration_s": 416.2,
+      "size_bytes": 9796561,
+      "has_video": false,
+      "zip": "songs/community-388-v1.zip",
+      "zip_bytes": 9741255,
+      "sha256": "f68e3af91438f01779c347c64e4328d249d494b58e1e28db71195fe52f7a6d2b",
+      "thumb": "thumbs/community-388-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 388,
+      "local_id": "capsule_jumper",
+      "previous_objects": [],
+      "source_sha256": "c1385391a5355f272f72409c900b09bc281c0b142f03adc278230b36b054787e"
+    },
+    {
       "id": "community-217",
       "version": 1,
       "title": "Just Awake (TV Size)",
@@ -6302,6 +7360,52 @@
       "local_id": "folv_just_awake",
       "previous_objects": [],
       "source_sha256": "ed640b1b42819e2eeccf08035da70b11302ac440453418d7294e75222af6df48"
+    },
+    {
+      "id": "community-387",
+      "version": 1,
+      "title": "Kaibutsu",
+      "artist": "YOASOBI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=dy90tA3TT1c",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 210,
+          "bpm": 170.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 302,
+          "bpm": 170.0
+        },
+        {
+          "name": "HARD",
+          "notes": 470,
+          "bpm": 170.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 541,
+          "bpm": 170.0
+        }
+      ],
+      "duration_s": 208.2,
+      "size_bytes": 4727623,
+      "has_video": false,
+      "zip": "songs/community-387-v1.zip",
+      "zip_bytes": 4692976,
+      "sha256": "40c69b9ad1ba98c9f9b2e063f2e0fa7aa28bf55e2cf04af247c7d49357433a23",
+      "thumb": "thumbs/community-387-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 387,
+      "local_id": "yoasobi_kaibutsu",
+      "previous_objects": [],
+      "source_sha256": "9416d4b4a063198ebf69dd3780542d99224edbbaf605d8e5f7fcec9f6a221477"
     },
     {
       "id": "community-275",
@@ -6534,6 +7638,52 @@
       "source_sha256": "b0e8fee6f08e3ffe465262b1350ee11529746e65780173149dc0eb1d4b7449c6"
     },
     {
+      "id": "community-415",
+      "version": 1,
+      "title": "Kansaete Kuyashiiwa",
+      "artist": "ZUTOMAYO",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=4QePrv24TBU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 230,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 359,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 541,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 632,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 243.3,
+      "size_bytes": 5480442,
+      "has_video": false,
+      "zip": "songs/community-415-v1.zip",
+      "zip_bytes": 5449120,
+      "sha256": "d05e500d5d740fdeda49694034b9e0654d21138c5b46485bc42b8b3ac21a4310",
+      "thumb": "thumbs/community-415-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 415,
+      "local_id": "zutomayo_kansaete_kuyashiiwa",
+      "previous_objects": [],
+      "source_sha256": "c8cba4166f56cec6e4f68982ed2e9c19db524bfe69d1826629ce0553aed5fd2b"
+    },
+    {
       "id": "community-278",
       "version": 1,
       "title": "Karakara (TV Size)",
@@ -6626,6 +7776,98 @@
       "source_sha256": "e4172964548e116c6fa706bc8cf626d7b7240e10311da84b36434c28ea62ff62"
     },
     {
+      "id": "community-408",
+      "version": 1,
+      "title": "Kataomoi",
+      "artist": "Aimer",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=kxs9Su_mbpU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 224,
+          "bpm": 194.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 311,
+          "bpm": 194.0
+        },
+        {
+          "name": "HARD",
+          "notes": 444,
+          "bpm": 194.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 526,
+          "bpm": 194.0
+        }
+      ],
+      "duration_s": 221.1,
+      "size_bytes": 4589607,
+      "has_video": false,
+      "zip": "songs/community-408-v1.zip",
+      "zip_bytes": 4545641,
+      "sha256": "6ff76a5e425337188b4625c5939dfc2512216756e21efe4e47213b577da3b0a4",
+      "thumb": "thumbs/community-408-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 408,
+      "local_id": "aimer_kataomoi",
+      "previous_objects": [],
+      "source_sha256": "2fed4ad7863da3db1fcc6612b29860a501352b2d63dcf1466d0ddde31ba8db55"
+    },
+    {
+      "id": "community-363",
+      "version": 1,
+      "title": "Kawaii Dake ja Dame desu ka?",
+      "artist": "CUTIE STREET",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=jZqTz1G8G04",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 254,
+          "bpm": 172.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 357,
+          "bpm": 172.0
+        },
+        {
+          "name": "HARD",
+          "notes": 515,
+          "bpm": 172.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 634,
+          "bpm": 172.0
+        }
+      ],
+      "duration_s": 254.4,
+      "size_bytes": 6229362,
+      "has_video": false,
+      "zip": "songs/community-363-v1.zip",
+      "zip_bytes": 6195114,
+      "sha256": "e1800def9b53b5c78f4751a9ec89798c45b350329808e23f1f619b7cbdf61111",
+      "thumb": "thumbs/community-363-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 363,
+      "local_id": "cutie_street_kawaii",
+      "previous_objects": [],
+      "source_sha256": "d4c18c0190e8de4b4b38098268196a43b9d50cdcff3963016d5a9836fed6518f"
+    },
+    {
       "id": "community-51",
       "version": 1,
       "title": "Kawaki wo Ameku (TV Size)",
@@ -6670,6 +7912,52 @@
       "local_id": "popular2_kawaki_wo_ameku",
       "previous_objects": [],
       "source_sha256": "fe6dacdae147f2cbd2fa36d927269adb0119dac5793b13de1567a5bd0b839cac"
+    },
+    {
+      "id": "community-343",
+      "version": 1,
+      "title": "Kibō no Uta",
+      "artist": "Ultra Tower",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 92,
+          "bpm": 177.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 121,
+          "bpm": 177.0
+        },
+        {
+          "name": "HARD",
+          "notes": 180,
+          "bpm": 177.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 222,
+          "bpm": 177.0
+        }
+      ],
+      "duration_s": 90.0,
+      "size_bytes": 9701575,
+      "has_video": true,
+      "zip": "songs/community-343-v1.zip",
+      "zip_bytes": 9670153,
+      "sha256": "4347121781141e6efa3c9c6ca479f2c5187f77fd6b70f17612d09d9a5ac6a310",
+      "thumb": "thumbs/community-343-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 343,
+      "local_id": "food_wars_shokugeki_no_soma_opening_1_10",
+      "previous_objects": [],
+      "source_sha256": "b65c6d5c3c77c73850eab58533e5252a09aa3e6ffe2b5783298f5efa1f292f3f"
     },
     {
       "id": "community-117",
@@ -6764,6 +8052,52 @@
       "source_sha256": "f14b26c25975062e074fe6ee8f53336cece45f4267d4be674c5f7b9202d574f3"
     },
     {
+      "id": "community-372",
+      "version": 1,
+      "title": "Kimi no Shiranai Monogatari",
+      "artist": "supercell",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=jpV5jeFlt_E",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 341,
+          "bpm": 165.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 481,
+          "bpm": 165.0
+        },
+        {
+          "name": "HARD",
+          "notes": 737,
+          "bpm": 165.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 863,
+          "bpm": 165.0
+        }
+      ],
+      "duration_s": 355.9,
+      "size_bytes": 7783316,
+      "has_video": false,
+      "zip": "songs/community-372-v1.zip",
+      "zip_bytes": 7739089,
+      "sha256": "75eac097dc4ee6a1c83e679e19e32009e67a9f7e3517521bc3ff017224a623ea",
+      "thumb": "thumbs/community-372-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 372,
+      "local_id": "supercell_kimi_no_shiranai",
+      "previous_objects": [],
+      "source_sha256": "11a06bf17e084bd0ffc195c0111b1111d4788f95042a878fc6e7f72a88cf3614"
+    },
+    {
       "id": "community-71",
       "version": 1,
       "title": "KING",
@@ -6854,6 +8188,52 @@
       "local_id": "fujii_kaze_kirari",
       "previous_objects": [],
       "source_sha256": "9435df7b8e267fabe647e0bfba441f2ae7e2f980fd9880e4acb36be1e020405e"
+    },
+    {
+      "id": "community-361",
+      "version": 1,
+      "title": "Kisetsu wa Tsugitsugi Shindeiku",
+      "artist": "amazarashi",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=wtJcLWeY114",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 353,
+          "bpm": 181.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 509,
+          "bpm": 181.0
+        },
+        {
+          "name": "HARD",
+          "notes": 705,
+          "bpm": 181.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 873,
+          "bpm": 181.0
+        }
+      ],
+      "duration_s": 362.1,
+      "size_bytes": 7112626,
+      "has_video": false,
+      "zip": "songs/community-361-v1.zip",
+      "zip_bytes": 7060654,
+      "sha256": "058f8f6a14b8fda9a2bda92d2c7dc829e6c230386a22cde2a5a84cbe0cfb2918",
+      "thumb": "thumbs/community-361-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 361,
+      "local_id": "amazarashi_kisetsu",
+      "previous_objects": [],
+      "source_sha256": "55ae4b4d7aafce73111cf98fc2a8381b956ed0d1f30aec4ded37c232a8171601"
     },
     {
       "id": "community-202",
@@ -6948,6 +8328,52 @@
       "source_sha256": "28cb76d41e6bf5646a0fee82b788199df5e91393c5d06d2e3605c920062b3f98"
     },
     {
+      "id": "community-365",
+      "version": 1,
+      "title": "Kura Kura",
+      "artist": "Ado",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=W_fHWaoQwkw",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 210,
+          "bpm": 188.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 288,
+          "bpm": 188.0
+        },
+        {
+          "name": "HARD",
+          "notes": 403,
+          "bpm": 188.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 473,
+          "bpm": 188.0
+        }
+      ],
+      "duration_s": 190.1,
+      "size_bytes": 21088326,
+      "has_video": true,
+      "zip": "songs/community-365-v1.zip",
+      "zip_bytes": 21051096,
+      "sha256": "faf190f483262e8328cebd77da070b4f4f689fd18b51746be1956283f69b28ad",
+      "thumb": "thumbs/community-365-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 365,
+      "local_id": "ado_kura_kura",
+      "previous_objects": [],
+      "source_sha256": "d153639b9c593ae57a1293b67683b5c84158f09987f7768a9ae7bd63b21fe4e9"
+    },
+    {
       "id": "community-53",
       "version": 1,
       "title": "Kyouran Hey Kids!! (TV Size)",
@@ -7038,6 +8464,52 @@
       "local_id": "popular3_lagtrain",
       "previous_objects": [],
       "source_sha256": "0b8a7bd3eab11bd25c808784c5ac6bc7b0486ec592d71132cc7e972712126b31"
+    },
+    {
+      "id": "community-344",
+      "version": 1,
+      "title": "Last Chapter",
+      "artist": "nano.RIPE",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 98,
+          "bpm": 181.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 129,
+          "bpm": 181.0
+        },
+        {
+          "name": "HARD",
+          "notes": 183,
+          "bpm": 181.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 224,
+          "bpm": 181.0
+        }
+      ],
+      "duration_s": 95.6,
+      "size_bytes": 2114692,
+      "has_video": false,
+      "zip": "songs/community-344-v1.zip",
+      "zip_bytes": 2099515,
+      "sha256": "42b5e7fc0b3a03002de96e743c318329269c99a5af6d18a376379b0fb3278fed",
+      "thumb": "thumbs/community-344-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 344,
+      "local_id": "shokugeki_no_souma_op_7_last_chapter_4k_",
+      "previous_objects": [],
+      "source_sha256": "44354be5040bb9fbf59272a9258b53e14d0de376933fa1d95a3535a70f26febf"
     },
     {
       "id": "community-304",
@@ -7454,6 +8926,52 @@
       "source_sha256": "51e9f16af9dc0ab297d76d328dbf750af61eca726d54ceb6a9a8cd8dea1f97db"
     },
     {
+      "id": "community-339",
+      "version": 1,
+      "title": "Lost in Paradise",
+      "artist": "ALI feat. AKLO",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 86,
+          "bpm": 122.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 131,
+          "bpm": 122.0
+        },
+        {
+          "name": "HARD",
+          "notes": 194,
+          "bpm": 122.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 233,
+          "bpm": 122.0
+        }
+      ],
+      "duration_s": 90.1,
+      "size_bytes": 9634848,
+      "has_video": true,
+      "zip": "songs/community-339-v1.zip",
+      "zip_bytes": 9572288,
+      "sha256": "354b4c1fed287719da78f7c0a46d11a302b86a9b26fa5d8112672ec12f0e88d6",
+      "thumb": "thumbs/community-339-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 339,
+      "local_id": "lost_in_paradise",
+      "previous_objects": [],
+      "source_sha256": "2f30a0b1d49d7b783ce8a9f79d0cabc9c789009c0657701b1cc8e2b08d463a2b"
+    },
+    {
       "id": "community-74",
       "version": 1,
       "title": "Lost One's Weeping",
@@ -7868,6 +9386,52 @@
       "source_sha256": "c8b80811e37868d3e1549ac1803d509ed800ce96083f5cdd7e21e26058994899"
     },
     {
+      "id": "community-350",
+      "version": 1,
+      "title": "Mastermind",
+      "artist": "Bryce Pinkham, Brandon Rogers, Patrick Page",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 203,
+          "bpm": 123.9
+        },
+        {
+          "name": "NORMAL",
+          "notes": 302,
+          "bpm": 123.9
+        },
+        {
+          "name": "HARD",
+          "notes": 439,
+          "bpm": 123.9
+        },
+        {
+          "name": "EXPERT",
+          "notes": 525,
+          "bpm": 123.9
+        }
+      ],
+      "duration_s": 210.3,
+      "size_bytes": 23916690,
+      "has_video": true,
+      "zip": "songs/community-350-v1.zip",
+      "zip_bytes": 23879105,
+      "sha256": "8ca8ee62e04b2fff44e5c40c2c90e51a21f174b715267ec8a492a0e64805dd71",
+      "thumb": "thumbs/community-350-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 350,
+      "local_id": "mastermind_original_song_from_helluva_bo",
+      "previous_objects": [],
+      "source_sha256": "98722e8b510dc2fb237d621a6f242143be1905d1250de1bb3437fb22c3bc83b5"
+    },
+    {
       "id": "community-239",
       "version": 1,
       "title": "Matryoshka",
@@ -8052,6 +9616,52 @@
       "source_sha256": "4b1ed1b408a7cdd8b7f04e4028900cc86320592f4d5891dbe0d0a15a4416342f"
     },
     {
+      "id": "community-373",
+      "version": 1,
+      "title": "Mela!",
+      "artist": "Ryokuoushoku Shakai",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=aRDURmIYBZ4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 230,
+          "bpm": 138.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 353,
+          "bpm": 138.0
+        },
+        {
+          "name": "HARD",
+          "notes": 529,
+          "bpm": 138.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 604,
+          "bpm": 138.0
+        }
+      ],
+      "duration_s": 249.9,
+      "size_bytes": 5585236,
+      "has_video": false,
+      "zip": "songs/community-373-v1.zip",
+      "zip_bytes": 5552288,
+      "sha256": "3e97149035273c7085f739e85fe23c4f8a07d2802b82d91663da8204c12d548c",
+      "thumb": "thumbs/community-373-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 373,
+      "local_id": "ryokushaka_mela",
+      "previous_objects": [],
+      "source_sha256": "57caec6dd66d2084be28a13ae01e6d2ba6a55f28b83adbb8c512e8c27a155f81"
+    },
+    {
       "id": "community-282",
       "version": 1,
       "title": "Mephisto",
@@ -8098,6 +9708,52 @@
       "source_sha256": "de1817696983f903489f5ecc306b276028483f33b41b17f342364193765a2051"
     },
     {
+      "id": "community-405",
+      "version": 1,
+      "title": "Merry-Go-Round of Life",
+      "artist": "Joe Hisaishi",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=f7SS57LFPco",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 243,
+          "bpm": 142.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 398,
+          "bpm": 142.0
+        },
+        {
+          "name": "HARD",
+          "notes": 578,
+          "bpm": 142.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 679,
+          "bpm": 142.0
+        }
+      ],
+      "duration_s": 311.2,
+      "size_bytes": 7176037,
+      "has_video": false,
+      "zip": "songs/community-405-v1.zip",
+      "zip_bytes": 7109478,
+      "sha256": "a4d000858825930b1578d77855945b76c62ad2176ff3012f47cea89803ab3359",
+      "thumb": "thumbs/community-405-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 405,
+      "local_id": "hisaishi_merry_go_round_of_life",
+      "previous_objects": [],
+      "source_sha256": "a29e00fd958581d76994cb975a19161348f0a27a13d671aa7083d316dd336663"
+    },
+    {
       "id": "community-77",
       "version": 1,
       "title": "Mesmerizer",
@@ -8142,6 +9798,52 @@
       "local_id": "popular3_mesmerizer",
       "previous_objects": [],
       "source_sha256": "85bb04b0e80efe1d73daabb734d77d4bdfe1d9ad385501599e957b22897a89cb"
+    },
+    {
+      "id": "community-401",
+      "version": 1,
+      "title": "Midnight Pretenders",
+      "artist": "Tomoko Aran",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=7pPb5fmumNo",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 337,
+          "bpm": 162.51
+        },
+        {
+          "name": "NORMAL",
+          "notes": 484,
+          "bpm": 162.51
+        },
+        {
+          "name": "HARD",
+          "notes": 720,
+          "bpm": 162.51
+        },
+        {
+          "name": "EXPERT",
+          "notes": 832,
+          "bpm": 162.51
+        }
+      ],
+      "duration_s": 345.3,
+      "size_bytes": 7977773,
+      "has_video": false,
+      "zip": "songs/community-401-v1.zip",
+      "zip_bytes": 7935250,
+      "sha256": "359191fcf8fdb4e38e252a0c8929e925721f9cbbe8e861ec99973d4029fbbfdb",
+      "thumb": "thumbs/community-401-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 401,
+      "local_id": "tomoko_aran_midnight_pretenders",
+      "previous_objects": [],
+      "source_sha256": "7d4613d3bcf2027a13dded55ca6d464e27c2e1a53e61dfe8f89b79062b8ce7ea"
     },
     {
       "id": "community-118",
@@ -8374,6 +10076,52 @@
       "source_sha256": "51bc10f45f6460c4f8be0149d5b6563163a53353cedd578d0559331042f43600"
     },
     {
+      "id": "community-371",
+      "version": 1,
+      "title": "Nandemonaiya",
+      "artist": "RADWIMPS",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=n89SKAymNfA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 334,
+          "bpm": 168.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 447,
+          "bpm": 168.0
+        },
+        {
+          "name": "HARD",
+          "notes": 659,
+          "bpm": 168.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 755,
+          "bpm": 168.0
+        }
+      ],
+      "duration_s": 344.1,
+      "size_bytes": 7172941,
+      "has_video": false,
+      "zip": "songs/community-371-v1.zip",
+      "zip_bytes": 7114006,
+      "sha256": "01ceddbad1c7de3289b5a65756ecdd65b20a8d556c9a6837936678d958ba0300",
+      "thumb": "thumbs/community-371-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 371,
+      "local_id": "radwimps_nandemonaiya",
+      "previous_objects": [],
+      "source_sha256": "ba77ec932027f5a5c734779a6cb203256c6cc82a5857f34d1a7e0138b3d0bd68"
+    },
+    {
       "id": "community-78",
       "version": 1,
       "title": "Necromantic",
@@ -8510,6 +10258,52 @@
       "local_id": "launch_neutralize",
       "previous_objects": [],
       "source_sha256": "014e703fcedf382f785ad958fd6b5cb6a4ece16b77b2ab50c1aefcf38a04f1b2"
+    },
+    {
+      "id": "community-366",
+      "version": 1,
+      "title": "New Genesis",
+      "artist": "Ado",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=1FliVTcX8bQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 240,
+          "bpm": 175.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 338,
+          "bpm": 175.0
+        },
+        {
+          "name": "HARD",
+          "notes": 448,
+          "bpm": 175.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 561,
+          "bpm": 175.0
+        }
+      ],
+      "duration_s": 237.3,
+      "size_bytes": 5294929,
+      "has_video": false,
+      "zip": "songs/community-366-v1.zip",
+      "zip_bytes": 5263655,
+      "sha256": "840c780804549527a1b9cb2967a12dec28ffc15264f361eb5907bfcc40b7340a",
+      "thumb": "thumbs/community-366-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 366,
+      "local_id": "ado_new_genesis",
+      "previous_objects": [],
+      "source_sha256": "c51e71801463bb9021d44c08aa3e013830bb234d93c122eb5354dc8b4365a168"
     },
     {
       "id": "community-14",
@@ -8696,6 +10490,52 @@
       "source_sha256": "6dc2ab4c369160be00fb172fb251ab7a637b58c4eea9e3c31459e8574857bb53"
     },
     {
+      "id": "community-377",
+      "version": 1,
+      "title": "oddloop",
+      "artist": "Frederic",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=PCp2iXA1uLE",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 255,
+          "bpm": 172.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 374,
+          "bpm": 172.0
+        },
+        {
+          "name": "HARD",
+          "notes": 528,
+          "bpm": 172.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 633,
+          "bpm": 172.0
+        }
+      ],
+      "duration_s": 262.0,
+      "size_bytes": 5994954,
+      "has_video": false,
+      "zip": "songs/community-377-v1.zip",
+      "zip_bytes": 5961405,
+      "sha256": "4f095c96f106c6ccf65487f38702acc820f72ac195be22fedacea6522a775072",
+      "thumb": "thumbs/community-377-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 377,
+      "local_id": "frederic_oddloop",
+      "previous_objects": [],
+      "source_sha256": "e418eecf5a99f2bd689c9ca06c85a6582869bb8a562d760ad238cac3a310f924"
+    },
+    {
       "id": "community-311",
       "version": 1,
       "title": "Odo",
@@ -8742,6 +10582,52 @@
       "source_sha256": "e83ea320af76eda91639f2619b175c7d43eb62c95d469c3a4c915aa360f1e9aa"
     },
     {
+      "id": "community-360",
+      "version": 1,
+      "title": "Odoriko",
+      "artist": "Vaundy",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=7HgJIAUtICU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 216,
+          "bpm": 157.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 308,
+          "bpm": 157.0
+        },
+        {
+          "name": "HARD",
+          "notes": 487,
+          "bpm": 157.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 562,
+          "bpm": 157.0
+        }
+      ],
+      "duration_s": 245.4,
+      "size_bytes": 4804047,
+      "has_video": false,
+      "zip": "songs/community-360-v1.zip",
+      "zip_bytes": 4774882,
+      "sha256": "438a17ff6b24b2ee6ec7c986abb6266eb0b3e4507b9a67328b2642c312c0fda5",
+      "thumb": "thumbs/community-360-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 360,
+      "local_id": "vaundy_odoriko",
+      "previous_objects": [],
+      "source_sha256": "cb4b53741273a9218692c97bf06320680b3b8ca4f193eaa45dfdfb2308934d29"
+    },
+    {
       "id": "community-80",
       "version": 1,
       "title": "Okuu's Nuclear Fusion Dojo",
@@ -8786,6 +10672,52 @@
       "local_id": "popular3_okuu",
       "previous_objects": [],
       "source_sha256": "b24f02fa122894049257d00c03e930ccd2b1c04bcf823cf815a13d34926c8038"
+    },
+    {
+      "id": "community-406",
+      "version": 1,
+      "title": "One Summer's Day",
+      "artist": "Joe Hisaishi",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=TK1Ij_-mank",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 167,
+          "bpm": 107.9
+        },
+        {
+          "name": "NORMAL",
+          "notes": 247,
+          "bpm": 107.9
+        },
+        {
+          "name": "HARD",
+          "notes": 344,
+          "bpm": 107.9
+        },
+        {
+          "name": "EXPERT",
+          "notes": 420,
+          "bpm": 107.9
+        }
+      ],
+      "duration_s": 245.2,
+      "size_bytes": 5215964,
+      "has_video": false,
+      "zip": "songs/community-406-v1.zip",
+      "zip_bytes": 5174015,
+      "sha256": "d29cb1a3142fc5d2b8267ae96024aeeaa776bc900fe6ab0f23e5bc57d2b049af",
+      "thumb": "thumbs/community-406-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 406,
+      "local_id": "hisaishi_one_summers_day",
+      "previous_objects": [],
+      "source_sha256": "0b05baa3a8001d13536099ef6463259e03af39e512d833bb5a5048b588b08bef"
     },
     {
       "id": "community-56",
@@ -8970,6 +10902,52 @@
       "local_id": "ncis_out_of_control",
       "previous_objects": [],
       "source_sha256": "2877a3a6a8720a4d168700e2c11e25055d0348b94b464e6c6789a16809acdff5"
+    },
+    {
+      "id": "community-413",
+      "version": 1,
+      "title": "Overdose",
+      "artist": "natori",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=H08YWE4CIFQ",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 179,
+          "bpm": 118.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 276,
+          "bpm": 118.0
+        },
+        {
+          "name": "HARD",
+          "notes": 429,
+          "bpm": 118.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 501,
+          "bpm": 118.0
+        }
+      ],
+      "duration_s": 193.1,
+      "size_bytes": 22629499,
+      "has_video": true,
+      "zip": "songs/community-413-v1.zip",
+      "zip_bytes": 22488103,
+      "sha256": "aa4c5a28d3cf131b7dcaacdfe75407a634c9fc3d4d8cc58d5dc21b977df447f3",
+      "thumb": "thumbs/community-413-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 413,
+      "local_id": "natori_overdose",
+      "previous_objects": [],
+      "source_sha256": "ca879ef26b2511714f389d941ab0ce44cea07a8c453e4543fba440995b254b48"
     },
     {
       "id": "community-81",
@@ -10076,6 +12054,52 @@
       "source_sha256": "ee256d88acd351f702f9586b60dca8848d8563e4c1e3ea8c99fd3d6f53cdc025"
     },
     {
+      "id": "community-404",
+      "version": 1,
+      "title": "Remember Summer Days",
+      "artist": "Anri",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=AZlnBW-MJh0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 310,
+          "bpm": 193.52
+        },
+        {
+          "name": "NORMAL",
+          "notes": 423,
+          "bpm": 193.52
+        },
+        {
+          "name": "HARD",
+          "notes": 624,
+          "bpm": 193.52
+        },
+        {
+          "name": "EXPERT",
+          "notes": 757,
+          "bpm": 193.52
+        }
+      ],
+      "duration_s": 299.0,
+      "size_bytes": 6767326,
+      "has_video": false,
+      "zip": "songs/community-404-v1.zip",
+      "zip_bytes": 6725155,
+      "sha256": "b7f8c6aa40b93da4248f52ca4ab26063e10c20ab830fa5e37087a664c5a42a28",
+      "thumb": "thumbs/community-404-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 404,
+      "local_id": "anri_remember_summer_days",
+      "previous_objects": [],
+      "source_sha256": "e3131cc3771abc5a3ac39f3c2ddcfcd0580f4fe578536779ac25e8fa43384da5"
+    },
+    {
       "id": "community-83",
       "version": 1,
       "title": "Renai Circulation (TV Size)",
@@ -10168,6 +12192,52 @@
       "source_sha256": "e8f807ad98358f6a07d810b9ebbe9cb5230418e0ec90ef601485a11cff0302cb"
     },
     {
+      "id": "community-397",
+      "version": 1,
+      "title": "Rewrite",
+      "artist": "ASIAN KUNG-FU GENERATION",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=ZmeudwRMrsU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 248,
+          "bpm": 179.06
+        },
+        {
+          "name": "NORMAL",
+          "notes": 349,
+          "bpm": 179.06
+        },
+        {
+          "name": "HARD",
+          "notes": 487,
+          "bpm": 179.06
+        },
+        {
+          "name": "EXPERT",
+          "notes": 582,
+          "bpm": 179.06
+        }
+      ],
+      "duration_s": 227.3,
+      "size_bytes": 5201709,
+      "has_video": false,
+      "zip": "songs/community-397-v1.zip",
+      "zip_bytes": 5163893,
+      "sha256": "7cafe0ff923d3cfb0dc51af2e049915ca406cfdbb2de9c84f82ede4beae9b631",
+      "thumb": "thumbs/community-397-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 397,
+      "local_id": "akg_rewrite",
+      "previous_objects": [],
+      "source_sha256": "62535bff3f43bb998a569b2dfcb1c316defeed3a914c6af8bd6e73573238e12e"
+    },
+    {
       "id": "community-98",
       "version": 1,
       "title": "Rising Hope (TV Size)",
@@ -10212,6 +12282,52 @@
       "local_id": "popular4_rising_hope",
       "previous_objects": [],
       "source_sha256": "7a79f417b2a140835212eb43c350f86a602c5bb615962dc6b8754be9bfe71010"
+    },
+    {
+      "id": "community-345",
+      "version": 1,
+      "title": "Rising Rainbow",
+      "artist": "Misokkasu",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 103,
+          "bpm": 195.09
+        },
+        {
+          "name": "NORMAL",
+          "notes": 130,
+          "bpm": 195.09
+        },
+        {
+          "name": "HARD",
+          "notes": 183,
+          "bpm": 195.09
+        },
+        {
+          "name": "EXPERT",
+          "notes": 228,
+          "bpm": 195.09
+        }
+      ],
+      "duration_s": 89.9,
+      "size_bytes": 9845911,
+      "has_video": true,
+      "zip": "songs/community-345-v1.zip",
+      "zip_bytes": 9803975,
+      "sha256": "5f326f18540d05db0c9aa8ed545f5f6392eb1c5b570285ea3154689069b38a4d",
+      "thumb": "thumbs/community-345-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 345,
+      "local_id": "shokugeki_no_soma_op_2_opening_2",
+      "previous_objects": [],
+      "source_sha256": "7b3d8ff2438df05a628f6a1bc2457e782ccb5fadb0daaf51aa41515d8f774de0"
     },
     {
       "id": "community-280",
@@ -10306,6 +12422,52 @@
       "source_sha256": "8657265d697c04b8f9cdc3dda60ca0d298c7dcf46c9ab87a455f401d0ecc602e"
     },
     {
+      "id": "community-376",
+      "version": 1,
+      "title": "Robinson",
+      "artist": "Spitz",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=51CH3dPaWXc",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 210,
+          "bpm": 111.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 346,
+          "bpm": 111.0
+        },
+        {
+          "name": "HARD",
+          "notes": 524,
+          "bpm": 111.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 631,
+          "bpm": 111.0
+        }
+      ],
+      "duration_s": 269.0,
+      "size_bytes": 6306203,
+      "has_video": false,
+      "zip": "songs/community-376-v1.zip",
+      "zip_bytes": 6269586,
+      "sha256": "41e7a6b99b26d1c2f65f0bc814e6a7ec48eaa8e61d83d2c5bb09d325648d9966",
+      "thumb": "thumbs/community-376-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 376,
+      "local_id": "spitz_robinson",
+      "previous_objects": [],
+      "source_sha256": "101b587eea7453cb468ae9a5ddd1f45985ebd215452c1a972ec9c63534638d46"
+    },
+    {
       "id": "community-204",
       "version": 1,
       "title": "ROKI",
@@ -10398,6 +12560,144 @@
       "source_sha256": "5a20ccd9f8b3a914e8bd268722456bc66645231b5834f24b4eb396ed905c2844"
     },
     {
+      "id": "community-346",
+      "version": 1,
+      "title": "Rough Diamonds",
+      "artist": "Screen Mode",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 99,
+          "bpm": 190.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 138,
+          "bpm": 190.0
+        },
+        {
+          "name": "HARD",
+          "notes": 178,
+          "bpm": 190.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 234,
+          "bpm": 190.0
+        }
+      ],
+      "duration_s": 92.0,
+      "size_bytes": 9931301,
+      "has_video": true,
+      "zip": "songs/community-346-v1.zip",
+      "zip_bytes": 9901242,
+      "sha256": "7aa4519e4693e2328870c2522b4fe9717168391f27ab438b4fdf4b36037e3870",
+      "thumb": "thumbs/community-346-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 346,
+      "local_id": "shokugeki_no_soma_ni_no_sara_opening_rou",
+      "previous_objects": [],
+      "source_sha256": "72bfab9dd6e05d8b79ca532743c165a93410f7d8d0940cdd26535b26a24fdca8"
+    },
+    {
+      "id": "community-380",
+      "version": 1,
+      "title": "RPG",
+      "artist": "SEKAI NO OWARI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Mi9uNu35Gmk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 256,
+          "bpm": 135.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 410,
+          "bpm": 135.0
+        },
+        {
+          "name": "HARD",
+          "notes": 560,
+          "bpm": 135.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 667,
+          "bpm": 135.0
+        }
+      ],
+      "duration_s": 295.6,
+      "size_bytes": 6971378,
+      "has_video": false,
+      "zip": "songs/community-380-v1.zip",
+      "zip_bytes": 6924037,
+      "sha256": "9546986365bc47d431c7f5ea20e9abf0f2a7013430289b76ce2effd71086e8b2",
+      "thumb": "thumbs/community-380-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 380,
+      "local_id": "sekai_no_owari_rpg",
+      "previous_objects": [],
+      "source_sha256": "dc4129a4670fdc723c32bb94de3090f261d526b73295a4f6a2b75643162c7871"
+    },
+    {
+      "id": "community-337",
+      "version": 1,
+      "title": "Run It",
+      "artist": "Jelly Roll",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 140,
+          "bpm": 127.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 214,
+          "bpm": 127.0
+        },
+        {
+          "name": "HARD",
+          "notes": 306,
+          "bpm": 127.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 373,
+          "bpm": 127.0
+        }
+      ],
+      "duration_s": 159.4,
+      "size_bytes": 18958450,
+      "has_video": true,
+      "zip": "songs/community-337-v1.zip",
+      "zip_bytes": 18806473,
+      "sha256": "18e7e488049e3c636565064dc6225e42e741b1439d8b9964f2d754eb2ac2b39f",
+      "thumb": "thumbs/community-337-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 337,
+      "local_id": "run_it_jelly_roll_sonic_the_hedgehog_3_l",
+      "previous_objects": [],
+      "source_sha256": "35bdbd90de5f5873dddf7997eb532d3d37e109737df4d8b6b33e4c85fd847f56"
+    },
+    {
       "id": "community-324",
       "version": 1,
       "title": "Rydeen",
@@ -10442,6 +12742,52 @@
       "local_id": "ymo_rydeen",
       "previous_objects": [],
       "source_sha256": "fc62b71b2f237df74e988d29beb461086df3e8407e5e419e9d78f7c674ed0e0c"
+    },
+    {
+      "id": "community-407",
+      "version": 1,
+      "title": "SAKURA",
+      "artist": "Ikimonogakari",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=61z-cqg28R8",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 336,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 489,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 726,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 846,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 359.1,
+      "size_bytes": 7641170,
+      "has_video": false,
+      "zip": "songs/community-407-v1.zip",
+      "zip_bytes": 7585357,
+      "sha256": "50590f0dd158a71a3b7eef06c2a2cf0e7445c8c43f3543daa5a17b782c931b56",
+      "thumb": "thumbs/community-407-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 407,
+      "local_id": "ikimonogakari_sakura",
+      "previous_objects": [],
+      "source_sha256": "a317943c5f4697a186c5abf5c012874f6aa20d5d0053e7a7e5e128525ec8a546"
     },
     {
       "id": "community-208",
@@ -10534,6 +12880,52 @@
       "local_id": "popular3_scream_out",
       "previous_objects": [],
       "source_sha256": "a46d546fe60ede4651833bb44107c6d40d42312060131d5b9f1b9e02aacfaab0"
+    },
+    {
+      "id": "community-403",
+      "version": 1,
+      "title": "SEA LINE",
+      "artist": "Toshiki Kadomatsu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=Gik_d0i0sp0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 241,
+          "bpm": 100.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 433,
+          "bpm": 100.0
+        },
+        {
+          "name": "HARD",
+          "notes": 627,
+          "bpm": 100.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 812,
+          "bpm": 100.0
+        }
+      ],
+      "duration_s": 328.3,
+      "size_bytes": 7331587,
+      "has_video": false,
+      "zip": "songs/community-403-v1.zip",
+      "zip_bytes": 7294027,
+      "sha256": "5cb9db2770e6ea790717fc8ec8117741e0ba0f8f63e13c23ea7d5cedf42f4e15",
+      "thumb": "thumbs/community-403-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 403,
+      "local_id": "kadomatsu_sea_line",
+      "previous_objects": [],
+      "source_sha256": "01a93e1d194cdcf7a9814877f9879ed7745dfff16c186b58096f42cd705b6a2b"
     },
     {
       "id": "community-171",
@@ -11180,6 +13572,52 @@
       "source_sha256": "48bcfc8fbd2a18d07771f0d549137d99ada37fd26ec608d78137ba5d0e9c4b68"
     },
     {
+      "id": "community-390",
+      "version": 1,
+      "title": "Spice",
+      "artist": "Perfume",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=biMO46z_VSY",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 207,
+          "bpm": 110.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 335,
+          "bpm": 110.0
+        },
+        {
+          "name": "HARD",
+          "notes": 492,
+          "bpm": 110.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 570,
+          "bpm": 110.0
+        }
+      ],
+      "duration_s": 231.5,
+      "size_bytes": 5616746,
+      "has_video": false,
+      "zip": "songs/community-390-v1.zip",
+      "zip_bytes": 5588035,
+      "sha256": "dfbd1f16d0bc18220af2ccbe1efbcfc90f385ef13451e9955030e9039fe398fe",
+      "thumb": "thumbs/community-390-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 390,
+      "local_id": "perfume_spice",
+      "previous_objects": [],
+      "source_sha256": "7843bbfdc7bc0f4481246e1418db4d6174f56527a8563a062b2a9f8912b81cc1"
+    },
+    {
       "id": "community-184",
       "version": 1,
       "title": "Spider Dance",
@@ -11364,6 +13802,98 @@
       "source_sha256": "17610f38c990f7694b9137f1e7d997f87d65aea6a44cd226735a6c5bab5685ff"
     },
     {
+      "id": "community-359",
+      "version": 1,
+      "title": "Sugar Song to Bitter Step",
+      "artist": "UNISON SQUARE GARDEN",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=ERLEeGVWYxg",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 259,
+          "bpm": 132.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 374,
+          "bpm": 132.0
+        },
+        {
+          "name": "HARD",
+          "notes": 546,
+          "bpm": 132.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 635,
+          "bpm": 132.0
+        }
+      ],
+      "duration_s": 263.0,
+      "size_bytes": 5878056,
+      "has_video": false,
+      "zip": "songs/community-359-v1.zip",
+      "zip_bytes": 5844308,
+      "sha256": "ec7cea37ca56621c7aacf9ec18ef41e32ac5f0f0aa0f8d060e6230176383f4a1",
+      "thumb": "thumbs/community-359-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 359,
+      "local_id": "unison_sugar_song",
+      "previous_objects": [],
+      "source_sha256": "8fa0be2ce359f3e8089ef27b016888327aff27907f959ba8aad562ee90ad52ce"
+    },
+    {
+      "id": "community-416",
+      "version": 1,
+      "title": "SUN",
+      "artist": "Gen Hoshino",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=7gcCRAl58u4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 226,
+          "bpm": 108.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 387,
+          "bpm": 108.0
+        },
+        {
+          "name": "HARD",
+          "notes": 579,
+          "bpm": 108.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 685,
+          "bpm": 108.0
+        }
+      ],
+      "duration_s": 282.3,
+      "size_bytes": 5893281,
+      "has_video": false,
+      "zip": "songs/community-416-v1.zip",
+      "zip_bytes": 5856325,
+      "sha256": "c61f4ac4fcc733dc94c7bd599213851798d916154a7b0472c6779d00732906fc",
+      "thumb": "thumbs/community-416-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 416,
+      "local_id": "hoshino_gen_sun",
+      "previous_objects": [],
+      "source_sha256": "b357ea964df197f846640e2f84aaa32286a444ca3c52e17e7edea31477f75cf9"
+    },
+    {
       "id": "community-13",
       "version": 1,
       "title": "Sweeteners",
@@ -11408,6 +13938,52 @@
       "local_id": "launch_sweeteners",
       "previous_objects": [],
       "source_sha256": "71b56a2343ed9161193d669323998a73f6266393db70d5e5b5915dd0fed08f6d"
+    },
+    {
+      "id": "community-348",
+      "version": 1,
+      "title": "Symbol",
+      "artist": "Luck Life",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 88,
+          "bpm": 154.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 127,
+          "bpm": 154.0
+        },
+        {
+          "name": "HARD",
+          "notes": 203,
+          "bpm": 154.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 237,
+          "bpm": 154.0
+        }
+      ],
+      "duration_s": 89.4,
+      "size_bytes": 10289077,
+      "has_video": true,
+      "zip": "songs/community-348-v1.zip",
+      "zip_bytes": 10260734,
+      "sha256": "48b2fdfaa140e244a9aa98db6225419b0a45a3cfebc9bd256a9d1aa479cffafc",
+      "thumb": "thumbs/community-348-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 348,
+      "local_id": "shokugeki_no_soma_opening_5_symbol_1080p",
+      "previous_objects": [],
+      "source_sha256": "23f7f9c84a93c29f5c9d074031ed5aa657e84fb4264ecf2a61e902229ed64700"
     },
     {
       "id": "community-308",
@@ -11640,6 +14216,52 @@
       "source_sha256": "60ff3ab5f9f06ca605557ad1b2022222a7eb497b01e4990143508fad2484b792"
     },
     {
+      "id": "community-402",
+      "version": 1,
+      "title": "Telephone Number",
+      "artist": "Junko Ohashi",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=XJWqHmY-g9U",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 194,
+          "bpm": 140.72
+        },
+        {
+          "name": "NORMAL",
+          "notes": 322,
+          "bpm": 140.72
+        },
+        {
+          "name": "HARD",
+          "notes": 491,
+          "bpm": 140.72
+        },
+        {
+          "name": "EXPERT",
+          "notes": 558,
+          "bpm": 140.72
+        }
+      ],
+      "duration_s": 239.1,
+      "size_bytes": 5679008,
+      "has_video": false,
+      "zip": "songs/community-402-v1.zip",
+      "zip_bytes": 5643135,
+      "sha256": "c1042ca602ef61a8b1599604d6f4139ee3434fea5364c75909bcb82cbd418201",
+      "thumb": "thumbs/community-402-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 402,
+      "local_id": "junko_ohashi_telephone_number",
+      "previous_objects": [],
+      "source_sha256": "b62cce3b52722e202c2391f189f125fb885a856a8e8db8a8911340c7ba362b6f"
+    },
+    {
       "id": "community-244",
       "version": 2,
       "title": "Tell Your World",
@@ -11684,6 +14306,98 @@
       "local_id": "livetune_tell_your_world",
       "previous_objects": [],
       "source_sha256": "a9596fd299d818456b445aeb53e0eb2c2f63f9d24d33dd051db7f998d6952063"
+    },
+    {
+      "id": "community-368",
+      "version": 1,
+      "title": "Tenbyou no Uta",
+      "artist": "Mrs. GREEN APPLE",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=rWsiVWlvw2E",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 308,
+          "bpm": 137.71
+        },
+        {
+          "name": "NORMAL",
+          "notes": 435,
+          "bpm": 137.71
+        },
+        {
+          "name": "HARD",
+          "notes": 621,
+          "bpm": 137.71
+        },
+        {
+          "name": "EXPERT",
+          "notes": 732,
+          "bpm": 137.71
+        }
+      ],
+      "duration_s": 368.5,
+      "size_bytes": 7348607,
+      "has_video": false,
+      "zip": "songs/community-368-v1.zip",
+      "zip_bytes": 7295719,
+      "sha256": "3580644a596ce445d52903833188adcb2bafe3deae492917a87f4dcb2247a5bf",
+      "thumb": "thumbs/community-368-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 368,
+      "local_id": "mrs_green_apple_tenbyou_no_uta",
+      "previous_objects": [],
+      "source_sha256": "00abf5e3ea8a9917b3c9ae359240222dee6a79b42099f4d6ef80d9d5db83e129"
+    },
+    {
+      "id": "community-375",
+      "version": 1,
+      "title": "Tentai Kansoku",
+      "artist": "BUMP OF CHICKEN",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=j7CDb610Bg0",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 270,
+          "bpm": 167.5
+        },
+        {
+          "name": "NORMAL",
+          "notes": 379,
+          "bpm": 167.5
+        },
+        {
+          "name": "HARD",
+          "notes": 567,
+          "bpm": 167.5
+        },
+        {
+          "name": "EXPERT",
+          "notes": 639,
+          "bpm": 167.5
+        }
+      ],
+      "duration_s": 271.1,
+      "size_bytes": 6094629,
+      "has_video": false,
+      "zip": "songs/community-375-v1.zip",
+      "zip_bytes": 6056728,
+      "sha256": "bce3df12f8df8b321f60e2f511f04ffc12059781b607d84d403d5dc122995dfd",
+      "thumb": "thumbs/community-375-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 375,
+      "local_id": "bump_tentai_kansoku",
+      "previous_objects": [],
+      "source_sha256": "3c76490fb17b4e613f054302c66578ea26d5457f623375e14aee6ed634d9caf1"
     },
     {
       "id": "community-242",
@@ -12284,6 +14998,52 @@
       "source_sha256": "904eea53732a596ffec07ba3bc83804809eb6bc5f72c4c3b33ec7ae2ad726fe3"
     },
     {
+      "id": "community-374",
+      "version": 1,
+      "title": "Tokyo Flash",
+      "artist": "Vaundy",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=SIuF37EWaLU",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 273,
+          "bpm": 196.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 393,
+          "bpm": 196.0
+        },
+        {
+          "name": "HARD",
+          "notes": 533,
+          "bpm": 196.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 670,
+          "bpm": 196.0
+        }
+      ],
+      "duration_s": 262.0,
+      "size_bytes": 5494851,
+      "has_video": false,
+      "zip": "songs/community-374-v1.zip",
+      "zip_bytes": 5451700,
+      "sha256": "1b524a16edfd97e1181a8c70645c2774c967abb558cd9374906e0974b6b34252",
+      "thumb": "thumbs/community-374-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 374,
+      "local_id": "vaundy_tokyo_flash",
+      "previous_objects": [],
+      "source_sha256": "2c97013f6cbbf77a405812acf2c939df2bf9a33b86e6547c73eabf2f98259350"
+    },
+    {
       "id": "community-268",
       "version": 1,
       "title": "Tokyo Teddy Bear",
@@ -12466,6 +15226,52 @@
       "local_id": "daoko_yonezu_uchiage_hanabi",
       "previous_objects": [],
       "source_sha256": "778f4baf4dc7252a6cd6a7a8b80c164608b1c97fc2d34373d1302ea5903880df"
+    },
+    {
+      "id": "community-394",
+      "version": 1,
+      "title": "Uma to Shika",
+      "artist": "Kenshi Yonezu",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=ptnYBctoexk",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 276,
+          "bpm": 182.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 381,
+          "bpm": 182.0
+        },
+        {
+          "name": "HARD",
+          "notes": 531,
+          "bpm": 182.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 645,
+          "bpm": 182.0
+        }
+      ],
+      "duration_s": 284.3,
+      "size_bytes": 6142515,
+      "has_video": false,
+      "zip": "songs/community-394-v1.zip",
+      "zip_bytes": 6107829,
+      "sha256": "da65ff90bc2a35c9f4ce2ac9a0a9be5a1c23427120743386900186ab36bdaef7",
+      "thumb": "thumbs/community-394-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 394,
+      "local_id": "kenshi_yonezu_uma_to_shika",
+      "previous_objects": [],
+      "source_sha256": "d2b7dfc28f5ce556f780df2c93a8ce0e8c55402bdc6e01718ab20eb675797d10"
     },
     {
       "id": "community-12",
@@ -13112,6 +15918,98 @@
       "source_sha256": "f059f1a1298813106935d45674776358de62153a1c513705c6345c5ef874ed41"
     },
     {
+      "id": "community-342",
+      "version": 1,
+      "title": "What I've Done",
+      "artist": "Linkin Park",
+      "pack": "",
+      "mapper": "Foxx",
+      "source": "",
+      "license": "",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 139,
+          "bpm": 120.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 203,
+          "bpm": 120.0
+        },
+        {
+          "name": "HARD",
+          "notes": 300,
+          "bpm": 120.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 346,
+          "bpm": 120.0
+        }
+      ],
+      "duration_s": 154.3,
+      "size_bytes": 16620866,
+      "has_video": true,
+      "zip": "songs/community-342-v1.zip",
+      "zip_bytes": 16589124,
+      "sha256": "0fc6060558c8b408b02b88c7717d463333135ebd49521ec6512ecc92a6bdfcad",
+      "thumb": "thumbs/community-342-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "SilverFoxx796",
+      "issue": 342,
+      "local_id": "transformers_whatve_ive_done_linkin_park",
+      "previous_objects": [],
+      "source_sha256": "cf77801440484e8d6cba69222fdd463d008f77975a87f4d63030809c1149e7ce"
+    },
+    {
+      "id": "community-367",
+      "version": 1,
+      "title": "Wherever you are",
+      "artist": "ONE OK ROCK",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=qs4Q4cQxyU4",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 272,
+          "bpm": 174.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 387,
+          "bpm": 174.0
+        },
+        {
+          "name": "HARD",
+          "notes": 523,
+          "bpm": 174.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 652,
+          "bpm": 174.0
+        }
+      ],
+      "duration_s": 295.6,
+      "size_bytes": 6741821,
+      "has_video": false,
+      "zip": "songs/community-367-v1.zip",
+      "zip_bytes": 6686401,
+      "sha256": "3ec11041667c39cf7d82b616b64f43d568e11554ac761ab79a88d4dd303e043f",
+      "thumb": "thumbs/community-367-v1.jpg",
+      "added": "2026-12-05",
+      "updated": "2026-12-05",
+      "submitter": "DocteurBob",
+      "issue": 367,
+      "local_id": "one_ok_rock_wherever_you_are",
+      "previous_objects": [],
+      "source_sha256": "0ab9d0679604cca60d25cbd44b438ec0da63499f2b99ebd58b4969d7893c942e"
+    },
+    {
       "id": "community-89",
       "version": 1,
       "title": "Who Killed U.N.Owen",
@@ -13342,6 +16240,98 @@
       "source_sha256": "7ee10a842a86593b2e11a0dbcf957fa1792b7b399e781a7e815c83b42767b1da"
     },
     {
+      "id": "community-393",
+      "version": 1,
+      "title": "Yasashii Suisei",
+      "artist": "YOASOBI",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=VyvhvlYvRnc",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 238,
+          "bpm": 180.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 310,
+          "bpm": 180.0
+        },
+        {
+          "name": "HARD",
+          "notes": 444,
+          "bpm": 180.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 556,
+          "bpm": 180.0
+        }
+      ],
+      "duration_s": 219.2,
+      "size_bytes": 4862983,
+      "has_video": false,
+      "zip": "songs/community-393-v1.zip",
+      "zip_bytes": 4834143,
+      "sha256": "822e17a7abc81b49a580f185c57cc3af646a839b86857394dc484221f58959a3",
+      "thumb": "thumbs/community-393-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 393,
+      "local_id": "yoasobi_yasashii_suisei",
+      "previous_objects": [],
+      "source_sha256": "41c1f8a2b01934732da3ae78777af71f118b019bac797ce5282c026f506a0f4e"
+    },
+    {
+      "id": "community-395",
+      "version": 1,
+      "title": "Yoiyoi Kokon",
+      "artist": "Reol",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=8IK6eLTNV1k",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 252,
+          "bpm": 150.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 374,
+          "bpm": 150.0
+        },
+        {
+          "name": "HARD",
+          "notes": 555,
+          "bpm": 150.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 635,
+          "bpm": 150.0
+        }
+      ],
+      "duration_s": 271.1,
+      "size_bytes": 6977199,
+      "has_video": false,
+      "zip": "songs/community-395-v1.zip",
+      "zip_bytes": 6942217,
+      "sha256": "de18fe15033ed938066d4866d3d0cecfdffc1c9fd4222ce6ab3156be595ea570",
+      "thumb": "thumbs/community-395-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 395,
+      "local_id": "reol_yoiyoi_kokon",
+      "previous_objects": [],
+      "source_sha256": "5a8fa29f025f7b7a28cde0133bc8a2990132dc4e11f3ecf6859292c7f6a02f2e"
+    },
+    {
       "id": "community-40",
       "version": 1,
       "title": "Yoru ni Kakeru",
@@ -13432,6 +16422,52 @@
       "local_id": "popular7_yusha",
       "previous_objects": [],
       "source_sha256": "1e88fc21a3146620fe8a012bc2db48ed77918eaaf72d657d55a7a8c1dd361e28"
+    },
+    {
+      "id": "community-396",
+      "version": 1,
+      "title": "Zankyosanka",
+      "artist": "Aimer",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=tLQLa6lM3Us",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 189,
+          "bpm": 171.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 246,
+          "bpm": 171.0
+        },
+        {
+          "name": "HARD",
+          "notes": 411,
+          "bpm": 171.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 457,
+          "bpm": 171.0
+        }
+      ],
+      "duration_s": 181.5,
+      "size_bytes": 20646938,
+      "has_video": true,
+      "zip": "songs/community-396-v1.zip",
+      "zip_bytes": 20604365,
+      "sha256": "e56fb8750b9241f84d1d44743ddb137a9c12e5fe17e0b9c9e30dbd5b28282ec7",
+      "thumb": "thumbs/community-396-v1.jpg",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "submitter": "DocteurBob",
+      "issue": 396,
+      "local_id": "aimer_zankyosanka",
+      "previous_objects": [],
+      "source_sha256": "29ea89922528f239217df8305c06b7a8a2bc45fdd40e5b5d15c3988947967c08"
     },
     {
       "id": "community-103",
