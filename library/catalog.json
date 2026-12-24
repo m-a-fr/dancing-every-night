@@ -1198,6 +1198,52 @@
       "source_sha256": "95a5be621fc8552efe73c75e73592a6d925fb862f78fef2845fbc94f8d70a2b7"
     },
     {
+      "id": "community-435",
+      "version": 1,
+      "title": "Bara no Hana",
+      "artist": "Quruli",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=baNgL0jFkAs",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 284,
+          "bpm": 125.04
+        },
+        {
+          "name": "NORMAL",
+          "notes": 427,
+          "bpm": 125.04
+        },
+        {
+          "name": "HARD",
+          "notes": 616,
+          "bpm": 125.04
+        },
+        {
+          "name": "EXPERT",
+          "notes": 720,
+          "bpm": 125.04
+        }
+      ],
+      "duration_s": 300.9,
+      "size_bytes": 6610107,
+      "has_video": false,
+      "zip": "songs/community-435-v1.zip",
+      "zip_bytes": 6566107,
+      "sha256": "a1b9828be64ad099eb6deb754e79a9b9ece6124aa4005a1b58fd0754c6174aa9",
+      "thumb": "thumbs/community-435-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 435,
+      "local_id": "quruli_bara_no_hana",
+      "previous_objects": [],
+      "source_sha256": "86b9e8d10a900b6795af109fe9868fc17eecc2c74cd47b35fdd382c9c0ec57de"
+    },
+    {
       "id": "community-155",
       "version": 1,
       "title": "Baton Road (TV Size)",
