@@ -58,6 +58,9 @@ typedef struct {
     bool         finished;            /* toutes les notes résolues : écran de résultats */
     bool         has_next;            /* une chanson suit dans la liste : Triangle proposé aux résultats */
     bool         hide_title;          /* pause : le bandeau du titre ne transparaît pas derrière l'en-tête */
+    bool         demo;                /* tutoriel : mini-carte sans musique, sans fond, score, titre ni résultats */
+    bool         wait_notes;          /* tutoriel : chaque note s'arrête sur sa cible jusqu'à la bonne action */
+    int          waiting;             /* 1 + index de la note arrêtée sur sa cible cette image, 0 = aucune */
     bool         hide_popups;         /* pause et reprise : ni jugement ni combo sous le compte à rebours */
     Judgment     popup_judgment;      /* dernier jugement affiché au centre */
     const char  *popup_text;
@@ -76,6 +79,11 @@ void rhythm_init(RhythmState *rh, const char *chart_path);
 /* Géométrie des arcs de l'écran de jeu (pour préparer leurs images : sprites_build_arcs) */
 void rhythm_arc_geometry(float *left_cx, float *right_cx, float *cy, float *rx, float *ry);
 void rhythm_shutdown(RhythmState *rh);
+/* Tutoriel : une mini-carte (notes copiées, triées par temps) sans musique, l'horloge avance avec dt ; à dessiner avec
+   rhythm_draw (bg et host à NULL) ; libérer avec rhythm_shutdown */
+void rhythm_init_demo(RhythmState *rh, const Note *notes, int count);
+/* Position à l'écran de la cible d'une lane */
+void rhythm_lane_target(Button lane, float *x, float *y);
 /* Remet la carte à zéro (temps, score, notes) */
 void rhythm_restart(RhythmState *rh);
 void rhythm_update(RhythmState *rh, const Input *in, float dt);

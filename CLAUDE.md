@@ -121,7 +121,7 @@ Convention occidentale : Croix = valider, Rond = annuler.
 - Vérifier un rendu sans jouer (desktop) : `cd build-desktop && VITAGAME_SHOT=/chemin/capture.bmp
   VITAGAME_SHOT_FRAME=300 ./vitagame [carte.chart]` enregistre l'image 300 puis quitte.
 - Atteindre un écran / tester un parcours de menu sans manette (desktop) : `VITAGAME_KEYS="5:CROSS,10:L,30:CROSS"`
-  simule des appuis (`image:BOUTON`, boutons UP DOWN LEFT RIGHT CROSS CIRCLE SQUARE TRIANGLE L R START SELECT) ;
+  simule des appuis (`image:BOUTON`, `image+durée:BOUTON` pour maintenir, boutons UP DOWN LEFT RIGHT CROSS CIRCLE SQUARE TRIANGLE L R START SELECT) ;
   se combine avec `VITAGAME_SHOT`. Sans carte en argument, le jeu démarre sur l'écran titre (Croix = menu principal, Croix encore = sélection de chanson). Si `save/settings.txt` n'a pas `TUTORIAL_SEEN 1`, la première Croix ouvre HOW TO PLAY (Start le passe).
 - Capturer l'écran de jeu ou de résultats sans jouer (desktop) : `VITAGAME_AUTOPLAY=1` joue la carte parfaitement
   (Start et les touches simulées restent actifs en pause), à combiner avec `VITAGAME_SHOT` / `VITAGAME_KEYS`.

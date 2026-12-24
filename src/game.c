@@ -197,6 +197,7 @@ void game_shutdown(Game *g) {
     remember_selection(g);
     stop_song(g);
     if (g->screen == SCREEN_CALIB) calib_stop(&g->calib);
+    howto_stop(&g->tuto);
     library_destroy(g->library);
     menu_shutdown(&g->menu);   /* ferme le périphérique qui mixe les bruitages : ils peuvent ensuite être libérés */
     sfx_shutdown(&g->sfx);
@@ -246,8 +247,7 @@ static void update_pause_menu(Game *g, const Input *in, float dt) {
 }
 
 /* Un bruitage par type d'évènement de l'image (pas d'empilement si plusieurs notes tombent ensemble) */
-static void play_hit_sounds(Game *g) {
-    RhythmState *rh = &g->rhythm;
+static void play_hit_sounds(Game *g, RhythmState *rh) {
     if (rh->snd_judgment[JUDGE_PERFECT]) sfx_play(&g->sfx, SFX_PERFECT);
     else if (rh->snd_judgment[JUDGE_GOOD]) sfx_play(&g->sfx, SFX_GOOD);
     if (rh->snd_scratch) sfx_play(&g->sfx, SFX_SCRATCH);
@@ -336,7 +336,7 @@ static void update_play(Game *g, const Input *in, float dt) {
     }
 
     rhythm_update(&g->rhythm, in, dt);
-    play_hit_sounds(g);
+    play_hit_sounds(g, &g->rhythm);
     if (audio_has_music(&g->audio) && !g->fixed_clock) rhythm_sync_time(&g->rhythm, audio_song_time_ms(&g->audio));
     background_seek(&g->background, g->rhythm.song_time_ms);
 
@@ -441,12 +441,14 @@ static void start_calib(Game *g, Screen back) {
 static void open_howto(Game *g, Screen back) {
     g->howto_page = 0;
     g->howto_return = back;
+    g->howto_calib = !g->settings.tutorial_seen;
     g->screen = SCREEN_HOWTO;
     sfx_play(&g->sfx, SFX_CONFIRM);
 }
 
 /* Vu ou passé : ne revient plus tout seul */
 static void close_howto(Game *g) {
+    howto_stop(&g->tuto);
     if (!g->settings.tutorial_seen) {
         g->settings.tutorial_seen = 1;
         settings_save(&g->settings);
@@ -455,17 +457,37 @@ static void close_howto(Game *g) {
 
 static void update_howto(Game *g, const Input *in, float dt) {
     menu_ambient(g, dt);
-    const bool last = g->howto_page == HOWTO_CALIB;
-    if (in->pressed[BTN_CROSS]) {
-        if (last) { close_howto(g); start_calib(g, g->howto_return); }
-        else { g->howto_page++; sfx_play(&g->sfx, SFX_CURSOR); }
-    } else if ((last && in->pressed[BTN_TRIANGLE]) || (!last && in->pressed[BTN_START])
-               || (in->pressed[BTN_CIRCLE] && g->howto_page == 0)) {
+    if (g->howto_page < HOWTO_CALIB) {   /* étape jouable : Start passe tout le tutoriel */
+        if (in->pressed[BTN_START]) {
+            close_howto(g);
+            g->screen = g->howto_return;
+            sfx_play(&g->sfx, SFX_CANCEL);
+            return;
+        }
+        if (!g->tuto.loaded || g->tuto.step != g->howto_page) howto_start(&g->tuto, g->howto_page);
+        Input play = *in;
+        play.pressed[BTN_SELECT] = false;   /* pas de « relancer la carte » ici */
+        const bool passed = howto_update(&g->tuto, &play, dt);
+        play_hit_sounds(g, &g->tuto.rh);
+        if (passed) {
+            g->howto_page++;
+            sfx_play(&g->sfx, SFX_CONFIRM);
+            if (g->howto_page == HOWTO_CALIB) {
+                howto_stop(&g->tuto);
+                if (!g->howto_calib) { close_howto(g); g->screen = g->howto_return; }   /* tutoriel rejoué : fini */
+            }
+        }
+        return;
+    }
+    if (in->pressed[BTN_CROSS]) {   /* offre de calibration */
+        close_howto(g);
+        start_calib(g, g->howto_return);
+    } else if (in->pressed[BTN_TRIANGLE]) {
         close_howto(g);
         g->screen = g->howto_return;
         sfx_play(&g->sfx, SFX_CANCEL);
-    } else if (in->pressed[BTN_CIRCLE]) {
-        g->howto_page--;
+    } else if (in->pressed[BTN_CIRCLE]) {   /* retour à la dernière étape */
+        g->howto_page = HOWTO_CALIB - 1;
         sfx_play(&g->sfx, SFX_CURSOR);
     }
 }
@@ -559,7 +581,9 @@ static void update_downloads(Game *g) {
 }
 
 void game_input_config(const Game *g, Input *in) {
-    in->mode = g->screen != SCREEN_PLAY || (g->song_loaded && !g->loading && g->rhythm.finished) ? INPUT_MENU
+    const bool tuto = g->screen == SCREEN_HOWTO && g->howto_page < HOWTO_CALIB;   /* tutoriel : touches de jeu */
+    in->mode = tuto ? INPUT_PLAY
+               : g->screen != SCREEN_PLAY || (g->song_loaded && !g->loading && g->rhythm.finished) ? INPUT_MENU
                : g->paused ? INPUT_PAUSE : INPUT_PLAY;
     memcpy(in->keys, g->settings.keys, sizeof in->keys);
 }
@@ -588,7 +612,8 @@ void game_update(Game *g, const Input *in, float dt) {
         const GlyphStyle style = pick == 1 ? GLYPH_PS : pick == 2 ? GLYPH_XBOX : pick == 3 ? GLYPH_KEYS
                                  : in->keyboard ? GLYPH_KEYS : in->pad_xbox ? GLYPH_XBOX : GLYPH_PS;
 #endif
-        sprites_set_glyphs(&g->sprites, style, &g->font, g->settings.keys, g->paused);
+        sprites_set_glyphs(&g->sprites, style, &g->font, g->settings.keys,   /* en jeu, Start est Échap au clavier */
+                           g->paused || (g->screen == SCREEN_HOWTO && g->howto_page < HOWTO_CALIB));
     }
     /* Select + Start maintenus : quitter. Start avec Select enfoncé ne fait rien d'autre (ni pause ni reprise). */
     Input all = *in;
@@ -968,7 +993,7 @@ static void draw_options(const Game *g, SDL_Renderer *r) {
                      : g->opt_sel == OPT_OFFSET ? "Hits judged late? Lower it.  \xC2\xB7  Judged early? Raise it."
                      : g->opt_sel == OPT_UPDATES ? "On: asks the website at start if a new version exists. Nothing else is sent."
                      : g->opt_sel == OPT_NOTES ? "All four looks play the same. Left / Right to change."
-                                                 : g->opt_sel == OPT_HOWTO ? "Tap, hold, double and scratch notes."
+                                                 : g->opt_sel == OPT_HOWTO ? "A short tutorial to play: tap, hold, double, scratch."
 #ifndef __vita__
                      : g->opt_sel == OPT_BUTTONS ? "Auto follows the last device used. Left / Right to change."
                      : g->opt_sel == OPT_KEYBOARD ? "See and change the keys used in game."
@@ -1047,8 +1072,9 @@ static void draw_screen(const Game *g, SDL_Renderer *r) {
     if (g->screen == SCREEN_OPTIONS) { draw_options(g, r); return; }
     if (g->screen == SCREEN_HOWTO) {
         draw_menu_backdrop(g, r);
+        if (g->howto_page < HOWTO_CALIB) { howto_draw(&g->tuto, r, &g->font, &g->sprites, g->time); return; }
         draw_header(g, r, "HOW TO PLAY");
-        howto_draw(g->howto_page, r, &g->font, &g->sprites, g->time);
+        howto_draw_calib(r, &g->font, &g->sprites, g->time);
         return;
     }
     if (g->screen == SCREEN_KEYS) {

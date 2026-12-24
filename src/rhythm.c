@@ -296,6 +296,12 @@ static void judge_tail(RhythmState *rh, Button lane, Judgment j) {
     judge_event(rh, lane, BTN_COUNT, j, 1, true);
 }
 
+void rhythm_lane_target(Button lane, float *x, float *y) {
+    const LaneSlot *slot = find_lane_slot(lane);
+    *x = CENTER_X; *y = CENTER_Y;
+    if (slot) lane_pos(slot->side, slot->angle_deg, ARC_RX, ARC_RY, x, y);
+}
+
 void rhythm_arc_geometry(float *left_cx, float *right_cx, float *cy, float *rx, float *ry) {
     *left_cx = ARC_LEFT_CX; *right_cx = ARC_RIGHT_CX; *cy = ARC_CY; *rx = ARC_RX; *ry = ARC_RY;
 }
@@ -319,6 +325,27 @@ void rhythm_init(RhythmState *rh, const char *chart_path) {
         if (end > rh->song_end_ms) rh->song_end_ms = end;
     }
     if (rh->chart.end_ms > rh->song_end_ms) rh->song_end_ms = (float)rh->chart.end_ms;   /* END : fin choisie par le mapper */
+}
+
+
+void rhythm_init_demo(RhythmState *rh, const Note *notes, int count) {
+    *rh = (RhythmState){0};
+    rh->demo = true;
+    rh->approach_ms = (float)chart_default_approach_ms("");
+    rh->chart.approach_ms = (int)rh->approach_ms;
+    rh->chart.end_ms = -1;
+    rh->chart.bpm = 100.0f;   /* la taille des notes bat au tempo : il en faut un */
+    rh->chart.notes = malloc((size_t)count * sizeof(Note));
+    rh->note_runtime = calloc((size_t)count, sizeof(NoteRuntime));
+    if (!rh->chart.notes || !rh->note_runtime) { rhythm_shutdown(rh); return; }
+    memcpy(rh->chart.notes, notes, (size_t)count * sizeof(Note));
+    rh->chart.note_count = count;
+    rh->chart_loaded = true;
+    for (int i = 0; i < count; i++) {
+        const float end = (float)(notes[i].time_ms + notes[i].duration_ms);
+        if (end > rh->song_end_ms) rh->song_end_ms = end;
+    }
+    rh->song_time_ms = -(rh->approach_ms + 300.0f);   /* la première note part presque tout de suite */
 }
 
 void rhythm_shutdown(RhythmState *rh) {
@@ -354,7 +381,7 @@ void rhythm_restart(RhythmState *rh) {
         for (int i = 0; i < rh->chart.note_count; i++)
             rh->note_runtime[i] = (NoteRuntime){0};
     }
-    fprintf(stderr, "rhythm: carte relancée\n");
+    if (!rh->demo) fprintf(stderr, "rhythm: carte relancée\n");
 }
 
 void rhythm_autoplay(const RhythmState *rh, float dt, Input *out) {
@@ -390,6 +417,14 @@ void rhythm_update(RhythmState *rh, const Input *in, float dt) {
     }
 
     rh->song_time_ms += dt * 1000.0f;
+    rh->waiting = 0;
+    if (rh->wait_notes && rh->chart_loaded)   /* tutoriel : le temps s'arrête sur la première note pas encore jouée */
+        for (int i = 0; i < rh->chart.note_count; i++) {
+            if (rh->note_runtime[i].judged) continue;
+            const float hit = (float)(rh->chart.offset_ms + rh->chart.notes[i].time_ms);
+            if (rh->song_time_ms >= hit) { rh->song_time_ms = hit; rh->waiting = i + 1; }
+            break;
+        }
 
     for (int i = 0; i < BTN_COUNT; i++) {
         if (rh->lane_flash_timer[i] > 0.0f) {
@@ -537,7 +572,7 @@ void rhythm_update(RhythmState *rh, const Input *in, float dt) {
     /* Fin : END si le mapper l'a posée après la dernière note, sinon un court délai après celle-ci */
     float finish_at = rh->chart.end_ms >= 0 && (float)rh->chart.end_ms >= last_end ? (float)rh->chart.end_ms
                                                                                    : last_end + RESULTS_DELAY_MS;
-    if (!rh->finished && rh->chart.note_count > 0 && all_done && rh->song_time_ms > finish_at)
+    if (!rh->demo && !rh->finished && rh->chart.note_count > 0 && all_done && rh->song_time_ms > finish_at)
         rh->finished = true;
 }
 
@@ -1159,8 +1194,10 @@ void rhythm_draw(const RhythmState *rh, SDL_Renderer *r, const Font *font, const
         draw_results(rh, r, font, sprites, bg, host, best_score, new_best, night);
         return;
     }
-    background_draw_ex(bg, r, false);   /* couleurs d'origine, sans le voile noir de la carte */
-    ui_veil_radial(r);
+    if (!rh->demo) {
+        background_draw_ex(bg, r, false);   /* couleurs d'origine, sans le voile noir de la carte */
+        ui_veil_radial(r);
+    }
 
     /* Anneau d'approche (dessiné avant les arcs et les cibles : il passe derrière) : chaque note en vol est un point d'un cercle centré sur l'écran, visible en faible
        opacité. Les positions des notes étant des homothéties de celles des cibles, cet anneau est une
@@ -1409,6 +1446,9 @@ void rhythm_draw(const RhythmState *rh, SDL_Renderer *r, const Font *font, const
 
     if (rh->finished) {
         draw_results(rh, r, font, sprites, bg, host, best_score, new_best, night);
+    } else if (rh->demo) {   /* HOW TO PLAY : jugement et combo seulement */
+        draw_judgment(rh, r, font);
+        draw_combo(rh, r, font);
     } else {
         draw_progress_bar(rh, r);
         draw_hud(rh, r, font);

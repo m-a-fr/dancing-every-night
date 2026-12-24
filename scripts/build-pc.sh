@@ -115,12 +115,28 @@ Add songs: copy a song .zip into the import/ folder of $SAVE_HINT
 Code: GNU GPL v3 (LICENSE). Graphics and other assets: see LICENSE-ASSETS.md.
 TXT
 
+# macOS : app signée ad hoc, non notarisée, donc bloquée au premier lancement
+if [ "$PLATFORM" = macos ]; then
+  cat >> "$DATA/README.txt" <<TXT
+
+First launch on macOS
+The game is not notarised by Apple, so macOS blocks it the first time.
+Move "$GAME_NAME" to Applications, then:
+- macOS 15 and later: open it once, close the warning, then go to System Settings >
+  Privacy & Security, scroll down and click "Open Anyway".
+- macOS 11 to 14: right-click the app, then Open.
+If macOS says the app is "damaged", run this once in Terminal, then open it again:
+  xattr -cr "/Applications/$GAME_NAME.app"
+TXT
+  cp "$DATA/README.txt" "$STAGE/README.txt"                # visible dans le zip, à côté de l'app
+fi
+
 PKG="dist/$NAME-$VERSION-$PLATFORM"
 rm -f "$PKG.zip" "$PKG.tar.gz"
 case "$PLATFORM" in
   macos)
     codesign --force --deep -s - "$STAGE/$GAME_NAME.app"     # signature ad hoc : exigée sur Apple Silicon
-    ditto -c -k --keepParent "$STAGE/$GAME_NAME.app" "$PKG.zip"
+    ditto -c -k "$STAGE" "$PKG.zip"
     PKG="$PKG.zip" ;;
   linux) (cd "$STAGE" && tar czf "../../$PKG.tar.gz" "$NAME"); PKG="$PKG.tar.gz" ;;
   windows) (cd "$STAGE" && cmake -E tar cf "../../$PKG.zip" --format=zip "$NAME"); PKG="$PKG.zip" ;;

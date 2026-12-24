@@ -47,7 +47,8 @@ static bool screenshot_due(SDL_Renderer *ren, int frame) {
 /* Outil de dev (desktop) : VITAGAME_KEYS="30:CROSS,60:DOWN,90:L" simule un appui sur le bouton donné à
    l'image donnée (numérotée comme VITAGAME_SHOT_FRAME). Sert à atteindre un écran ou à tester un parcours de
    menu sans manette, en combinaison avec VITAGAME_SHOT. Boutons : UP DOWN LEFT RIGHT CROSS CIRCLE SQUARE
-   TRIANGLE L R START SELECT, et KEY_<nom SDL> pour une touche brute (écran KEYBOARD). */
+   TRIANGLE L R START SELECT, et KEY_<nom SDL> pour une touche brute (écran KEYBOARD). « 90+40:CIRCLE » : appui à
+   l'image 90, bouton maintenu 40 images (notes tenues). */
 static void inject_keys(Input *in, int frame) {
     static const struct { const char *name; Button b; } NAMES[] = {
         {"UP", BTN_UP}, {"DOWN", BTN_DOWN}, {"LEFT", BTN_LEFT}, {"RIGHT", BTN_RIGHT},
@@ -58,7 +59,8 @@ static void inject_keys(Input *in, int frame) {
     if (!spec) return;
     for (const char *p = spec; *p; ) {
         char *end;
-        long f = strtol(p, &end, 10);
+        long f = strtol(p, &end, 10), hold = 0;
+        if (end != p && *end == '+') hold = strtol(end + 1, &end, 10);
         if (end == p || *end != ':') break;
         const char *name = end + 1;
         size_t len = strcspn(name, ",");
@@ -71,6 +73,10 @@ static void inject_keys(Input *in, int frame) {
             for (size_t i = 0; i < sizeof NAMES / sizeof NAMES[0]; i++)
                 if (strlen(NAMES[i].name) == len && strncmp(NAMES[i].name, name, len) == 0)
                     in->pressed[NAMES[i].b] = in->held[NAMES[i].b] = true;
+        if (hold > 0 && frame > f && frame <= f + hold)
+            for (size_t i = 0; i < sizeof NAMES / sizeof NAMES[0]; i++)
+                if (strlen(NAMES[i].name) == len && strncmp(NAMES[i].name, name, len) == 0)
+                    in->held[NAMES[i].b] = true;
         p = name + len;
         if (*p == ',') p++;
     }

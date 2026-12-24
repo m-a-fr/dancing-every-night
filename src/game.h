@@ -17,6 +17,7 @@
 #include "calib.h"
 #include "library.h"
 #include "keys.h"
+#include "howto.h"
 
 /* Titre -> menu principal (SONGS / LIBRARY / OPTIONS / QUIT) -> sélection de chanson (SCREEN_MENU) -> jeu ;
    OPTIONS -> calibration */
@@ -69,6 +70,8 @@ typedef struct {
     float       opt_cursor;
     int         howto_page;       /* HOW TO PLAY (howto.h) */
     Screen      howto_return, calib_return;   /* écran retrouvé en sortant */
+    bool        howto_calib;      /* finir par l'offre de calibration : seulement au premier tutoriel (ensuite, elle est dans OPTIONS) */
+    Tutorial    tuto;             /* HOW TO PLAY : étape jouable en cours (howto_page < HOWTO_CALIB) */
     char         next_path[CHART_PATH];   /* chanson suivante de la liste (résultats), vide = aucune */
     bool         songs_dirty;     /* chanson installée en arrière-plan : liste à relire dès que possible */
     KeyConfig   keyconfig;        /* écran OPTIONS > KEYBOARD (desktop) */
