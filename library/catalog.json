@@ -9708,6 +9708,52 @@
       "source_sha256": "c8b80811e37868d3e1549ac1803d509ed800ce96083f5cdd7e21e26058994899"
     },
     {
+      "id": "community-431",
+      "version": 1,
+      "title": "Marunouchi Sadistic",
+      "artist": "Sheena Ringo",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=4tlUwgtgdZA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 187,
+          "bpm": 99.9
+        },
+        {
+          "name": "NORMAL",
+          "notes": 320,
+          "bpm": 99.9
+        },
+        {
+          "name": "HARD",
+          "notes": 465,
+          "bpm": 99.9
+        },
+        {
+          "name": "EXPERT",
+          "notes": 586,
+          "bpm": 99.9
+        }
+      ],
+      "duration_s": 235.9,
+      "size_bytes": 5337139,
+      "has_video": false,
+      "zip": "songs/community-431-v1.zip",
+      "zip_bytes": 5311104,
+      "sha256": "83a9d81d30ba2b39c2b76a6067de53be33fa73cb9ee924b61d5b78bffb839b8f",
+      "thumb": "thumbs/community-431-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 431,
+      "local_id": "sheena_ringo_marunouchi",
+      "previous_objects": [],
+      "source_sha256": "0e0ff25ddf7bc801204d83d0a23607dc832cc0a5399222f96534dd08aab6d162"
+    },
+    {
       "id": "community-350",
       "version": 1,
       "title": "Mastermind",
