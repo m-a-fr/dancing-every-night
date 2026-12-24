@@ -5982,6 +5982,52 @@
       "source_sha256": "9613aa3a7e688cbe6b9408965c3fff8eb653e5cbc82b979514ff386c00ece9f4"
     },
     {
+      "id": "community-447",
+      "version": 1,
+      "title": "Hai Yorokonde",
+      "artist": "Kocchi no Kento",
+      "pack": "",
+      "mapper": "DocteurBob",
+      "source": "https://www.youtube.com/watch?v=jzi6RNVEOtA",
+      "license": "Redistribution permission not established",
+      "difficulties": [
+        {
+          "name": "EASY",
+          "notes": 149,
+          "bpm": 147.0
+        },
+        {
+          "name": "NORMAL",
+          "notes": 218,
+          "bpm": 147.0
+        },
+        {
+          "name": "HARD",
+          "notes": 329,
+          "bpm": 147.0
+        },
+        {
+          "name": "EXPERT",
+          "notes": 370,
+          "bpm": 147.0
+        }
+      ],
+      "duration_s": 162.5,
+      "size_bytes": 18419193,
+      "has_video": true,
+      "zip": "songs/community-447-v1.zip",
+      "zip_bytes": 18378896,
+      "sha256": "fbdc6a3037405d282bbbe7308dfa89ba91377eff46f115ad38dabaeafee8ddfc",
+      "thumb": "thumbs/community-447-v1.jpg",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "submitter": "DocteurBob",
+      "issue": 447,
+      "local_id": "kocchi_no_kento_hai_yorokonde",
+      "previous_objects": [],
+      "source_sha256": "5f4b0012a7b6abcb72377c73569fc2bbceb45a146b1a419f91ceeade296a421a"
+    },
+    {
       "id": "community-316",
       "version": 1,
       "title": "Hakujitsu",
